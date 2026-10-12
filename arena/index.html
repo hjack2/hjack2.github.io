@@ -157,6 +157,50 @@
     #endTable { margin-top: 14px; text-align: left; }
     #endTitle { font-size: 2.6rem; font-weight: 800; }
     #endSub { color: var(--pink2); }
+
+    /* character select */
+    #charChoices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    #charChoices button {
+      font: inherit; color: #fff; cursor: pointer; padding: 10px 8px 8px; border-radius: 16px; text-align: center;
+      border: 2px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); transition: all 0.15s;
+    }
+    #charChoices button .sw { width: 34px; height: 34px; border-radius: 50%; margin: 0 auto 4px; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; }
+    #charChoices button b { display: block; font-size: 0.95rem; line-height: 1.1; }
+    #charChoices button small { opacity: 0.7; font-size: 0.75rem; }
+    #charChoices button.on { border-color: var(--c); background: rgba(255, 255, 255, 0.1); box-shadow: 0 0 18px var(--c); }
+    #charInfo { margin-top: 8px; font-size: 0.88rem; line-height: 1.45; background: rgba(255, 255, 255, 0.05); border-radius: 14px; padding: 8px 12px; }
+    #charInfo b { color: var(--c); }
+
+    /* skills */
+    #skills { display: flex; gap: 10px; }
+    .skill {
+      --c: #ff7ac3; position: relative; width: 104px; height: 66px; border-radius: 16px; overflow: hidden; text-align: center;
+      background: rgba(42, 18, 56, 0.7); border: 2px solid rgba(255, 255, 255, 0.15);
+    }
+    .skill .key { position: absolute; top: 3px; left: 0; right: 0; font-size: 0.6rem; letter-spacing: 0.12em; opacity: 0.75; }
+    .skill .big { position: absolute; left: 0; right: 0; top: 14px; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+    .skill .nm { position: absolute; left: 0; right: 0; bottom: 3px; font-size: 0.68rem; line-height: 1.05; padding: 0 4px; }
+    .skill .cover { position: absolute; left: 0; right: 0; bottom: 0; height: 0; background: rgba(0, 0, 0, 0.55); }
+    .skill.ready { border-color: var(--c); }
+    .skill.ult { width: 132px; }
+    .skill.ult .cover { background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.6)); }
+    .skill.ult.ready { box-shadow: 0 0 18px var(--c), inset 0 0 18px var(--c); animation: pulse 0.5s infinite alternate; }
+    #formBar { position: relative; width: 340px; height: 16px; border-radius: 999px; overflow: hidden; background: rgba(42, 18, 56, 0.7); border: 2px solid #fff; box-shadow: 0 0 16px var(--gold); }
+    #formFill { position: absolute; inset: 0; width: 100%; background: linear-gradient(90deg, #ff7ac3, #ffd76a, #7fe7ff, #b99bff); }
+    #formBar span { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.68rem; letter-spacing: 0.2em; font-weight: 800; color: var(--ink); }
+    #fxVignette { position: absolute; inset: 0; opacity: 0; transition: opacity 0.2s; }
+    #formGlow { position: absolute; inset: 0; opacity: 0; box-shadow: inset 0 0 90px rgba(255, 215, 106, 0.7); transition: opacity 0.3s; }
+    #status { position: absolute; left: 50%; top: calc(50% + 50px); transform: translateX(-50%); font-weight: 800; letter-spacing: 0.1em; white-space: nowrap; }
+    #chat { position: absolute; left: 22px; bottom: 112px; width: min(440px, 60vw); display: flex; flex-direction: column; gap: 3px; }
+    #chat div { background: rgba(42, 18, 56, 0.55); padding: 3px 10px; border-radius: 10px; font-size: 0.95rem; transition: opacity 0.6s; }
+    #chat div i { opacity: 0.9; }
+    #crystalBar { position: absolute; left: 50%; top: 14px; transform: translateX(-50%); width: min(460px, 70vw); text-align: center; }
+    #waveLine { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
+    #crystalBar .bar { position: relative; height: 20px; border-radius: 999px; overflow: hidden; background: rgba(42, 18, 56, 0.75); border: 2px solid rgba(255, 255, 255, 0.4); }
+    #crystalFill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff7ac3, #b99bff, #7fe7ff); transition: width 0.2s; }
+    #crystalBar.hurt .bar { border-color: #ff4a6a; box-shadow: 0 0 16px #ff4a6a; }
+    #crystalText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; color: #fff; }
+    #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 15; transition: opacity 0.6s; }
   </style>
   <script type="importmap">
     {
@@ -169,6 +213,7 @@
 </head>
 <body>
   <div id="game"></div>
+  <div id="flash"></div>
 
   <div id="hud" class="hidden">
     <div id="vignette"></div>
@@ -177,6 +222,10 @@
     <div id="hitmarker"></div>
     <div id="targetName"></div>
     <div id="topRight"><div id="scoreLine"></div><div id="timeLine"></div></div>
+    <div id="crystalBar" class="hidden">
+      <div id="waveLine"></div>
+      <div class="bar"><div id="crystalFill"></div><span id="crystalText"></span></div>
+    </div>
     <div id="killfeed"></div>
     <div id="centerMsg"></div>
     <div id="subMsg"></div>
@@ -185,10 +234,18 @@
       <div class="stat"><div class="label"><span id="hpIcon">♥</span> HEART</div><div id="hp" class="val">100</div></div>
       <div class="stat"><div class="label"><span id="arIcon">★</span> SHIELD</div><div id="ar" class="val">0</div></div>
     </div>
-    <div id="bottomRight"><div class="label" id="wname">Star Wand</div><div id="ammo" class="val">∞</div></div>
+    <div id="fxVignette"></div>
+    <div id="formGlow"></div>
+    <div id="status"></div>
+    <div id="chat"></div>
+    <div id="bottomRight"><div class="label" id="wname"></div><div id="cname" class="val"></div></div>
     <div id="bottomCenter">
-      <div id="slots"></div>
-      <div id="special"><div id="specialFill"></div><span id="specialLabel">STARFALL NOVA · RIGHT CLICK</span></div>
+      <div id="formBar" class="hidden"><div id="formFill"></div><span>✦ ULTIMATE FORM ✦</span></div>
+      <div id="skills">
+        <div class="skill" id="skOff"><div class="key">RIGHT CLICK</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
+        <div class="skill" id="skDef"><div class="key">E</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
+        <div class="skill ult" id="skUlt"><div class="key">Q · ULTIMATE</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
+      </div>
     </div>
     <div id="scoreboard" class="hidden"></div>
     <div id="deathScreen" class="hidden"></div>
@@ -199,6 +256,11 @@
       <div class="logo">GABBO ARENA<small>✦ MAGICAL BATTLE ROYALE ✦</small></div>
       <div class="tag">Transform. Sparkle. Frag everyone.</div>
       <div class="section">
+        <div class="sl">Choose your magical girl</div>
+        <div id="charChoices"></div>
+        <div id="charInfo"></div>
+      </div>
+      <div class="section">
         <div class="sl">Stage</div>
         <div class="choices" id="levelChoices">
           <button data-level="0"><b>🌸 Sakura Shrine</b><small>Walled courtyard at dusk. Verandas, stairs, gift boxes.</small></button>
@@ -207,13 +269,14 @@
       </div>
       <div class="section">
         <div class="sl">Mode</div>
-        <div class="choices" id="modeChoices">
+        <div class="choices" id="modeChoices" style="grid-template-columns: repeat(3, 1fr)">
           <button data-mode="dm"><b>Deathmatch</b><small>First magical girl to 15 frags wins.</small></button>
           <button data-mode="royale"><b>Royale</b><small>3 lives each. Shrinking star barrier. Last one standing.</small></button>
+          <button data-mode="defense"><b>Shrine Defense</b><small>Co-op! Team up and protect the Shrine Crystal from 10 waves of nightmares.</small></button>
         </div>
       </div>
       <div class="row">
-        <div><label>Rivals <span class="val-inline" id="botsVal">5</span></label><input type="range" id="bots" min="1" max="7" step="1" /></div>
+        <div><label><span id="botsLabel">Rivals</span> <span class="val-inline" id="botsVal">5</span></label><input type="range" id="bots" min="1" max="7" step="1" /></div>
         <div><label>Difficulty</label><div class="seg" id="diffSeg"><button data-diff="easy">Easy</button><button data-diff="normal">Normal</button><button data-diff="hard">Hard</button></div></div>
         <div><label>Mouse sensitivity <span class="val-inline" id="sensVal">1.0</span></label><input type="range" id="sens" min="0.2" max="3" step="0.1" /></div>
         <div><label>Volume <span class="val-inline" id="volVal">60</span></label><input type="range" id="vol" min="0" max="1" step="0.05" /></div>
@@ -221,8 +284,10 @@
       <button id="startBtn" class="primary">✦ TRANSFORM! ✦</button>
       <div class="controls">
         <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Mouse</kbd> aim · <kbd>Space</kbd> jump ·
-        <kbd>Left click</kbd> cast · <kbd>Right click</kbd> Starfall Nova<br />
-        <kbd>1</kbd>–<kbd>5</kbd> / wheel / <kbd>Q</kbd> switch wand · <kbd>Tab</kbd> scores · <kbd>Esc</kbd> pause
+        <kbd>Left click</kbd> attack<br />
+        <kbd>Right click</kbd> offensive skill · <kbd>E</kbd> defensive skill · <kbd>Q</kbd> ultimate ·
+        <kbd>Tab</kbd> scores · <kbd>Esc</kbd> pause<br />
+        Grab the <b style="color:#ffd76a">Prism Heart</b> in the centre of the stage to transform into your Ultimate Form!
       </div>
       <div class="note" id="mobileNote" style="display:none">Needs a keyboard and mouse. Best on desktop.</div>
       <a class="back" href="../">← back to Gabbo HQ</a>
