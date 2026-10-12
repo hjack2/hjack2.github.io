@@ -86,6 +86,27 @@
       margin: 1.8rem auto 0;
     }
 
+    .play {
+      display: inline-block;
+      margin-top: 1.4rem;
+      padding: 0.6rem 1.3rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #fff;
+      text-decoration: none;
+      border: 1px solid rgba(167, 139, 250, 0.5);
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(167, 139, 250, 0.15));
+      transition: transform 0.15s, box-shadow 0.2s, background 0.2s;
+    }
+    .play:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.45), rgba(167, 139, 250, 0.3));
+      box-shadow: 0 0 24px rgba(129, 140, 248, 0.45);
+    }
+
     /* Nyan Cat */
     @keyframes fly {
       from { transform: translateX(-160px); }
@@ -884,6 +905,7 @@
       👀 <strong id="viewer-count">1,337</strong> people are looking at Gabbo right now<br>
       ⚠ Only <strong>2</strong> Gabbo tickets left! <span style="opacity:0.5">(there have been 2 left since 1992)</span>
     </p>
+    <a class="play" href="arena/">▶ Play Gabbo Arena</a>
   </div>
 
   <!-- Fake social proof toast -->
