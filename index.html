@@ -1358,8 +1358,12 @@
       if (rejectDodges >= 6) return false;
       rejectDodges++;
       const btn = document.getElementById('cookie-reject');
-      const x = Math.floor(Math.random() * 300) - 150;
-      const y = Math.floor(Math.random() * 60) - 60;
+      // Untransformed position, so the button can dodge but never leave the screen
+      const banner = document.getElementById('cookie-banner').getBoundingClientRect();
+      const left = banner.left + btn.offsetLeft, top = banner.top + btn.offsetTop;
+      const clamp = (v, lo, hi) => Math.min(Math.max(v, lo), hi);
+      const x = clamp(Math.floor(Math.random() * 300) - 150, 8 - left, innerWidth - 8 - left - btn.offsetWidth);
+      const y = clamp(Math.floor(Math.random() * 60) - 60, 8 - top, innerHeight - 8 - top - btn.offsetHeight);
       btn.style.transform = `translate(${x}px, ${y}px)`;
       if (rejectDodges === 6) btn.textContent = 'ugh fine, reject';
       return true;

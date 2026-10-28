@@ -1998,7 +1998,7 @@ function killActor(v, killer, verb, env) {
     }
     say(killer, 'kill');
   } else {
-    v.frags--;
+    if (G.mode !== 'defense') v.frags--; // in co-op the counter is nightmares defeated
     const how = env === 'void' ? 'fell into the void' : env === 'zone' ? 'was swallowed by the barrier' : 'took themself out';
     feed(`${nameTag(v)} ${how}`);
   }
