@@ -44,7 +44,7 @@ const CHARS = [
   {
     id: 'water', name: 'Marina Tide', title: 'Magical Girl of Water', icon: '💧', style: 'long',
     color: 0x4fb8ff, hair: 0x6fc8ff, outfit: 0x1f5fb0, accent: 0x9fe8ff, hp: 110, speed: 1.0,
-    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 10, speed: 60, size: 0.2, splash: 4, radius: 1.4, knock: 2.2,
+    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 8.5, speed: 60, size: 0.2, splash: 4, radius: 1.4, knock: 2.2,
       life: 2.5, vis: 'drop', color: 0x5fc8ff, sfx: 'water', pref: 12, verb: 'soaked', fx: 'drip' },
     off: { name: 'Riptide Wave', cd: 6, desc: 'a wide wave that blasts enemies away' },
     def: { name: 'Bubble Barrier', cd: 11, desc: 'take 75% less damage and heal 30 HP over 3.5s' },
@@ -60,7 +60,7 @@ const CHARS = [
   {
     id: 'lightning', name: 'Raiko Volt', title: 'Magical Girl of Lightning', icon: '⚡', style: 'spiky',
     color: 0xffd23f, hair: 0xffe14d, outfit: 0x2a2a3a, accent: 0xffe14d, hp: 90, speed: 1.1,
-    main: { name: 'Volt Rifle', desc: 'instant lightning bolts', kind: 'hitscan', rate: 0.2, dmg: 12, spread: 0.006, color: 0xffe14d, sfx: 'zap', pref: 20, verb: 'zapped', bolt: true },
+    main: { name: 'Volt Rifle', desc: 'instant lightning bolts', kind: 'hitscan', rate: 0.2, dmg: 10, spread: 0.006, color: 0xffe14d, sfx: 'zap', pref: 20, verb: 'zapped', bolt: true },
     off: { name: 'Chain Lightning', cd: 8, desc: 'a bolt that arcs between up to 3 enemies' },
     def: { name: 'Flash Step', cd: 6, desc: 'blink 10m in your movement direction' },
     passive: { name: 'Static Charge', desc: 'every 4th Volt Rifle hit discharges a bonus 20-damage arc' },
@@ -232,7 +232,7 @@ const CHARS = [
   {
     id: 'moon', name: 'Usagi Moonhop', title: 'Magical Girl of the Moon', icon: '☾', style: 'bunny',
     color: 0xffe27a, hair: 0xfff6e0, outfit: 0x2a3a7a, accent: 0xffc83a, hp: 125, speed: 1.05,
-    main: { name: 'Mochi Mallet', desc: 'a big moon-mallet swing that sends enemies flying', kind: 'melee', rate: 0.55, dmg: 36, range: 3.0, arc: 0.3, knock: 8, color: 0xfff0b0, sfx: 'hit', pref: 2, verb: 'bonked' },
+    main: { name: 'Mochi Mallet', desc: 'a big moon-mallet swing that sends enemies flying', kind: 'melee', rate: 0.55, dmg: 36, range: 3.3, arc: 0.15, knock: 6, color: 0xfff0b0, sfx: 'hit', pref: 2, verb: 'bonked' },
     off: { name: 'Moon Pound', cd: 7, desc: 'leap high, then slam down for a 45-damage shockwave where you land' },
     def: { name: 'Lunar Hop', cd: 6, desc: 'a huge bunny hop forward, and run 30% faster for 2s' },
     passive: { name: 'Low Gravity', desc: 'jump higher and fall gently, like on the moon' },
@@ -261,8 +261,8 @@ const CHARS = [
   },
   {
     id: 'cat', name: 'Mimi Pawsome', title: 'Magical Girl of Cats', icon: '🐾', style: 'cat',
-    color: 0xffa040, hair: 0xffc890, outfit: 0x3a3050, accent: 0xff6a9a, hp: 100, speed: 1.15,
-    main: { name: 'Kitty Claws', desc: 'lightning-fast claw swipes', kind: 'melee', rate: 0.2, dmg: 15, range: 2.4, arc: 0.25, knock: 1.5, color: 0xffc890, sfx: 'slash', pref: 1.6, verb: 'scratched' },
+    color: 0xffa040, hair: 0xffc890, outfit: 0x3a3050, accent: 0xff6a9a, hp: 110, speed: 1.15,
+    main: { name: 'Kitty Claws', desc: 'lightning-fast claw swipes', kind: 'melee', rate: 0.2, dmg: 15, range: 2.7, arc: 0.15, knock: 1.5, color: 0xffc890, sfx: 'slash', pref: 1.6, verb: 'scratched' },
     off: { name: 'Pounce', cd: 6, desc: 'leap where you aim and claw anyone you land on for 40' },
     def: { name: 'Nine Lives', cd: 16, desc: 'slip out of harm: untouchable for 1.2s and heal 30 HP' },
     passive: { name: 'Feline Grace', desc: '20% chance to dodge any projectile' },
@@ -303,6 +303,134 @@ const CHARS = [
       death: ['Heh... you hit... harder than me...', 'I need... more training...', 'Ow, ow, OW!', 'Not... my... gains...'],
       ult: 'Past my limits! LIMIT BREAK!',
       transform: 'Muscles of the stars, ignite! SUPERNOVA FIST FORM!',
+    },
+  },
+  {
+    id: 'reaper', name: 'Ageha Kurocho', title: 'Magical Girl of Twilight Butterflies', icon: '🦋', style: 'reaper',
+    color: 0x7a4aff, hair: 0x1e1630, outfit: 0x1a1426, accent: 0x9a7aff, hp: 120, speed: 1.06,
+    main: { name: 'Twilight Scythe', desc: 'wide, heavy scythe sweeps', kind: 'melee', rate: 0.55, dmg: 31, range: 3.3, arc: 0.0, knock: 3, color: 0x9a7aff, sfx: 'slash', pref: 2.2, verb: 'reaped' },
+    off: { name: 'Butterfly Reap', cd: 7, desc: 'spin your scythe in a full circle, hitting everyone within 4.5m for 35 and dragging them in' },
+    def: { name: 'Chrysalis', cd: 12, desc: 'burst into butterflies: untouchable for 1s while you flutter 10m, then run faster' },
+    ult: { name: 'Black Swallowtail', desc: 'for 7s a storm of dark butterflies swirls 7m around you, shredding enemies and healing you with every bite' },
+    passive: { name: 'Soul Harvest', desc: 'scythe hits deal +50% damage to enemies below 35% health' },
+    passive2: { name: 'Requiem Bloom', desc: 'every takedown releases butterflies that heal you 25 HP' },
+    quotes: {
+      kill: ['Flutter away, little soul~', 'The twilight takes you.', 'A butterfly\'s kiss... goodnight.', 'Harvested.', 'Rest now. It\'s dusk.'],
+      death: ['My wings... torn...', 'Even butterflies... fall...', 'The night... is so cold...', 'Not yet... dawn...'],
+      ult: 'Dance, my children of dusk! BLACK SWALLOWTAIL!',
+      transform: 'From chrysalis to twilight! MIDNIGHT MONARCH FORM!',
+    },
+  },
+  {
+    id: 'laser', name: 'Kirara Photon', title: 'Magical Girl of Lasers', icon: '✦', style: 'visor',
+    color: 0x3affd8, hair: 0x9affee, outfit: 0xffffff, accent: 0xff3ad8, hp: 100, speed: 1.0,
+    main: { name: 'Photon Beam', desc: 'a continuous laser beam', kind: 'hitscan', rate: 0.08, dmg: 5, spread: 0.002, color: 0x3affd8, sfx: 'laser', pref: 20, verb: 'lasered', thick: 0.05 },
+    off: { name: 'Focus Lance', cd: 8, desc: 'charge for a heartbeat, then fire a huge beam that pierces everyone in a line for 70' },
+    def: { name: 'Refractor', cd: 12, desc: 'bend the light around you: a 45-point prism ward and a burst of speed' },
+    ult: { name: 'Orbital Ray', desc: 'for 5s a giant beam from the sky follows your crosshair, searing everything it touches' },
+    passive: { name: 'Heat Up', desc: 'keeping your beam on target builds heat: up to +30% damage' },
+    passive2: { name: 'Lens Flare', desc: '+15% damage to enemies more than 25m away' },
+    quotes: {
+      kill: ['Pew pew~ Target eliminated!', 'Focused and finished!', 'Light speed beats your speed!', 'You\'ve been highlighted!', 'Zap, sizzle, done!'],
+      death: ['My lenses... cracked...', 'Overheating... shutting... down...', 'Lights... out...', 'I didn\'t see that... coming...'],
+      ult: 'Satellite online! ORBITAL RAY!',
+      transform: 'Refract, reflect, radiate! PRISM QUEEN FORM!',
+    },
+  },
+  {
+    id: 'neko', name: 'Koharu Nyanbell', title: 'Magical Girl of Lucky Cats', icon: '🐱', style: 'neko',
+    color: 0xff6a6a, hair: 0xfff4ea, outfit: 0xff4a5a, accent: 0xffd23a, hp: 100, speed: 1.05,
+    main: { name: 'Yarn Blaster', desc: 'bouncing balls of magic yarn', kind: 'proj', rate: 0.42, dmg: 20, speed: 46, size: 0.26, knock: 2, bounces: 1, life: 2.2, vis: 'yarn', color: 0xff8ab0, sfx: 'gumball', pref: 15, verb: 'tangled up', fx: 'candyPop' },
+    off: { name: 'Kitty Barrage', cd: 8, desc: 'four homing spirit-kittens pounce on whoever is in front of you' },
+    def: { name: 'Cat Nap', cd: 13, desc: 'curl up for 2s: take 70% less damage and heal 40 HP' },
+    ult: { name: 'Neko Stampede', desc: 'a stampede of giant ghost cats charges forward, trampling everything in a wide line' },
+    passive: { name: 'Lucky Cat', desc: '12% of your shots are golden: triple damage and a shower of coins' },
+    passive2: { name: 'Purr', desc: 'after 3s without being hit, regenerate 4 HP per second' },
+    quotes: {
+      kill: ['Nyan~ Lucky me!', 'Fortune favours the fluffy!', 'Meow you see me, meow you don\'t!', 'All tangled up~', 'Lucky paw strikes again!'],
+      death: ['My luck... ran out... nya...', 'Bad omen... black cat...', 'Mrrrow...', 'Somebody... pet me...'],
+      ult: 'Everycat, CHAAARGE! NEKO STAMPEDE!',
+      transform: 'Lucky paw, beckon fortune! GOLDEN MANEKI FORM!',
+    },
+  },
+  {
+    id: 'android', name: 'MIRAI-07', title: 'the Android Magical Girl', icon: '🤖', style: 'android',
+    color: 0x5ab8ff, hair: 0xc8e0ff, outfit: 0x2a3a5a, accent: 0x3affff, hp: 130, speed: 0.95,
+    main: { name: 'Plasma Arm Cannon', desc: 'rapid plasma bolts', kind: 'proj', rate: 0.16, dmg: 11, speed: 72, size: 0.15, knock: 1.2, life: 1.6, vis: 'plasma', color: 0x5ad8ff, sfx: 'laser', pref: 16, verb: 'vaporized', fx: 'spark' },
+    off: { name: 'Rocket Punch', cd: 8, desc: 'launch your fist as a homing rocket that explodes for heavy damage' },
+    def: { name: 'Barrier Protocol', cd: 13, desc: 'project a 70-point energy barrier and purge every slow and charm' },
+    ult: { name: 'Missile Swarm', desc: 'unleash twelve homing micro-missiles' },
+    passive: { name: 'Self-Repair', desc: 'after 2.5s without being hit, repair 7 HP per second' },
+    passive2: { name: 'Alloy Frame', desc: 'takes 12% less damage and is hard to knock around' },
+    quotes: {
+      kill: ['Target neutralized.', 'Threat level: zero. ♪', 'Error 404: opponent not found.', 'Calculated~', 'Executing victory pose.'],
+      death: ['System... failure...', 'Rebooting... in... ten...', 'Heart.exe... has stopped...', 'Warning... warning...'],
+      ult: 'All launchers armed! MISSILE SWARM!',
+      transform: 'Limiter released. Install: MAGICAL CORE! OVERDRIVE FORM!',
+    },
+  },
+  {
+    id: 'popstar', name: 'Riri Spotlight', title: 'Magical Girl of the Stage', icon: '🎤', style: 'popstar',
+    color: 0xffa83a, hair: 0xffe06a, outfit: 0x8a3aff, accent: 0xff3a8a, hp: 105, speed: 1.08,
+    main: { name: 'Glowstick Toss', desc: 'pairs of spinning glowsticks', kind: 'proj', fan: 2, fanSpread: 0.06, rate: 0.4, dmg: 11, speed: 50, size: 0.25, knock: 1, life: 1.8, vis: 'glowstick', color: 0xffe06a, sfx: 'starShot', pref: 15, verb: 'starstruck', fx: 'spark' },
+    off: { name: 'Spotlight', cd: 9, desc: 'a stage spotlight blazes where you aim for 4s, burning and slowing enemies caught in it' },
+    def: { name: 'Idol Wink', cd: 11, desc: 'wink at the enemy in front of you: they\'re charmed for 1.2s, and you dance away faster' },
+    ult: { name: 'Grand Finale', desc: 'for 5s fireworks burst on every enemy within 16m' },
+    passive: { name: 'Fan Club', desc: 'every takedown wins a fan (up to 5, lost on defeat): +5% damage and +3% speed each' },
+    passive2: { name: 'Dance Moves', desc: 'while moving, 12% chance to dodge any projectile' },
+    quotes: {
+      kill: ['Thank you, thank you~!', 'And THAT\'S how you steal the show!', 'Encore? Nope, you\'re done!', 'Sign this autograph: K.O.!', 'Spotlight\'s on ME!'],
+      death: ['The show... must go on...', 'Booed... off the stage...', 'My fans... I\'m sorry...', 'Cue... the curtain...'],
+      ult: 'Everyone, this is our last song! GRAND FINALE!',
+      transform: 'Lights! Camera! Magic! SUPERSTAR FORM!',
+    },
+  },
+  {
+    id: 'sniper', name: 'Shion Farsight', title: 'Magical Girl of the Long Shot', icon: '🎯', style: 'sniper',
+    color: 0x3a6aff, hair: 0x2a3a5a, outfit: 0x1e2a4a, accent: 0x7affc8, hp: 90, speed: 1.0,
+    main: { name: 'Starlight Rifle', desc: 'slow, devastating rifle shots', kind: 'hitscan', rate: 1.1, dmg: 48, spread: 0, color: 0x7affc8, sfx: 'snipe', pref: 32, verb: 'sniped', thick: 0.04, beamLife: 0.3 },
+    off: { name: 'Starscope', cd: 6, desc: 'aim down the scope for 4s: zoom in, and your shots deal +40% and pierce' },
+    def: { name: 'Tactical Roll', cd: 9, desc: 'roll away, untouchable, leaving a star mine that roots and blasts whoever steps near it' },
+    ult: { name: 'Lock On', desc: 'mark up to four enemies you can see, then fire a guaranteed shot at each for 80' },
+    passive: { name: 'Headhunter', desc: 'headshots deal +60% damage' },
+    passive2: { name: 'Long Shot', desc: '+1% damage for every metre beyond 15m (up to +35%)' },
+    quotes: {
+      kill: ['One shot.', 'Target down.', 'You were in my sights from the start.', 'Wind: none. Distance: perfect.', 'Didn\'t even see me, did you?'],
+      death: ['Spotted...', 'Should have... relocated...', 'Scope... shattered...', 'Out-aimed...? Me...?'],
+      ult: 'Targets acquired. LOCK ON!',
+      transform: 'Every star is a scope! CONSTELLATION MARKSMAN FORM!',
+    },
+  },
+  {
+    id: 'assassin', name: 'Shinobu Kagerou', title: 'Magical Girl of Shadows', icon: '🌙', style: 'ninja',
+    color: 0x6a5aaa, hair: 0x2a2440, outfit: 0x1a1a28, accent: 0xff4a8a, hp: 95, speed: 1.15,
+    main: { name: 'Twin Kunai', desc: 'quick left-right kunai slashes', kind: 'melee', twin: true, rate: 0.24, dmg: 15, range: 2.4, arc: 0.3, knock: 1, color: 0xff4a8a, sfx: 'slash', pref: 1.6, verb: 'shadow-stabbed' },
+    off: { name: 'Shadow Step', cd: 7, desc: 'teleport behind the enemy you\'re aiming at and strike for 40' },
+    def: { name: 'Smoke Bomb', cd: 12, desc: 'vanish in a cloud of smoke: invisible and faster for 3.5s' },
+    ult: { name: 'Thousand Cuts', desc: 'flash between up to six enemies within 20m, cutting each for 45' },
+    passive: { name: 'Backstab', desc: 'hits from behind deal +60% damage' },
+    passive2: { name: 'Shadow Cloak', desc: 'after 3.5s without attacking or being hit, you fade invisible until you strike' },
+    quotes: {
+      kill: ['...Too slow.', 'Nothing personal.', 'The shadows thank you.', 'You never saw me.', 'Silent. Swift. Done.'],
+      death: ['Found... me...', 'The shadows... betrayed me...', 'Hmph... sloppy...', 'Smoke... clearing...'],
+      ult: 'Blink and you\'ll miss it. THOUSAND CUTS.',
+      transform: 'The moon hides; the blade remains. SHADOW MOON FORM!',
+    },
+  },
+  {
+    id: 'fairy', name: 'Fiora Glimmerwing', title: 'Magical Girl of Fairies', icon: '🧚', style: 'fairy',
+    color: 0x7affa0, hair: 0xb8ffe0, outfit: 0xffe0f8, accent: 0x6ad8ff, hp: 95, speed: 1.05,
+    main: { name: 'Pixie Bolts', desc: 'twinkling homing pixie bolts', kind: 'proj', rate: 0.24, dmg: 9, speed: 42, size: 0.15, homing: 2, knock: 0.6, life: 2.4, vis: 'pixie', color: 0xb8ffe0, sfx: 'chirp', pref: 16, verb: 'pixie-dusted', fx: 'spark' },
+    off: { name: 'Fairy Ring', cd: 9, desc: 'a ring of toadstools bursts where you aim: enemies inside take 30 and are flung into the air' },
+    def: { name: 'Pixie Dust', cd: 11, desc: 'sprinkle fairy dust: heal 25 HP, float, and run faster for 3s (nearby allies heal too)', descDM: 'sprinkle fairy dust: heal 25 HP, float, and run faster for 3s' },
+    ult: { name: 'Fairy Court', desc: 'six more fairies join your court for 10s, and every fairy fires twice as fast' },
+    passive: { name: 'Fairy Friends', desc: 'three fairies flutter around you, zapping whatever you fight' },
+    passive2: { name: 'Light as a Feather', desc: 'you drift gently down instead of falling' },
+    quotes: {
+      kill: ['Sprinkle, sprinkle, gone~', 'The fairies say bye-bye!', 'Pixie-perfect!', 'Away with the fairies!', 'Tee-hee~ Bonk!'],
+      death: ['My wings... got wet...', 'The fairies... flew off...', 'Do you... believe in... me...?', 'Twinkle... out...'],
+      ult: 'All rise for the court! FAIRY COURT!',
+      transform: 'Queen of the hollow hills! TITANIA FORM!',
     },
   },
 ];
@@ -449,6 +577,8 @@ const SFX = {
   wind: (o) => noise(o, { dur: 0.35, vol: 0.25, f0: 600, f1: 2400, type: 'bandpass', q: 1.2 }),
   roar: (o) => { tone(o, { type: 'sawtooth', f0: 90, f1: 55, dur: 1.2, vol: 0.3 }); noise(o, { dur: 1.2, vol: 0.4, f0: 500, f1: 150 }); },
 };
+SFX.laser = (o) => { tone(o, { type: 'sawtooth', f0: 1500, f1: 1100, dur: 0.05, vol: 0.035 }); tone(o, { f0: 3000, f1: 2600, dur: 0.05, vol: 0.025 }); };
+SFX.snipe = (o) => { noise(o, { dur: 0.4, vol: 0.42, f0: 5000, f1: 180 }); tone(o, { f0: 240, f1: 40, dur: 0.35, vol: 0.32 }); chime(o, 3520, 0.02, 0.05, 0.3); };
 function play(name, pos = null, vol = 1) {
   if (!actx || !SFX[name]) return;
   let gain = vol, pan = 0;
@@ -1527,7 +1657,30 @@ function buildViewWeapon(id) {
     }
     g.userData.fists = fists;
     muzzles.push(new THREE.Vector3(0, 0, -0.3));
-  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
+  } else if (id === 'reaper') { // the scythe, swept across the screen
+    const k = new THREE.Group();
+    k.add(zStick(0.02, 1.2, std(0x1e1630, { r: 0.5, m: 0.4 }), -0.45));
+    const bl = mesh(new THREE.TorusGeometry(0.4, 0.035, 4, 24, Math.PI * 0.75), std(0xd8d0ff, { m: 0.9, r: 0.2, e: 0x7a4aff, ei: 0.5 }), 0.36, 0, -1.02); bl.rotation.set(Math.PI / 2, 0, Math.PI * 0.95); bl.scale.y = 0.4; k.add(bl);
+    const bf = mesh(GEO.heart, glow(0x9a7aff, 2.4), 0, 0.02, -1.0); bf.scale.set(0.06, 0.05, 0.02); k.add(bf);
+    k.rotation.set(0.9, 0, -0.3);
+    g.add(k);
+    g.userData.blade = k;
+    muzzles.push(new THREE.Vector3(0, 0.3, -0.6));
+  } else if (id === 'assassin') { // a kunai in each hand
+    const fists = [];
+    for (const sx of [1, -1]) {
+      const f = new THREE.Group();
+      f.add(zStick(0.016, 0.12, std(0x1a1a28), 0.05));
+      const bl = mesh(new THREE.ConeGeometry(0.03, 0.26, 4), std(0xd8d8e8, { m: 0.95, r: 0.15 }), 0, 0, -0.14); bl.rotation.x = -Math.PI / 2; bl.scale.z = 0.35; f.add(bl);
+      f.add(mesh(new THREE.BoxGeometry(0.008, 0.012, 0.22), glow(0xff4a8a, 1.6), 0, 0.006, -0.14));
+      f.add(mesh(new THREE.TorusGeometry(0.025, 0.008, 6, 10), std(0x888888, { m: 0.9 }), 0, 0, 0.13));
+      f.position.set(sx === 1 ? 0 : -0.5, -0.04, -0.3);
+      f.userData.base = f.position.clone();
+      g.add(f); fists.push(f);
+    }
+    g.userData.fists = fists;
+    muzzles.push(new THREE.Vector3(0, 0, -0.4));
+  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
     const pr = buildHandProp(id);
     pr.rotation.x = Math.PI / 2; pr.scale.setScalar(0.5); pr.position.set(0, -0.03, 0.18);
     g.add(pr);
@@ -1642,6 +1795,44 @@ function buildHandProp(id) {
   } else if (id === 'clock') { // a giant golden wind-up key
     g.add(yStick(0.025, 0.5, std(0xffd76a, { m: 0.9, r: 0.25 }), -0.78));
     for (const sx of [-1, 1]) g.add(mesh(new THREE.TorusGeometry(0.1, 0.03, 6, 14), std(0xffd76a, { m: 0.9, r: 0.25 }), sx * 0.11, -1.12, 0));
+  } else if (id === 'reaper') { // a tall scythe with a butterfly-wing blade
+    g.add(yStick(0.02, 1.3, std(0x1e1630, { r: 0.5, m: 0.4 }), -0.95));
+    const bl = mesh(new THREE.TorusGeometry(0.42, 0.04, 4, 20, Math.PI * 0.75), std(0xd8d0ff, { m: 0.9, r: 0.2, e: 0x7a4aff, ei: 0.4 }), 0.38, -1.58, 0); bl.rotation.z = Math.PI * 0.95; bl.scale.z = 0.4; g.add(bl);
+    const bf = mesh(GEO.heart, glow(0x9a7aff, 2), 0, -1.6, 0); bf.scale.set(0.07, 0.06, 0.02); g.add(bf);
+  } else if (id === 'laser') { // a sleek photon blaster-wand
+    g.add(yStick(0.025, 0.45, std(0xffffff, { m: 0.5, r: 0.2 }), -0.72));
+    for (let k = 0; k < 2; k++) g.add(mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 16), glow(k ? 0xff3ad8 : 0x3affd8, 2.2), 0, -0.82 - k * 0.1, 0).rotateX(Math.PI / 2));
+    g.add(mesh(new THREE.SphereGeometry(0.04, 10, 8), glow(0x3affd8, 3), 0, -0.98, 0));
+  } else if (id === 'neko') { // a yarn-ball launcher topped with a beckoning paw
+    g.add(yStick(0.02, 0.4, std(0xff4a5a), -0.72));
+    g.add(mesh(new THREE.SphereGeometry(0.09, 12, 10), std(0xff8ab0, { r: 0.9 }), 0, -0.98, 0));
+    g.add(mesh(new THREE.TorusGeometry(0.09, 0.012, 6, 16), std(0xffffff), 0, -0.98, 0));
+    g.add(mesh(new THREE.SphereGeometry(0.04, 8, 6), std(0xffd23a, { m: 0.9, r: 0.2 }), 0, -0.88, 0.07));
+  } else if (id === 'android') { // a built-in plasma arm cannon
+    g.add(mesh(new THREE.CylinderGeometry(0.085, 0.07, 0.42, 12), std(0x2a3a5a, { m: 0.7, r: 0.3 }), 0, -0.62, 0));
+    for (let k = 0; k < 2; k++) g.add(mesh(new THREE.TorusGeometry(0.08, 0.012, 6, 16), glow(0x3affff, 2.2), 0, -0.52 - k * 0.16, 0).rotateX(Math.PI / 2));
+    g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.03, 12), glow(0x5ad8ff, 3), 0, -0.84, 0));
+  } else if (id === 'popstar') { // a big star-topped glowstick
+    g.add(yStick(0.025, 0.5, glow(0xffe06a, 1.8), -0.78));
+    const st = mesh(GEO.star, glow(0xff3a8a, 2.2), 0, -1.08, 0); st.scale.setScalar(0.08); st.rotation.x = Math.PI / 2; g.add(st);
+  } else if (id === 'sniper') { // a long star-rifle
+    g.add(mesh(new THREE.BoxGeometry(0.05, 1.1, 0.07), std(0x1e2a4a, { m: 0.6, r: 0.35 }), 0, -0.95, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.055, 0.25, 0.1), std(0xc8c8d8, { m: 0.8 }), 0, -0.55, 0.03));
+    g.add(mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.25, 8), std(0x111111, { m: 0.8 }), 0, -0.8, -0.07));
+    g.add(mesh(new THREE.BoxGeometry(0.056, 0.9, 0.012), glow(0x7affc8, 1.6), 0, -0.98, 0.04));
+  } else if (id === 'assassin') { // a kunai, reversed in her grip
+    g.add(mesh(new THREE.TorusGeometry(0.03, 0.01, 6, 10), std(0x888888, { m: 0.9 }), 0, -0.55, 0));
+    g.add(yStick(0.014, 0.12, std(0x1a1a28), -0.63));
+    const bl = mesh(new THREE.ConeGeometry(0.035, 0.3, 4), std(0xd8d8e8, { m: 0.95, r: 0.15 }), 0, -0.84, 0); bl.rotation.x = Math.PI; bl.scale.z = 0.35; g.add(bl);
+    g.add(mesh(new THREE.BoxGeometry(0.012, 0.26, 0.015), glow(0xff4a8a, 1.4), 0, -0.84, 0));
+  } else if (id === 'fairy') { // a bluebell wand
+    g.add(yStick(0.014, 0.45, std(0x5ab04a), -0.75));
+    const bell = mesh(new THREE.ConeGeometry(0.07, 0.12, 8, 1, true), std(0x6ad8ff, { e: 0x6ad8ff, ei: 0.4 }), 0, -1.02, 0); bell.material.side = THREE.DoubleSide; g.add(bell);
+    g.add(mesh(new THREE.SphereGeometry(0.03, 8, 6), glow(0xffffff, 3), 0, -1.09, 0));
+  } else if (id === 'eclipse') { // a scepter crowned with a black sun
+    g.add(yStick(0.022, 0.8, std(0x2a1a3a, { m: 0.6 }), -0.9));
+    g.add(mesh(new THREE.SphereGeometry(0.1, 14, 10), new THREE.MeshBasicMaterial({ color: 0x000000 }), 0, -1.38, 0));
+    g.add(mesh(new THREE.TorusGeometry(0.13, 0.02, 6, 24), glow(0xffa83a, 2.6), 0, -1.38, 0));
   } else if (id === 'dawn') { // a golden sun-staff
     g.add(yStick(0.022, 0.7, std(0xfff4d0, { m: 0.6 }), -0.88));
     const sun = mesh(GEO.star, glow(0xffe08a, 3), 0, -1.3, 0); sun.scale.setScalar(0.13); sun.rotation.x = Math.PI / 2; g.add(sun);
@@ -1691,7 +1882,7 @@ function makeGirl(c) {
     arms.push(arm);
   }
   arms[1].add(buildHandProp(c.id));
-  if (c.id === 'guns' || c.id === 'brawler') arms[0].add(buildHandProp(c.id));
+  if (c.id === 'guns' || c.id === 'brawler' || c.id === 'assassin') arms[0].add(buildHandProp(c.id));
   // head
   const head = new THREE.Group();
   head.position.y = 1.68;
@@ -1935,6 +2126,83 @@ function makeGirl(c) {
     key.position.set(0, 1.3, 0.12);
     g.add(key);
     g.userData.windKey = key;
+  } else if (c.style === 'reaper') { // long dark hair, a glowing butterfly ornament and great swallowtail wings
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.45, 0.16); back.scale.set(1.3, 2.7, 0.6); head.add(back);
+    for (const sx of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.09, 10, 8), hair, sx * 0.24, -0.25, -0.04); lock.scale.set(0.5, 2, 0.5); head.add(lock); }
+    for (const sx of [-1, 1]) { const w = mesh(GEO.heart, glow(0x9a7aff, 1.8), 0.2 + sx * 0.06, 0.17, -0.06); w.scale.set(0.05, 0.04, 0.01); w.rotation.z = sx * 1.6; head.add(w); }
+    const wingMat = new THREE.MeshStandardMaterial({ color: 0x1e1630, emissive: 0x6a3ac8, emissiveIntensity: 0.55, transparent: true, opacity: 0.85, side: THREE.DoubleSide });
+    for (const sx of [-1, 1]) for (const [y, sc, rz] of [[1.55, 0.42, 0.5], [1.15, 0.3, 2.2]]) {
+      const w = mesh(GEO.heart, wingMat, sx * 0.32, y, 0.24); w.scale.set(sc, sc * 0.85, 0.02); w.rotation.set(0, -sx * 0.35, sx * rz); g.add(w);
+      const dot = mesh(new THREE.CircleGeometry(sc * 0.18, 10), basic(0x6ad8ff), sx * 0.4, y + 0.05, 0.27); dot.rotation.y = Math.PI - sx * 0.35; g.add(dot);
+    }
+  } else if (c.style === 'visor') { // a neat bob, a glowing laser visor and little antenna fins
+    const bob = mesh(new THREE.SphereGeometry(0.265, 16, 12), hair, 0, 0.0, 0.05); bob.scale.set(1.05, 0.92, 1); head.add(bob);
+    const visor = mesh(new THREE.TorusGeometry(0.235, 0.035, 6, 24, Math.PI * 0.9), basic(0x3affd8, { opacity: 0.85, add: true }), 0, 0.0, 0.0); visor.rotation.set(Math.PI / 2, 0, Math.PI * 1.05); visor.scale.z = 1.6; head.add(visor);
+    for (const sx of [-1, 1]) { const fin = mesh(new THREE.ConeGeometry(0.035, 0.18, 4), std(0xffffff, { m: 0.6 }), sx * 0.26, 0.12, 0.04); fin.rotation.z = -sx * 0.6; head.add(fin); head.add(mesh(new THREE.SphereGeometry(0.02, 6, 6), glow(0xff3ad8, 2.5), sx * 0.3, 0.2, 0.04)); }
+  } else if (c.style === 'neko') { // fluffy white hair, calico cat ears, a big ribbon and a golden bell
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.22, 0.14); back.scale.set(1.3, 1.5, 0.7); head.add(back);
+    for (const sx of [-1, 1]) {
+      head.add(mesh(new THREE.ConeGeometry(0.08, 0.18, 4), sx < 0 ? std(0xff9a3a) : hair, sx * 0.15, 0.26, 0.02).rotateZ(-sx * 0.35));
+      head.add(mesh(new THREE.ConeGeometry(0.045, 0.11, 4), std(0xffc8d0), sx * 0.15, 0.25, -0.02).rotateZ(-sx * 0.35));
+      const rib = mesh(GEO.heart, accent, sx * 0.08, -0.24, -0.16); rib.scale.set(0.06, 0.045, 0.02); rib.rotation.z = sx * 1.7; head.add(rib);
+    }
+    head.add(mesh(new THREE.SphereGeometry(0.045, 10, 8), std(0xffd23a, { m: 0.9, r: 0.2 }), 0, -0.3, -0.15));
+    const tail = new THREE.Group();
+    for (let k = 0; k < 7; k++) tail.add(mesh(new THREE.SphereGeometry(0.045 - k * 0.002, 8, 6), k > 4 ? std(0xff9a3a) : hair, 0, k * 0.09, Math.sin(k * 0.5) * 0.12));
+    tail.position.set(0, 0.85, 0.42); tail.rotation.x = -0.4; g.add(tail);
+  } else if (c.style === 'android') { // sleek short hair, headphone ear-units and a little antenna
+    const bob = mesh(new THREE.SphereGeometry(0.26, 16, 12), hair, 0, 0.02, 0.06); bob.scale.set(1.02, 0.9, 1); head.add(bob);
+    for (const sx of [-1, 1]) {
+      head.add(mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.06, 16), std(0xe8eef8, { m: 0.6, r: 0.25 }), sx * 0.25, 0, 0).rotateZ(Math.PI / 2));
+      head.add(mesh(new THREE.TorusGeometry(0.06, 0.012, 6, 16), glow(0x3affff, 2.4), sx * 0.285, 0, 0).rotateY(Math.PI / 2));
+    }
+    head.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 4), std(0xe8eef8), 0.18, 0.28, 0.02));
+    head.add(mesh(new THREE.SphereGeometry(0.025, 6, 6), glow(0x3affff, 3), 0.18, 0.39, 0.02));
+    const seam = mesh(new THREE.TorusGeometry(0.17, 0.012, 6, 24), glow(0x3affff, 2), 0, 1.1, 0); seam.rotation.x = Math.PI / 2; g.add(seam);
+    const core = mesh(new THREE.CircleGeometry(0.05, 12), glow(0x3affff, 2.6), 0, 1.3, -0.165); core.rotation.y = Math.PI; g.add(core);
+  } else if (c.style === 'popstar') { // a huge side ponytail, a star clip and a sparkly headset
+    const tail = mesh(new THREE.SphereGeometry(0.14, 12, 10), hair, 0.28, -0.15, 0.12); tail.scale.set(0.6, 2.4, 0.6); tail.rotation.z = 0.35; head.add(tail);
+    head.add(mesh(new THREE.TorusGeometry(0.06, 0.025, 6, 12), accent, 0.24, 0.14, 0.08).rotateY(Math.PI / 2));
+    const st = mesh(GEO.star, glow(0xffe06a, 2.4), -0.18, 0.2, -0.1); st.scale.setScalar(0.07); head.add(st);
+    const mic = new THREE.Group();
+    mic.add(mesh(new THREE.TorusGeometry(0.245, 0.012, 6, 24, Math.PI), std(0xffe06a, { m: 0.8 }), 0, 0.03, 0));
+    const arm = mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.2, 6), std(0xffe06a, { m: 0.8 }), -0.2, -0.12, -0.12); arm.rotation.x = 1.1; mic.add(arm);
+    mic.add(mesh(new THREE.SphereGeometry(0.022, 8, 6), glow(0xff3a8a, 2), -0.17, -0.18, -0.21));
+    head.add(mic);
+    const bow = mesh(GEO.heart, accent, 0, 1.36, -0.2); bow.scale.set(0.12, 0.08, 0.04); g.add(bow);
+  } else if (c.style === 'sniper') { // a jaunty beret, a long braid and a monocle scope
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.15, 0.14); back.scale.set(1.2, 1.3, 0.7); head.add(back);
+    for (let k = 0; k < 6; k++) head.add(mesh(new THREE.SphereGeometry(0.06 - k * 0.004, 8, 6), hair, 0, -0.3 - k * 0.1, 0.24 + k * 0.01));
+    const beret = mesh(new THREE.SphereGeometry(0.27, 16, 10), outfit, -0.04, 0.2, 0.02); beret.scale.set(1.05, 0.35, 1.05); beret.rotation.z = 0.25; head.add(beret);
+    head.add(mesh(new THREE.SphereGeometry(0.03, 8, 6), accent, -0.1, 0.3, 0));
+    const mono = mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 16), std(0xc8c8d8, { m: 0.9 }), 0.085, -0.01, -0.22); head.add(mono);
+    head.add(mesh(new THREE.CircleGeometry(0.045, 12), basic(0x7affc8, { opacity: 0.6, add: true }), 0.085, -0.01, -0.225).rotateY(Math.PI));
+  } else if (c.style === 'ninja') { // a high ponytail, a face mask and a long scarf streaming behind
+    const tail = mesh(new THREE.SphereGeometry(0.13, 12, 10), hair, 0, 0.1, 0.32); tail.scale.set(0.55, 2.2, 0.55); tail.rotation.x = 0.7; head.add(tail);
+    const mask = mesh(new THREE.SphereGeometry(0.235, 14, 10, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.3), std(0x1a1a28, { r: 0.8 }), 0, 0, 0); head.add(mask);
+    head.add(mesh(new THREE.TorusGeometry(0.24, 0.02, 6, 24), accent, 0, 0.1, 0).rotateX(Math.PI / 2 - 0.1));
+    for (const sx of [-1, 1]) { const sc = mesh(GEO.cube, accent, sx * 0.07, -0.25, 0.4); sc.scale.set(0.07, 0.03, 0.55); sc.rotation.set(0.35, sx * 0.25, 0); head.add(sc); }
+  } else if (c.style === 'fairy') { // flowing mint hair, a bluebell circlet and shimmering dragonfly wings
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.35, 0.15); back.scale.set(1.25, 2.2, 0.6); head.add(back);
+    for (const sx of [-1, 1]) { const ear = mesh(new THREE.ConeGeometry(0.03, 0.12, 4), skin, sx * 0.24, 0.02, 0); ear.rotation.z = -sx * 1.2; head.add(ear); }
+    for (let k = 0; k < 5; k++) { const a = -0.9 + k * 0.45, b = mesh(new THREE.ConeGeometry(0.03, 0.06, 6, 1, true), std(k % 2 ? 0x6ad8ff : 0xffb6f0, { e: k % 2 ? 0x6ad8ff : 0xffb6f0, ei: 0.5 }), Math.sin(a) * 0.24, 0.18 + Math.cos(a) * 0.04, -Math.cos(a) * 0.1 + 0.02); b.material.side = THREE.DoubleSide; head.add(b); }
+    const wingMat = new THREE.MeshStandardMaterial({ color: 0xe8fff8, emissive: 0x6ad8ff, emissiveIntensity: 0.5, transparent: true, opacity: 0.5, side: THREE.DoubleSide });
+    const wings = [];
+    for (const sx of [-1, 1]) for (const [y, len, rz] of [[1.5, 0.55, 0.35], [1.25, 0.42, -0.3]]) {
+      const w = mesh(GEO.sphere, wingMat, 0, 0, 0); w.scale.set(len, 0.13, 0.01);
+      const piv = new THREE.Group(); piv.position.set(sx * 0.08, y, 0.2); w.position.x = sx * len * 0.9; piv.add(w); piv.rotation.set(0, -sx * 0.4, sx * rz); g.add(piv); wings.push(piv);
+    }
+    g.userData.fairyWings = wings;
+  } else if (c.style === 'eclipse') { // waist-length black hair, a black-sun crown and a regal cape
+    const back = mesh(new THREE.SphereGeometry(0.23, 14, 10), hair, 0, -0.55, 0.17); back.scale.set(1.4, 3.2, 0.6); head.add(back);
+    for (const sx of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.09, 10, 8), hair, sx * 0.25, -0.35, -0.02); lock.scale.set(0.5, 2.4, 0.5); head.add(lock); }
+    const sun = mesh(new THREE.CircleGeometry(0.2, 24), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide }), 0, 0.3, 0.2); head.add(sun);
+    const cor = mesh(new THREE.TorusGeometry(0.22, 0.03, 6, 32), glow(0xffa83a, 3), 0, 0.3, 0.2); head.add(cor);
+    for (let k = 0; k < 8; k++) { const r = mesh(new THREE.ConeGeometry(0.02, 0.14, 4), basic(0xffa83a, { opacity: 0.8, add: true }), Math.cos(k * 0.785) * 0.3, 0.3 + Math.sin(k * 0.785) * 0.3, 0.2); r.rotation.z = k * 0.785 - Math.PI / 2; head.add(r); }
+    const cape = mesh(new THREE.ConeGeometry(0.6, 1.5, 16, 1, true), std(0x120a1a, { r: 0.6, e: 0x3a1a5a, ei: 0.2 }), 0, 0.95, 0.15); cape.material.side = THREE.DoubleSide; g.add(cape);
+    const col = new THREE.Group();
+    for (const sx of [-1, 1]) { const c2 = mesh(new THREE.BoxGeometry(0.3, 0.36, 0.02), std(0xffa83a, { r: 0.4, m: 0.5 }), sx * 0.2, -0.16, 0.12); c2.rotation.set(-0.3, sx * 0.6, 0); col.add(c2); }
+    head.add(col);
   }
   g.add(head);
   // ultimate-form extras: angel wings + star crown
@@ -2215,6 +2483,7 @@ const newStatus = () => ({
   blinkInv: 0, form: 0, transforming: 0, fxT: 0, shield: 0, shieldT: 0, soak: 0, guard: 0, empower: 0,
   burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
   sleep: 0, sleepGrace: 0, pound: 0, pounce: 0, wheel: 0, frenzy: 0, comet: 0, iron: 0, limit: 0,
+  slow: 0, nap: 0, scope: 0, swallow: 0, finale: 0, court: 0, charge: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -2269,7 +2538,7 @@ function spawnActor(a) {
   a.cd = 0.3; a.cdOff = Math.min(a.cdOff, 2); a.cdDef = Math.min(a.cdDef, 2);
   a.st = newStatus();
   a.hist = [];
-  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false;
+  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false; a.fans = 0; a.heat = 0; a.cloaked = false;
   if (a.mesh) { a.mesh.group.visible = true; a.mesh.group.scale.setScalar(1); a.mesh.formParts.visible = false; }
   burst(new THREE.Vector3(a.pos.x, a.pos.y + 1, a.pos.z), 30, 5, 'rainbow', 0.8, 0.1);
   playAt('pickup', a, 0.6);
@@ -2499,6 +2768,7 @@ function attack(a) {
   const fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
   a.cd = m.rate * (a.isPlayer ? 1 : a.ai.diff.fireMul) * (a.st.form > 0 ? 0.75 : 1) * (a.st.frenzy > 0 ? 0.5 : 1) * (a.st.limit > 0 ? 0.6 : 1);
   reveal(a);
+  a.lastAtkT = G.time; a.cloaked = false;
   playAt(m.sfx, a, a.isPlayer ? 0.8 : 1);
   if (m.twin) a.side = -a.side;
   if (a.isPlayer) {
@@ -2511,14 +2781,19 @@ function attack(a) {
   if (!a.isPlayer && m.kind !== 'melee') burst(muzzle, 3, 2, m.color, 0.15, 0.06);
   if (m.kind === 'hitscan') {
     const d = spreadDir(fwd, a.yaw, m.spread, new THREE.Vector3());
-    const tr = trace(eye, d, 250, a, false);
-    const end = tA.copy(eye).addScaledVector(d, tr.t);
+    const pierce = a.st.scope > 0; // Shion's scoped shots go straight through
+    const tr = trace(eye, d, 250, a, pierce);
+    const end = tA.copy(eye).addScaledVector(d, pierce && tr.hits.length ? tr.hits[tr.hits.length - 1].t : tr.t);
     if (m.bolt) bolt(muzzle, end, m.color, 0.05, 0.1, 6, 0.25);
-    else beam(muzzle, end, m.color, 0.03, 0.07);
+    else { beam(muzzle, end, m.color, m.thick || 0.03, m.beamLife || 0.07); if (m.thick) beam(muzzle, end, 0xffffff, m.thick * 0.35, m.beamLife || 0.07); }
     if (tr.hits.length) {
-      const h = tr.hits[0].a;
-      burst(end, 4, 3, m.bolt ? [0xffe14d, 0xffffff] : h.color, 0.3, 0.06);
-      damage(h, m.dmg, a, m, tB.copy(d).multiplyScalar(0.5));
+      for (const hit of tr.hits) {
+        const h = hit.a, hy = eye.y + d.y * hit.t;
+        burst(tB.copy(eye).addScaledVector(d, hit.t), 4, 3, m.bolt ? [0xffe14d, 0xffffff] : h.color, 0.3, 0.06);
+        a.headshotNow = a.char.id === 'sniper' && !h.mob && !h.tower && hy > h.pos.y + h.hh * 0.8;
+        damage(h, m.dmg, a, m, tB.copy(d).multiplyScalar(0.5));
+        a.headshotNow = false;
+      }
     } else burst(end, 2, 2, m.color, 0.3, 0.05);
   } else if (m.kind === 'melee') {
     melee(a, m, eye, fwd);
@@ -2526,6 +2801,7 @@ function attack(a) {
     const start = eye.clone().addScaledVector(fwd, 0.4);
     for (let k = 0; k < m.fan; k++) spawnProjAt(a, m, start, fwd.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, (k - (m.fan - 1) / 2) * m.fanSpread).multiplyScalar(m.speed));
   } else shoot(a, m);
+  a.lastShotT = G.time;
 }
 function melee(a, m, eye, fwd) {
   // a visible arc of slash particles
@@ -2650,6 +2926,49 @@ function projMesh(cfg) {
     m = new THREE.Group();
     m.add(mesh(GEO.sphere, basic(0xfff0b0)));
     const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.6, add: true })); h.scale.setScalar(1.8); m.add(h);
+  } else if (v === 'yarn') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, std(cfg.color, { r: 0.9, e: cfg.color, ei: 0.25 })));
+    for (let k = 0; k < 3; k++) { const w = mesh(new THREE.TorusGeometry(1.0, 0.08, 6, 20), std(0xffffff, { r: 0.9 })); w.rotation.set(k * 1.1, k * 0.7, 0); m.add(w); }
+  } else if (v === 'kitty') {
+    m = new THREE.Group();
+    const hd = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.85 })); m.add(hd);
+    for (const sx of [-1, 1]) {
+      const ear = mesh(new THREE.ConeGeometry(0.35, 0.6, 4), basic(cfg.color, { opacity: 0.85 }), sx * 0.55, 0.85, 0); ear.rotation.z = -sx * 0.4; m.add(ear);
+      const eye = mesh(GEO.sphere, basic(0xffd23a), sx * 0.35, 0.15, -0.85); eye.scale.set(0.16, 0.22, 0.1); m.add(eye);
+    }
+    const h = mesh(GEO.sphere, basic(0xffd23a, { opacity: 0.25, add: true })); h.scale.setScalar(1.4); m.add(h);
+    m.userData.face = true;
+  } else if (v === 'plasma') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, basic(0xffffff)));
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.6, add: true })); h.scale.set(1.7, 1.7, 3); m.add(h);
+    m.userData.face = true;
+  } else if (v === 'fist') {
+    m = new THREE.Group();
+    const gl = mesh(GEO.sphere, std(0xc8d8e8, { m: 0.8, r: 0.25, e: 0x3affff, ei: 0.2 })); gl.scale.set(1, 0.9, 1.2); m.add(gl);
+    m.add(mesh(new THREE.CylinderGeometry(0.7, 0.75, 0.9, 12), std(0x2a3a5a, { m: 0.7 }), 0, 0, 1.1).rotateX(Math.PI / 2));
+    const fl = mesh(new THREE.ConeGeometry(0.6, 1.8, 10), basic(0x5ad8ff, { opacity: 0.8, add: true }), 0, 0, 2.3); fl.rotation.x = -Math.PI / 2; m.add(fl);
+    m.userData.face = true;
+  } else if (v === 'missile') {
+    m = new THREE.Group();
+    m.add(mesh(new THREE.CylinderGeometry(0.4, 0.4, 2.2, 8), std(0xe8e8f0, { m: 0.6 })).rotateX(Math.PI / 2));
+    const nose = mesh(new THREE.ConeGeometry(0.4, 0.8, 8), std(0xff3a5a)); nose.rotation.x = -Math.PI / 2; nose.position.z = -1.5; m.add(nose);
+    const fl = mesh(new THREE.ConeGeometry(0.4, 1.4, 8), basic(0xffb03a, { opacity: 0.85, add: true }), 0, 0, 1.8); fl.rotation.x = -Math.PI / 2; m.add(fl);
+    m.userData.face = true;
+  } else if (v === 'glowstick') {
+    m = new THREE.Group();
+    m.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 3, 8), basic(pick([0xffe06a, 0xff3a8a, 0x3affd8, 0x8a3aff]))));
+    const h = mesh(new THREE.CylinderGeometry(0.5, 0.5, 3.2, 8), basic(0xffffff, { opacity: 0.25, add: true })); m.add(h);
+  } else if (v === 'pixie') {
+    m = new THREE.Group();
+    const st = mesh(GEO.star, basic(0xffffff)); st.scale.setScalar(0.8); m.add(st);
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.55, add: true })); h.scale.setScalar(1.6); m.add(h);
+  } else if (v === 'eclipse') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0x000000 })));
+    const r = mesh(new THREE.TorusGeometry(1.15, 0.18, 8, 28), basic(cfg.color, { opacity: 0.9, add: true })); m.add(r);
+    const h = mesh(GEO.sphere, basic(0x6a1a8a, { opacity: 0.35, add: true })); h.scale.setScalar(1.7); m.add(h);
   } else m = mesh(GEO.star, basic(cfg.color));
   if (v === 'wave' || v === 'crescent' || v === 'shard') m.userData.face = true;
   const wrap = new THREE.Group();
@@ -2849,6 +3168,7 @@ function explode(at, owner, dmg, radius, knock, exclude, cfg) {
 }
 function charm(t, dur, by) {
   if (!t.alive || t === by || t.st.parry > 0 || t.st.blinkInv > 0 || t.st.transforming > 0 || t.st.form > 0) return;
+  if (t.char.id === 'sword') dur *= 0.5; // Unshakeable
   if (t.st.charm <= 0) playAt('charm', t, 0.7);
   t.st.charm = Math.max(t.st.charm, dur);
   t.st.charmBy = by;
@@ -2879,6 +3199,8 @@ function damage(t, amt, attacker, src, push, env) {
       burst(centerOf(t, tC), 8, 4, [0xffa040, 0xffffff], 0.3, 0.06);
       return 0;
     }
+    amt = passiveIn(t, attacker, amt, src);
+    if (amt <= 0) return 0;
     if (attacker.st.form > 0) amt *= 1.5;
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
@@ -2887,7 +3209,8 @@ function damage(t, amt, attacker, src, push, env) {
     if (S.iron > 0) amt *= 0.45; // Iron Body
     if ((attacker.hunter || attacker.huntPerk) && t.rival) amt *= 1.4; // hunters know exactly where a hunter is weakest
     if (t.char.id === 'thorn' && src && src.kind === 'melee' && attacker.alive) damage(attacker, amt * 0.2, t, SK.thorn); // Bramble Skin
-    amt = passiveOut(attacker, t, amt, src);
+    amt = passiveOut2(attacker, t, passiveOut(attacker, t, amt, src), src);
+    if (attacker.auraT > G.time) amt *= 0.85; // weakened inside a rival's darkness
     if (S.sleep > 0 && S.sleepGrace <= 0) S.sleep = 0; // a hit wakes you up
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
@@ -2925,13 +3248,14 @@ function damage(t, amt, attacker, src, push, env) {
     if (attacker && attacker !== t && t.ai) botOnHurt(t, attacker);
   }
   if (attacker && attacker.isPlayer && t !== attacker) { HUD.hit = 0.15; play('hit'); }
+  if (t.health <= 0 && t.leaderPhase === 1) { leaderAscend(t); return dealt; }
   if (t.health <= 0) killActor(t, attacker, src ? src.verb : null, env);
   return dealt;
 }
 
 /* ---------------- passives ---------------- */
 // how much knockback moves someone: the Queen and totems are immovable, brutes and elites are hard to shove
-const knockMul = (a) => a.rival ? 0.4 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
+const knockMul = (a) => a.rival ? 0.4 : a.char && a.char.id === 'android' ? 0.5 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
 const maxHp = (a) => a.char.hp + (a.st.form > 0 ? 150 : 0);
 function healActor(a, n) {
   if (!a.alive || n <= 0) return;
@@ -2970,6 +3294,7 @@ function passiveOut(A, t, amt, src) {
 }
 function passiveAfter(A, t, dealt, src) {
   const id = A.char.id, main = src === A.char.main;
+  passiveAfter2(A, t, dealt, src);
   if (id === 'sword') {
     healActor(A, dealt * 0.2);
     if (main) giveWard(A, 10, 4, 70);
@@ -3010,6 +3335,7 @@ function passiveAfter(A, t, dealt, src) {
   }
 }
 function onKill(killer, victim) {
+  if (killer && killer.char && victim) onKill2(killer, victim);
   if (killer && killer.char && killer.char.id === 'sweets' && victim) dropCandy(victim.pos, killer);
   if (killer && killer.char && killer.char.id === 'love' && killer.alive) {
     healActor(killer, 25);
@@ -3020,6 +3346,7 @@ function onKill(killer, victim) {
 function killActor(v, killer, verb, env) {
   if (!v.alive || G.over) return;
   if (v.tower) { towerDown(v); return; }
+  if (v.leaderPhase === 1) { v.pos.copy(gatePos()); v.vel.set(0, 0, 0); leaderAscend(v); return; } // even the void can't stop her
   v.alive = false;
   if (v.mob) { mobDeath(v, killer); return; }
   if (v.rival) { rivalDeath(v, killer, env); return; }
@@ -3483,7 +3810,7 @@ function root(o, dur) {
 }
 function sleep(o, dur) {
   if (!o.alive || o.tower || (o.mob && (o.mob.boss || o.mob.totem)) || o.st.transforming > 0) return;
-  if (o.rival || (o.mob && o.mob.mini)) dur *= 0.5;
+  if (o.rival || (o.mob && o.mob.mini) || (o.char && o.char.id === 'sword')) dur *= 0.5;
   if (o.st.sleep <= 0) { burst(centerOf(o, tC), 14, 3, [0xe8e0ff, 0x8a9aff], 0.6, 0.1); playAt('bubble', o, 0.5); }
   o.st.sleep = Math.max(o.st.sleep, dur);
   o.st.sleepGrace = 0.4;
@@ -3500,6 +3827,7 @@ function thornBurst(at, r) {
 }
 function charTick(a, dt) { // per-frame upkeep for the newer girls' mechanics
   const S = a.st, id = a.char.id;
+  newGirlTick(a, dt);
   if (id === 'flower' && G.time - a.lastHurtT > 3) healActor(a, 3 * dt);
   if ((id === 'fallen' || (id === 'dawn' && !a.ally)) && !a.rival && !a.grounded && a.vel.y < -3 && S.pound <= 0) a.vel.y = -3; // glide on wings
   if (id === 'dawn' && !a.ally) healActor(a, 2.5 * dt);
@@ -3557,6 +3885,436 @@ function charTick(a, dt) { // per-frame upkeep for the newer girls' mechanics
     }
   }
   if (S.frenzy > 0 && Math.random() < dt * 15) spawnPart(centerOf(a, tC), bv.set(rand(-1, 1), 1, rand(-1, 1)), 0.4, 0.08, pick([0xff6a9a, 0xffa040]));
+}
+/* ---------------- the newest girls: Ageha, Kirara, Koharu, MIRAI, Riri, Shion, Shinobu, Fiora ---------------- */
+SK.reap = { verb: 'reaped' };
+SK.swallowtail = { verb: 'swallowed by butterflies' };
+SK.lance = { verb: 'lanced' };
+SK.orbital = { verb: 'orbital-struck' };
+SK.kitty = { dmg: 22, speed: 26, size: 0.38, life: 3, homing: 2.6, splash: 8, radius: 1.8, knock: 3, vis: 'kitty', color: 0xffe8f0, verb: 'pounced on', fx: 'candyPop' };
+SK.stampede = { dmg: 45, knock: 10, speed: 22, size: 1.3, life: 2.2, pierce: true, flat: true, vis: 'kitty', color: 0xc8f0ff, verb: 'trampled', fx: 'none' };
+SK.rocketFist = { dmg: 30, splash: 40, radius: 3.5, knock: 9, speed: 34, size: 0.4, life: 3, homing: 1.4, vis: 'fist', color: 0x5ad8ff, verb: 'rocket-punched', fx: 'fireBoom' };
+SK.missile = { dmg: 12, splash: 12, radius: 2.4, knock: 3, speed: 36, size: 0.2, life: 3, homing: 3.2, vis: 'missile', color: 0xff8a3a, verb: 'blown up', fx: 'fireBoom' };
+SK.spotlight = { verb: 'spotlit' };
+SK.firework = { verb: 'firework\'d' };
+SK.starMine = { verb: 'mined' };
+SK.lockOn = { verb: 'locked on to' };
+SK.shadowStep = { verb: 'backstabbed' };
+SK.cuts = { verb: 'cut down' };
+SK.fairyRing = { verb: 'fairy-flung' };
+SK.fairyBolt = { dmg: 6, speed: 40, size: 0.1, life: 1.8, homing: 2.5, vis: 'pixie', color: 0xffb6f0, verb: 'fairy-zapped', fx: 'spark' };
+const fwdOf = (a) => dirFrom(a.yaw, 0, new THREE.Vector3());
+const faceYaw = (dx, dz) => Math.atan2(-dx, -dz);
+function aimedFoe(a, range = 25, cone = 0.85) { // whoever is under the crosshair, else the nearest enemy roughly in front
+  const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+  const tr = trace(eye, fwd, range, a, false);
+  if (tr.hits.length) return tr.hits[0].a;
+  let best = null, bd = range;
+  for (const o of G.actors) {
+    if (!isEnemy(a, o) || o.tower || (o.st.invis > 0 && !o.mob)) continue;
+    tA.copy(centerOf(o, tB)).sub(eye);
+    const d = tA.length();
+    if (d > bd || tA.dot(fwd) / d < cone || !canSee(eye, o)) continue;
+    bd = d; best = o;
+  }
+  return best;
+}
+function visibleFoes(a, range) {
+  const eye = eyeOf(a, new THREE.Vector3());
+  return G.actors.filter((o) => isEnemy(a, o) && !o.tower && !(o.st.invis > 0 && !o.mob) && o.pos.distanceTo(a.pos) < range && canSee(eye, o))
+    .sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos));
+}
+function fightTarget(a, r = 30) { // what a girl's helpers (fairies) should shoot at
+  if (a.ai && a.ai.target && a.ai.visible && a.ai.target.alive && isEnemy(a, a.ai.target) && a.ai.target.pos.distanceTo(a.pos) < r) return a.ai.target;
+  if (a.hitTgt && a.hitTgt.alive && G.time - a.hitTgtT < 3 && a.hitTgt.pos.distanceTo(a.pos) < r) return a.hitTgt;
+  return aimedFoe(a, r, 0.5);
+}
+function blinkTo(a, o, from) { // slip in behind someone
+  const f = fwdOf(o);
+  let x = o.pos.x - f.x * 1.4, z = o.pos.z - f.z * 1.4;
+  let g = groundAt(x, z, o.pos.y + 1.5);
+  if (g === null || Math.abs(g - o.pos.y) > 1.5 || blockedAt(x, z, g + 0.5)) { // no room behind: come in from the side we're on
+    const dx = from.x - o.pos.x, dz = from.z - o.pos.z, l = Math.hypot(dx, dz) || 1;
+    x = o.pos.x + dx / l * 1.4; z = o.pos.z + dz / l * 1.4; g = groundAt(x, z, o.pos.y + 1.5) ?? o.pos.y;
+  }
+  burst(centerOf(a, tC), 20, 4, [0x1a1a28, 0x6a5aaa, 0xff4a8a], 0.5, 0.1);
+  a.pos.set(x, g, z); a.vel.set(0, 0, 0);
+  a.yaw = faceYaw(o.pos.x - x, o.pos.z - z); a.pitch = 0;
+  burst(centerOf(a, tC), 20, 4, [0x1a1a28, 0x6a5aaa, 0xff4a8a], 0.5, 0.1);
+}
+function butterflies(at, n, spread, cols = [0x9a7aff, 0x1e1630, 0x6ad8ff]) {
+  for (let k = 0; k < n; k++) spawnPart(tC.copy(at).add(bv.set(rand(-spread, spread), rand(-0.5, spread), rand(-spread, spread))), bv.set(rand(-1.5, 1.5), rand(0.5, 2), rand(-1.5, 1.5)), rand(0.6, 1.2), rand(0.08, 0.14), pick(cols));
+}
+SKILL_FN.reaper = {
+  off(a) { // Butterfly Reap
+    for (const o of G.actors) {
+      if (!isEnemy(a, o) || flatDist(o.pos, a.pos) > 4.5 + o.hr || Math.abs(o.pos.y - a.pos.y) > 2.5) continue;
+      damage(o, 35, a, SK.reap, tB.copy(a.pos).sub(o.pos).setY(0).normalize().multiplyScalar(7).setY(2));
+      burst(centerOf(o, tC), 12, 4, [0x9a7aff, 0xffffff], 0.4, 0.08);
+    }
+    ring(a.pos, 0x9a7aff, 0.5, 4.8, 0.4, 1); ring(a.pos, 0x6ad8ff, 0.4, 4, 0.35, 0.6);
+    for (let k = 0; k < 24; k++) { const ang = k / 24 * Math.PI * 2; spawnPart(tC.set(a.pos.x + Math.cos(ang) * 3.8, a.pos.y + 1, a.pos.z + Math.sin(ang) * 3.8), bv.set(-Math.sin(ang) * 6, 0.5, Math.cos(ang) * 6), 0.4, 0.12, k % 3 ? 0x9a7aff : 0xffffff); }
+    if (a.isPlayer) VM.swing = 1;
+    playAt('slash', a, 1.4); playAt('wind', a, 0.6);
+  },
+  def(a) { // Chrysalis
+    let dx = a.lastWish.x, dz = a.lastWish.z;
+    if (Math.hypot(dx, dz) < 0.1) { const f = fwdOf(a); dx = f.x; dz = f.z; }
+    const l = Math.hypot(dx, dz);
+    butterflies(centerOf(a, new THREE.Vector3()), 40, 0.6);
+    a.vel.set(dx / l * 18, 5, dz / l * 18); a.grounded = false; a.padFlight = false;
+    a.st.blinkInv = 1; a.st.speed = 3;
+    playAt('blink', a);
+  },
+  ult(a) { a.st.swallow = 7; a.swallowT = 0; ring(a.pos, 0x9a7aff, 1, 7, 0.8); playAt('flock', a, 1.3); },
+};
+SKILL_FN.laser = {
+  off(a) { // Focus Lance: charge, then fire
+    a.st.charge = 0.35;
+    ring(a.pos, 0x3affd8, 1.5, 0.3, 0.35, 1.2);
+    playAt('prism', a, 0.6);
+    const id = G.matchId;
+    after(0.35, () => {
+      if (G.matchId !== id || !a.alive) return;
+      const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+      const tr = trace(eye, fwd, 90, a, true);
+      const from = muzzleOf(a, fwd, new THREE.Vector3()), end = eye.clone().addScaledVector(fwd, tr.t);
+      beam(from, end, 0x3affd8, 0.32, 0.45); beam(from, end, 0xffffff, 0.12, 0.35); beam(from, end, 0xff3ad8, 0.5, 0.2);
+      for (const h of tr.hits) { damage(h.a, 70, a, SK.lance, tB.copy(fwd).multiplyScalar(6).setY(2)); burst(centerOf(h.a, tC), 16, 6, [0x3affd8, 0xffffff], 0.5, 0.1); }
+      burst(end, 30, 7, [0x3affd8, 0xff3ad8, 0xffffff], 0.6, 0.12);
+      flashLight(from, 0x3affd8, 300, 0.3);
+      if (a.isPlayer) VM.kick = 1.5;
+      playAt('thunder', a, 0.7);
+    });
+  },
+  def(a) { giveWard(a, 45, 3, 90); a.st.speed = 2.5; for (let k = 0; k < 3; k++) ring(a.pos, k % 2 ? 0xff3ad8 : 0x3affd8, 0.3, 1.6 + k * 0.4, 0.5, k * 0.12); playAt('prism', a, 0.9); },
+  ult(a) {
+    const at = aimPoint(a, 90);
+    const g = new THREE.Group();
+    const core = mesh(new THREE.CylinderGeometry(1.2, 1.2, 80, 20, 1, true), basic(0xffffff, { opacity: 0.85, add: true, side: THREE.DoubleSide }), 0, 40, 0);
+    const outer = mesh(new THREE.CylinderGeometry(3.5, 3.5, 80, 28, 1, true), basic(0x3affd8, { opacity: 0.4, add: true, side: THREE.DoubleSide }), 0, 40, 0);
+    const rim = mesh(new THREE.RingGeometry(3.2, 3.6, 40), basic(0xff3ad8, { opacity: 0.8, add: true, side: THREE.DoubleSide }), 0, 0.15, 0); rim.rotation.x = -Math.PI / 2;
+    g.add(core, outer, rim); g.position.copy(at);
+    const id = G.matchId;
+    let next = 0, lastT = G.time;
+    temp(g, 5, (m) => {
+      const dt = Math.max(0, G.time - lastT); lastT = G.time;
+      if (G.matchId !== id) { m.visible = false; return; }
+      if (a.alive) at.lerp(aimPoint(a, 90), Math.min(1, dt * 3));
+      m.position.copy(at);
+      outer.scale.set(1 + Math.sin(G.time * 30) * 0.06, 1, 1 + Math.sin(G.time * 30) * 0.06);
+      if (Math.random() < dt * 30) spawnPart(tC.set(at.x + rand(-3, 3), at.y + 0.3, at.z + rand(-3, 3)), bv.set(0, 6, 0), 0.4, 0.14, pick([0x3affd8, 0xffffff, 0xff3ad8]));
+      if (G.time < next) return;
+      next = G.time + 0.25;
+      for (const o of G.actors) if (isEnemy(a, o) && flatDist(o.pos, at) < 3.5 + o.hr && Math.abs(o.pos.y - at.y) < 5) damage(o, 13, a, SK.orbital);
+    });
+    playAt('thunder', a, 1.2);
+  },
+};
+SKILL_FN.neko = {
+  off(a) {
+    const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+    for (let k = 0; k < 4; k++) spawnProjAt(a, SK.kitty, eye.clone().addScaledVector(fwd, 0.6), fwd.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, (k - 1.5) * 0.28).setY(fwd.y + 0.25).normalize().multiplyScalar(SK.kitty.speed));
+    playAt('chirp', a, 1.3);
+  },
+  def(a) { a.st.nap = 2; a.st.heal = 2; a.st.healRate = 20; ring(a.pos, 0xffd23a, 0.3, 2.2, 0.6); burst(centerOf(a, tC), 16, 2, [0xffd23a, 0xffffff], 0.6, 0.08); playAt('bubble', a, 0.8); },
+  ult(a) {
+    const f = fwdOf(a), side = new THREE.Vector3(-f.z, 0, f.x);
+    for (let k = 0; k < 7; k++) {
+      const from = a.pos.clone().addScaledVector(side, (k - 3) * 1.6).addScaledVector(f, -1 - Math.abs(k - 3) * 0.6).setY(a.pos.y + 1);
+      spawnProjAt(a, SK.stampede, from, f.clone().multiplyScalar(SK.stampede.speed));
+    }
+    playAt('roar', a, 0.7); playAt('flock', a, 1.2);
+  },
+};
+SKILL_FN.android = {
+  off(a) { shoot(a, SK.rocketFist); playAt('grenade', a, 1.2); },
+  def(a) {
+    const S = a.st;
+    giveWard(a, 70, 4, 120);
+    S.charm = 0; S.sticky = 0; S.chill = 0; S.soak = 0; S.slow = 0; S.sleep = 0;
+    for (let k = 0; k < 3; k++) ring(a.pos, 0x3affff, 0.3, 1.4 + k * 0.5, 0.5, 0.4 + k * 0.4);
+    playAt('bubble', a, 1.2);
+  },
+  ult(a) {
+    const id = G.matchId;
+    for (let k = 0; k < 12; k++) after(k * 0.1, () => {
+      if (G.matchId !== id || !a.alive) return;
+      const f = dirFrom(a.yaw, a.pitch, new THREE.Vector3()), side = (k % 2 ? 1 : -1);
+      const from = centerOf(a, new THREE.Vector3()).add(tv.set(Math.cos(a.yaw) * side * 0.4, 0.7, -Math.sin(a.yaw) * side * 0.4));
+      const v = f.clone().add(tv.set(rand(-0.4, 0.4), rand(0.3, 0.8), rand(-0.4, 0.4))).normalize().multiplyScalar(SK.missile.speed);
+      spawnProjAt(a, SK.missile, from, v);
+      play('pop', from, 0.4);
+    });
+    playAt('grenade', a, 1.4);
+  },
+};
+SKILL_FN.popstar = {
+  off(a) { // Spotlight
+    const at = aimPoint(a, 50), id = G.matchId;
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.ConeGeometry(3.5, 26, 24, 1, true), basic(0xfff0a0, { opacity: 0.22, add: true, side: THREE.DoubleSide }), 0, 13, 0));
+    const disc = mesh(new THREE.CircleGeometry(3.5, 32), basic(0xffe06a, { opacity: 0.35, add: true, side: THREE.DoubleSide }), 0, 0.1, 0); disc.rotation.x = -Math.PI / 2; g.add(disc);
+    g.position.copy(at); scene.add(g);
+    let next = G.time;
+    temp(g, 4, (m, f) => {
+      m.children[1].material.opacity = 0.25 + Math.sin(G.time * 10) * 0.1;
+      if (G.matchId !== id || G.time < next) return;
+      next = G.time + 0.4;
+      for (const o of G.actors) {
+        if (!isEnemy(a, o) || flatDist(o.pos, at) > 3.5 + o.hr || Math.abs(o.pos.y - at.y) > 4) continue;
+        damage(o, 10, a, SK.spotlight); o.st.slow = Math.max(o.st.slow, 0.6); o.st.invis = 0;
+        spawnPart(centerOf(o, tC), bv.set(0, 2, 0), 0.4, 0.1, 0xffe06a);
+      }
+    });
+    playAt('note', a, 1.2);
+  },
+  def(a) { // Idol Wink
+    const o = aimedFoe(a, 15, 0.7);
+    if (o) { charm(o, o.rival || (o.mob && (o.mob.boss || o.mob.mini)) ? 0.5 : 1.2, a); beam(centerOf(a, tA), centerOf(o, tD), 0xff3a8a, 0.04, 0.3); }
+    a.st.speed = 2;
+    const h = mesh(GEO.heart, basic(0xff3a8a), a.pos.x, a.pos.y + 2.2, a.pos.z); h.scale.setScalar(0.25);
+    temp(h, 0.8, (m, f) => { m.position.y = a.pos.y + 2.2 + f; m.scale.setScalar(0.25 * (1 - f)); });
+    playAt('charm', a);
+  },
+  ult(a) { a.st.finale = 5; a.finaleT = 0; playAt('concert', a); },
+};
+SKILL_FN.sniper = {
+  off(a) { a.st.scope = 4; if (a.isPlayer) centerMsg('🎯 Starscope', 0.8); playAt('clang', a, 0.5); },
+  def(a) { // Tactical Roll + star mine
+    const at = a.pos.clone(), id = G.matchId;
+    let dx = a.lastWish.x, dz = a.lastWish.z;
+    if (Math.hypot(dx, dz) < 0.1) { const f = fwdOf(a); dx = -f.x; dz = -f.z; }
+    const l = Math.hypot(dx, dz);
+    a.vel.set(dx / l * 16, 3, dz / l * 16); a.grounded = false; a.padFlight = false;
+    a.st.blinkInv = 0.45; a.st.scope = 0;
+    const mine = new THREE.Group();
+    const st = mesh(GEO.star, glow(0x7affc8, 2.4), 0, 0.15, 0); st.scale.setScalar(0.25); st.rotation.x = -Math.PI / 2; mine.add(st);
+    const rg = mesh(new THREE.RingGeometry(2.8, 3, 32), basic(0x7affc8, { opacity: 0.35, add: true, side: THREE.DoubleSide }), 0, 0.08, 0); rg.rotation.x = -Math.PI / 2; mine.add(rg);
+    mine.position.copy(at); scene.add(mine);
+    let armed = G.time + 0.6;
+    temp(mine, 20, (m) => {
+      if (m.userData.done || G.matchId !== id) { m.visible = false; return; }
+      st.rotation.z += 0.05;
+      if (G.time < armed) return;
+      if (!G.actors.some((o) => isEnemy(a, o) && !o.tower && flatDist(o.pos, at) < 2.8 + o.hr && Math.abs(o.pos.y - at.y) < 2.5)) return;
+      m.userData.done = true; m.visible = false;
+      const c = at.clone().setY(at.y + 0.5);
+      for (const o of G.actors) if (isEnemy(a, o) && !o.tower && o.pos.distanceTo(at) < 3.5 + o.hr) { damage(o, 50, a, SK.starMine, tB.copy(o.pos).sub(at).setY(0).normalize().multiplyScalar(5).setY(5)); root(o, 1.5); }
+      boom(c, 3.5, 0x7affc8, 0.4); burst(c, 40, 8, [0x7affc8, 0xffffff, 0x3a6aff], 0.6, 0.12);
+      play('boom', c, 0.8);
+    });
+    playAt('dash', a);
+  },
+  ult(a) { // Lock On
+    const tg = visibleFoes(a, 80).slice(0, 4), id = G.matchId;
+    for (const o of tg) {
+      const mk = mesh(new THREE.TorusGeometry(0.7, 0.05, 6, 24), basic(0xff3a5a, { opacity: 0.9, add: true }), 0, 0, 0);
+      temp(mk, 1, (m, f) => { m.position.copy(centerOf(o, tC)); m.scale.setScalar(2 - f); m.rotation.z = f * 6; m.lookAt(camera.position); });
+    }
+    if (a.isPlayer) centerMsg(tg.length ? `🎯 ${tg.length} target${tg.length > 1 ? 's' : ''} locked` : 'No targets in sight...', 1);
+    after(1, () => {
+      if (G.matchId !== id || !a.alive) return;
+      tg.forEach((o, k) => after(k * 0.12, () => {
+        if (G.matchId !== id || !a.alive || !o.alive) return;
+        const from = eyeOf(a, new THREE.Vector3());
+        beam(from, centerOf(o, tD), 0x7affc8, 0.08, 0.35); beam(from, centerOf(o, tD), 0xffffff, 0.03, 0.3);
+        damage(o, 80, a, SK.lockOn, tB.copy(o.pos).sub(a.pos).setY(0).normalize().multiplyScalar(4));
+        burst(centerOf(o, tC), 20, 6, [0x7affc8, 0xffffff], 0.5, 0.1);
+        playAt('snipe', a, 0.8);
+      }));
+    });
+    playAt('deadeye', a);
+  },
+};
+SKILL_FN.assassin = {
+  off(a) { // Shadow Step
+    const o = aimedFoe(a, 22, 0.6);
+    if (!o) { if (a.isPlayer) centerMsg('No one to strike...', 0.8); a.cdOff = 0.5; return; }
+    blinkTo(a, o, a.pos);
+    a.st.invis = 0; a.st.blinkInv = 0.2;
+    damage(o, 40, a, SK.shadowStep, tB.copy(fwdOf(a)).multiplyScalar(3));
+    burst(centerOf(o, tC), 16, 5, [0xff4a8a, 0xffffff], 0.4, 0.09);
+    if (a.isPlayer) VM.swing = 1;
+    playAt('blink', a); playAt('slash', a, 0.8);
+  },
+  def(a) {
+    a.st.invis = 3.5; a.st.speed = 3.5;
+    burst(centerOf(a, new THREE.Vector3()), 60, 4, [0x333333, 0x555555, 0x1a1a28, 0x6a5aaa], 1.4, 0.35, -0.05);
+    playAt('smoke', a);
+  },
+  ult(a) { // Thousand Cuts
+    const tg = visibleFoes(a, 20).slice(0, 6), id = G.matchId;
+    if (!tg.length) return;
+    a.st.blinkInv = 0.2 * tg.length + 0.4;
+    tg.forEach((o, k) => after(k * 0.18, () => {
+      if (G.matchId !== id || !a.alive || !o.alive) return;
+      const from = centerOf(a, new THREE.Vector3());
+      blinkTo(a, o, a.pos);
+      beam(from, centerOf(a, tD), 0xff4a8a, 0.05, 0.25);
+      damage(o, 45, a, SK.cuts, tB.copy(fwdOf(a)).multiplyScalar(3).setY(2));
+      burst(centerOf(o, tC), 18, 6, [0xff4a8a, 0xffffff, 0x6a5aaa], 0.4, 0.1);
+      playAt('slash', a, 1);
+    }));
+  },
+};
+SKILL_FN.fairy = {
+  off(a) { // Fairy Ring
+    const at = aimPoint(a, 40), id = G.matchId;
+    const warn = mesh(new THREE.RingGeometry(3.7, 4, 32), basic(0xb8ffe0, { opacity: 0.6, add: true, side: THREE.DoubleSide }), at.x, at.y + 0.08, at.z); warn.rotation.x = -Math.PI / 2;
+    temp(warn, 0.45, (m, f) => { m.material.opacity = 0.3 + 0.5 * Math.abs(Math.sin(f * 12)); });
+    after(0.45, () => {
+      if (G.matchId !== id) return;
+      for (let k = 0; k < 10; k++) {
+        const ang = k / 10 * Math.PI * 2, sh = new THREE.Group();
+        sh.add(mesh(new THREE.CylinderGeometry(0.08, 0.1, 0.35, 6), std(0xfff4e0), 0, 0.17, 0));
+        const cap = mesh(new THREE.SphereGeometry(0.28, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), std(k % 2 ? 0xff5a8a : 0xb8ffe0, { e: k % 2 ? 0xff5a8a : 0x6ad8ff, ei: 0.4 }), 0, 0.33, 0); sh.add(cap);
+        sh.position.set(at.x + Math.cos(ang) * 4, at.y, at.z + Math.sin(ang) * 4);
+        temp(sh, 2.5, (m, f) => { const s = f < 0.1 ? f / 0.1 : f > 0.8 ? (1 - f) / 0.2 : 1; m.scale.setScalar(s * 1.6); });
+      }
+      for (const o of G.actors) {
+        if (!isEnemy(a, o) || flatDist(o.pos, at) > 4 + o.hr || Math.abs(o.pos.y - at.y) > 3) continue;
+        damage(o, 30, a, SK.fairyRing);
+        if (!o.tower && knockMul(o) > 0) { o.vel.y = Math.max(o.vel.y, 11 * Math.min(1, knockMul(o) + 0.3)); o.grounded = false; o.padFlight = false; }
+      }
+      burst(at.clone().setY(at.y + 0.5), 50, 6, [0xb8ffe0, 0xffb6f0, 0x6ad8ff, 0xffffff], 0.8, 0.1, -0.2);
+      play('chirp', at, 1);
+    });
+    playAt('petal', a, 1.2);
+  },
+  def(a) {
+    healActor(a, 25); a.st.speed = 3;
+    a.vel.y = Math.max(a.vel.y, 7); a.grounded = false; a.padFlight = false;
+    if (G.def) for (const o of G.actors) if (o !== a && !isEnemy(a, o) && !o.tower && o.alive && o.pos.distanceTo(a.pos) < 8) { healActor(o, 20); burst(centerOf(o, tC), 8, 2, [0xb8ffe0, 0xffb6f0], 0.5, 0.07); }
+    burst(centerOf(a, tC), 40, 3, [0xb8ffe0, 0xffb6f0, 0xffffff, 0x6ad8ff], 1, 0.07, -0.1);
+    playAt('heal', a, 0.9);
+  },
+  ult(a) { a.st.court = 10; ring(a.pos, 0xb8ffe0, 0.5, 6, 0.7); burst(centerOf(a, tC), 60, 5, [0xb8ffe0, 0xffb6f0, 0x6ad8ff, 0xffffff], 1, 0.1); playAt('flock', a, 1.4); },
+};
+const FAIRY_COLS = [0xffb6f0, 0xb8ffe0, 0x6ad8ff, 0xfff08a, 0xd8b8ff];
+function fairyMesh(col) {
+  const f = new THREE.Group();
+  f.add(mesh(new THREE.SphereGeometry(0.07, 8, 6), basic(0xffffff)));
+  const h = mesh(GEO.sphere, basic(col, { opacity: 0.45, add: true })); h.scale.setScalar(0.17); f.add(h);
+  for (const sx of [-1, 1]) { const w = mesh(GEO.heart, basic(col, { opacity: 0.7, add: true, side: THREE.DoubleSide }), sx * 0.1, 0.04, 0); w.scale.set(0.09, 0.07, 0.01); w.rotation.z = sx * 2; f.add(w); }
+  return f;
+}
+function newGirlTick(a, dt) { // per-frame upkeep for the newest girls (and everyone's second passive)
+  const S = a.st, id = a.char.id, quiet = G.time - (a.lastHurtT ?? -99);
+  if (id === 'reaper' && S.swallow > 0) {
+    for (let k = 0; k < 3; k++) { const ang = G.time * 3 + k * 2.1 + rand(-0.3, 0.3), r = rand(2, 7); spawnPart(tC.set(a.pos.x + Math.cos(ang) * r, a.pos.y + rand(0.3, 2.4), a.pos.z + Math.sin(ang) * r), bv.set(-Math.sin(ang) * 3, rand(-0.5, 0.5), Math.cos(ang) * 3), 0.5, 0.13, pick([0x9a7aff, 0x1e1630, 0x6ad8ff, 0x1e1630])); }
+    if ((a.swallowT -= dt) <= 0) {
+      a.swallowT = 0.5;
+      for (const o of G.actors) if (isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 7 + o.hr) { if (damage(o, 14, a, SK.swallowtail) > 0) healActor(a, 3); }
+    }
+  }
+  if (id === 'laser') {
+    if (a.heat > 0 && G.time - (a.heatT || 0) > 0.6) a.heat = Math.max(0, a.heat - dt * 20);
+  }
+  if (id === 'neko' && quiet > 3) healActor(a, 4 * dt);
+  if (id === 'android' && quiet > 2.5) healActor(a, 7 * dt);
+  if (id === 'popstar' && S.finale > 0 && (a.finaleT -= dt) <= 0) {
+    a.finaleT = 0.35;
+    const near = G.actors.filter((o) => isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 16);
+    const o = near.length ? pick(near) : null, at = o ? centerOf(o, new THREE.Vector3()) : a.pos.clone().add(tv.set(rand(-8, 8), rand(4, 8), rand(-8, 8)));
+    const col = pick([0xff3a8a, 0xffe06a, 0x8a3aff, 0x3affd8, 0xffa83a]);
+    if (o) explode(at, a, 24, 3, 4, a, SK.firework);
+    boom(at, 2.5, col, 0.35); burst(at, 40, 9, [col, 0xffffff, pick([0xff3a8a, 0xffe06a, 0x3affd8])], 0.9, 0.1, 0.4);
+    play('pop', at, 0.7);
+  }
+  if (id === 'assassin') { // Shadow Cloak
+    if (G.time - (a.lastAtkT ?? -99) > 3.5 && quiet > 3.5 && S.invis < 0.3) { if (!a.cloaked) { a.cloaked = true; burst(centerOf(a, tC), 14, 2, [0x1a1a28, 0x6a5aaa], 0.5, 0.08); } S.invis = 0.3; }
+    else if (S.invis <= 0) a.cloaked = false;
+  }
+  if (id === 'fairy') {
+    if (!a.alive) return;
+    if (!a.grounded && a.vel.y < -2.2 && S.pound <= 0) a.vel.y = -2.2; // Light as a Feather
+    if (!a.fairies) { a.fairies = []; for (let k = 0; k < 9; k++) { const f = fairyMesh(FAIRY_COLS[k % 5]); (a.mesh ? a.mesh.group : scene).add(f); a.fairies.push(f); } }
+    const n = S.court > 0 ? 9 : 3;
+    a.fairies.forEach((f, k) => {
+      f.visible = k < n;
+      if (!f.visible) return;
+      const ang = G.time * (2.2 + (k % 3) * 0.3) + k * (Math.PI * 2 / n), r = (k < 3 ? 0.8 : 1.4) + (a.mesh ? 0 : 0.4);
+      f.position.set(Math.cos(ang) * r, (a.mesh ? 1.5 : 0.9) + Math.sin(G.time * 4 + k) * 0.25 + (k >= 3 ? 0.4 : 0), Math.sin(ang) * r);
+      if (!a.mesh) f.position.add(a.pos);
+      f.children[2].rotation.y = f.children[3].rotation.y = Math.sin(G.time * 30 + k) * 0.8;
+    });
+    if ((a.fairyT = (a.fairyT ?? 1) - dt * (S.court > 0 ? 1.5 : 1) * n) <= 0) {
+      a.fairyT = 1.5;
+      const t = fightTarget(a, 30);
+      if (t) {
+        const f = a.fairies[(a.fairyK = ((a.fairyK || 0) + 1) % n)], from = f.getWorldPosition(new THREE.Vector3());
+        spawnProjAt(a, SK.fairyBolt, from, centerOf(t, tC).sub(from).normalize().multiplyScalar(SK.fairyBolt.speed));
+        if (Math.random() < 0.4) play('chirp', from, 0.25);
+      }
+    }
+  }
+  // second passives on the original cast
+  if (id === 'dream' && (a.drowsyAuraT = (a.drowsyAuraT || 0) - dt) <= 0) {
+    a.drowsyAuraT = 0.5;
+    for (const o of G.actors) if (isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 5) o.st.slow = Math.max(o.st.slow, 0.6);
+  }
+  if (id === 'puppet' && G.time > (a.silkT || 0)) { a.silkT = G.time + 8; giveWard(a, a.rival ? 40 : 15, 8, a.rival ? 200 : 15); }
+}
+// damage dealt: every girl's offensive passives in one place
+function passiveOut2(A, t, amt, src) {
+  const id = A.char.id, S = A.st, main = src === A.char.main, d = A.pos.distanceTo(t.pos);
+  const air = !A.grounded && !A.padFlight;
+  if (id === 'reaper' && main && t.health < maxHp(t) * 0.35) amt *= 1.5;
+  else if (id === 'laser') { amt *= 1 + 0.03 * (A.heat || 0); if (d > 25) amt *= 1.15; }
+  else if (id === 'neko' && main && Math.random() < 0.12) {
+    amt *= 3;
+    burst(centerOf(t, tC), 16, 5, [0xffd23a, 0xfff4a0, 0xffffff], 0.6, 0.09, 0.6);
+    play('pickup', t.pos, 0.5);
+  } else if (id === 'popstar') amt *= 1 + 0.05 * (A.fans || 0);
+  else if (id === 'sniper') {
+    if (A.headshotNow) { amt *= 1.6; burst(tC.set(t.pos.x, t.pos.y + t.hh, t.pos.z), 14, 5, [0x7affc8, 0xffffff, 0xff3a5a], 0.4, 0.09); if (A.isPlayer) centerMsg('HEADSHOT!', 0.6); }
+    if (main && S.scope > 0) amt *= 1.4;
+    amt *= 1 + Math.min(0.35, Math.max(0, d - 15) * 0.01);
+  } else if (id === 'assassin') {
+    const f = fwdOf(t), dx = A.pos.x - t.pos.x, dz = A.pos.z - t.pos.z, l = Math.hypot(dx, dz) || 1;
+    if ((f.x * dx + f.z * dz) / l < -0.25) { amt *= 1.6; if (Math.random() < 0.5) burst(centerOf(t, tC), 6, 3, [0xff4a8a, 0x1a1a28], 0.3, 0.07); }
+  }
+  else if (id === 'water' && t.st.soak > 0) amt *= 1.15;
+  else if (id === 'guns' && main && G.time - (A.lastShotT ?? -99) > 1.5) amt *= 2;
+  else if (id === 'cosmic' && !t.grounded && !t.mob) amt *= 1.2;
+  else if (id === 'fire' && t.st.burn > 0) amt *= 1.2;
+  else if (id === 'ice') amt *= (t.st.frozen > 0 ? 1.3 : 1) * (1 + 0.1 * Math.min(3, t.st.chill || 0));
+  else if (id === 'moon' && air) amt *= 1.2;
+  else if (id === 'cat' && t.health < maxHp(t) * 0.5) amt *= 1.2;
+  else if (id === 'thorn' && t.st.sticky > 0) amt *= 1.25;
+  else if (id === 'fallen') amt *= 1 + 0.02 * Math.min(9, Math.floor((1 - A.health / maxHp(A)) * 10));
+  else if (id === 'eclipse') amt *= 1.1;
+  return amt;
+}
+// damage taken: dodges, armour and the like. Returns 0 for a dodge.
+function passiveIn(t, attacker, amt, src) {
+  const id = t.char.id, S = t.st, proj = src && src.speed;
+  if (S.nap > 0) amt *= 0.3;
+  if (id === 'android') amt *= 0.88;
+  else if (id === 'brawler' && t.health < maxHp(t) * 0.3) amt *= 0.75;
+  else if (id === 'eclipse') amt *= 0.85;
+  else if (id === 'tarot' && Math.random() < 0.1) { ring(t.pos, 0x40d0c0, 0.3, 1.6, 0.3, 1); return 0; }
+  else if (id === 'wind' && proj && Math.random() < 0.15) { burst(centerOf(t, tC), 8, 4, [0xffffff, 0xd8ffb0], 0.3, 0.06); return 0; }
+  else if (id === 'popstar' && proj && Math.hypot(t.vel.x, t.vel.z) > 3 && Math.random() < 0.12) { burst(centerOf(t, tC), 8, 4, [0xffe06a, 0xff3a8a], 0.3, 0.06); return 0; }
+  else if (id === 'love' && attacker.alive && !attacker.tower && !(attacker.mob && attacker.mob.boss) && Math.random() < 0.1) charm(attacker, 0.6, t);
+  if (id === 'assassin') { S.invis = Math.min(S.invis, 0); t.cloaked = false; }
+  return amt;
+}
+function passiveAfter2(A, t, dealt, src) {
+  const id = A.char.id, main = src === A.char.main;
+  A.hitTgt = t; A.hitTgtT = G.time;
+  if (id === 'laser' && main) { A.heat = Math.min(10, (A.heat || 0) + 1); A.heatT = G.time; }
+  else if (id === 'summon' && src === SK.famShot) healActor(A, 1.5);
+  else if (id === 'flower' && main && (A.pollenN = (A.pollenN || 0) + 1) % 4 === 0) root(t, 0.6);
+}
+function onKill2(k, v) {
+  const id = k.char.id;
+  if (id === 'reaper' && k.alive) { healActor(k, 25); butterflies(centerOf(v, new THREE.Vector3()), 20, 0.5); }
+  else if (id === 'popstar') { k.fans = Math.min(5, (k.fans || 0) + 1); if (k.isPlayer) centerMsg(`★ New fan! (${k.fans}/5) ★`, 0.9); }
+  else if (id === 'idol') k.cdDef = 0;
+  else if (id === 'sweets' && k.alive) k.st.speed = Math.max(k.st.speed, 4);
+  else if (id === 'dawn' && k.alive) healActor(k, 30);
 }
 function spawnProjAt(owner, cfg, pos, vel) {
   const m = projMesh(cfg);
@@ -4126,7 +4884,7 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
   if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
   if (S.burn > 0) {
     S.burn -= dt; S.burnTick -= dt;
@@ -4180,7 +4938,7 @@ function updateStatus(a, dt) {
     }
   }
   // cooldowns (3x faster in ultimate form), passive ult charge
-  const cdRate = S.form > 0 ? 3 : 1;
+  const cdRate = (S.form > 0 ? 3 : 1) * (a.char.id === 'clock' ? 1.2 : 1); // Kurumi's Haste
   a.cdOff = Math.max(0, a.cdOff - dt * cdRate);
   a.cdDef = Math.max(0, a.cdDef - dt * cdRate);
   if (S.form <= 0 && !a.guard) a.ult = Math.min(100, a.ult + (dt * 100 * (G.def && !isFoe(a) ? modVal('ult') : 1)) / ULT_IDLE_TIME);
@@ -4247,7 +5005,8 @@ function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
     * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
-    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1);
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1)
+    * (S.slow > 0 ? 0.85 : 1) * (S.scope > 0 ? 0.55 : 1) * (S.nap > 0 ? 0.3 : 1) * (1 + 0.03 * (a.fans || 0)) * (a.char.id === 'vamp' ? (a.health < maxHp(a) * 0.5 ? 1.2 : 1.1) : a.char.id === 'lightning' ? 1.08 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
   const v = a.vel, S = a.st;
@@ -4462,6 +5221,16 @@ const BOT_SKILL = {
   summon: { off: (b) => familiarsOf(b).length < 4, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6 && familiarsOf(b).length > 0, ult: (b, d) => d < 40 },
   cosmic: { off: (b, d) => d > 6 && d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.4 && b.hist.length > 20 && b.hist[0].hp > b.health + 20, ult: (b, d) => d < 35 },
 };
+Object.assign(BOT_SKILL, {
+  reaper: { off: (b, d) => d < 4.5, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b, d) => d < 7 },
+  laser: { off: (b, d) => d < 60, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.6, ult: (b, d) => d < 60 },
+  neko: { off: (b, d) => d < 30, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.45, ult: (b, d) => d < 28 },
+  android: { off: (b, d) => d > 4 && d < 40, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.65, ult: (b, d) => d < 45 },
+  popstar: { off: (b, d) => d < 35, def: (b, d) => d < 14, ult: (b, d) => d < 15 },
+  sniper: { off: (b, d) => d > 12, def: (b, d, hurt) => hurt && d < 12, ult: (b, d) => d < 70 },
+  assassin: { off: (b, d) => d > 3 && d < 20, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b, d) => d < 18 },
+  fairy: { off: (b, d) => d < 35, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.6, ult: (b, d) => d < 40 },
+});
 function botSkills(b, dist, aimed, dt) {
   const R = BOT_SKILL[b.char.id], k = b.ai.diff.skill, hurt = G.time - b.lastHurtT < 1.2;
   if (b.ult >= 100 && aimed && R.ult(b, dist) && Math.random() < dt * 1.2 * k) return useSkill(b, 'ult');
@@ -4617,6 +5386,7 @@ function updateGirlMesh(b, dt) {
   m.arms[1].rotation.z = S.parry > 0 ? 0.9 : 0;
   m.head.rotation.x = -b.pitch * 0.4;
   if (S.transforming > 0) { m.arms[0].rotation.z = -2.6; m.arms[1].rotation.x = Math.PI; }
+  if (m.group.userData.fairyWings) m.group.userData.fairyWings.forEach((w, k) => { w.rotation.y = (k < 2 ? 0.4 : -0.4) + Math.sin(G.time * 24 + k) * 0.35 * (k < 2 ? 1 : -1); });
   if (b.clashing) { m.arms[0].rotation.set(Math.PI / 2, 0, -0.25); m.arms[1].rotation.set(Math.PI / 2, 0, 0.25); }
   b.flash = Math.max(0, b.flash - dt * 6);
   const fr = b.flash + (S.charm > 0 ? 0.3 : 0);
@@ -4647,7 +5417,8 @@ function updateGirlMesh(b, dt) {
 const MAX_WAVE = 20, MAX_MOBS = 20, TOTEM_WAVES = [3, 7, 11, 15, 19], TOWER_HP = 700;
 const GATE_WAVES = [5, 9, 13, 17]; // an elite brute Gatekeeper leads the charge
 const MINI_WAVES = { 4: ['colossus'], 8: ['matriarch'], 12: ['wyrm'], 16: ['colossus', 'matriarch'] };
-const RIVAL_WAVES = { 6: 1, 10: 1, 14: 1, 18: 2, 20: 1 };
+const RIVAL_WAVES = { 6: 1, 10: 1, 14: 1, 18: 1, 20: 1 };
+const LEADER_WAVE = 18; // the rival coven's leader comes in person
 const MOBS = {
   gloom: { name: 'Gloomling', hp: 70, speed: 0.85, dmg: 12, rate: 0.85, reach: 1.2, hr: 0.5, hh: 1.0, scale: 0.75, color: 0x5a2a8a, eye: 0xff3a5a, pounce: true },
   brute: { name: 'Nightmare Brute', hp: 420, speed: 0.55, dmg: 30, rate: 1.4, reach: 1.6, hr: 0.8, hh: 1.8, scale: 1.5, color: 0x3a1a5a, eye: 0xff8a2a, spikes: true, charge: true, siege: true },
@@ -4850,6 +5621,7 @@ function spawnMobAt(type, pos, elite = false) {
 }
 function spawnMob(entry) {
   if (entry === 'rival') { spawnRival(); return; }
+  if (entry === 'leader') { spawnRival(G.player.char.id === 'eclipse' ? {} : { id: 'eclipse', leader: true }); return; }
   const mini = entry.startsWith('mini:'), forced = entry.endsWith('*'), D = G.def;
   const type = mini ? entry.slice(5) : forced ? entry.slice(0, -1) : entry;
   const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.4, 0.04 + D.wave * 0.025) + (D.event && D.event.id === 'hexstorm' ? 0.25 : 0) : 0;
@@ -5233,6 +6005,7 @@ function waveList(n) {
   if (GATE_WAVES.includes(n)) L.splice(Math.floor(L.length / 3), 0, 'brute*');
   (MINI_WAVES[n] || []).forEach((t, k) => L.splice(Math.floor(L.length * (0.2 + 0.35 * k)), 0, 'mini:' + t));
   for (let k = 0; k < (RIVAL_WAVES[n] || 0); k++) L.splice(Math.floor(L.length * (0.35 + 0.3 * k)), 0, 'rival');
+  if (n === LEADER_WAVE) L.splice(Math.floor(L.length * 0.6), 0, 'leader');
   return L;
 }
 function startWave() {
@@ -6260,7 +7033,7 @@ function queenCocoon(m, n, line) {
   const D = G.def;
   const alive = new Set(G.actors.filter((a) => a.rival && a.alive).map((a) => a.char.id));
   let ids = D.rivalsUsed.filter((id) => !alive.has(id));
-  const fresh = Object.keys(RIVALS).filter((id) => !alive.has(id) && !ids.includes(id) && id !== G.player.char.id).sort(() => Math.random() - 0.5);
+  const fresh = Object.keys(RIVALS).filter((id) => !alive.has(id) && !ids.includes(id) && id !== G.player.char.id && !RIVALS[id].leader).sort(() => Math.random() - 0.5);
   ids = [...ids.sort(() => Math.random() - 0.5), ...fresh].slice(0, n);
   m.cocoon = true;
   m.cocoonT = 40;
@@ -6481,6 +7254,20 @@ const RIVAL_DEFS = [
       ult: 'Za... no, ahem. TIME STOP!', transform: 'Wind me up! DARK FORM: GRANDFATHER CLOCK!',
     },
   },
+  {
+    id: 'eclipse', leader: true, name: 'Morgana Eclipse', title: 'Leader of the Rival Coven', icon: '🌑', style: 'eclipse',
+    color: 0x6a2a9a, hair: 0x0e0a14, outfit: 0x120a1a, accent: 0xffa83a, hp: 130, speed: 1.0,
+    main: { name: 'Eclipse Orbs', kind: 'proj', rate: 0.55, dmg: 16, speed: 38, size: 0.32, homing: 1.2, splash: 10, radius: 2, knock: 2, life: 2.6, vis: 'eclipse', color: 0xffa83a, sfx: 'starShot', pref: 18, verb: 'eclipsed', fx: 'darkPop' },
+    off: { name: 'Corona Brand', cd: 9 }, def: { name: 'Penumbra', cd: 12 }, ult: { name: 'Total Eclipse' },
+    passive: { name: 'Coven Leader', desc: '+10% damage; as a boss she rallies every rival and nightmare near her' },
+    quotes: {
+      intro: 'So. You\'re the ones who keep breaking my little sisters. Let\'s see you break ME.',
+      kill: ['Kneel before the coven.', 'The sun sets on you.', 'Darkness is patient. I am not.'],
+      death: ['The eclipse... passes...', 'My coven... scatter...'],
+      phase2: 'Did you think that was ALL of me? The true eclipse begins NOW!',
+      ult: 'Swallow the sun! TOTAL ECLIPSE!', transform: 'Black sun, crown me! ECLIPSE ASCENDANT!',
+    },
+  },
 ];
 const RIVAL_DESC = {
   thorn: ['a fan of three cursed thorns', 'brambles erupt under your target and root them', 'drain everyone nearby and wrap yourself in a withered ward', 'six bramble snares bloom around your prey'],
@@ -6488,6 +7275,7 @@ const RIVAL_DESC = {
   puppet: ['a stream of silk needles', 'yank your prey across the field on puppet strings', 'leave an exploding doll behind and slip away', 'six homing dolls that burst on contact'],
   fallen: ['twin black feathers', 'soar up and crash down on your prey', 'ward yourself and leap skyward in a ring of feathers', 'a black halo rains spears of judgement along a line'],
   clock: ['heavy clock-hand bolts', 'a ticking clock bomb on your target', 'overclock: double attack speed and a burst of speed', 'stop time around you, then fire rings of clock hands'],
+  eclipse: ['homing orbs of black-sun fire', 'brand the ground under your target: it erupts in corona fire', 'slip away through the penumbra, wrapped in a dark ward', 'a black sun rises: corona fire strikes the five nearest enemies'],
 };
 for (const r of RIVAL_DEFS) {
   const [m, o, d, u] = RIVAL_DESC[r.id];
@@ -6664,18 +7452,104 @@ BOT_SKILL.vamp = { off: (b, d) => d > 5 && d < 28, def: (b, d, hurt) => hurt && 
 BOT_SKILL.puppet = { off: (b, d) => d > 6 && d < 28, def: (b, d, hurt) => hurt && d < 8, ult: (b, d) => d < 25 };
 BOT_SKILL.fallen = { off: (b, d) => d > 5 && d < 26, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.75, ult: (b, d) => d < 40 };
 BOT_SKILL.clock = { off: (b, d) => d < 35, def: (b, d) => d < 20, ult: (b, d) => d < 11 };
+SK.corona = { verb: 'branded' };
+SK.totalEclipse = { verb: 'eclipsed' };
+SK.darkAura = { verb: 'smothered in darkness' };
+SK.novaOrb = { dmg: 18, speed: 26, size: 0.4, life: 2.4, vis: 'eclipse', color: 0xffa83a, verb: 'eclipsed', fx: 'darkPop' };
+SKILL_FN.eclipse = {
+  off(a) {
+    const t = rivalFoe(a);
+    if (!t) return;
+    telegraph(t.pos.clone().addScaledVector(t.vel, 0.3), 4, 1, 45, a, { color: 0xffa83a, src: SK.corona });
+    if (a.rival && G.def) for (const o of G.actors) if (o !== a && o.alive && isFoe(o) && o.pos.distanceTo(a.pos) < 18) { o.st.empower = Math.max(o.st.empower, 6); beam(centerOf(a, tA), centerOf(o, tD), 0xffa83a, 0.04, 0.4); }
+    playAt('meteor', a, 0.8);
+  },
+  def(a) {
+    const t = rivalFoe(a, 30), f = fwdOf(a);
+    let dx = t ? a.pos.x - t.pos.x : -f.x, dz = t ? a.pos.z - t.pos.z : -f.z; const l = Math.hypot(dx, dz) || 1;
+    const x = a.pos.x + dx / l * 10, z = a.pos.z + dz / l * 10, g = groundAt(x, z, a.pos.y + 3);
+    burst(centerOf(a, tC), 40, 5, [0x120a1a, 0x6a2a9a, 0xffa83a], 0.6, 0.12);
+    if (g !== null && !blockedAt(x, z, g + 0.5)) a.pos.set(x, g, z);
+    a.vel.set(0, 0, 0);
+    giveWard(a, a.rival ? Math.round(a.char.hp * 0.08) : 60, 5);
+    a.st.blinkInv = 0.4;
+    burst(centerOf(a, tC), 40, 5, [0x120a1a, 0x6a2a9a, 0xffa83a], 0.6, 0.12);
+    playAt('blink', a);
+  },
+  ult(a) {
+    const tg = visibleFoes(a, 35).slice(0, 5);
+    const sun = new THREE.Group();
+    sun.add(mesh(new THREE.SphereGeometry(2, 24, 16), new THREE.MeshBasicMaterial({ color: 0x000000 })));
+    sun.add(mesh(new THREE.TorusGeometry(2.3, 0.3, 8, 40), basic(0xffa83a, { opacity: 0.9, add: true })));
+    const halo = mesh(GEO.sphere, basic(0xff6a1a, { opacity: 0.25, add: true })); halo.scale.setScalar(3.4); sun.add(halo);
+    sun.position.copy(a.pos).setY(a.pos.y + 12);
+    temp(sun, 2.2, (m, f) => { m.scale.setScalar(Math.min(1, f * 4) * (1 - Math.max(0, f - 0.85) * 6)); m.children[1].lookAt(camera.position); });
+    for (const o of tg) { telegraph(o.pos.clone(), 3.2, 1.3, 60, a, { color: 0xffa83a, src: SK.totalEclipse }); beam(sun.position, centerOf(o, tD), 0xffa83a, 0.06, 1.3); }
+    playAt('roar', a, 0.7);
+  },
+};
+BOT_SKILL.eclipse = { off: (b, d) => d < 35, def: (b, d, hurt) => hurt && d < 10, ult: (b, d) => d < 35 };
+function leaderAscend(a) { // the coven's leader refuses to fall: her second phase
+  a.leaderPhase = 2;
+  a.health = a.char.hp;
+  a.darkForm = true;
+  a.dmgMul *= 1.15;
+  a.novaT = G.time + 6;
+  a.st.burn = 0; a.st.sticky = 0; a.st.chill = 0; a.st.frozen = 0; a.st.sleep = 0;
+  startTransform(a);
+  const crown = new THREE.Group();
+  crown.add(mesh(new THREE.CircleGeometry(0.5, 24), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide })));
+  crown.add(mesh(new THREE.TorusGeometry(0.55, 0.06, 6, 32), basic(0xffa83a, { opacity: 0.95, add: true })));
+  crown.position.set(0, 2.6, 0.3);
+  a.mesh.group.add(crown);
+  a.leaderCrown = crown;
+  centerMsg('🌑 ECLIPSE ASCENDANT 🌑', 3.5, `${a.name} rises again at full power · PHASE 2!`);
+  feed(`${nameTag(a)} refused to fall: <b style="color:#ffa83a">Phase 2</b>!`);
+  chatLine(`<b style="color:${hex(a.char.accent)}">${a.char.icon} ${a.name}:</b> <i>"${a.char.quotes.phase2}"</i>`);
+  flashLight(centerOf(a, tC), 0xffa83a, 500, 0.8);
+  play('roar'); play('bigBoom', a.pos, 0.7);
+}
+function coronaNova(a) { // phase 2: a ring of black-sun orbs and corona fire under the girls
+  const c = centerOf(a, new THREE.Vector3());
+  for (let k = 0; k < 14; k++) { const ang = k / 14 * Math.PI * 2; spawnProjAt(a, SK.novaOrb, c, tv.set(Math.cos(ang), 0.05, Math.sin(ang)).multiplyScalar(SK.novaOrb.speed)); }
+  for (const o of visibleFoes(a, 40).slice(0, 4)) telegraph(o.pos.clone(), 3, 1.4, 40, a, { color: 0xffa83a, src: SK.corona });
+  ring(a.pos, 0xffa83a, 1, 12, 0.7); boom(c, 4, 0xffa83a, 0.4);
+  play('boom', a.pos, 0.9);
+}
+function rivalAura(a, dt) { // every rival carries a pocket of the Queen's darkness with her
+  const R = a.leaderPhase === 2 ? 9.5 : a.char.leader ? 7.5 : a.darkForm ? 6.5 : 5;
+  if (!a.darkAura) {
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0x14001e, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })));
+    const rim = mesh(new THREE.TorusGeometry(1, 0.02, 6, 48), basic(a.char.accent, { opacity: 0.5, add: true })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.95; g.add(rim);
+    g.position.y = 1;
+    a.mesh.group.add(g);
+    a.darkAura = g;
+  }
+  const s = R / (a.mesh.group.scale.x || 1);
+  a.darkAura.scale.setScalar(s * (1 + Math.sin(G.time * 3) * 0.03));
+  a.darkAura.visible = a.mesh.group.visible;
+  if (Math.random() < dt * 25) { const ang = rand(0, Math.PI * 2); spawnPart(tC.set(a.pos.x + Math.cos(ang) * R, a.pos.y + rand(0, 2.5), a.pos.z + Math.sin(ang) * R), bv.set(-Math.cos(ang) * 1.5, 0.6, -Math.sin(ang) * 1.5), 0.8, 0.12, pick([0x14001e, 0x3a0a5a, a.char.accent])); }
+  if ((a.auraTick = (a.auraTick || 0) - dt) > 0) return;
+  a.auraTick = 0.5;
+  for (const o of G.actors) {
+    if (!isEnemy(a, o) || o.tower || o.mob || o.pos.distanceTo(a.pos) > R) continue;
+    o.auraT = G.time + 0.6;
+    damage(o, a.leaderPhase === 2 ? 2.5 : 1.5, a, SK.darkAura);
+  }
+}
 function spawnRival(opts = {}) {
   const D = G.def;
-  const mine = G.player.char.id, all = Object.keys(RIVALS).filter((id) => id !== mine);
+  const mine = G.player.char.id, all = Object.keys(RIVALS).filter((id) => id !== mine && !RIVALS[id].leader);
   const pool = all.filter((id) => !D.rivalsUsed.includes(id));
   const id = opts.id || pick(pool.length ? pool : all);
   if (!D.rivalsUsed.includes(id)) D.rivalsUsed.push(id);
   const base = RIVALS[id], R = base;
-  const pair = opts.hpFrac || ((RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1); // when two show up together, each is a little frailer
+  const pair = (opts.hpFrac || ((RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1)) * (opts.leader ? 1.25 : 1); // when two show up together, each is a little frailer
   const hp = Math.round(base.hp * 4.5 * pair * (0.5 + 0.5 * D.crowd) * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
   const c = { ...base, rival: true, hp, speed: base.speed * 1.05 };
   const a = makeActor(c, false);
-  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.1, 0.78 + 0.015 * D.wave), wardT: 8, darkForm: false });
+  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.1, 0.78 + 0.015 * D.wave), wardT: 8, darkForm: false, leaderPhase: opts.leader && !opts.revived ? 1 : 0 });
   a.ai.diff = DIFFS.hard;
   // a dark aura ring at her feet so she reads as a villain at a glance
   const aura = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(R.accent, { opacity: 0.8, add: true }), 0, 0.06, 0); aura.rotation.x = Math.PI / 2;
@@ -6693,7 +7567,10 @@ function spawnRival(opts = {}) {
   const pillar = mesh(new THREE.CylinderGeometry(1.2, 1.2, 40, 20, 1, true), basic(R.accent, { opacity: 0.5, add: true, side: THREE.DoubleSide }), a.pos.x, a.pos.y + 20, a.pos.z);
   temp(pillar, 1.2, (m, f) => { m.material.opacity = 0.5 * (1 - f); m.scale.set(1 - f * 0.7, 1, 1 - f * 0.7); });
   if (opts.revived) feed(`The Queen dragged ${nameTag(a)} back from defeat!`);
-  else {
+  else if (opts.leader) {
+    centerMsg(`⚠ ${a.name} ⚠`, 3.5, `${R.title} · the rivals' leader has come for the shrine herself!`);
+    feed(`The leader of the rival coven, ${nameTag(a)}, has arrived!`);
+  } else {
     centerMsg(`⚠ ${a.name} ⚠`, 3, `${R.title} · a rival magical girl has appeared!`);
     feed(`Rival magical girl ${nameTag(a)} has entered the battlefield!`);
   }
@@ -6732,7 +7609,15 @@ function rivalTick(a, dt) {
     playAt('rewind', a, 1.5);
   }
   if (a.char.id === 'fallen' && !a.grounded && a.vel.y < -3 && a.st.pound <= 0) a.vel.y = -3; // glides on black wings
-  if (!a.darkForm && a.health < a.char.hp * 0.5 && a.st.transforming <= 0 && a.st.frozen <= 0) {
+  rivalAura(a, dt);
+  if (a.leaderPhase === 1 && G.time > (a.rallyT || 0)) { // the leader rallies her coven and the nightmares around her
+    a.rallyT = G.time + 12;
+    for (const o of G.actors) if (o !== a && o.alive && isFoe(o) && !(o.mob && o.mob.boss) && o.pos.distanceTo(a.pos) < 20) o.st.empower = Math.max(o.st.empower, 6);
+    ring(a.pos, 0xffa83a, 1, 20, 0.8);
+  }
+  if (a.leaderPhase === 2 && a.st.transforming <= 0 && G.time > a.novaT) { a.novaT = G.time + 10; coronaNova(a); }
+  if (a.leaderCrown) a.leaderCrown.rotation.z = G.time;
+  if (!a.darkForm && !a.leaderPhase && a.health < a.char.hp * 0.5 && a.st.transforming <= 0 && a.st.frozen <= 0) {
     a.darkForm = true;
     startTransform(a);
   }
@@ -7224,6 +8109,7 @@ function updateMobMesh(m, dt) {
 function updatePlayer(dt) {
   const p = G.player;
   if (!p.alive) {
+    if (p.fairies) p.fairies.forEach((f) => { f.visible = false; });
     if (p.eliminated || G.over) return;
     p.respawnT -= dt;
     const killer = p.killer ? `Defeated by <b>${p.killer.name}</b>` : '<b>Oops!</b>';
@@ -7267,7 +8153,7 @@ function playerSkill(slot) {
 
 /* ---------------- match flow ---------------- */
 function clearActors() {
-  for (const a of G.actors) if (a.mesh) scene.remove(a.mesh.group);
+  for (const a of G.actors) { if (a.mesh) scene.remove(a.mesh.group); if (a.fairies && !a.mesh) a.fairies.forEach((f) => scene.remove(f)); }
   for (const p of G.projectiles) scene.remove(p.m);
   for (const v of G.vortices) scene.remove(v.g);
   for (const f of G.familiars) scene.remove(f.m.group);
@@ -7484,6 +8370,11 @@ function skillBox(el, name, cd, max, extra = '') {
   el.classList.toggle('ready', cd <= 0);
 }
 const STATUS_LOOK = [
+  ['scope', 'STARSCOPE 🎯', '#7affc8', 'radial-gradient(circle at center, transparent 29%, rgba(0,10,20,0.94) 31%)'],
+  ['nap', 'CAT NAP zzz', '#ffd23a', 'radial-gradient(ellipse at center, transparent 50%, rgba(255,210,58,0.35))'],
+  ['swallow', 'BLACK SWALLOWTAIL', '#9a7aff', 'radial-gradient(ellipse at center, transparent 55%, rgba(90,40,200,0.4))'],
+  ['court', 'FAIRY COURT', '#b8ffe0', 'radial-gradient(ellipse at center, transparent 55%, rgba(180,255,220,0.3))'],
+  ['finale', 'GRAND FINALE ★', '#ffe06a', 'radial-gradient(ellipse at center, transparent 55%, rgba(255,168,58,0.3))'],
   ['transforming', 'TRANSFORMING ✦', '#ffd76a', 'radial-gradient(ellipse at center, rgba(255,255,255,0.4), rgba(255,215,106,0.6))'],
   ['charm', 'CHARMED ♥', '#ff5fa8', 'radial-gradient(ellipse at center, transparent 35%, rgba(255,80,170,0.75))'],
   ['parry', 'PARRY STANCE', '#ff4a4a', 'radial-gradient(ellipse at center, transparent 45%, rgba(255,40,40,0.55))'],
@@ -7531,6 +8422,9 @@ function updateHUD(dt) {
   if (p.inDark) chips.unshift(`<span style="color:#c070ff;margin:0 8px">☾ IN THE DARKNESS · GET BACK TO THE LIGHT!</span>`);
   if (c.id === 'idol') chips.push(`<span style="color:${p.song === 'heal' ? '#9effa0' : '#ff70e0'};margin:0 8px">♪ ${p.song === 'heal' ? 'HEALING' : 'COURAGE'} SONG${G.time - p.crescLast < 2.5 && p.crescN ? ` · CRESCENDO +${p.crescN * 6}%` : ''}</span>`);
   if (c.id === 'wind' && !p.grounded) chips.push(`<span style="color:#d8ffb0;margin:0 8px">≋ ${p.airJumps ? 'DOUBLE JUMP READY' : 'HOLD JUMP TO GLIDE'}</span>`);
+  if (c.id === 'laser' && p.heat > 0) chips.push(`<span style="color:#3affd8;margin:0 8px">✦ HEAT +${Math.round(p.heat * 3)}%</span>`);
+  if (c.id === 'popstar' && p.fans) chips.push(`<span style="color:#ffe06a;margin:0 8px">★ FANS ${p.fans}/5</span>`);
+  if (c.id === 'assassin' && p.cloaked) chips.push(`<span style="color:#c8a8e8;margin:0 8px">🌙 CLOAKED · BACKSTAB READY</span>`);
   if (c.id === 'lightning') chips.push(`<span style="color:#ffe14d;margin:0 8px">⚡ ${'●'.repeat(p.staticN % 4)}${'○'.repeat(3 - (p.staticN % 4))}</span>`);
   $('status').innerHTML = chips.join('');
   if (active.length) { $('fxVignette').style.background = active[0][3]; $('fxVignette').style.opacity = 1; }
@@ -7628,7 +8522,10 @@ function frame(now) {
     } else if (p.alive) {
       camera.position.set(p.pos.x, p.pos.y + EYE, p.pos.z);
       camera.rotation.set(p.pitch, p.yaw, 0);
-    } else {
+    }
+    const fov = p.alive && p.st.scope > 0 ? 32 : 90; // Shion's Starscope zooms in
+    if (Math.abs(camera.fov - fov) > 0.1) { camera.fov += (fov - camera.fov) * Math.min(1, dt * 14); camera.updateProjectionMatrix(); }
+    if (!p.alive) {
       camera.position.set(p.pos.x, Math.max(p.pos.y + 0.4, camera.position.y - dt * 2), p.pos.z);
       camera.rotation.z = Math.min(camera.rotation.z + dt, 0.5);
     }
@@ -7656,7 +8553,7 @@ function frame(now) {
   renderer.clear();
   renderer.render(scene, camera);
   const p = G.player;
-  if (G.state !== 'menu' && p && p.alive && p.st.transforming <= 0 && !G.camOverride) {
+  if (G.state !== 'menu' && p && p.alive && p.st.transforming <= 0 && !(p.st.scope > 0) && !G.camOverride) {
     renderer.clearDepth();
     renderer.render(vmScene, vmCamera);
   }
@@ -7695,7 +8592,7 @@ document.addEventListener('pointerlockerror', () => showPause('Couldn\'t capture
 document.addEventListener('mousemove', (e) => {
   const p = G.player;
   if (G.state !== 'playing' || !p || !p.alive || p.st.transforming > 0) return;
-  const s = 0.0022 * settings.sens;
+  const s = 0.0022 * settings.sens * (camera.fov / 90); // slower turning while scoped in
   p.yaw -= e.movementX * s;
   p.pitch = clamp(p.pitch - e.movementY * s, -1.55, 1.55);
 });
@@ -7721,6 +8618,34 @@ document.addEventListener('keyup', (e) => { input.keys[e.code] = false; });
 addEventListener('blur', () => { input.keys = {}; input.fire = false; });
 
 /* ---------------- menu wiring ---------------- */
+const PASSIVE2 = { // everyone's second passive
+  love: ['Puppy Love', 'anyone who hits you has a 10% chance to be charmed for a moment'],
+  water: ['Undertow', '+15% damage to soaked enemies'],
+  lightning: ['Ionized', 'you move 8% faster'],
+  guns: ['Quick Draw', 'your first shot after 1.5s without firing deals double damage'],
+  sword: ['Unshakeable', 'charm and sleep last half as long on you'],
+  cosmic: ['Starfall Hunter', '+20% damage to enemies in the air'],
+  summon: ['Mother Hen', 'every familiar hit heals you 1.5 HP'],
+  fire: ['Wildfire', '+20% damage to burning enemies'],
+  ice: ['Shatter', '+30% damage to frozen enemies, and +10% per chill stack'],
+  idol: ['Encore', 'every takedown resets Bass Drop'],
+  sweets: ['Sugar Rush', 'every takedown gives you a 4s burst of speed'],
+  wind: ['Slipstream', '15% chance for projectiles to be blown aside'],
+  flower: ['Pollen', 'every 4th hit roots the target for a moment'],
+  moon: ['Lunar Leap', '+20% damage while you\'re in the air'],
+  tarot: ['Fate\'s Favour', '10% chance to completely shrug off a hit'],
+  cat: ['Predator', '+20% damage to enemies below half health'],
+  dream: ['Drowsy Aura', 'enemies within 5m of you move 15% slower'],
+  brawler: ['Guts', 'below 30% health, take 25% less damage'],
+  thorn: ['Root Rot', '+25% damage to rooted enemies'],
+  vamp: ['Night Walker', '10% faster, 20% faster below half health'],
+  puppet: ['Silk Shield', 'a fresh 15-point ward of silk every 8s'],
+  fallen: ['Wrath', '+2% damage for every 10% of your health missing'],
+  clock: ['Haste', 'skill cooldowns recover 20% faster'],
+  dawn: ['Sunrise', 'every takedown restores 30 HP'],
+  eclipse: ['Umbral Crown', 'takes 15% less damage'],
+};
+for (const [id, [name, desc]] of Object.entries(PASSIVE2)) if (CHAR_BY_ID[id] && !CHAR_BY_ID[id].passive2) CHAR_BY_ID[id].passive2 = { name, desc };
 const charBtn = (c) => `<button data-char="${c.id}" style="--c:${hex(c.color)}"><div class="sw" style="background:${hex(c.color)}">${c.icon}</div><b>${c.name}</b><small>${c.title.replace('Magical Girl of ', '')}</small></button>`;
 function renderChars() {
   $('charChoices').innerHTML = [...CHARS, ...(settings.cheatDawn ? [DAWN_PC] : [])].map(charBtn).join('');
@@ -7755,7 +8680,7 @@ function syncMenu() {
     <b>Weapon:</b> ${c.main.name}, ${c.main.desc}<br>
     <b>Right click:</b> ${c.off.name}, ${dsc(c.off)} · <b>E:</b> ${c.def.name}, ${dsc(c.def)}<br>
     <b>Q ultimate:</b> ${c.ult.name}, ${dsc(c.ult)}<br>
-    <b>Passive:</b> ${c.passive.name}, ${c.passive.desc}`;
+    <b>Passive:</b> ${c.passive.name}, ${c.passive.desc}${c.passive2 ? ` · <b>${c.passive2.name}</b>, ${c.passive2.desc}` : ''}`;
   document.querySelectorAll('#levelChoices button').forEach((b) => b.classList.toggle('on', +b.dataset.level === settings.level));
   document.querySelectorAll('#modeChoices button').forEach((b) => b.classList.toggle('on', b.dataset.mode === settings.mode));
   document.querySelectorAll('#diffSeg button').forEach((b) => b.classList.toggle('on', b.dataset.diff === settings.diff));
