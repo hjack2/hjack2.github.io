@@ -213,6 +213,83 @@ const CHARS = [
       transform: 'Seven winds, lift me high! SKY SOVEREIGN FORM!',
     },
   },
+  {
+    id: 'flower', name: 'Hana Blossom', title: 'Magical Girl of Flowers', icon: '✿', style: 'flower',
+    color: 0x8ad86a, hair: 0xffb8d0, outfit: 0xffffff, accent: 0x5ab04a, hp: 100, speed: 1.0,
+    main: { name: 'Seed Burst', desc: 'arcing seeds that burst into a spray of petals', kind: 'proj', rate: 0.42, dmg: 20, speed: 34, size: 0.24, splash: 10, radius: 1.8, knock: 2,
+      grav: 0.6, lift: 0.08, life: 2.6, vis: 'petal', color: 0xff9ac8, sfx: 'petal', pref: 13, verb: 'pollinated', fx: 'petalPop' },
+    off: { name: 'Thorn Bind', cd: 8, desc: 'brambles erupt where you aim: 25 damage and enemies rooted for 2.5s' },
+    def: { name: 'Blooming Garden', cd: 14, desc: 'plant a garden at your feet that heals you and your allies 12 HP/s for 5s' },
+    passive: { name: 'Photosynthesis', desc: 'regenerate 3 HP/s after 3s without taking damage' },
+    ult: { name: 'Eternal Spring', desc: 'a colossal bloom: allies within 20m heal 60, enemies within 14m are rooted and take 45' },
+    quotes: {
+      kill: ['Back to the soil with you~', 'Nipped in the bud!', 'Pushing up daisies!', 'You wilted so fast!', 'Bloom where you\'re planted... oh wait.'],
+      death: ['My petals... are falling...', 'Water me... please...', 'Wilting...', 'Spring... will come again...'],
+      ult: 'Bloom, bloom, BLOOM! ETERNAL SPRING!',
+      transform: 'A thousand flowers, open for me! FLORAL EMPRESS FORM!',
+    },
+  },
+  {
+    id: 'moon', name: 'Usagi Moonhop', title: 'Magical Girl of the Moon', icon: '☾', style: 'bunny',
+    color: 0xffe27a, hair: 0xfff6e0, outfit: 0x2a3a7a, accent: 0xffc83a, hp: 125, speed: 1.05,
+    main: { name: 'Mochi Mallet', desc: 'a big moon-mallet swing that sends enemies flying', kind: 'melee', rate: 0.55, dmg: 36, range: 3.0, arc: 0.3, knock: 8, color: 0xfff0b0, sfx: 'hit', pref: 2, verb: 'bonked' },
+    off: { name: 'Moon Pound', cd: 7, desc: 'leap high, then slam down for a 45-damage shockwave where you land' },
+    def: { name: 'Lunar Hop', cd: 6, desc: 'a huge bunny hop forward, and run 30% faster for 2s' },
+    passive: { name: 'Low Gravity', desc: 'jump higher and fall gently, like on the moon' },
+    ult: { name: 'Full Moon Crash', desc: 'drop a giant moon where you aim for 120 damage' },
+    quotes: {
+      kill: ['Bonk! Sweet dreams on the moon~', 'Hop along now!', 'Mochi pounded!', 'To the moon with you!', 'That\'s one small step... for you, a giant fall!'],
+      death: ['My ears... are drooping...', 'Moon... take me home...', 'Not my mochi...', 'Bunny... down...'],
+      ult: 'In the name of the moon! FULL MOON CRASH!',
+      transform: 'Moonlight, shine on me! LUNAR PRINCESS FORM!',
+    },
+  },
+  {
+    id: 'tarot', name: 'Kokoro Arcana', title: 'Magical Girl of Fortune', icon: '♠', style: 'arcana',
+    color: 0x40d0c0, hair: 0x4a2a6a, outfit: 0x22223a, accent: 0xffd76a, hp: 95, speed: 1.0,
+    main: { name: 'Fortune Cards', desc: 'razor-sharp tarot cards', kind: 'proj', rate: 0.22, dmg: 13, speed: 62, size: 0.18, knock: 1, life: 1.6, vis: 'card', color: 0xffd76a, sfx: 'starShot', pref: 15, verb: 'read the fortune of', fx: 'spark' },
+    off: { name: 'Draw Fate', cd: 9, desc: 'draw a random card: the Sun (heal + damage), the Tower (explosion), the Star (homing stars), the Moon (vanish) or the Lovers (charm)' },
+    def: { name: 'Card Shield', cd: 11, desc: 'a whirl of cards forms a 50-point ward for 4s' },
+    passive: { name: 'Lady Luck', desc: 'every hit has a 15% chance to be a critical for double damage' },
+    ult: { name: 'Wheel of Fortune', desc: 'for 6s a wheel of cards spins around you shredding nearby enemies, and every hit is a critical' },
+    quotes: {
+      kill: ['The cards foretold this~', 'Your fortune: bad luck!', 'Reversed!', 'I saw that coming. Literally.', 'Destiny says bye-bye!'],
+      death: ['I didn\'t... see that one coming...', 'The Tower card... again...', 'Bad... luck...', 'Reshuffle... please...'],
+      ult: 'Spin, spin, wheel of fate! WHEEL OF FORTUNE!',
+      transform: 'Major Arcana, reveal my destiny! THE WORLD FORM!',
+    },
+  },
+  {
+    id: 'cat', name: 'Mimi Pawsome', title: 'Magical Girl of Cats', icon: '🐾', style: 'cat',
+    color: 0xffa040, hair: 0xffc890, outfit: 0x3a3050, accent: 0xff6a9a, hp: 100, speed: 1.15,
+    main: { name: 'Kitty Claws', desc: 'lightning-fast claw swipes', kind: 'melee', rate: 0.2, dmg: 15, range: 2.4, arc: 0.25, knock: 1.5, color: 0xffc890, sfx: 'slash', pref: 1.6, verb: 'scratched' },
+    off: { name: 'Pounce', cd: 6, desc: 'leap where you aim and claw anyone you land on for 40' },
+    def: { name: 'Nine Lives', cd: 16, desc: 'slip out of harm: untouchable for 1.2s and heal 30 HP' },
+    passive: { name: 'Feline Grace', desc: '20% chance to dodge any projectile' },
+    ult: { name: 'Catnip Frenzy', desc: 'for 6s: double attack speed, +40% move speed, and every swipe steals 6 HP' },
+    quotes: {
+      kill: ['Nya-ha! Got you~', 'Curiosity killed YOU!', 'Purr-fect!', 'Scratch that!', 'Cat\'s out of the bag!'],
+      death: ['Nyaaa... one life down...', 'I landed... wrong...', 'Meow... ouch...', 'Not the tail!'],
+      ult: 'Nyaaaa! CATNIP FRENZY!',
+      transform: 'Nine lives, one destiny! NEKO EMPRESS FORM!',
+    },
+  },
+  {
+    id: 'dream', name: 'Yume Nemuri', title: 'Magical Girl of Dreams', icon: '☁', style: 'sleepy',
+    color: 0x8a9aff, hair: 0xe8e0ff, outfit: 0x4a4a9a, accent: 0xffe08a, hp: 100, speed: 0.95,
+    main: { name: 'Dream Bubbles', desc: 'drifting dream bubbles; three hits in a row put an enemy to sleep', kind: 'proj', rate: 0.38, dmg: 17, speed: 26, size: 0.34, splash: 6, radius: 1.6, knock: 1,
+      homing: 0.6, life: 3, vis: 'bubble', color: 0xc8d0ff, sfx: 'bubble', pref: 14, verb: 'lulled', fx: 'dreamPop' },
+    off: { name: 'Counting Sheep', cd: 8, desc: 'three bouncing dream-sheep that put whoever they hit to sleep' },
+    def: { name: 'Dream Walk', cd: 10, desc: 'slip through a dream: untouchable and drift 9m in your movement direction' },
+    passive: { name: 'Sweet Dreams', desc: '+50% damage to sleeping enemies (it wakes them up)' },
+    ult: { name: 'Lullaby', desc: 'everyone within 18m falls asleep for 3.5s, and your allies heal 30' },
+    quotes: {
+      kill: ['Nighty-night~', 'Sweet dreams forever...', 'Shh... sleep now...', 'Counting you out. One... sheep...', 'Zzz... oh, did I win?'],
+      death: ['Five more... minutes...', 'Is this... a nightmare...?', 'Zzz... ugh...', 'I\'ll wake up... soon...'],
+      ult: 'Hush now, everyone... LULLABY~',
+      transform: 'From the land of dreams! DREAM WEAVER FORM!',
+    },
+  },
 ];
 const CHAR_BY_ID = Object.fromEntries(CHARS.map((c) => [c.id, c]));
 
@@ -1184,6 +1261,50 @@ function buildViewWeapon(id) {
     g.add(zStick(0.016, 0.3, std(0x60c040, { r: 0.5 }), 0));
     for (let k = 0; k < 5; k++) { const f = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.4 }), (k - 2) * 0.035, 0.02, -0.22 - Math.abs(k - 2) * -0.01); f.scale.set(0.03, 0.08, 0.01); f.rotation.z = -(k - 2) * 0.35; f.rotation.x = -1.2; g.add(f); }
     muzzles.push(new THREE.Vector3(0, 0.03, -0.32));
+  } else if (id === 'flower') { // a blooming rose wand
+    g.add(zStick(0.016, 0.42, std(0x3a8a2a), -0.05));
+    for (const sx of [-1, 1]) { const lf = mesh(GEO.heart, std(0x5ab04a), sx * 0.04, 0, -0.16); lf.scale.set(0.03, 0.05, 0.01); lf.rotation.z = sx * 2.2; g.add(lf); }
+    const bloom = new THREE.Group();
+    for (let k = 0; k < 6; k++) { const pt = mesh(GEO.heart, std(0xff9ac8, { e: 0xff9ac8, ei: 0.3 }), Math.cos(k * 1.047) * 0.04, Math.sin(k * 1.047) * 0.04, 0); pt.scale.setScalar(0.035); pt.rotation.z = k * 1.047 - Math.PI / 2; bloom.add(pt); }
+    bloom.add(mesh(new THREE.SphereGeometry(0.025, 8, 6), glow(0xfff08a, 2)));
+    bloom.position.z = -0.3; g.add(bloom);
+    muzzles.push(new THREE.Vector3(0, 0, -0.34));
+  } else if (id === 'moon' || id === 'cat') {
+    const k = new THREE.Group();
+    if (id === 'moon') { // a big mochi mallet
+      k.add(zStick(0.02, 0.5, std(0xc89a5a, { r: 0.7 }), -0.25));
+      const hd = mesh(new THREE.CylinderGeometry(0.11, 0.11, 0.24, 18), std(0xfff6e0, { r: 0.7 }), 0, 0, -0.55); hd.rotation.z = Math.PI / 2; k.add(hd);
+      for (const sx of [-1, 1]) { const cap = mesh(new THREE.CircleGeometry(0.1, 18), glow(0xffe27a, 1.4), sx * 0.121, 0, -0.55); cap.rotation.y = sx * Math.PI / 2; k.add(cap); }
+      const cr = mesh(GEO.crescent, glow(0xffc83a, 2), 0, 0.115, -0.55); cr.scale.setScalar(0.05); cr.rotation.x = -Math.PI / 2; k.add(cr);
+      k.rotation.set(0.9, 0, -0.3);
+    } else { // glowing cat claws on a paw glove
+      k.add(mesh(new THREE.SphereGeometry(0.07, 12, 10), std(0xffc890, { r: 0.8 }), 0, 0, -0.18));
+      for (let q = 0; q < 3; q++) { const cl = mesh(new THREE.ConeGeometry(0.012, 0.2, 5), glow(0xff6a9a, 2), (q - 1) * 0.035, 0.02, -0.3); cl.rotation.x = -Math.PI / 2; k.add(cl); }
+      const pad = mesh(GEO.heart, std(0xff9ac8), 0, -0.05, -0.15); pad.scale.setScalar(0.03); pad.rotation.x = Math.PI / 2; k.add(pad);
+      k.rotation.set(0.5, 0, -0.2);
+    }
+    g.add(k);
+    g.userData.blade = k;
+    muzzles.push(new THREE.Vector3(0, 0.2, -0.5));
+  } else if (id === 'tarot') { // a fan of tarot cards
+    for (let q = 0; q < 5; q++) {
+      const cd = new THREE.Group();
+      cd.add(mesh(new THREE.BoxGeometry(0.06, 0.1, 0.004), std(0xfff8e8)));
+      cd.add(mesh(new THREE.BoxGeometry(0.045, 0.08, 0.005), std(q % 2 ? 0x40d0c0 : 0x4a2a6a, { e: q % 2 ? 0x40d0c0 : 0x4a2a6a, ei: 0.3 })));
+      cd.position.set((q - 2) * 0.025, 0.04, -0.3); cd.rotation.z = -(q - 2) * 0.25; cd.rotation.x = -0.5;
+      g.add(cd);
+    }
+    g.userData.orbit = [];
+    for (let q = 0; q < 2; q++) { const o = mesh(GEO.star, basic(q ? 0xffd76a : 0x40d0c0), 0, 0, -0.42); o.scale.setScalar(0.014); g.add(o); g.userData.orbit.push(o); }
+    muzzles.push(new THREE.Vector3(0, 0.05, -0.36));
+  } else if (id === 'dream') { // a cloud-topped pillow wand
+    g.add(zStick(0.016, 0.42, std(0xe8e0ff), -0.05));
+    const cloud = new THREE.Group();
+    for (let q = 0; q < 5; q++) cloud.add(mesh(new THREE.SphereGeometry(0.04, 10, 8), std(0xffffff, { r: 0.9, e: 0xc8d0ff, ei: 0.3 }), (q - 2) * 0.03, Math.abs(q - 2) * -0.01, 0));
+    const mn = mesh(GEO.crescent, glow(0xffe08a, 2), 0, 0.05, 0); mn.scale.setScalar(0.03); cloud.add(mn);
+    cloud.position.z = -0.32; g.add(cloud);
+    g.userData.spin = [mn];
+    muzzles.push(new THREE.Vector3(0, 0, -0.38));
   } else {
     const k = new THREE.Group();
     k.add(mesh(new THREE.BoxGeometry(0.014, 0.055, 0.95), std(0xeeeef4, { r: 0.15, m: 0.95 }), 0, 0, -0.55));
@@ -1240,6 +1361,22 @@ function buildHandProp(id) {
   } else if (id === 'wind') {
     g.add(yStick(0.016, 0.3, std(0x60c040), -0.65));
     for (let k = 0; k < 5; k++) { const f = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.4 }), (k - 2) * 0.04, -0.88, 0); f.scale.set(0.035, 0.09, 0.01); f.rotation.z = Math.PI - (k - 2) * 0.35; g.add(f); }
+  } else if (id === 'flower') {
+    g.add(yStick(0.016, 0.45, std(0x3a8a2a), -0.75));
+    for (let k = 0; k < 6; k++) { const pt = mesh(GEO.heart, std(0xff9ac8, { e: 0xff9ac8, ei: 0.3 }), Math.cos(k * 1.047) * 0.05, -1.02, Math.sin(k * 1.047) * 0.05); pt.scale.setScalar(0.04); pt.rotation.x = Math.PI / 2; g.add(pt); }
+    g.add(mesh(new THREE.SphereGeometry(0.03, 8, 6), glow(0xfff08a, 2), 0, -1.02, 0));
+  } else if (id === 'moon') {
+    g.add(yStick(0.022, 0.55, std(0xc89a5a, { r: 0.7 }), -0.8));
+    g.add(mesh(new THREE.CylinderGeometry(0.14, 0.14, 0.3, 16), std(0xfff6e0, { r: 0.7 }), 0, -1.15, 0).rotateZ(Math.PI / 2));
+    const cr = mesh(GEO.crescent, glow(0xffc83a, 2), 0, -1.0, 0); cr.scale.setScalar(0.06); g.add(cr);
+  } else if (id === 'tarot') {
+    for (let q = 0; q < 3; q++) { const cd = mesh(new THREE.BoxGeometry(0.1, 0.16, 0.01), std(q === 1 ? 0x40d0c0 : 0xfff8e8, { e: 0xffd76a, ei: 0.15 }), (q - 1) * 0.05, -0.72, 0); cd.rotation.y = (q - 1) * 0.3; g.add(cd); }
+  } else if (id === 'cat') {
+    g.add(mesh(new THREE.SphereGeometry(0.075, 10, 8), std(0xffc890, { r: 0.8 }), 0, -0.62, 0));
+    for (let q = 0; q < 3; q++) g.add(mesh(new THREE.ConeGeometry(0.014, 0.2, 5), glow(0xff6a9a, 2), (q - 1) * 0.04, -0.75, 0).rotateX(Math.PI));
+  } else if (id === 'dream') {
+    g.add(yStick(0.016, 0.45, std(0xe8e0ff), -0.75));
+    for (let q = 0; q < 5; q++) g.add(mesh(new THREE.SphereGeometry(0.05, 8, 6), std(0xffffff, { r: 0.9, e: 0xc8d0ff, ei: 0.3 }), (q - 2) * 0.035, -1.02, 0));
   } else if (id === 'dawn') { // a golden sun-staff
     g.add(yStick(0.022, 0.7, std(0xfff4d0, { m: 0.6 }), -0.88));
     const sun = mesh(GEO.star, glow(0xffe08a, 3), 0, -1.3, 0); sun.scale.setScalar(0.13); sun.rotation.x = Math.PI / 2; g.add(sun);
@@ -1389,6 +1526,59 @@ function makeGirl(c) {
     const tail = mesh(new THREE.SphereGeometry(0.14, 12, 10), hair, 0, 0.0, 0.3); tail.scale.set(0.6, 1.9, 0.6); tail.rotation.x = 0.5; head.add(tail);
     head.add(mesh(new THREE.TorusGeometry(0.235, 0.025, 6, 24), accent, 0, 0.1, 0.0).rotateX(Math.PI / 2 - 0.15));
     const bow = mesh(GEO.cube, accent, 0, 0.18, 0.22); bow.scale.set(0.22, 0.08, 0.05); head.add(bow);
+  } else if (c.style === 'flower') {
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.3, 0.16); back.scale.set(1.25, 2, 0.65); head.add(back);
+    for (let k = 0; k < 5; k++) { // a crown of flowers
+      const a = -0.9 + k * 0.45, fl = new THREE.Group();
+      for (let q = 0; q < 5; q++) { const pt = mesh(new THREE.SphereGeometry(0.035, 6, 5), std(k % 2 ? 0xffffff : 0xff9ac8, { e: k % 2 ? 0xffffff : 0xff9ac8, ei: 0.2 }), Math.cos(q * 1.256) * 0.035, Math.sin(q * 1.256) * 0.035, 0); fl.add(pt); }
+      fl.add(mesh(new THREE.SphereGeometry(0.02, 6, 5), glow(0xfff08a, 1.4)));
+      fl.position.set(Math.sin(a) * 0.25, 0.17 + Math.cos(a) * 0.04, -Math.cos(a) * 0.08 + 0.02); fl.lookAt(fl.position.clone().multiplyScalar(3));
+      head.add(fl);
+    }
+    for (const sx of [-1, 1]) { const lf = mesh(GEO.heart, std(0x5ab04a), sx * 0.27, 0.05, 0.05); lf.scale.set(0.04, 0.06, 0.01); lf.rotation.z = sx * 2.4; head.add(lf); }
+  } else if (c.style === 'bunny') {
+    for (const sx of [-1, 1]) { // tall bunny ears + odango buns
+      const ear = new THREE.Group();
+      const outer = mesh(new THREE.SphereGeometry(0.06, 10, 8), std(0xffffff, { r: 0.9 }), 0, 0.2, 0); outer.scale.set(1, 3.6, 0.5); ear.add(outer);
+      const inner = mesh(new THREE.SphereGeometry(0.035, 8, 6), std(0xff9ac8), 0, 0.2, -0.02); inner.scale.set(1, 4, 0.4); ear.add(inner);
+      ear.position.set(sx * 0.1, 0.2, 0.02); ear.rotation.z = -sx * 0.22; ear.rotation.x = 0.15;
+      head.add(ear);
+      head.add(mesh(new THREE.SphereGeometry(0.1, 12, 10), hair, sx * 0.21, 0.13, 0.08));
+      const tail = mesh(new THREE.SphereGeometry(0.1, 12, 10), hair, sx * 0.27, -0.35, 0.1); tail.scale.set(0.55, 2.6, 0.55); head.add(tail);
+    }
+    const cr = mesh(GEO.crescent, glow(0xffc83a, 2), 0, 0.2, -0.17); cr.scale.setScalar(0.06); cr.rotation.z = Math.PI * 0.5; head.add(cr);
+  } else if (c.style === 'arcana') {
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.3, 0.15); back.scale.set(1.2, 1.8, 0.6); head.add(back);
+    const hat = new THREE.Group(); // a little fortune-teller witch hat with a veil
+    hat.add(mesh(new THREE.CylinderGeometry(0.28, 0.28, 0.02, 24), outfit));
+    hat.add(mesh(new THREE.ConeGeometry(0.15, 0.36, 16), outfit, 0, 0.18, 0));
+    hat.add(mesh(new THREE.CylinderGeometry(0.152, 0.16, 0.04, 16), accent, 0, 0.03, 0));
+    const card = mesh(new THREE.BoxGeometry(0.06, 0.09, 0.01), glow(0x40d0c0, 1.2), 0.08, 0.06, -0.13); card.rotation.y = 0.4; hat.add(card);
+    hat.position.set(0, 0.24, 0.02); hat.rotation.set(-0.15, 0, 0.12);
+    head.add(hat);
+    for (let k = 0; k < 4; k++) { const coin = mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.005, 10), std(0xffd76a, { m: 0.9, r: 0.2 }), -0.2 + k * 0.13, 0.04, -0.21); coin.rotation.x = Math.PI / 2; head.add(coin); }
+  } else if (c.style === 'cat') {
+    for (const sx of [-1, 1]) { // cat ears
+      head.add(mesh(new THREE.ConeGeometry(0.08, 0.18, 4), hair, sx * 0.15, 0.26, 0.02).rotateZ(-sx * 0.35));
+      head.add(mesh(new THREE.ConeGeometry(0.045, 0.11, 4), std(0xff9ac8), sx * 0.15, 0.25, -0.02).rotateZ(-sx * 0.35));
+    }
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.2, 0.14); back.scale.set(1.25, 1.3, 0.7); head.add(back);
+    const bell = mesh(new THREE.SphereGeometry(0.04, 10, 8), std(0xffd76a, { m: 0.9, r: 0.2 }), 0, -0.27, -0.14); head.add(bell);
+    const collar = mesh(new THREE.TorusGeometry(0.14, 0.025, 6, 20), accent, 0, -0.22, 0); collar.rotation.x = Math.PI / 2; head.add(collar);
+    const tail = new THREE.Group(); // a curling tail
+    for (let k = 0; k < 7; k++) tail.add(mesh(new THREE.SphereGeometry(0.045 - k * 0.002, 8, 6), hair, 0, k * 0.09, Math.sin(k * 0.5) * 0.12));
+    tail.position.set(0, 0.85, 0.42); tail.rotation.x = -0.4;
+    g.add(tail);
+  } else if (c.style === 'sleepy') {
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.18, 0.12); back.scale.set(1.3, 1.5, 0.8); head.add(back);
+    const cap = new THREE.Group(); // a floppy nightcap
+    cap.add(mesh(new THREE.CylinderGeometry(0.255, 0.255, 0.06, 20), std(0xffffff, { r: 0.95 })));
+    const cone = mesh(new THREE.ConeGeometry(0.22, 0.5, 16), outfit, 0.12, 0.18, 0.05); cone.rotation.z = -0.9; cap.add(cone);
+    cap.add(mesh(new THREE.SphereGeometry(0.06, 10, 8), std(0xffffff, { r: 0.95 }), 0.36, 0.06, 0.06));
+    for (let k = 0; k < 4; k++) { const st = mesh(GEO.star, glow(0xffe08a, 1.4), rand(-0.05, 0.25), rand(0.05, 0.25), rand(-0.1, 0.1)); st.scale.setScalar(0.022); cap.add(st); }
+    cap.position.set(0, 0.2, 0.03);
+    head.add(cap);
+    const pillow = mesh(new THREE.BoxGeometry(0.34, 0.22, 0.12), std(0xe8e0ff, { r: 0.95 }), 0, -0.55, 0.3); pillow.rotation.x = 0.2; head.add(pillow); // pillow on her back
   }
   g.add(head);
   // ultimate-form extras: angel wings + star crown
@@ -1659,6 +1849,7 @@ const newStatus = () => ({
   thunder: 0, thunderTick: 0, deadeye: 0, dash: 0, dashDir: new THREE.Vector3(), dashHit: new Set(),
   blinkInv: 0, form: 0, transforming: 0, fxT: 0, shield: 0, shieldT: 0, soak: 0, guard: 0, empower: 0,
   burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
+  sleep: 0, sleepGrace: 0, pound: 0, pounce: 0, wheel: 0, frenzy: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -1933,14 +2124,14 @@ function finishTransform(a) {
 /* ---------------- combat ---------------- */
 const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tC = new THREE.Vector3(), tD = new THREE.Vector3();
 const nameTag = (a) => `<span style="color:${hex(a.rival ? a.char.accent : a.color)}">${a.isPlayer ? 'You' : a.name}</span>`;
-const canAct = (a) => a.alive && a.st.charm <= 0 && a.st.transforming <= 0 && a.st.dash <= 0 && a.st.deadeye <= 0 && a.st.frozen <= 0;
+const canAct = (a) => a.alive && a.st.charm <= 0 && a.st.transforming <= 0 && a.st.dash <= 0 && a.st.deadeye <= 0 && a.st.frozen <= 0 && a.st.sleep <= 0;
 function reveal(a) { if (a.st.invis > 0) { a.st.invis = 0; burst(centerOf(a, tA), 12, 3, [0x444444, 0xff5f9a], 0.4, 0.1); } a.protect = 0; }
 
 function attack(a) {
   const m = a.char.main;
   const eye = eyeOf(a, new THREE.Vector3());
   const fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
-  a.cd = m.rate * (a.isPlayer ? 1 : a.ai.diff.fireMul) * (a.st.form > 0 ? 0.75 : 1);
+  a.cd = m.rate * (a.isPlayer ? 1 : a.ai.diff.fireMul) * (a.st.form > 0 ? 0.75 : 1) * (a.st.frenzy > 0 ? 0.5 : 1);
   reveal(a);
   playAt(m.sfx, a, a.isPlayer ? 0.8 : 1);
   if (m.twin) a.side = -a.side;
@@ -2044,6 +2235,20 @@ function projMesh(cfg) {
   } else if (v === 'caramel') {
     m = mesh(GEO.sphere, std(0xd8883a, { r: 0.1, e: 0x5a2a0a, ei: 0.4 }));
     m.scale.set(1, 0.8, 1);
+  } else if (v === 'card') {
+    m = new THREE.Group();
+    m.add(mesh(new THREE.BoxGeometry(0.7, 1, 0.06), basic(0xfff8e8)));
+    m.add(mesh(new THREE.BoxGeometry(0.5, 0.8, 0.07), basic(cfg.color)));
+    m.userData.spinCard = true;
+  } else if (v === 'bubble') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, basic(cfg.color, { opacity: 0.35, add: true })));
+    const hi = mesh(GEO.sphere, basic(0xffffff)); hi.scale.setScalar(0.25); hi.position.set(-0.35, 0.35, -0.3); m.add(hi);
+    const st = mesh(GEO.star, basic(0xffe08a)); st.scale.setScalar(0.35); m.add(st);
+  } else if (v === 'sheep') {
+    m = new THREE.Group();
+    for (let k = 0; k < 7; k++) { const puff = mesh(GEO.sphere, std(0xffffff, { r: 0.9 })); puff.scale.setScalar(0.55); puff.position.set(Math.cos(k) * 0.4, Math.sin(k * 2) * 0.2, Math.sin(k) * 0.4); m.add(puff); }
+    const face = mesh(GEO.sphere, std(0x2a2a3a)); face.scale.set(0.35, 0.4, 0.35); face.position.set(0, 0.05, -0.6); m.add(face);
   } else if (v === 'petal') {
     m = mesh(GEO.heart, basic(cfg.color));
     m.scale.set(0.8, 1.2, 0.5);
@@ -2214,6 +2419,12 @@ function impact(p, at, hitA) {
     boom(at, cfg.radius, 0xff8a2a, 0.35);
     burst(at, 18, 6, [0xff8a2a, 0xffd23f, 0xffffff], 0.5, 0.11, 0.3);
     play('pop', at, 0.5);
+  } else if (fx === 'petalPop') {
+    burst(at, 16, 5, [0xff9ac8, 0xffd0e8, 0xffffff, 0x8ad86a], 0.6, 0.09, 0.2);
+    play('petal', at, 0.4);
+  } else if (fx === 'dreamPop') {
+    burst(at, 14, 4, [0xe8e0ff, 0x8a9aff, 0xffe08a], 0.6, 0.09, -0.2);
+    play('bubble', at, 0.4);
   } else if (fx === 'slashBoom') {
     burst(at, 20, 6, [0xff2a3a, 0xffffff], 0.5, 0.12);
   } else {
@@ -2269,10 +2480,15 @@ function damage(t, amt, attacker, src, push, env) {
       playAt('clang', t, 0.8);
       return 0;
     }
+    if (t.char.id === 'cat' && src && src.speed && Math.random() < 0.2) { // Feline Grace
+      burst(centerOf(t, tC), 8, 4, [0xffa040, 0xffffff], 0.3, 0.06);
+      return 0;
+    }
     if (attacker.st.form > 0) amt *= 1.5;
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
     amt = passiveOut(attacker, t, amt, src);
+    if (S.sleep > 0 && S.sleepGrace <= 0) S.sleep = 0; // a hit wakes you up
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
   if (S.form > 0) amt *= 0.75;
@@ -2324,6 +2540,11 @@ function passiveOut(A, t, amt, src) {
   if (id === 'love' && t.st.charm > 0) return amt * 1.4;
   if (id === 'guns' && t.health < t.char.hp * 0.35) return amt * 1.35;
   if (id === 'idol' && t === A.crescT && G.time - A.crescLast < 2.5) return amt * (1 + 0.06 * A.crescN);
+  if (id === 'dream' && t.st.sleep > 0) return amt * 1.5;
+  if (id === 'tarot' && (A.st.wheel > 0 || Math.random() < 0.15)) { // Lady Luck: a critical
+    burst(centerOf(t, tC).setY(t.pos.y + t.hh + 0.3), 10, 4, [0xffd76a, 0xffffff, 0x40d0c0], 0.4, 0.09);
+    return amt * 2;
+  }
   return amt;
 }
 function passiveAfter(A, t, dealt, src) {
@@ -2340,6 +2561,15 @@ function passiveAfter(A, t, dealt, src) {
   } else if (id === 'summon' && main) { A.focus = t; A.focusT = G.time + 4; }
   else if (id === 'fire' && src !== SK.burn) applyBurn(t, A, 3);
   else if (id === 'ice' && main) addChill(t);
+  else if (id === 'cat' && main && A.st.frenzy > 0) healActor(A, 6);
+  else if (id === 'dream' && (src === SK.sheep || (main && t.alive))) {
+    if (src === SK.sheep) sleep(t, 2);
+    else {
+      t.drowsy = G.time - (t.drowsyT || -99) < 3 ? (t.drowsy || 0) + 1 : 1;
+      t.drowsyT = G.time;
+      if (t.drowsy >= 3) { t.drowsy = 0; sleep(t, 1.6); }
+    }
+  }
   else if (id === 'idol' && main) {
     A.crescN = t === A.crescT && G.time - A.crescLast < 2.5 ? Math.min(6, A.crescN + 1) : 0;
     A.crescT = t; A.crescLast = G.time;
@@ -2635,7 +2865,191 @@ const SKILL_FN = {
     },
     ult(a) { a.st.hurricane = 6; a.airJumps = 1; playAt('wind', a, 2); },
   },
+  flower: {
+    off(a) {
+      const at = aimPoint(a, 40);
+      for (const o of G.actors) {
+        if (!isEnemy(a, o) || flatDist(o.pos, at) > 3.5 + o.hr || Math.abs(o.pos.y - at.y) > 3) continue;
+        damage(o, 25, a, SK.thorn);
+        root(o, 2.5);
+      }
+      thornBurst(at, 3.5);
+      playAt('petal', a, 1.4);
+    },
+    def(a) { makeField('garden', a.pos.clone(), a); playAt('heal', a, 0.8); },
+    ult(a) {
+      for (const o of G.actors) {
+        if (!o.alive) continue;
+        const d = o.pos.distanceTo(a.pos);
+        if (!isEnemy(a, o) && d < 20) { healActor(o, 60); burst(centerOf(o, tC), 10, 3, [0xff9ac8, 0x8ad86a], 0.5, 0.08); }
+        else if (isEnemy(a, o) && d < 14) { damage(o, 45, a, SK.thorn); root(o, 3); thornBurst(o.pos, 1.5); }
+      }
+      for (let k = 0; k < 12; k++) { // a ring of giant petals unfurling
+        const ang = (k / 12) * Math.PI * 2, pet = mesh(GEO.heart, basic(k % 2 ? 0xff9ac8 : 0xffd0e8, { opacity: 0.8, add: true, side: THREE.DoubleSide }), a.pos.x, a.pos.y + 0.3, a.pos.z);
+        pet.rotation.set(-Math.PI / 2, 0, ang);
+        temp(pet, 1.6, (m, f) => { m.scale.setScalar(1 + f * 11); m.position.set(a.pos.x + Math.cos(ang) * f * 8, a.pos.y + 0.3 + f * 2, a.pos.z + Math.sin(ang) * f * 8); m.material.opacity = 0.8 * (1 - f); });
+      }
+      ring(a.pos, 0x8ad86a, 1, 20, 1); ring(a.pos, 0xff9ac8, 0.5, 14, 0.8, 1);
+      burst(centerOf(a, tC), 140, 14, [0xff9ac8, 0xffd0e8, 0x8ad86a, 0xffffff], 1.3, 0.16);
+      flashLight(centerOf(a, tC), 0xff9ac8, 400, 0.6);
+      playAt('heal', a, 1.4);
+    },
+  },
+  moon: {
+    off(a) {
+      const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+      a.vel.set(fx * 7, 15, fz * 7);
+      a.grounded = false; a.padFlight = false;
+      a.st.pound = 3; a.poundMin = 0.3;
+      burst(tC.set(a.pos.x, a.pos.y + 0.2, a.pos.z), 20, 4, [0xfff0b0, 0xffffff], 0.4, 0.08);
+      playAt('jump', a, 1.4);
+    },
+    def(a) {
+      const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+      let dx = a.lastWish.x, dz = a.lastWish.z;
+      if (Math.hypot(dx, dz) < 0.1) { dx = fx; dz = fz; }
+      const l = Math.hypot(dx, dz);
+      a.vel.set(dx / l * 15, 12, dz / l * 15);
+      a.grounded = false; a.padFlight = false;
+      a.st.speed = 2;
+      ring(a.pos, 0xfff0b0, 0.3, 3, 0.4);
+      playAt('jump', a, 1.6);
+    },
+    ult(a) {
+      const at = aimPoint(a, 70);
+      telegraph(at, 7, 1.6, 120, a, { color: 0xfff0a0, src: SK.fullMoon });
+      const moonM = mesh(new THREE.SphereGeometry(4, 28, 20), new THREE.MeshStandardMaterial({ color: 0xfff6d8, emissive: 0xffe08a, emissiveIntensity: 0.7, roughness: 0.9 }), at.x, at.y + 45, at.z);
+      for (let k = 0; k < 6; k++) moonM.add(mesh(new THREE.CircleGeometry(rand(0.4, 1), 16), basic(0xe8d8a8), 0, 0, 0).translateOnAxis(new THREE.Vector3(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize(), 4.01));
+      temp(moonM, 1.6, (m, f) => { m.position.y = at.y + 45 * (1 - f * f) + 2; m.rotation.x = f * 2; if (f > 0.97) { boom(at, 9, 0xfff0a0, 0.6); burst(at, 120, 16, [0xfff0b0, 0xffffff, 0xffd76a], 1.2, 0.2, 0.3); flashLight(at, 0xfff0a0, 500, 0.6); } });
+      playAt('moon', a, 1.5);
+    },
+  },
+  tarot: {
+    off(a) {
+      const card = pick(['sun', 'tower', 'star', 'moon', 'lovers']);
+      const names = { sun: 'The Sun', tower: 'The Tower', star: 'The Star', moon: 'The Moon', lovers: 'The Lovers' };
+      if (a.isPlayer) centerMsg(`🂠 ${names[card]}! 🂠`, 1.4);
+      burst(centerOf(a, tC).setY(a.pos.y + 2.4), 20, 4, [0xffd76a, 0x40d0c0, 0xffffff], 0.6, 0.08);
+      if (card === 'sun') { healActor(a, 40); a.st.valor = 6; a.st.valorMul = 1.25; flashLight(centerOf(a, tC), 0xffd76a, 200, 0.4); playAt('heal', a); }
+      else if (card === 'tower') {
+        const at = aimPoint(a, 50);
+        explode(at.clone().setY(at.y + 0.5), a, 60, 5, 10, null, SK.tower);
+        boom(at, 5, 0xffd76a, 0.45); bolt(tC.copy(at).setY(at.y + 25), at, 0xffd76a, 0.25, 0.4, 8, 1); burst(at, 60, 10, [0xffd76a, 0xffffff, 0x40d0c0], 0.8, 0.14);
+        playAt('thunder', a);
+      } else if (card === 'star') {
+        const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+        for (let k = 0; k < 5; k++) spawnProjAt(a, SK.fateStar, eye.clone().addScaledVector(fwd, 0.6), fwd.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, (k - 2) * 0.25).setY(fwd.y + 0.15).normalize().multiplyScalar(SK.fateStar.speed));
+        playAt('starShot', a, 1.3);
+      } else if (card === 'moon') { a.st.invis = 3; a.st.speed = 3; burst(centerOf(a, tC), 30, 5, [0x4a2a6a, 0x40d0c0], 0.6, 0.1); playAt('smoke', a); }
+      else {
+        for (const o of G.actors) if (isEnemy(a, o) && o.pos.distanceTo(a.pos) < 11) charm(o, o.rival ? 1 : 2, a);
+        ring(a.pos, 0xff7ac3, 0.5, 11, 0.6); playAt('charm', a);
+      }
+    },
+    def(a) { giveWard(a, 50, 4, 80); for (let k = 0; k < 3; k++) ring(a.pos, k % 2 ? 0x40d0c0 : 0xffd76a, 0.3, 1.8 + k * 0.4, 0.5, k * 0.1); playAt('clang', a, 0.8); },
+    ult(a) { a.st.wheel = 6; a.wheelT = 0; playAt('prism', a); },
+  },
+  cat: {
+    off(a) {
+      const fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+      a.vel.set(fwd.x * 22, Math.max(6, fwd.y * 22 + 6), fwd.z * 22);
+      a.grounded = false; a.padFlight = false;
+      a.st.pounce = 0.7; a.pounceHit = new Set();
+      burst(centerOf(a, tC), 16, 4, [0xffa040, 0xffffff], 0.4, 0.08);
+      playAt('dash', a);
+    },
+    def(a) { a.st.blinkInv = 1.2; healActor(a, 30); burst(centerOf(a, tC), 30, 5, [0xffa040, 0xff6a9a, 0xffffff], 0.6, 0.1); playAt('blink', a); },
+    ult(a) { a.st.frenzy = 6; ring(a.pos, 0xff6a9a, 0.5, 5, 0.5); playAt('roar', a, 0.6); },
+  },
+  dream: {
+    off(a) {
+      const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+      for (let k = 0; k < 3; k++) spawnProjAt(a, SK.sheep, eye.clone().addScaledVector(fwd, 0.6), fwd.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, (k - 1) * 0.22).setY(fwd.y + 0.3).normalize().multiplyScalar(SK.sheep.speed));
+      playAt('bubble', a, 1.2);
+    },
+    def(a) { flashStep(a); a.st.blinkInv = 1; burst(centerOf(a, tC), 30, 5, [0x8a9aff, 0xe8e0ff, 0xffe08a], 0.6, 0.1); },
+    ult(a) {
+      for (const o of G.actors) {
+        if (!o.alive || o.pos.distanceTo(a.pos) > 18) continue;
+        if (isEnemy(a, o)) sleep(o, 3.5); else healActor(o, 30);
+      }
+      ring(a.pos, 0x8a9aff, 1, 18, 1.2); ring(a.pos, 0xffe08a, 0.5, 12, 1, 0.3);
+      for (let k = 0; k < 40; k++) spawnPart(tC.set(a.pos.x + rand(-12, 12), a.pos.y + rand(0.5, 4), a.pos.z + rand(-12, 12)), bv.set(0, 0.8, 0), 2, 0.12, pick([0xe8e0ff, 0xffe08a, 0x8a9aff]));
+      flashLight(centerOf(a, tC), 0x8a9aff, 300, 0.8);
+      playAt('note', a, 1.5); playAt('concert', a, 0.5);
+    },
+  },
 };
+const aimPoint = (a, max) => { // where the crosshair meets the world, snapped to the ground
+  const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+  const at = eye.addScaledVector(fwd, Math.min(trace(eye.clone(), fwd, max, a, false).t, max));
+  const g = groundAt(at.x, at.z, at.y + 0.5);
+  if (g !== null) at.y = g;
+  return at;
+};
+SK.thorn = { verb: 'tangled' };
+SK.fullMoon = { verb: 'mooned' };
+SK.tower = { verb: 'toppled' };
+SK.moonPound = { verb: 'pounded' };
+SK.pounce = { verb: 'pounced on' };
+SK.wheel = { verb: 'shredded' };
+SK.fateStar = { dmg: 18, speed: 30, size: 0.3, life: 3, homing: 2.4, vis: 'star', color: 0xffd76a, verb: 'starstruck', fx: 'spark' };
+SK.sheep = { dmg: 20, speed: 22, size: 0.42, life: 3, grav: 0.8, bounces: 2, splash: 8, radius: 1.8, vis: 'sheep', color: 0xffffff, verb: 'counted out', fx: 'dreamPop' };
+function root(o, dur) {
+  if (!o.alive || o.tower) return;
+  o.st.sticky = Math.max(o.st.sticky, o.rival || (o.mob && (o.mob.boss || o.mob.mini)) ? dur * 0.5 : dur);
+}
+function sleep(o, dur) {
+  if (!o.alive || o.tower || (o.mob && (o.mob.boss || o.mob.totem)) || o.st.transforming > 0) return;
+  if (o.rival || (o.mob && o.mob.mini)) dur *= 0.5;
+  if (o.st.sleep <= 0) { burst(centerOf(o, tC), 14, 3, [0xe8e0ff, 0x8a9aff], 0.6, 0.1); playAt('bubble', o, 0.5); }
+  o.st.sleep = Math.max(o.st.sleep, dur);
+  o.st.sleepGrace = 0.4;
+  if (o.windT !== undefined) o.windT = o.rushT = 0;
+}
+function thornBurst(at, r) {
+  for (let k = 0; k < Math.round(r * 5); k++) {
+    const ang = rand(0, Math.PI * 2), d = rand(0, r);
+    const sp = mesh(new THREE.ConeGeometry(0.12, 1.4, 5), std(0x3a7a2a, { r: 0.6, e: 0x2a5a1a, ei: 0.3 }), at.x + Math.cos(ang) * d, at.y, at.z + Math.sin(ang) * d);
+    sp.rotation.set(rand(-0.4, 0.4), 0, rand(-0.4, 0.4));
+    temp(sp, 1.6, (m, f) => { const s = f < 0.15 ? f / 0.15 : f > 0.8 ? (1 - f) / 0.2 : 1; m.scale.set(s, s * 1.2, s); m.position.y = at.y + 0.5 * s; });
+  }
+  burst(at.clone().setY(at.y + 0.5), 30, 5, [0x5ab04a, 0x8ad86a, 0xff9ac8], 0.6, 0.12);
+}
+function charTick(a, dt) { // per-frame upkeep for the newer girls' mechanics
+  const S = a.st, id = a.char.id;
+  if (id === 'flower' && G.time - a.lastHurtT > 3) healActor(a, 3 * dt);
+  if (S.pound > 0) {
+    a.poundMin -= dt;
+    if (a.vel.y < 0) a.vel.y -= 35 * dt; // slam down hard
+    if (a.grounded && a.poundMin <= 0) {
+      S.pound = 0;
+      const c = new THREE.Vector3(a.pos.x, a.pos.y + 0.5, a.pos.z);
+      explode(c, a, 45, 6, 11, null, SK.moonPound);
+      ring(a.pos, 0xfff0b0, 0.5, 7, 0.5); boom(c, 4, 0xfff0b0, 0.35);
+      burst(c, 50, 9, [0xfff0b0, 0xffffff, 0xffc83a], 0.6, 0.12, 0.3);
+      playAt('boom', a, 0.8);
+    }
+  }
+  if (S.pounce > 0) {
+    for (const o of G.actors) {
+      if (!isEnemy(a, o) || a.pounceHit.has(o) || o.pos.distanceTo(a.pos) > 1.6 + o.hr) continue;
+      a.pounceHit.add(o);
+      damage(o, 40, a, SK.pounce, tB.copy(a.vel).setY(0).normalize().multiplyScalar(5).setY(3));
+      burst(centerOf(o, tC), 20, 5, [0xffa040, 0xffffff, 0xff6a9a], 0.4, 0.1);
+      playAt('slash', o);
+    }
+  }
+  if (S.wheel > 0) {
+    a.wheelT -= dt;
+    for (let k = 0; k < 2; k++) { const ang = G.time * 6 + k * Math.PI; spawnPart(tC.set(a.pos.x + Math.cos(ang) * 4, a.pos.y + 1.1, a.pos.z + Math.sin(ang) * 4), bv.set(0, 0.3, 0), 0.4, 0.14, k ? 0xffd76a : 0x40d0c0); }
+    if (a.wheelT <= 0) {
+      a.wheelT = 0.35;
+      for (const o of G.actors) if (isEnemy(a, o) && o.pos.distanceTo(a.pos) < 6) { damage(o, 12, a, SK.wheel); burst(centerOf(o, tC), 5, 3, [0xffd76a, 0xffffff], 0.3, 0.06); }
+    }
+  }
+  if (S.frenzy > 0 && Math.random() < dt * 15) spawnPart(centerOf(a, tC), bv.set(rand(-1, 1), 1, rand(-1, 1)), 0.4, 0.08, pick([0xff6a9a, 0xffa040]));
+}
 function spawnProjAt(owner, cfg, pos, vel) {
   const m = projMesh(cfg);
   m.position.copy(pos);
@@ -2911,6 +3325,17 @@ function makeField(kind, at, owner, vel = null) {
     r = 4; t = 5;
     const d = mesh(new THREE.CircleGeometry(1, 28), std(0xc8782a, { r: 0.15, m: 0.1, e: 0x5a2a0a, ei: 0.3 })); d.rotation.x = -Math.PI / 2; d.position.y = 0.05; g.add(d);
     for (let k = 0; k < 6; k++) { const b = mesh(new THREE.SphereGeometry(0.12, 8, 6), std(0xe8a050, { r: 0.1 }), rand(-0.7, 0.7), 0.05, rand(-0.7, 0.7)); b.scale.y = 0.4; g.add(b); }
+  } else if (kind === 'garden') {
+    r = 6; t = 5;
+    const d = mesh(new THREE.CircleGeometry(1, 32), basic(0x8ad86a, { opacity: 0.35, add: true, side: THREE.DoubleSide })); d.rotation.x = -Math.PI / 2; d.position.y = 0.06; g.add(d);
+    for (let k = 0; k < 14; k++) { // little flowers
+      const fl = new THREE.Group(), x = rand(-0.85, 0.85), z = rand(-0.85, 0.85);
+      fl.add(mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.35, 5), std(0x3a8a2a), 0, 0.17, 0));
+      for (let q = 0; q < 5; q++) fl.add(mesh(new THREE.SphereGeometry(0.07, 6, 5), basic(pick([0xff9ac8, 0xffd0e8, 0xfff0a0, 0xffffff])), Math.cos(q * 1.256) * 0.08, 0.36, Math.sin(q * 1.256) * 0.08));
+      fl.position.set(x, 0, z);
+      fl.userData.sprout = true;
+      g.add(fl);
+    }
   } else if (kind === 'tornado') {
     r = 2.8; t = 3.5;
     for (let k = 0; k < 3; k++) {
@@ -2918,7 +3343,7 @@ function makeField(kind, at, owner, vel = null) {
       c.scale.setScalar(1 + k * 0.15); g.add(c);
     }
   }
-  if (kind !== 'tornado') g.children.forEach((c) => { if (!c.geometry.type.startsWith('Sphere')) c.scale.setScalar(r); else c.position.multiplyScalar(r); });
+  if (kind !== 'tornado') g.children.forEach((c) => { if (c.userData.sprout) c.position.multiplyScalar(r); else if (!c.geometry.type.startsWith('Sphere')) c.scale.setScalar(r); else c.position.multiplyScalar(r); });
   g.position.copy(pos);
   scene.add(g);
   G.fields.push({ kind, pos, r, t, max: t, owner, g, tick: 0, vel: vel ? vel.clone() : null, hit: new Map() });
@@ -2938,8 +3363,12 @@ function updateFields(dt) {
     }
     if (F.kind === 'fire' && Math.random() < dt * 30) spawnPart(tC.set(F.pos.x + rand(-1, 1) * F.r * 0.7, F.pos.y + 0.2, F.pos.z + rand(-1, 1) * F.r * 0.7), bv.set(0, rand(1.5, 3), 0), 0.6, 0.1, pick([0xff5a1a, 0xffb03a, 0xffe060]));
     if (F.kind === 'tornado' && Math.random() < dt * 40) { const a = rand(0, 6.28); spawnPart(tC.set(F.pos.x + Math.cos(a) * 1.2, F.pos.y + rand(0, 4), F.pos.z + Math.sin(a) * 1.2), bv.set(-Math.sin(a) * 6, 1, Math.cos(a) * 6), 0.4, 0.06, pick([0xffffff, 0xd8ffb0])); }
+    if (F.kind === 'garden') {
+      if (doTick) for (const a of G.actors) if (a.alive && !isEnemy(F.owner, a) && flatDist(a.pos, F.pos) < F.r && Math.abs(a.pos.y - F.pos.y) < 2.5) { healActor(a, 6); if (Math.random() < 0.5) burst(centerOf(a, tC), 4, 2, [0xff9ac8, 0x8ad86a], 0.5, 0.07); }
+      if (Math.random() < dt * 20) spawnPart(tC.set(F.pos.x + rand(-1, 1) * F.r * 0.7, F.pos.y + 0.2, F.pos.z + rand(-1, 1) * F.r * 0.7), bv.set(0, 1.2, 0), 1, 0.08, pick([0xff9ac8, 0xffd0e8, 0x8ad86a]));
+    }
     for (const a of G.actors) {
-      if (!isEnemy(F.owner, a)) continue;
+      if (F.kind === 'garden' || !isEnemy(F.owner, a)) continue;
       const d = flatDist(a.pos, F.pos);
       if (d > F.r + a.hr || a.pos.y - F.pos.y > (F.kind === 'tornado' ? 6 : 1.5) || a.pos.y < F.pos.y - 1.5) continue;
       if (F.kind === 'fire') { if (doTick) applyBurn(a, F.owner, 2); }
@@ -2956,7 +3385,7 @@ function updateFields(dt) {
       }
     }
     const f = F.t / F.max;
-    if (F.kind !== 'tornado') F.g.children[0].material.opacity = (F.kind === 'fire' ? 0.4 : 1) * Math.min(1, f * 3);
+    if (F.kind !== 'tornado') F.g.children[0].material.opacity = (F.kind === 'fire' ? 0.4 : F.kind === 'garden' ? 0.35 : 1) * Math.min(1, f * 3);
     if (F.kind === 'caramel') F.g.children[0].material.transparent = true;
     if (F.t <= 0) { scene.remove(F.g); G.fields.splice(i, 1); }
   }
@@ -3189,7 +3618,7 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
   if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
   if (S.burn > 0) {
     S.burn -= dt; S.burnTick -= dt;
@@ -3201,6 +3630,8 @@ function updateStatus(a, dt) {
     }
   }
   if (a.char.id === 'idol' && !a.mob) songTick(a, dt);
+  if (!a.mob) charTick(a, dt);
+  if (a.st.sleep > 0 && Math.random() < dt * 3) spawnPart(tC.set(a.pos.x + 0.2, a.pos.y + a.hh + 0.4, a.pos.z), bv.set(0.3, 0.9, 0), 1.2, 0.12, 0xe8e0ff);
   if (S.hurricane > 0) hurricaneTick(a, dt);
   if (S.shieldT > 0) { S.shieldT -= dt; if (S.shieldT <= 0) S.shield = 0; }
   if (a.char.id === 'cosmic' && G.time - a.lastHurtT > 3 && a.health < a.char.hp) a.health = Math.min(a.char.hp, a.health + 6 * dt);
@@ -3308,7 +3739,7 @@ function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
     * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
-    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1);
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
   const v = a.vel, S = a.st;
@@ -3343,7 +3774,7 @@ function stepActor(a, wx, wz, jump, dt) {
   const windy = a.char.id === 'wind';
   if (a.grounded) a.airJumps = 1;
   if (jump && a.grounded && S.charm <= 0) {
-    v.y = JUMP_VEL;
+    v.y = JUMP_VEL * (a.char.id === 'moon' ? 1.12 : 1);
     a.grounded = false;
     if (a.isPlayer) play('jump', null, 0.6);
   } else if (windy && pressed && !a.grounded && a.airJumps > 0 && S.charm <= 0 && S.hurricane <= 0) { // Tailwind: a double jump
@@ -3364,7 +3795,7 @@ function stepActor(a, wx, wz, jump, dt) {
   } else if (!a.padFlight || a.isPlayer) {
     accelerate(v, wx, wz, speed, ACCEL_AIR, dt);
   }
-  v.y -= GRAVITY * dt;
+  v.y -= GRAVITY * dt * (a.char.id === 'moon' && S.pound <= 0 ? 0.78 : 1);
   if (windy && !a.grounded) {
     if (S.hurricane > 0) v.y = jump ? Math.min(v.y + 30 * dt, 6) : Math.max(v.y, -1.5); // fly!
     else if (jump && v.y < -2.5) v.y = -2.5; // glide
@@ -3506,6 +3937,11 @@ const BOT_SKILL = {
   idol: { off: (b) => (b.song === 'valor') === (b.health < b.char.hp * 0.45), def: (b, d) => d < 6, ult: (b, d) => d < 20 },
   sweets: { off: (b, d) => d > 5 && d < 20, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6, ult: (b, d) => d < 35 },
   wind: { off: (b, d) => d < 22, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6, ult: (b, d) => d < 8 },
+  flower: { off: (b, d) => d < 30, def: (b) => b.health < b.char.hp * 0.6, ult: (b, d) => d < 12 || b.health < b.char.hp * 0.4 },
+  moon: { off: (b, d) => d < 9, def: (b, d) => d > 10 && d < 25, ult: (b, d) => d < 50 },
+  tarot: { off: (b, d) => d < 35, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.7, ult: (b, d) => d < 7 },
+  cat: { off: (b, d) => d > 4 && d < 16, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.45, ult: (b, d) => d < 6 },
+  dream: { off: (b, d) => d < 22, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.5, ult: (b, d) => d < 14 },
   summon: { off: (b) => familiarsOf(b).length < 4, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6 && familiarsOf(b).length > 0, ult: (b, d) => d < 40 },
   cosmic: { off: (b, d) => d > 6 && d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.4 && b.hist.length > 20 && b.hist[0].hp > b.health + 20, ult: (b, d) => d < 35 },
 };
@@ -3552,7 +3988,7 @@ function safeDir(b, wx, wz) {
 function botUpdate(b, dt) {
   const ai = b.ai, D = ai.diff, S = b.st;
   ai.thinkT -= dt; ai.aimErrT -= dt; ai.strafeT -= dt; ai.repathT -= dt;
-  if (S.charm > 0 || S.transforming > 0 || S.frozen > 0) {
+  if (S.charm > 0 || S.transforming > 0 || S.frozen > 0 || S.sleep > 0) {
     const [wx, wz] = S.charm > 0 ? charmWish(b) : [0, 0];
     stepActor(b, wx, wz, false, dt);
     return;
@@ -4906,7 +5342,7 @@ function mobUpdate(m, dt) {
     ring(m.pos, 0xffd76a, 0.5, 2.5, 0.5);
   }
   if (d.totem) { totemUpdate(m, dt); return; }
-  if (m.st.frozen > 0) { // frozen solid: no thinking, no moving
+  if (m.st.frozen > 0 || m.st.sleep > 0) { // frozen solid or fast asleep: no thinking, no moving
     if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
     return;
   }
