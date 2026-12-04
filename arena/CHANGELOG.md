@@ -2,6 +2,16 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Gloria becomes the Holy Paladin
+
+- **Dame Gloria Ironvow is now a holy knight:** the coven's zealous leader on wave 14. She's convinced the shrine is heresy.
+  - **Look:** gleaming white plate trimmed in gold, a white-and-gold lance, and a glow of zealous light instead of darkness.
+  - **Lance of Heaven:** locks onto a magical girl and dashes straight through her, hitting anyone else on the way.
+  - **Holy Tornado:** a whirling column of light marches forward, dragging enemies in and lifting them, and wards her.
+  - **Divine Judgement** (ult): she flashes through up to 8 enemies in range one after another, like a teleport. Then a giant column of light erupts where she lands and fires smaller rays at everyone nearby for 3 seconds.
+- **Phase 2, Ascension** (replaces Oathbreaker): her helm shatters, revealing golden wings and a halo, and holy smites rain on the girls nearest her.
+- **Balance:** slightly lower HP and lance damage, so she doesn't flatten deathmatch.
+
 ## Hikari cheat button, OP Hikari and a hungrier darkness
 
 - **Cheat button:** the secret code is gone. A **☀ Cheat: play as Hikari** button on the main menu now toggles Hikari Dawnstar on or off.

@@ -2160,11 +2160,11 @@ function buildHandProp(id) {
     g.add(yStick(0.018, 0.5, std(0xffffff), -0.78));
     RAINBOW.forEach((col, k) => { if (k % 2) return; g.add(mesh(new THREE.TorusGeometry(0.13 - k * 0.012, 0.012, 6, 16, Math.PI), glow(col, 2), 0, -1.08, 0).rotateX(Math.PI / 2).rotateZ(Math.PI / 2)); });
     g.add(mesh(new THREE.SphereGeometry(0.05, 8, 6), std(0xffffff, { r: 0.9 }), 0, -1.05, 0.05));
-  } else if (id === 'paladin') { // a massive dark lance with a vamplate
-    g.add(yStick(0.03, 0.4, std(0x1a1a2a, { m: 0.6 }), -0.65));
-    const vp = mesh(new THREE.ConeGeometry(0.16, 0.3, 12, 1, true), std(0x3a3a5a, { m: 0.9, r: 0.25, side: THREE.DoubleSide }), 0, -0.9, 0); g.add(vp);
-    const ln = mesh(new THREE.ConeGeometry(0.1, 1.9, 10), std(0x2a2a3a, { m: 0.9, r: 0.25 }), 0, -2.0, 0); ln.rotation.x = Math.PI; g.add(ln);
-    g.add(mesh(new THREE.BoxGeometry(0.02, 1.6, 0.02), glow(0xb83aff, 2), 0, -1.95, -0.06));
+  } else if (id === 'paladin') { // a massive white-and-gold lance with a vamplate
+    g.add(yStick(0.03, 0.4, std(0xffffff, { m: 0.5 }), -0.65));
+    const vp = mesh(new THREE.ConeGeometry(0.16, 0.3, 12, 1, true), std(0xffd76a, { m: 0.45, r: 0.3, side: THREE.DoubleSide }), 0, -0.9, 0); g.add(vp);
+    const ln = mesh(new THREE.ConeGeometry(0.1, 1.9, 10), std(0xf4f4ff, { m: 0.35, r: 0.25 }), 0, -2.0, 0); ln.rotation.x = Math.PI; g.add(ln);
+    g.add(mesh(new THREE.BoxGeometry(0.02, 1.6, 0.02), glow(0xffd76a, 2.2), 0, -1.95, -0.06));
   } else if (id === 'blitz') { // a short sword with a crackling edge
     g.add(yStick(0.02, 0.15, std(0x2a2a3a), -0.58));
     g.add(mesh(new THREE.BoxGeometry(0.16, 0.025, 0.04), std(0xffc83a, { m: 0.8 }), 0, -0.66, 0));
@@ -2654,23 +2654,25 @@ function makeGirl(c) {
     const arc = new THREE.Group(); RAINBOW.forEach((col, k) => arc.add(mesh(new THREE.TorusGeometry(0.3 - k * 0.02, 0.012, 6, 20, Math.PI), glow(col, 1.8)))); arc.position.set(0, 0.28, 0.05); head.add(arc);
     const sk = mesh(new THREE.CylinderGeometry(0.3, 0.5, 0.35, 14, 1, true), std(0x5ac8ff, { r: 0.8, side: THREE.DoubleSide }), 0, 0.72, 0); g.add(sk);
     RAINBOW.forEach((col, k) => { const band = mesh(new THREE.TorusGeometry(0.5 - k * 0.004, 0.012, 4, 28), std(col), 0, 0.56 + k * 0.012, 0); band.rotation.x = Math.PI / 2; g.add(band); });
-  } else if (c.style === 'paladin') { // a full great-helm with a plume, pauldrons, a breastplate and a tabard; long silver hair beneath
+  } else if (c.style === 'paladin') { // gleaming white plate trimmed in gold, a plumed great-helm and long golden hair; wings and a halo once she ascends
     const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.5, 0.16); back.scale.set(1.3, 2.6, 0.6); head.add(back);
     const helm = new THREE.Group();
-    const plate = std(0x3a3a5a, { m: 0.9, r: 0.25 });
+    const plate = std(0xf4f4ff, { m: 0.3, r: 0.3 }), gold = std(0xffd76a, { m: 0.45, r: 0.3 });
     const dome = mesh(new THREE.SphereGeometry(0.3, 18, 14), plate, 0, 0.02, 0); dome.scale.set(1, 1.1, 1.05); helm.add(dome);
-    helm.add(mesh(new THREE.BoxGeometry(0.34, 0.035, 0.05), glow(0xb83aff, 2.4), 0, 0.02, -0.29));
-    helm.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.05), plate, 0, -0.1, -0.3));
-    const crest = mesh(new THREE.BoxGeometry(0.04, 0.12, 0.5), std(0xb83aff, { r: 0.8 }), 0, 0.33, 0.08); helm.add(crest);
-    const plume = mesh(new THREE.SphereGeometry(0.1, 10, 8), std(0x6a1a9a, { r: 0.9 }), 0, 0.3, 0.38); plume.scale.set(0.6, 0.8, 2.2); plume.rotation.x = 0.5; helm.add(plume);
+    helm.add(mesh(new THREE.BoxGeometry(0.34, 0.035, 0.05), glow(0xffd76a, 2.4), 0, 0.02, -0.29));
+    helm.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.05), gold, 0, -0.1, -0.3));
+    helm.add(mesh(new THREE.BoxGeometry(0.04, 0.12, 0.5), gold, 0, 0.33, 0.08));
+    const plume = mesh(new THREE.SphereGeometry(0.1, 10, 8), std(0xffffff, { r: 0.9 }), 0, 0.3, 0.38); plume.scale.set(0.6, 0.8, 2.2); plume.rotation.x = 0.5; helm.add(plume);
     head.add(helm); g.userData.helm = helm;
-    const plates = [];
-    for (const sx of [-1, 1]) { const pd = mesh(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), plate, sx * 0.33, 1.32, 0); pd.scale.set(1.2, 0.8, 1.1); g.add(pd); plates.push(pd); const tr = mesh(new THREE.TorusGeometry(0.18, 0.02, 6, 16, Math.PI), glow(0xb83aff, 1.6), sx * 0.33, 1.33, 0); tr.rotation.y = Math.PI / 2; g.add(tr); plates.push(tr); }
-    const chest = mesh(new THREE.SphereGeometry(0.3, 14, 10), plate, 0, 1.1, -0.05); chest.scale.set(1.05, 1.1, 0.75); g.add(chest); plates.push(chest);
-    const tab = mesh(new THREE.PlaneGeometry(0.34, 0.75), std(0x1a1a2a, { r: 0.8, side: THREE.DoubleSide }), 0, 0.55, -0.27); tab.rotation.y = Math.PI; g.add(tab);
-    const emb = mesh(GEO.star, glow(0xb83aff, 2), 0, 0.72, -0.28); emb.scale.setScalar(0.08); g.add(emb);
-    const cape = mesh(new THREE.ConeGeometry(0.55, 1.4, 14, 1, true), std(0x2a0a3a, { r: 0.7, side: THREE.DoubleSide }), 0, 0.95, 0.15); g.add(cape);
-    g.userData.plates = plates;
+    for (const sx of [-1, 1]) { const pd = mesh(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), plate, sx * 0.33, 1.32, 0); pd.scale.set(1.2, 0.8, 1.1); g.add(pd); const tr = mesh(new THREE.TorusGeometry(0.18, 0.02, 6, 16, Math.PI), gold, sx * 0.33, 1.33, 0); tr.rotation.y = Math.PI / 2; g.add(tr); }
+    const chest = mesh(new THREE.SphereGeometry(0.3, 14, 10), plate, 0, 1.1, -0.05); chest.scale.set(1.05, 1.1, 0.75); g.add(chest);
+    const tab = mesh(new THREE.PlaneGeometry(0.34, 0.75), std(0xffffff, { r: 0.8, side: THREE.DoubleSide }), 0, 0.55, -0.27); tab.rotation.y = Math.PI; g.add(tab);
+    g.add(mesh(new THREE.BoxGeometry(0.05, 0.36, 0.01), glow(0xffd76a, 2), 0, 0.62, -0.28)); g.add(mesh(new THREE.BoxGeometry(0.22, 0.05, 0.01), glow(0xffd76a, 2), 0, 0.7, -0.28));
+    const cape = mesh(new THREE.ConeGeometry(0.55, 1.4, 14, 1, true), std(0xf0f0ff, { r: 0.7, side: THREE.DoubleSide }), 0, 0.95, 0.15); g.add(cape);
+    const wings = new THREE.Group();
+    for (const sx of [-1, 1]) for (let k = 0; k < 4; k++) { const fe = mesh(new THREE.BoxGeometry(0.9 - k * 0.15, 0.1, 0.02), glow(k % 2 ? 0xffffff : 0xffd76a, 1.8), sx * (0.55 + k * 0.05), 1.35 - k * 0.14, 0.3); fe.rotation.z = sx * (0.5 - k * 0.12); wings.add(fe); }
+    wings.visible = false; g.add(wings); g.userData.wings = wings;
+    const halo = mesh(new THREE.TorusGeometry(0.28, 0.025, 6, 28), glow(0xffd76a, 2.8), 0, 2.05, 0.05); halo.rotation.x = Math.PI / 2 - 0.3; halo.visible = false; g.add(halo); g.userData.halo = halo;
   } else if (c.style === 'blitz') { // a sharp black bob, a visor and a kite shield on her arm
     const bob = mesh(new THREE.SphereGeometry(0.26, 16, 12), hair, 0, 0.01, 0.05); bob.scale.set(1.03, 0.92, 1); head.add(bob);
     const vis = mesh(new THREE.BoxGeometry(0.42, 0.06, 0.1), glow(0xffc83a, 1.8), 0, 0.03, -0.2); head.add(vis);
@@ -8405,18 +8407,18 @@ const RIVAL_DEFS = [
     },
   },
   {
-    id: 'paladin', leader: true, name: 'Dame Gloria Ironvow', title: 'the Black Paladin', icon: '⚜', style: 'paladin',
-    color: 0x3a3a5a, hair: 0xd8d8e8, outfit: 0x1a1a2a, accent: 0xb83aff, hp: 165, speed: 0.92,
-    main: { name: 'Dread Lance', kind: 'melee', rate: 0.85, dmg: 30, range: 4.6, arc: 0.45, knock: 6, color: 0xb83aff, sfx: 'slash', pref: 3.6, verb: 'impaled' },
-    off: { name: 'Lance Charge', cd: 8 }, def: { name: 'Aegis of Night', cd: 13 }, ult: { name: 'Judgement Spire' },
-    passive: { name: 'Full Plate', desc: 'takes 20% less damage and can barely be knocked around' },
-    passive2: { name: 'Oath of the Coven', desc: 'in Shrine Defense, nightmares and rivals within 12m of her take 15% less damage' },
+    id: 'paladin', leader: true, name: 'Dame Gloria Ironvow', title: 'the Holy Paladin', icon: '⚜', style: 'paladin',
+    color: 0xe8e8f4, hair: 0xffe08a, outfit: 0xffffff, accent: 0xffd76a, hp: 140, speed: 0.95,
+    main: { name: 'Radiant Lance', kind: 'melee', rate: 0.9, dmg: 26, range: 4.6, arc: 0.45, knock: 6, color: 0xffd76a, sfx: 'slash', pref: 3.6, verb: 'impaled' },
+    off: { name: 'Lance of Heaven', cd: 8 }, def: { name: 'Holy Tornado', cd: 12 }, ult: { name: 'Divine Judgement' },
+    passive: { name: 'Blessed Plate', desc: 'takes 20% less damage and can barely be knocked around' },
+    passive2: { name: 'Aura of Devotion', desc: 'in Shrine Defense, nightmares and rivals within 12m of her take 15% less damage' },
     quotes: {
-      intro: 'Kneel, children of the light. I am the coven\'s sword, and your shrine ends here.',
-      kill: ['Judgement is passed.', 'Kneel. Forever.', 'Your light was never enough.'],
-      death: ['My oath... fulfilled... at last...', 'The coven... will avenge...'],
-      phase2: 'You broke my armour. Now you face what was inside it. OATHBREAKER!',
-      ult: 'By the oath of night! JUDGEMENT SPIRE!', transform: 'Armour of the abyss, bind me! DARK FORM: DREAD CRUSADER!',
+      intro: 'In the name of the true light, this false shrine shall fall. Repent, little heretics.',
+      kill: ['Judgement is passed.', 'Be cleansed.', 'The light has no mercy for heretics.', 'Go to your rest.'],
+      death: ['Was I... the heretic... all along...?', 'The light... forsakes me...'],
+      phase2: 'You shattered my helm. Now behold the light I serve! ASCENSION!',
+      ult: 'Heaven, pass your sentence! DIVINE JUDGEMENT!', transform: 'Light eternal, crown me! ASCENDED FORM: SERAPH CRUSADER!',
     },
   },
 ];
@@ -8429,7 +8431,7 @@ const RIVAL_DESC = {
   eclipse: ['homing orbs of black-sun fire', 'brand the ground under your target: it erupts in corona fire', 'slip away through the penumbra, wrapped in a dark ward', 'a black sun rises: corona fire strikes the five nearest enemies'],
   venom: ['homing globs of poison spit', 'a pool of acid bubbles up under your target, slowing and melting anyone inside', 'shed your skin: heal, shake off every slow and charm, and slither away fast', 'for 6s a cloud of miasma 9m around you chokes, slows and poisons every enemy'],
   mirror: ['a fan of three glass shards', 'hurl a prism that shatters into a ring of shards on impact', 'for 1.8s every projectile that hits you is reflected back at its shooter', 'trap up to three enemies in halls of mirrors that blast them for 55'],
-  paladin: ['heavy, far-reaching lance thrusts', 'lower your lance and charge, skewering everyone in your path', 'raise the Aegis of Night: a heavy ward and 55% less damage for 3s', 'a colossal spire of judgement crashes down on your target, ringed by smaller ones'],
+  paladin: ['heavy, far-reaching lance thrusts', 'lock onto the girl you aim at and dash straight through her with your lance', 'a whirling tornado of holy light marches forward, dragging enemies in, and you gain a ward', 'flash through every enemy in reach one after another, then call down a giant pillar of light that fires rays at everyone nearby'],
   blitz: ['lightning-fast sword strikes behind a shield that blocks hits from the front', 'charge shield-first, bowling over everyone in your path', 'brace your shield: for 2s it blocks 90% of damage from the front', 'blitz between up to six enemies, striking each one'],
   phone: ['a spam of homing notifications', 'snap a flash photo: everyone in front of you takes 22 and is dazzled and slowed', 'Do Not Disturb: nothing can touch you for 1.6s, and you wander off faster', 'for 6s, homing likes rain on every enemy within 25m'],
   beast: ['savage claw swipes', 'pounce on your prey and maul everyone where you land for 35', 'a feral howl: heal, speed up, and slow every enemy within 9m', 'for 7s: +30% damage, +25% speed, and claw hits heal you for a quarter of the damage'],
@@ -8612,6 +8614,7 @@ BOT_SKILL.clock = { off: (b, d) => d < 35, def: (b, d) => d < 20, ult: (b, d) =>
 SK.corona = { verb: 'branded' };
 SK.totalEclipse = { verb: 'eclipsed' };
 SK.darkAura = { verb: 'smothered in darkness' };
+SK.holyAura = { verb: 'burned away by zealous light' };
 SK.novaOrb = { dmg: 18, speed: 26, size: 0.4, life: 2.4, vis: 'eclipse', color: 0xffa83a, verb: 'eclipsed', fx: 'darkPop' };
 SKILL_FN.eclipse = {
   off(a) {
@@ -9461,35 +9464,104 @@ function passiveAfter4(A, t, dealt, src) {
     if (Math.random() < 0.1) { A.cdOff = Math.max(0, A.cdOff - 1); A.cdDef = Math.max(0, A.cdDef - 1); }
   }
 }
-/* ---------------- Dame Gloria Ironvow, the Black Paladin: the coven's second leader ---------------- */
+/* ---------------- Dame Gloria Ironvow, the Holy Paladin: the coven's zealous second leader ---------------- */
 const PALADIN_WAVE = 14;
-SK.lanceCharge = { verb: 'lanced' };
+SK.lanceCharge = { verb: 'run through by a lance of heaven' };
+SK.holyTornado = { verb: 'swept up in a holy tornado' };
 SK.judgeSpire = { verb: 'judged' };
-SK.unholySmite = { verb: 'smitten' };
+SK.judgeRay = { verb: 'struck by a ray of judgement' };
+SK.unholySmite = { verb: 'smitten by holy light' };
+const HOLY = [0xffd76a, 0xffffff, 0xfff0b0];
+function holyTrail(from, to) { // a streak of golden light along a dash
+  beam(from.clone().setY(from.y + 1.1), to.clone().setY(to.y + 1.1), 0xffd76a, 0.12, 0.45); beam(from.clone().setY(from.y + 1.1), to.clone().setY(to.y + 1.1), 0xffffff, 0.05, 0.35);
+  const n = Math.min(24, Math.ceil(from.distanceTo(to) * 1.5));
+  for (let k = 0; k < n; k++) spawnPart(tC.lerpVectors(from, to, k / n).setY(from.y + (to.y - from.y) * k / n + rand(0.3, 2)), bv.set(0, 0.6, 0), 0.5, 0.14, pick(HOLY));
+}
 SKILL_FN.paladin = {
-  off(a) {
-    const t = a.isPlayer ? null : rivalFoe(a, 24);
-    if (t) a.yaw = faceYaw(t.pos.x - a.pos.x, t.pos.z - a.pos.z);
-    const f = fwdOf(a), from = a.pos.clone();
-    a.vel.set(f.x * 24, 1.5, f.z * 24); a.grounded = false; a.padFlight = false; a.st.blinkInv = 0.3;
-    for (const o of lineFoes(a, from, f, 12, 2)) damage(o, 40, a, SK.lanceCharge, tB.set(f.x * 12, 7, f.z * 12));
-    for (let k = 0; k < 20; k++) spawnPart(tC.set(from.x + f.x * k * 0.6, from.y + rand(0.3, 2), from.z + f.z * k * 0.6), bv.set(0, 0.4, 0), 0.5, 0.14, pick([0xb83aff, 0x3a3a5a, 0xffffff]));
-    playAt('dash', a, 1.4); playAt('roar', a, 0.4);
+  off(a) { // Lance of Heaven: lock onto a girl and dash straight through her
+    const t = a.isPlayer ? aimedFoe(a, 26) : rivalFoe(a, 26);
+    const f = t ? new THREE.Vector3(t.pos.x - a.pos.x, 0, t.pos.z - a.pos.z) : fwdOf(a);
+    const dist = t ? Math.hypot(f.x, f.z) : 10; f.normalize();
+    a.yaw = faceYaw(f.x, f.z);
+    const len = Math.min(30, dist + 4), from = a.pos.clone();
+    a.vel.set(f.x * len / 0.28, 2, f.z * len / 0.28); a.grounded = false; a.padFlight = false; a.st.blinkInv = 0.4; a.lanceT = G.time + 0.3;
+    const hit = new Set(lineFoes(a, from, f, len, 1.8));
+    if (t && t.alive) hit.add(t);
+    for (const o of hit) { damage(o, o === t ? 42 : 28, a, SK.lanceCharge, tB.set(f.x * 9, 6, f.z * 9)); burst(centerOf(o, tC), 20, 6, HOLY, 0.4, 0.1); }
+    holyTrail(from, from.clone().addScaledVector(f, len));
+    playAt('dash', a, 1.4); playAt('slash', a, 1.2);
   },
-  def(a) { giveWard(a, a.rival ? Math.round(maxHp(a) * 0.08) : 60, 5); a.st.iron = 3; ring(a.pos, 0xb83aff, 0.4, 2.6, 0.6); burst(centerOf(a, tC), 30, 4, [0xb83aff, 0xc8c8d8], 0.5, 0.1); playAt('clang', a, 1.3); },
-  ult(a) {
-    const t = a.isPlayer ? aimedFoe(a, 40) : rivalFoe(a, 40);
-    const at = t ? t.pos.clone() : aimPoint(a, 30);
-    telegraph(at, 5, 1.3, 80, a, { color: 0xb83aff, src: SK.judgeSpire });
-    for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2; telegraph(at.clone().add(tv.set(Math.cos(ang) * 6.5, 0, Math.sin(ang) * 6.5)), 2.5, 1.6, 35, a, { color: 0x7a2aaa, src: SK.judgeSpire }); }
-    const sp = new THREE.Group();
-    const shaft = mesh(new THREE.ConeGeometry(1.1, 16, 8), basic(0xb83aff, { opacity: 0.75, add: true })); shaft.rotation.x = Math.PI; sp.add(shaft);
-    temp(sp, 1.3, (m, f) => { m.position.set(at.x, at.y + 8 + 30 * (1 - f) * (1 - f), at.z); });
-    playAt('roar', a, 0.9);
+  def(a) { // Holy Tornado: a whirling column of light marches forward, dragging enemies in
+    const f = fwdOf(a), pos = a.pos.clone().addScaledVector(f, 2), id = G.matchId, owner = a;
+    giveWard(a, a.rival ? Math.round(maxHp(a) * 0.05) : 40, 4);
+    const g = new THREE.Group();
+    for (let k = 0; k < 5; k++) { const r = mesh(new THREE.TorusGeometry(1.2 + k * 0.45, 0.08, 6, 24), basic(k % 2 ? 0xffffff : 0xffd76a, { opacity: 0.6, add: true })); r.rotation.x = Math.PI / 2; r.position.y = 0.5 + k * 1.3; g.add(r); }
+    const core = mesh(new THREE.CylinderGeometry(2.6, 0.9, 7, 16, 1, true), basic(0xfff0b0, { opacity: 0.22, add: true, side: THREE.DoubleSide })); core.position.y = 3.5; g.add(core);
+    let last = G.time, tick = 0;
+    temp(g, 4.5, (m) => {
+      const dt = Math.min(0.05, G.time - last); last = G.time;
+      if (G.matchId !== id) return;
+      pos.addScaledVector(f, 6 * dt);
+      const y = groundAt(pos.x, pos.z, pos.y + 2);
+      if (y !== null && y !== undefined) pos.y = y;
+      m.position.copy(pos);
+      m.children.forEach((c, k) => { c.rotation.z += dt * (4 + k); });
+      if (Math.random() < 0.6) spawnPart(tC.set(pos.x + rand(-2, 2), pos.y + rand(0, 6), pos.z + rand(-2, 2)), bv.set(rand(-3, 3), 3, rand(-3, 3)), 0.5, 0.12, pick(HOLY));
+      tick -= dt;
+      for (const o of G.actors) {
+        if (!isEnemy(owner, o) || !o.alive || o.tower || isConstruct(o)) continue;
+        const dx = pos.x - o.pos.x, dz = pos.z - o.pos.z, d = Math.hypot(dx, dz);
+        if (d > 6 || Math.abs(o.pos.y - pos.y) > 5) continue;
+        o.vel.x += dx / (d || 1) * 30 * dt * knockMul(o); o.vel.z += dz / (d || 1) * 30 * dt * knockMul(o);
+        if (d < 2.5) o.vel.y = Math.max(o.vel.y, 3 * knockMul(o));
+        if (tick <= 0) damage(o, 6, owner, SK.holyTornado);
+      }
+      if (tick <= 0) tick = 0.25;
+    });
+    playAt('wind', a, 1.4); playAt('prism', a, 0.8);
+  },
+  ult(a) { // Divine Judgement: she flashes through every enemy in reach, then a pillar of light rains rays on the rest
+    const id = G.matchId;
+    const foes = G.actors.filter((o) => isEnemy(a, o) && o.alive && !o.tower && !isConstruct(o) && o.pos.distanceTo(a.pos) < 30 && canSee(eyeOf(a, tA), o)).sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos)).slice(0, 8);
+    a.st.blinkInv = Math.max(a.st.blinkInv, 0.15 * foes.length + 0.6);
+    foes.forEach((o, k) => after(0.14 * k, () => {
+      if (G.matchId !== id || !a.alive || !o.alive) return;
+      const from = a.pos.clone(), dx = o.pos.x - from.x, dz = o.pos.z - from.z, l = Math.hypot(dx, dz) || 1;
+      const to = o.pos.clone().add(tv.set(dx / l * 1.8, 0, dz / l * 1.8));
+      if (blockedAt(to.x, to.z, to.y + 0.1, 0.4)) to.copy(o.pos);
+      a.pos.copy(to); a.vel.set(0, 0, 0); a.yaw = faceYaw(dx, dz);
+      holyTrail(from, to);
+      damage(o, 32, a, SK.lanceCharge, tB.set(dx / l * 4, 5, dz / l * 4));
+      burst(centerOf(o, tC), 24, 7, HOLY, 0.5, 0.12);
+      play('slash', o.pos, 0.8);
+    }));
+    after(0.14 * foes.length + 0.2, () => {
+      if (G.matchId !== id || !a.alive) return;
+      const at = a.pos.clone();
+      const col = mesh(new THREE.CylinderGeometry(3.2, 3.2, 80, 24, 1, true), basic(0xfff0b0, { opacity: 0.55, add: true, side: THREE.DoubleSide }), at.x, at.y + 40, at.z);
+      const inner = mesh(new THREE.CylinderGeometry(1.4, 1.4, 80, 16, 1, true), basic(0xffffff, { opacity: 0.8, add: true, side: THREE.DoubleSide })); col.add(inner);
+      temp(col, 3.6, (m, f) => { const s = f < 0.1 ? f * 10 : f > 0.85 ? (1 - f) / 0.15 : 1; m.scale.set(s, 1, s); m.rotation.y += 0.05; });
+      ring(at, 0xffd76a, 0.8, 9, 0.8); boom(at.clone().setY(at.y + 1), 6, 0xffd76a, 0.5); flashLight(at.clone().setY(at.y + 4), 0xffe8a0, 600, 0.8);
+      for (const o of G.actors) if (isEnemy(a, o) && o.alive && !o.tower && flatDist(o.pos, at) < 6 && Math.abs(o.pos.y - at.y) < 6) damage(o, 45, a, SK.judgeSpire, tB.copy(o.pos).sub(at).setY(0).normalize().multiplyScalar(10).setY(6));
+      play('bigBoom', at, 0.9);
+      for (let k = 1; k <= 10; k++) after(k * 0.3, () => { // smaller rays lance out at everyone nearby
+        if (G.matchId !== id) return;
+        const src = at.clone().setY(at.y + 6 + rand(0, 8));
+        const ts = G.actors.filter((o) => isEnemy(a, o) && o.alive && !o.tower && o.pos.distanceTo(at) < 32 && canSee(src, o));
+        for (const o of ts.sort(() => Math.random() - 0.5).slice(0, 3)) {
+          const c = centerOf(o, new THREE.Vector3());
+          beam(src, c, 0xffd76a, 0.09, 0.3); beam(src, c, 0xffffff, 0.035, 0.25);
+          damage(o, 11, a.alive ? a : null, SK.judgeRay);
+          burst(c, 10, 5, HOLY, 0.3, 0.08);
+        }
+        play('zap', at, 0.4);
+      });
+    });
+    playAt('ult', a, 1);
   },
 };
-BOT_SKILL.paladin = { off: (b, d) => d > 4 && d < 18, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.7, ult: (b, d) => d < 35 };
-function paladinAscend(a) { // her armour shatters, and what's inside is worse
+BOT_SKILL.paladin = { off: (b, d) => d > 3 && d < 22, def: (b, d) => d < 12, ult: (b, d) => d < 26 };
+function paladinAscend(a) { // her helm shatters and she ascends: halo, wings and wrath
   a.leaderPhase = 2;
   a.health = a.char.hp;
   a.darkForm = true; a.oathbroken = true;
@@ -9498,18 +9570,19 @@ function paladinAscend(a) { // her armour shatters, and what's inside is worse
   a.st.burn = 0; a.st.sticky = 0; a.st.chill = 0; a.st.frozen = 0; a.st.sleep = 0;
   startTransform(a);
   const U = a.mesh.group.userData;
-  if (U.helm) { burst(tC.set(a.pos.x, a.pos.y + a.hh, a.pos.z), 40, 8, [0x3a3a5a, 0xc8c8d8, 0xb83aff], 0.7, 0.14); U.helm.visible = false; }
-  (U.plates || []).forEach((p) => { p.visible = false; });
-  centerMsg('⚜ OATHBREAKER ⚜', 3.5, `${a.name}'s armour shatters · PHASE 2: faster, deadlier, unholy!`);
-  feed(`${nameTag(a)} broke her oath: <b style="color:#b83aff">Phase 2</b>!`);
+  if (U.helm) { burst(tC.set(a.pos.x, a.pos.y + a.hh, a.pos.z), 40, 8, [0xe8e8f4, 0xffd76a, 0xffffff], 0.7, 0.14); U.helm.visible = false; }
+  if (U.wings) U.wings.visible = true;
+  if (U.halo) U.halo.visible = true;
+  centerMsg('⚜ ASCENSION ⚜', 3.5, `${a.name}'s helm shatters · PHASE 2: winged, faster, and raining holy wrath!`);
+  feed(`${nameTag(a)} has ascended: <b style="color:#ffd76a">Phase 2</b>!`);
   chatLine(`<b style="color:${hex(a.char.accent)}">${a.char.icon} ${a.name}:</b> <i>"${a.char.quotes.phase2}"</i>`);
-  flashLight(centerOf(a, tC), 0xb83aff, 500, 0.8);
-  play('roar'); play('bigBoom', a.pos, 0.7);
+  flashLight(centerOf(a, tC), 0xffe8a0, 500, 0.8);
+  play('ult'); play('bigBoom', a.pos, 0.7);
 }
-function unholySmite(a) { // phase 2: unholy light crashes down on the girls nearest her
+function unholySmite(a) { // phase 2: holy light crashes down on the girls nearest her
   const girls = G.actors.filter((o) => isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 30).sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos)).slice(0, 4);
-  for (const o of girls) { telegraph(o.pos.clone().addScaledVector(o.vel, 0.3), 3.5, 1.1, 45, a, { color: 0xb83aff, src: SK.unholySmite }); beam(centerOf(a, tA), centerOf(o, tD), 0xb83aff, 0.04, 0.5); }
-  ring(a.pos, 0xb83aff, 0.6, 8, 0.6);
+  for (const o of girls) { telegraph(o.pos.clone().addScaledVector(o.vel, 0.3), 3.5, 1.1, 45, a, { color: 0xffd76a, src: SK.unholySmite }); beam(centerOf(a, tA), centerOf(o, tD), 0xffd76a, 0.04, 0.5); }
+  ring(a.pos, 0xffd76a, 0.6, 8, 0.6);
   play('alarm', a.pos, 0.5);
 }
 const paladinOath = (t) => { const P = G.def && G.def.paladin; return P && P.alive && P !== t && isFoe(t) && P.pos.distanceTo(t.pos) < 12; };
@@ -9791,7 +9864,8 @@ function rivalAura(a, dt) { // every rival carries a pocket of the Queen's darkn
   const R = a.leaderPhase === 2 ? 9.5 : a.char.leader ? 7.5 : a.darkForm ? 6.5 : 5;
   if (!a.darkAura) {
     const g = new THREE.Group();
-    g.add(mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: 0x14001e, transparent: true, opacity: 0.22, depthWrite: false, side: THREE.DoubleSide })));
+    const holy = a.char.id === 'paladin'; // Gloria's aura burns with zealous light instead of darkness
+    g.add(mesh(new THREE.SphereGeometry(1, 24, 16), new THREE.MeshBasicMaterial({ color: holy ? 0xfff0b0 : 0x14001e, transparent: true, opacity: holy ? 0.12 : 0.22, depthWrite: false, side: THREE.DoubleSide })));
     const rim = mesh(new THREE.TorusGeometry(1, 0.02, 6, 48), basic(a.char.accent, { opacity: 0.5, add: true })); rim.rotation.x = Math.PI / 2; rim.position.y = -0.95; g.add(rim);
     g.position.y = 1;
     a.mesh.group.add(g);
@@ -9806,7 +9880,7 @@ function rivalAura(a, dt) { // every rival carries a pocket of the Queen's darkn
   for (const o of G.actors) {
     if (!isEnemy(a, o) || o.tower || o.mob || o.pos.distanceTo(a.pos) > R) continue;
     o.auraT = G.time + 0.6;
-    damage(o, a.leaderPhase === 2 ? 2.5 : 1.5, a, SK.darkAura);
+    damage(o, a.leaderPhase === 2 ? 2.5 : 1.5, a, a.char.id === 'paladin' ? SK.holyAura : SK.darkAura);
   }
 }
 function spawnRival(opts = {}) {
@@ -9840,7 +9914,7 @@ function spawnRival(opts = {}) {
   temp(pillar, 1.2, (m, f) => { m.material.opacity = 0.5 * (1 - f); m.scale.set(1 - f * 0.7, 1, 1 - f * 0.7); });
   if (opts.revived) feed(`The Queen dragged ${nameTag(a)} back from defeat!`);
   else if (opts.leader) {
-    centerMsg(`⚠ ${a.name} ⚠`, 3.5, id === 'paladin' ? `${R.title} · the coven's sword has come to break the shrine!` : `${R.title} · the rivals' leader has come for the shrine herself!`);
+    centerMsg(`⚠ ${a.name} ⚠`, 3.5, id === 'paladin' ? `${R.title} · the coven's zealot has come to purge the shrine!` : `${R.title} · the rivals' leader has come for the shrine herself!`);
     feed(`The leader of the rival coven, ${nameTag(a)}, has arrived!`);
   } else {
     centerMsg(`⚠ ${a.name} ⚠`, 3, `${R.title} · a rival magical girl has appeared!`);
