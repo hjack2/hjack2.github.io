@@ -4851,7 +4851,7 @@ function spawnMob(entry) {
   const mini = entry.startsWith('mini:'), forced = entry.endsWith('*'), D = G.def;
   const type = mini ? entry.slice(5) : forced ? entry.slice(0, -1) : entry;
   const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.4, 0.04 + D.wave * 0.025) + (D.event && D.event.id === 'hexstorm' ? 0.25 : 0) : 0;
-  const gate = D.rift && type !== 'boss' && Math.random() < 0.35 ? D.rift : pick(W.def.portals);
+  const gate = D.rift && type !== 'boss' && Math.random() < 0.35 ? D.rift : gatePos();
   const m = spawnMobAt(type, gate.clone().add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5))), forced || Math.random() < eliteChance);
   if (forced) { feed(`<b style="color:#ffd76a">${m.name}</b> has entered the battlefield!`); play('roar', m.pos, 0.8); }
   if (mini) {
@@ -5186,6 +5186,7 @@ function startDefense() {
   buildDarkness();
   buildShrineGuns();
   G.def.towers = W.def.towers.map((p) => makeTower(p));
+  G.def.gates = [];
   for (const p of W.def.portals) { // swirling nightmare portals
     const pg = new THREE.Group();
     const r1 = mesh(new THREE.TorusGeometry(1.4, 0.12, 8, 32), basic(0x9a3aff, { opacity: 0.8, add: true }));
@@ -5196,6 +5197,19 @@ function startDefense() {
     pg.userData.ring = r1;
     scene.add(pg);
     G.def.meshes.push(pg);
+    G.def.gates.push({ home: p.clone(), pos: p.clone(), mesh: pg });
+  }
+}
+function gatePos() { return pick(G.def.gates).pos; }
+function moveGates() { // in a corridor the portals ride the edge of the darkness as it advances
+  const LC = W.def.light, D = G.def;
+  for (const g of D.gates) {
+    const d0 = lightDist(g.home), want = Math.min(d0, D.dark.R + 6);
+    let x = g.home.x - LC.axis.x * (d0 - want), z = g.home.z - LC.axis.z * (d0 - want);
+    for (let k = 0; k < 8 && blockedAt(x, z, 0.1, 0.8); k++) { x += LC.axis.x * 1.5; z += LC.axis.z * 1.5; }
+    const y = groundAt(x, z, g.home.y + 4) ?? g.home.y;
+    g.pos.set(x, y, z);
+    g.mesh.position.set(x, y + 1.5, z);
   }
 }
 function waveList(n) {
@@ -5860,7 +5874,7 @@ function updateDarkness(dt) {
   const R = dk.R;
   dk.lvl = clamp((LR.r0 - R) / (LR.r0 - LR.r1 + 2), 0, 1);
   const lvl = dk.lvl, blood = D.event && D.event.id === 'bloodmoon';
-  if (dk.line) { dk.wall.position.x = dk.edge.position.x = dk.rim.position.x = R; }
+  if (dk.line) { dk.wall.position.x = dk.edge.position.x = dk.rim.position.x = R; moveGates(); }
   else {
     dk.wall.scale.set(R, 1, R);
     dk.edge.scale.set(R, 1, R);
@@ -6556,7 +6570,7 @@ function spawnRival(opts = {}) {
   a.aura = aura;
   G.actors.push(a);
   spawnActor(a);
-  a.pos.copy(opts.at || pick(W.def.portals)).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
+  a.pos.copy(opts.at || gatePos()).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
   a.yaw = Math.atan2(a.pos.x - D.crystal.pos.x, a.pos.z - D.crystal.pos.z);
   a.protect = 1.5;
   giveWard(a, Math.round(hp * 0.2), 8);
