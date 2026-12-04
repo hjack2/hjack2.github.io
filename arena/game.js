@@ -1685,8 +1685,10 @@ function makeActor(c, isPlayer, suffix = '') {
 function chooseSpawn() {
   let pts = W.def.spawns;
   if (G.def) {
-    const near = pts.filter((p) => p.distanceTo(G.def.crystal.pos) < 20);
+    const lim = Math.min(20, (G.def.dark ? G.def.dark.R : 20) - 2);
+    const near = pts.filter((p) => p.distanceTo(G.def.crystal.pos) < lim);
     if (near.length) return pick(near);
+    return G.def.crystal.pos.clone().add(tv.set(rand(-3, 3), 0.5, rand(2.5, 4)));
   }
   if (G.zone) {
     const inside = pts.filter((p) => Math.hypot(p.x, p.z) < G.zone.r - 3);
@@ -2269,7 +2271,7 @@ function damage(t, amt, attacker, src, push, env) {
     }
     if (attacker.st.form > 0) amt *= 1.5;
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
-    if (attacker.rival) amt *= attacker.dmgMul;
+    if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
     amt = passiveOut(attacker, t, amt, src);
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
@@ -2361,7 +2363,7 @@ function killActor(v, killer, verb, env) {
   v.respawnT = v.isPlayer ? 3 : v.ally ? 8 : 2.5;
   if ((!killer || killer === v) && env && v.lastAttacker && G.time - v.lastAttackT < 4 && v.lastAttacker !== v) {
     killer = v.lastAttacker;
-    verb = env === 'void' ? 'knocked {v} into the void' : 'shoved {v} into the barrier';
+    verb = env === 'void' ? 'knocked {v} into the void' : env === 'dark' ? 'dragged {v} into the darkness' : 'shoved {v} into the barrier';
   }
   if (killer && killer !== v) {
     killer.frags++;
@@ -2376,7 +2378,7 @@ function killActor(v, killer, verb, env) {
     say(killer, 'kill');
   } else {
     v.frags--;
-    const how = env === 'void' ? 'fell into the void' : env === 'zone' ? 'was swallowed by the barrier' : 'took themself out';
+    const how = env === 'void' ? 'fell into the void' : env === 'zone' ? 'was swallowed by the barrier' : env === 'dark' ? 'was swallowed by the darkness' : 'took themself out';
     feed(`${nameTag(v)} ${how}`);
   }
   say(v, 'death', 700);
@@ -3671,7 +3673,7 @@ function updateGirlMesh(b, dt) {
 }
 
 /* ---------------- Shrine Defense (co-op PvE) ---------------- */
-const MAX_WAVE = 20, MAX_MOBS = 22, TOTEM_WAVES = [3, 7, 11, 15, 19], TOWER_HP = 700;
+const MAX_WAVE = 20, MAX_MOBS = 20, TOTEM_WAVES = [3, 7, 11, 15, 19], TOWER_HP = 700;
 const GATE_WAVES = [5, 9, 13, 17]; // an elite brute Gatekeeper leads the charge
 const MINI_WAVES = { 4: ['colossus'], 8: ['matriarch'], 12: ['wyrm'], 16: ['colossus', 'matriarch'] };
 const RIVAL_WAVES = { 6: 1, 10: 1, 14: 1, 18: 2, 20: 1 };
@@ -3796,11 +3798,11 @@ function makeMobMesh(d, elite) {
 function makeMob(type, elite = false) {
   const d = MOBS[type], D = G.def;
   const wmul = d.boss ? 1 : 1 + 0.045 * Math.max(0, D.wave - 1);
-  const hp = Math.round(d.hp * D.hpMul * wmul * (elite ? 2.2 : 1));
+  const hp = Math.round(d.hp * D.hpMul * wmul * (elite ? 2.2 : 1) * (d.mini ? 0.5 + 0.5 * D.crowd : 1));
   const c = { id: 'mob', mob: true, name: (elite ? '★ Elite ' : '') + d.name, icon: '☠', color: elite ? 0xffd76a : d.eye, accent: d.color, hp, speed: d.speed * (elite ? 1.1 : 1), main: { kind: 'mob', rate: d.rate } };
   const a = makeActor(c, false);
   Object.assign(a, { mob: d, team: 'dark', hr: d.hr * (elite ? 1.2 : 1), hh: d.hh * (elite ? 1.2 : 1), health: c.hp, spawnT: 0.5, elite, eliteT: 3,
-    dmgMul: (1 + 0.035 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1), cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false,
+    dmgMul: (1 + 0.03 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1), cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false,
     isBoss: !!(d.boss || d.mini), mA: rand(4, 6), mB: rand(6, 8), splits: 0 });
   a.mesh = makeMobMesh(d, elite);
   scene.add(a.mesh.group);
@@ -3823,8 +3825,9 @@ function spawnMob(entry) {
   if (entry === 'rival') { spawnRival(); return; }
   const mini = entry.startsWith('mini:'), forced = entry.endsWith('*'), D = G.def;
   const type = mini ? entry.slice(5) : forced ? entry.slice(0, -1) : entry;
-  const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.4, 0.04 + D.wave * 0.025) : 0;
-  const m = spawnMobAt(type, pick(W.def.portals).clone().add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5))), forced || Math.random() < eliteChance);
+  const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.4, 0.04 + D.wave * 0.025) + (D.event && D.event.id === 'hexstorm' ? 0.25 : 0) : 0;
+  const gate = D.rift && type !== 'boss' && Math.random() < 0.35 ? D.rift : pick(W.def.portals);
+  const m = spawnMobAt(type, gate.clone().add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5))), forced || Math.random() < eliteChance);
   if (forced) { feed(`<b style="color:#ffd76a">${m.name}</b> has entered the battlefield!`); play('roar', m.pos, 0.8); }
   if (mini) {
     centerMsg(`⚠ ${m.name} ⚠`, 3, MINI_INTRO[type]);
@@ -3847,7 +3850,7 @@ function spawnMob(entry) {
 }
 
 /* --- the crystal --- */
-const towersUp = () => (G.def ? G.def.towers.filter((T) => T.alive).length : 0);
+const towersUp = () => (G.def ? G.def.towers.filter((T) => T.alive && T.lit !== false).length : 0);
 function damageCrystal(amt) {
   const C = G.def && G.def.crystal;
   if (!C || G.over) return;
@@ -3983,7 +3986,7 @@ function updateTowers(dt) {
     T.star.rotation.y = G.time * 2;
     T.star.position.y = 3.9 + Math.sin(G.time * 2 + T.pos.x) * 0.1;
     T.flash = Math.max(0, T.flash - dt * 5);
-    T.starMat.emissive.set(T.flash > 0 ? 0xff3a4a : 0xffd76a);
+    T.starMat.emissive.set(T.flash > 0 ? 0xff3a4a : T.lit === false ? 0x2a1a3a : 0xffd76a);
     T.thinkT -= dt; T.shotT -= dt;
     if (T.thinkT <= 0) {
       T.thinkT = 0.3;
@@ -3996,7 +3999,7 @@ function updateTowers(dt) {
       T.target = best;
     }
     const tg = T.target;
-    if (tg && tg.alive && T.shotT <= 0) {
+    if (tg && tg.alive && T.shotT <= 0 && T.lit !== false) {
       T.shotT = 0.5;
       const aim = centerOf(tg, new THREE.Vector3()).addScaledVector(tg.vel, T.top.distanceTo(tg.pos) / SK.towerBolt.speed * 0.8);
       const dir = aim.sub(T.top).normalize();
@@ -4062,11 +4065,17 @@ function updateTelegraphs(dt) {
 
 function startDefense() {
   const girls = 1 + settings.bots;
-  const C = { max: 3000, hp: 3000, hurtT: 0, warnT: -99, pos: W.def.prism.clone() };
+  const C = { max: 4000, hp: 4000, hurtT: 0, warnT: -99, pos: W.def.prism.clone() };
   C.center = C.pos.clone().add(new THREE.Vector3(0, 2, 0));
   const vis = buildCrystal(C.pos);
   C.vis = vis.group; C.parts = vis;
-  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 10, crystal: C, hpMul: 0.8 + girls * 0.15, result: null, meshes: [vis.group], towers: [], totem: null, objective: '', rivalsUsed: [] };
+  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 10, crystal: C, hpMul: 0.8 + girls * 0.15, result: null, meshes: [vis.group], towers: [], totem: null, objective: '', rivalsUsed: [],
+    event: null, eventsUsed: [], fightT: 0, aidDone: false, aidN: 0, lastAid: -99, crowd: 1 };
+  // the final defence: you start alone, and the others arrive as the waves go on
+  const bots = G.actors.filter((a) => !a.isPlayer);
+  bots.forEach((a, k) => { a.benched = true; a.eliminated = true; a.joinWave = 2 + Math.floor((k * 14) / bots.length); });
+  recountGirls();
+  buildDarkness();
   G.def.towers = W.def.towers.map((p) => makeTower(p));
   for (const p of W.def.portals) { // swirling nightmare portals
     const pg = new THREE.Group();
@@ -4081,12 +4090,12 @@ function startDefense() {
   }
 }
 function waveList(n) {
-  const L = [];
-  const add = (type, k) => { for (let i = 0; i < k; i++) L.push(type); };
+  const L = [], crowd = G.def.crowd;
+  const add = (type, k) => { for (let i = 0, m = Math.round(k * crowd); i < m; i++) L.push(type); }; // fewer nightmares while you're short-handed
   if (n === MAX_WAVE) {
     add('gloom', 8);
     const rest = [];
-    for (let i = 0; i < 22; i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp']));
+    for (let i = 0; i < Math.round(22 * crowd); i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp']));
     rest.sort(() => Math.random() - 0.5);
     return [...L, 'boss', ...rest.slice(0, 8), 'rival', ...rest.slice(8)];
   }
@@ -4104,14 +4113,30 @@ function waveList(n) {
 function startWave() {
   const D = G.def;
   D.wave++;
+  const joined = G.actors.filter((a) => a.benched && a.joinWave <= D.wave);
+  joined.forEach((a, k) => joinGirl(a, k));
+  recountGirls();
+  D.fightT = 0; D.aidDone = false;
+  D.event = null;
+  if (EVENT_WAVES.includes(D.wave)) {
+    let pool = Object.keys(EVENTS).filter((id) => !D.eventsUsed.includes(id));
+    if (!pool.length) { D.eventsUsed = []; pool = Object.keys(EVENTS); }
+    const id = pick(pool);
+    D.eventsUsed.push(id);
+    D.event = { id, ...EVENTS[id] };
+    D.eventMsgT = 3.2;
+  }
   D.queue = waveList(D.wave);
+  if (D.event) startEvent(D.event.id);
   D.state = 'fight';
   D.spawnT = 0;
   D.objective = '';
+  if (HIKARI_LINES[D.wave]) setTimeout(() => { if (G.def === D) hikariSays(HIKARI_LINES[D.wave]); }, 4500);
   const minis = D.queue.filter((e) => e.startsWith('mini:')).map((e) => MOBS[e.slice(5)].name);
   const rivals = D.queue.filter((e) => e === 'rival').length;
   const warn = [];
   if (minis.length) warn.push(`Miniboss: ${minis.join(' & ')}!`);
+  if (joined.length) warn.unshift(`${joined.map((a) => a.name).join(' & ')} ${joined.length > 1 ? 'have' : 'has'} come to help!`);
   if (rivals) warn.push(rivals > 1 ? `${rivals} rival magical girls are coming for you!` : 'A rival magical girl is coming for you!');
   let sub = warn.length ? warn.join(' · ') : `${D.queue.length} nightmares incoming`;
   if (TOTEM_WAVES.includes(D.wave)) {
@@ -4141,6 +4166,13 @@ function updateDefense(dt) {
   C.parts.mat.emissive.set(C.hurtT > 0 ? 0xff2a4a : 0xff7ac3);
   for (const m of D.meshes) if (m.userData.ring) m.userData.ring.rotation.z = t * 3;
   updateTowers(dt);
+  updateDarkness(dt);
+  if (D.eventMsgT > 0 && (D.eventMsgT -= dt) <= 0 && D.event) {
+    centerMsg(`☾ ${D.event.name} ☾`, 3, D.event.desc);
+    feed(`<b style="color:#c070ff">☾ Evil event: ${D.event.name}</b>`);
+    play('roar', null, 0.6);
+  }
+  if (D.state === 'fight') { D.fightT += dt; updateEvent(dt); hikariAidCheck(); holyPulse(dt); }
   if (D.allyT > 0 && (D.allyT -= dt) <= 0) spawnDawn();
   if (D.totem && !D.totem.alive) {
     D.totem = null;
@@ -4166,7 +4198,8 @@ function updateDefense(dt) {
     if (D.wave >= MAX_WAVE) { D.result = 'win'; endMatch(G.player); return; }
     D.state = 'break';
     D.breakT = 12;
-    C.hp = Math.min(C.max, C.hp + 400);
+    endEvent();
+    C.hp = Math.min(C.max, C.hp + 500);
     for (const T of D.towers) if (T.alive) T.health = Math.min(TOWER_HP, T.health + TOWER_HP * 0.35);
     const auto = D.towers.find((T) => !T.alive);
     if (auto) reviveTower(auto, 0.5); // the shrine's magic restores one fallen tower each wave
@@ -4242,6 +4275,226 @@ function totemUpdate(m, dt) {
     const a = rand(0, Math.PI * 2), r = rand(2, 18);
     spawnPart(tC.set(m.pos.x + Math.cos(a) * r, m.pos.y + 0.2, m.pos.z + Math.sin(a) * r), bv.set(0, 1.5, 0), 0.8, 0.07, pick([0xff2a6a, 0x9a3aff]));
   }
+}
+/* --- the encroaching darkness, evil events and Hikari's help from afar --- */
+const LIGHT_R0 = 46, LIGHT_R1 = 13;
+const EVENT_WAVES = [3, 5, 7, 9, 11, 13, 15, 17, 19];
+const AID_WAVES = [4, 8, 12, 16];
+const EVENTS = {
+  bloodmoon: { name: 'Blood Moon', desc: 'A red moon rises. Every nightmare is empowered, even inside the light!' },
+  eclipse: { name: 'Eclipse', desc: 'The shrine\'s light dims. The circle of light shrinks for this wave!' },
+  swarm: { name: 'Nightmare Swarm', desc: 'The void spills over. Far more gloomlings and bombers this wave!' },
+  corruption: { name: 'Corruption', desc: 'The crystal is being corrupted! Stand next to it to purify it!' },
+  cursed: { name: 'Cursed Ground', desc: 'Curses bloom under your feet. Keep moving!' },
+  hexstorm: { name: 'Hex Storm', desc: 'Dark crowns everywhere. Many more elites and hexers this wave!' },
+  siege: { name: 'Siege', desc: 'The nightmares are hunting your Star Towers. Protect them!' },
+  rift: { name: 'Void Rift', desc: 'A rift has torn open INSIDE the light! Nightmares pour out near the shrine!' },
+};
+const HIKARI_LINES = {
+  1: 'Can anyone hear me? This is Hikari. The void is swallowing everything... hold the shrine! I\'ll get there as soon as I break through!',
+  6: 'You\'re not alone anymore, I can feel more girls answering the call. Keep the light burning!',
+  11: 'The darkness out here is so thick... I\'m halfway there. Don\'t you DARE give up!',
+  17: 'I can see the shrine\'s light! It\'s so small now... just a little longer, everyone!',
+};
+const JOIN_LINES = ['Sorry I\'m late! I saw the shrine\'s light and came running!', 'I heard Hikari\'s call! Let\'s protect this place together!', 'You held out all by yourself? Leave some for me!', 'The darkness won\'t take this shrine while I\'m here!', 'Reporting in! Where do you need me?'];
+function recountGirls() {
+  const D = G.def, n = G.actors.filter((a) => !isFoe(a) && !a.benched && !a.ally).length;
+  D.hpMul = 0.8 + n * 0.15;
+  D.crowd = Math.min(1, 0.4 + 0.12 * n);
+}
+function joinGirl(a, k) {
+  a.benched = false; a.eliminated = false;
+  spawnActor(a);
+  a.protect = 2;
+  const p = a.pos.clone();
+  const pillar = mesh(new THREE.CylinderGeometry(1, 1, 60, 20, 1, true), basic(a.color, { opacity: 0.6, add: true, side: THREE.DoubleSide }), p.x, p.y + 30, p.z);
+  temp(pillar, 1.4, (m, f) => { m.material.opacity = 0.6 * (1 - f); m.scale.set(1 - f * 0.6, 1, 1 - f * 0.6); });
+  ring(a.pos, a.color, 0.5, 5, 0.7);
+  const C = G.def.crystal;
+  C.hp = Math.min(C.max, C.hp + 200); // a new heart rekindles the shrine's light
+  feed(`${nameTag(a)} <b style="color:#ffd76a">has come to defend the shrine!</b>`);
+  setTimeout(() => { if (a.alive) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(JOIN_LINES)}"</i>`); }, 1200 + k * 900);
+  play('pickup', a.pos);
+}
+function buildDarkness() {
+  const D = G.def, C = D.crystal.pos;
+  const dk = { R: LIGHT_R0, boost: 0, floor: 0, lvl: 0, fog: { c: scene.fog.color.clone(), n: scene.fog.near, f: scene.fog.far }, lights: [] };
+  W.group.traverse((o) => { if (o.isLight) dk.lights.push([o, o.intensity]); });
+  dk.wall = mesh(new THREE.CylinderGeometry(1, 1, 70, 72, 1, true), new THREE.MeshBasicMaterial({ color: 0x0a0014, transparent: true, opacity: 0.6, side: THREE.DoubleSide, depthWrite: false, fog: false }), C.x, C.y + 20, C.z);
+  dk.edge = mesh(new THREE.CylinderGeometry(0.99, 0.99, 3, 72, 1, true), basic(0xffe08a, { opacity: 0.3, add: true, side: THREE.DoubleSide }), C.x, C.y + 1.5, C.z);
+  dk.rim = mesh(new THREE.TorusGeometry(1, 0.008, 6, 120), basic(0xffd76a, { opacity: 0.9, add: true }), C.x, C.y + 0.15, C.z);
+  dk.rim.rotation.x = Math.PI / 2;
+  dk.sky = new THREE.Mesh(new THREE.SphereGeometry(500, 32, 16), new THREE.MeshBasicMaterial({ color: 0x07000f, transparent: true, opacity: 0, side: THREE.BackSide, depthWrite: false, fog: false }));
+  dk.sky.renderOrder = -9;
+  for (const m of [dk.wall, dk.edge, dk.rim, dk.sky]) { scene.add(m); D.meshes.push(m); }
+  D.dark = dk;
+}
+const FOG_DARK = new THREE.Color(0x160a26), FOG_BLOOD = new THREE.Color(0x3a0a14);
+function updateDarkness(dt) {
+  const D = G.def, dk = D.dark, C = D.crystal;
+  const prog = clamp((D.wave - 1) / (MAX_WAVE - 1), 0, 1);
+  let target = (LIGHT_R0 + (LIGHT_R1 - LIGHT_R0) * prog) * (0.75 + 0.25 * C.hp / C.max); // the shrine falters as the crystal cracks
+  if (D.event && D.event.id === 'eclipse') target *= 0.65;
+  dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
+  target += dk.boost;
+  if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
+  dk.R += (target - dk.R) * Math.min(1, dt * 0.7);
+  const R = dk.R;
+  dk.lvl = clamp((LIGHT_R0 - R) / (LIGHT_R0 - LIGHT_R1 + 2), 0, 1);
+  const lvl = dk.lvl, blood = D.event && D.event.id === 'bloodmoon';
+  dk.wall.scale.set(R, 1, R);
+  dk.edge.scale.set(R, 1, R);
+  dk.rim.scale.set(R, R, R);
+  const flick = D.wave >= 15 && !dk.floor ? 0.7 + Math.random() * 0.3 : 1;
+  dk.wall.material.opacity = 0.35 + lvl * 0.4;
+  dk.wall.material.color.set(blood ? 0x2a0008 : 0x0a0014);
+  dk.edge.material.opacity = 0.3 * flick;
+  dk.rim.material.opacity = 0.9 * flick;
+  dk.sky.material.opacity = lvl * 0.78;
+  dk.sky.material.color.set(blood ? 0x30000a : 0x07000f);
+  scene.fog.color.copy(dk.fog.c).lerp(blood ? FOG_BLOOD : FOG_DARK, Math.min(1, lvl * 0.9 + (blood ? 0.3 : 0)));
+  scene.fog.near = dk.fog.n + (8 - dk.fog.n) * lvl;
+  scene.fog.far = dk.fog.f + (80 - dk.fog.f) * lvl;
+  for (const [l, base] of dk.lights) l.intensity = base * (1 - 0.5 * lvl);
+  if (Math.random() < dt * 30) { // wisps of darkness crawl in at the edge
+    const a = rand(0, Math.PI * 2);
+    spawnPart(tC.set(C.pos.x + Math.cos(a) * (R + 1), C.pos.y + rand(0.2, 4), C.pos.z + Math.sin(a) * (R + 1)), bv.set(-Math.cos(a) * 1.5, rand(0, 0.6), -Math.sin(a) * 1.5), 1.2, 0.12, pick([0x2a0a3a, 0x5a1a7a, 0x12001e]));
+  }
+  for (const T of D.towers) T.lit = flatDist(T.pos, C.pos) < R;
+  for (const a of G.actors) {
+    if (!a.alive) continue;
+    const out = flatDist(a.pos, C.pos) > R;
+    if (isFoe(a)) { if (out || blood) a.st.empower = Math.max(a.st.empower, 0.25); continue; }
+    if (a.ally) continue;
+    a.inDark = out;
+    a.darkT = out ? (a.darkT || 0) + dt : 0;
+    if (a.darkT > 1.5) { // the gloom gnaws at girls who leave the light
+      a.gloomT = (a.gloomT || 0) - dt;
+      if (a.gloomT <= 0) { a.gloomT = 0.5; damage(a, 2 + 3 * lvl, null, null, null, 'dark'); if (Math.random() < 0.5) burst(centerOf(a, tC), 5, 2, [0x2a0a3a, 0x7a2aaa], 0.5, 0.1); }
+    }
+  }
+}
+function startEvent(id) {
+  const D = G.def;
+  const add = (type, k) => { for (let i = 0; i < k; i++) D.queue.splice(Math.floor(Math.random() * (D.queue.length + 1)), 0, type); };
+  const n = Math.max(1, Math.round(D.wave * D.crowd));
+  if (id === 'swarm') { add('gloom', Math.round(n * 0.6)); add('bomber', Math.ceil(n / 6)); }
+  if (id === 'hexstorm') add('hexer', Math.ceil(n / 4));
+  if (id === 'siege') { add('bomber', Math.ceil(n / 4)); add('brute', Math.ceil(n / 6)); }
+  if (id === 'rift') {
+    const C = D.crystal.pos;
+    const spots = W.def.spawns.filter((p) => flatDist(p, C) > 8 && flatDist(p, C) < 18);
+    D.rift = (spots.length ? pick(spots) : C.clone().add(tv.set(12, 0, 0))).clone();
+    const g = new THREE.Group();
+    g.add(mesh(new THREE.TorusGeometry(1.6, 0.14, 8, 32), basic(0xc040ff, { opacity: 0.9, add: true })), mesh(new THREE.CircleGeometry(1.5, 32), basic(0x12001e, { opacity: 0.9, side: THREE.DoubleSide })));
+    g.position.copy(D.rift).add(tv.set(0, 1.7, 0));
+    g.lookAt(C.x, D.rift.y + 1.7, C.z);
+    g.userData.ring = g.children[0];
+    scene.add(g); D.meshes.push(g); D.riftMesh = g;
+    ring(D.rift, 0xc040ff, 1, 8, 1);
+  }
+  D.curseT = 4;
+}
+function endEvent() {
+  const D = G.def;
+  if (D.riftMesh) { scene.remove(D.riftMesh); burst(D.rift.clone().setY(D.rift.y + 1.7), 40, 6, [0xc040ff, 0xffffff], 0.6, 0.12); D.riftMesh = null; }
+  D.rift = null;
+  D.event = null;
+  D.objective = D.totem && D.totem.alive ? D.objective : '';
+}
+function updateEvent(dt) {
+  const D = G.def, E = D.event, C = D.crystal;
+  if (!E) return;
+  if (E.id === 'corruption') {
+    const guarded = G.actors.some((a) => !isFoe(a) && a.alive && !a.benched && flatDist(a.pos, C.pos) < 6 && Math.abs(a.pos.y - C.pos.y) < 3);
+    D.objective = guarded ? '✦ Purifying the crystal...' : '⚠ CORRUPTION! Stand next to the crystal!';
+    if (!guarded) {
+      C.hp -= 10 * dt; C.hurtT = 0.1;
+      if (C.hp <= 0) damageCrystal(1);
+      if (Math.random() < dt * 20) spawnPart(tC.copy(C.center).add(bv.set(rand(-1, 1), rand(-1.5, 1.5), rand(-1, 1))), bv.set(0, 1, 0), 0.8, 0.1, pick([0x2a0a3a, 0x7a2aaa]));
+    } else if (Math.random() < dt * 10) spawnPart(tC.copy(C.center).add(bv.set(rand(-1, 1), rand(-1.5, 1.5), rand(-1, 1))), bv.set(0, 2, 0), 0.8, 0.08, pick([0xffffff, 0xffd76a]));
+  }
+  if (E.id === 'cursed' && (D.curseT -= dt) <= 0) {
+    D.curseT = 5;
+    const owner = G.actors.find((a) => a.mob && a.alive);
+    if (owner) {
+      const girls = G.actors.filter((a) => !isFoe(a) && a.alive && !a.ally).sort(() => Math.random() - 0.5).slice(0, 3);
+      for (const g of girls) telegraph(g.pos.clone().addScaledVector(g.vel, 0.4), 3, 1.3, 22 * owner.dmgMul, owner, { color: 0xb070ff, src: SK.curse });
+      play('alarm', null, 0.3);
+    }
+  }
+  if (D.riftMesh) D.riftMesh.userData.ring.rotation.z = G.time * 4;
+}
+function holyPulse(dt) { // the shrine radiates light: nightmares crowding the crystal get blasted back
+  const D = G.def, C = D.crystal;
+  D.pulseT = (D.pulseT ?? 2) - dt;
+  if (D.pulseT > 0) return;
+  const near = G.actors.filter((a) => isFoe(a) && a.alive && flatDist(a.pos, C.pos) < 6 && Math.abs(a.pos.y - C.pos.y) < 4);
+  if (!near.length) { D.pulseT = 0.3; return; }
+  D.pulseT = 3.5;
+  ring(C.pos, 0xffe08a, 0.5, 7, 0.5);
+  burst(C.center, 40, 8, [0xffe08a, 0xffffff], 0.5, 0.12);
+  play('wave', C.pos, 0.5);
+  for (const a of near) {
+    damage(a, 20 + 2 * D.wave, null, SK.judgment, tB.copy(a.pos).sub(C.pos).setY(0).normalize().multiplyScalar(13).setY(5));
+    a.grounded = false;
+  }
+}
+function hikariSays(text) {
+  chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar (from afar):</b> <i>"${text}"</i>`);
+}
+function hikariSpirit() { // an unseen stand-in so Hikari's long-range magic has someone to credit
+  const D = G.def;
+  if (!D.spirit) {
+    D.spirit = makeActor(DAWN, false);
+    D.spirit.team = 'light';
+    D.meshes.push(D.spirit.mesh.group);
+  }
+  return D.spirit;
+}
+function hikariAidCheck() {
+  const D = G.def, C = D.crystal;
+  if (D.aidDone || D.wave >= MAX_WAVE) return;
+  const planned = AID_WAVES.includes(D.wave) && (D.fightT > 30 || (D.fightT > 12 && C.hp < C.max * 0.6));
+  const rescue = C.hp < C.max * 0.25 && D.wave - D.lastAid >= 2;
+  if (planned || rescue) hikariAid(rescue ? 'bless' : null);
+}
+function hikariAid(kind) {
+  const D = G.def, C = D.crystal;
+  D.aidDone = true; D.lastAid = D.wave;
+  const ruined = D.towers.filter((T) => !T.alive);
+  if (!kind) kind = C.hp < C.max * 0.55 ? 'bless' : ruined.length >= 3 ? 'rebuild' : ['starfall', 'radiance'][D.aidN++ % 2];
+  // a golden comet streaks down from beyond the darkness
+  const sky = C.center.clone().add(tv.set(rand(-20, 20), 60, rand(-20, 20)));
+  beam(sky, C.center, 0xffe08a, 0.4, 1);
+  flashLight(C.center, 0xffe08a, 500, 0.8);
+  burst(C.center, 100, 10, [0xffe08a, 0xffffff, 0xfff4c0], 1.2, 0.16);
+  ring(C.pos, 0xffd76a, 0.5, 14, 1);
+  play('heal'); play('transform', null, 0.5);
+  if (kind === 'bless') {
+    C.hp = Math.min(C.max, C.hp + 700);
+    for (const a of G.actors) if (!isFoe(a) && a.alive && !a.benched) { healActor(a, 80); giveWard(a, 40, 8); }
+    centerMsg('☀ Hikari\'s Blessing ☀', 3, 'From afar, Hikari restores the crystal and shields every girl!');
+    hikariSays('The crystal is fading! Here, take my light!');
+  } else if (kind === 'rebuild') {
+    for (const T of ruined) reviveTower(T, 0.7);
+    for (const T of D.towers) if (T.alive) T.health = TOWER_HP;
+    centerMsg('☀ Star Restoration ☀', 3, 'Hikari rebuilds every Star Tower from afar!');
+    hikariSays('Your towers are down? Let me raise them again!');
+  } else if (kind === 'starfall') {
+    const sp = hikariSpirit();
+    const foes = G.actors.filter((a) => isFoe(a) && a.alive && !(a.spawnT > 0)).sort((x, y) => (y.isBoss ? 1 : 0) - (x.isBoss ? 1 : 0) || flatDist(x.pos, C.pos) - flatDist(y.pos, C.pos)).slice(0, 10);
+    foes.forEach((o, k) => telegraph(o.pos.clone(), 3.5, 1 + k * 0.12, 110, sp, { color: 0xffe08a, src: SK.judgment }));
+    centerMsg('☀ Starfall ☀', 3, 'Hikari rains starlight down on the nightmares!');
+    hikariSays('I can\'t reach you yet... but I CAN reach them! STARFALL!');
+  } else {
+    D.dark.boost = 16;
+    const sp = hikariSpirit();
+    for (const a of G.actors) if (isFoe(a) && a.alive && flatDist(a.pos, C.pos) < D.dark.R + 16) { damage(a, 40, sp, SK.dawnBreak); a.st.shield = 0; }
+    centerMsg('☀ Radiance ☀', 3, 'Hikari\'s light pushes the darkness back for a while!');
+    hikariSays('Let there be light! The darkness won\'t have you!');
+  }
+  feed(`<b style="color:#ffd76a">☀ Hikari sends help from afar!</b>`);
 }
 const QUEEN_PHASES = [ // [hp fraction, rivals she drags back, line]
   [0.75, 2, 'Rise, my daughters! Defend your Queen!'],
@@ -4433,7 +4686,7 @@ function spawnRival(opts = {}) {
   if (!D.rivalsUsed.includes(id)) D.rivalsUsed.push(id);
   const base = CHAR_BY_ID[id], R = RIVALS[id];
   const pair = opts.hpFrac || ((RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1); // when two show up together, each is a little frailer
-  const hp = Math.round(base.hp * 4.5 * pair * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
+  const hp = Math.round(base.hp * 4.5 * pair * (0.5 + 0.5 * D.crowd) * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
   const c = { ...base, ...R, quotes: { ...base.quotes, ...R.quotes }, icon: base.icon, rival: true, hp, speed: base.speed * 1.05 };
   const a = makeActor(c, false);
   Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.3, 1.05 + 0.015 * D.wave), wardT: 8, darkForm: false });
@@ -4542,7 +4795,8 @@ function spawnDawn() {
   play('transform'); play('heal');
   $('flash').style.transition = 'none'; $('flash').style.opacity = 0.8;
   requestAnimationFrame(() => { $('flash').style.transition = 'opacity 1.2s'; $('flash').style.opacity = 0; });
-  centerMsg('☀ HIKARI DAWNSTAR ☀', 4, 'The First Magical Girl has answered the shrine\'s call!');
+  if (D.dark) D.dark.floor = 16; // her light pushes the darkness back for the final battle
+  centerMsg('☀ HIKARI DAWNSTAR ☀', 4, 'The First Magical Girl has arrived and pushes back the darkness!');
   feed(`${nameTag(a)} <b style="color:#ffd76a">has joined the battle!</b>`);
   say(a, 'intro', 600);
   for (const o of G.actors) if (!isFoe(o) && o.alive && o !== a) { healActor(o, 100); giveWard(o, 40, 8); }
@@ -4705,7 +4959,7 @@ function mobUpdate(m, dt) {
     }
     if (d.bomb) best = nearestTower(m.pos, 80) || (best && bd < 6 ? best : null);
     else {
-      const T = nearestTower(m.pos, d.siege ? 18 : d.fly ? 22 : 9);
+      const T = nearestTower(m.pos, D.event && D.event.id === 'siege' ? 32 : d.siege ? 18 : d.fly ? 22 : 9);
       if (T && (!best || (d.siege && flatDist(T.pos, m.pos) < bd + 4))) best = T;
     }
     ai.target = best;
@@ -4750,7 +5004,7 @@ function mobUpdate(m, dt) {
       if (hitCrystal) damageCrystal(d.dmg * mul);
       return;
     }
-    if (hitCrystal) { damageCrystal(d.dmg * mul); burst(C.center.clone().lerp(m.pos, 0.5), 6, 3, [0xff7ac3, 0x5a2a8a], 0.3, 0.08); }
+    if (hitCrystal) { damageCrystal(d.dmg * mul * 0.65); burst(C.center.clone().lerp(m.pos, 0.5), 6, 3, [0xff7ac3, 0x5a2a8a], 0.3, 0.08); }
     else if (tgt) damage(tgt, d.dmg * mul * (tgt.tower ? 1.5 : 1), m, SK.bite, tgt.tower ? null : tB.copy(tgt.pos).sub(m.pos).setY(0.3).normalize().multiplyScalar(3));
     m.mesh.body.position.z = -0.25; // lunge
   };
@@ -4947,7 +5201,7 @@ function startMatch() {
   }
   G.actors.forEach((a, i) => { a.team = G.mode === 'defense' ? 'light' : i; });
   if (G.mode === 'defense') startDefense();
-  for (const a of G.actors) spawnActor(a);
+  for (const a of G.actors) if (!a.benched) spawnActor(a);
   HUD.hurt = 0;
   $('killfeed').innerHTML = '';
   $('chat').innerHTML = '';
@@ -4956,9 +5210,9 @@ function startMatch() {
   $('menu').classList.add('hidden');
   $('end').classList.add('hidden');
   $('hud').classList.remove('hidden');
-  const intro = { dm: `First to ${FRAG_LIMIT} frags!`, royale: 'Last magical girl standing wins!', defense: 'Protect the Shrine Crystal!' };
+  const intro = { dm: `First to ${FRAG_LIMIT} frags!`, royale: 'Last magical girl standing wins!', defense: 'The final defence of the shrine. Hold the light!' };
   centerMsg(intro[G.mode], 2.5, `${mine.name} · ${W.def.name}`);
-  if (G.mode === 'defense') chatLine(`<b style="color:${hex(mine.color)}">${mine.icon} ${mine.name} (you):</b> <i>"Everyone, transform! We protect the shrine together!"</i>`);
+  if (G.mode === 'defense') chatLine(`<b style="color:${hex(mine.color)}">${mine.icon} ${mine.name} (you):</b> <i>"I'm the only one left at the shrine... Fine. I'll hold the light myself until help comes!"</i>`);
   G.state = 'paused';
   lockPointer();
 }
@@ -5033,7 +5287,7 @@ function update(dt) {
       if (a.armor > 100) a.armor--;
     }
   }
-  updatePlayer(dt);
+  if (G.autopilot && G.player.alive) botUpdate(G.player, dt); else updatePlayer(dt);
   for (const a of G.actors) if (a.rival && a.alive) rivalTick(a, dt);
   for (const a of G.actors) if (!a.isPlayer && a.alive) (a.mob ? mobUpdate : a.ally ? dawnUpdate : botUpdate)(a, dt);
   for (const a of G.actors) {
@@ -5086,7 +5340,7 @@ function feed(html) {
   setTimeout(() => el.remove(), 5600);
 }
 function scoreTable() {
-  const rows = G.actors.filter((a) => !isFoe(a)).sort((a, b) => (G.mode === 'royale' ? (b.eliminated ? 0 : 1) - (a.eliminated ? 0 : 1) || b.lives - a.lives || b.frags - a.frags : b.frags - a.frags));
+  const rows = G.actors.filter((a) => !isFoe(a) && !a.benched).sort((a, b) => (G.mode === 'royale' ? (b.eliminated ? 0 : 1) - (a.eliminated ? 0 : 1) || b.lives - a.lives || b.frags - a.frags : b.frags - a.frags));
   const head = G.mode === 'royale' ? '<th>Lives</th>' : '';
   return `<table><tr><th>Magical girl</th><th>${G.mode === 'defense' ? 'Kills' : 'Frags'}</th><th>Deaths</th>${head}</tr>${rows
     .map((a) => `<tr class="${a.isPlayer ? 'me' : ''} ${a.eliminated ? 'out' : ''}"><td><span class="dot" style="background:${hex(a.color)}"></span>${a.char.icon} ${a.name}${a.isPlayer ? ' (you)' : ''}</td><td>${a.frags}</td><td>${a.deaths}</td>${G.mode === 'royale' ? `<td>${'♥'.repeat(Math.max(0, a.lives))}</td>` : ''}</tr>`)
@@ -5144,11 +5398,13 @@ function updateHUD(dt) {
   if (c.id === 'summon') chips.push(`<span style="color:#8ff0c0;margin:0 8px">❀ FAMILIARS ${familiarsOf(p).length}</span>`);
   if (S.chill > 0 && S.frozen <= 0) chips.push(`<span style="color:#bff4ff;margin:0 8px">CHILL ${'❄'.repeat(S.chill)}</span>`);
   if (S.valor > 0) chips.push(`<span style="color:#ff70e0;margin:0 8px">♪ COURAGE</span>`);
+  if (p.inDark) chips.unshift(`<span style="color:#c070ff;margin:0 8px">☾ IN THE DARKNESS · GET BACK TO THE LIGHT!</span>`);
   if (c.id === 'idol') chips.push(`<span style="color:${p.song === 'heal' ? '#9effa0' : '#ff70e0'};margin:0 8px">♪ ${p.song === 'heal' ? 'HEALING' : 'COURAGE'} SONG${G.time - p.crescLast < 2.5 && p.crescN ? ` · CRESCENDO +${p.crescN * 6}%` : ''}</span>`);
   if (c.id === 'wind' && !p.grounded) chips.push(`<span style="color:#d8ffb0;margin:0 8px">≋ ${p.airJumps ? 'DOUBLE JUMP READY' : 'HOLD JUMP TO GLIDE'}</span>`);
   if (c.id === 'lightning') chips.push(`<span style="color:#ffe14d;margin:0 8px">⚡ ${'●'.repeat(p.staticN % 4)}${'○'.repeat(3 - (p.staticN % 4))}</span>`);
   $('status').innerHTML = chips.join('');
   if (active.length) { $('fxVignette').style.background = active[0][3]; $('fxVignette').style.opacity = 1; }
+  else if (p.inDark) { $('fxVignette').style.background = 'radial-gradient(ellipse at center, transparent 25%, rgba(20,0,40,0.85))'; $('fxVignette').style.opacity = 1; }
   else $('fxVignette').style.opacity = 0;
   $('crystalBar').classList.toggle('hidden', !G.def);
   if (G.def) {
@@ -5164,7 +5420,8 @@ function updateHUD(dt) {
     $('crystalBar').classList.toggle('hurt', C.hurtT > 0);
     const up = towersUp(), near = D.towers.find((T) => !T.alive && flatDist(T.pos, p.pos) < 3.2);
     const pips = D.towers.map((T) => T.alive ? `<span style="color:${T.health > TOWER_HP * 0.5 ? '#ffd76a' : '#ff7a5a'}">✦</span>` : '<span style="opacity:0.35">✧</span>').join('');
-    $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${up * 10}%`
+    $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${up * 10}% · <span style="color:#fff0b0">☀ light ${Math.round(D.dark.R)}m</span>`
+      + (D.event ? ` · <b style="color:#c070ff">☾ ${D.event.name}</b>` : '')
       + (D.objective ? ` · <b style="color:#ff5a8a">${D.objective}</b>` : '')
       + (near ? ` · <b style="color:#7fe7ff">Rebuilding ${Math.floor(near.rebuild * 100)}%</b>` : '');
     const hik = G.actors.find((a) => a.ally);
@@ -5275,7 +5532,13 @@ function frame(now) {
 
 /* ---------------- input ---------------- */
 const DEBUG = new URLSearchParams(location.search).has('debug');
-if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update };
+function autopilot() { // debug: let the bot brain drive the player so whole runs can be simulated
+  const p = G.player;
+  p.ai = { diff: DIFFS.normal, target: null, visible: false, react: 0, thinkT: 0, aimErr: new THREE.Vector3(), aimErrT: 0,
+    strafe: 1, strafeT: 0, path: null, pi: 0, repathT: 0, stuck: 0, lastSeen: new THREE.Vector3(), lastSeenT: -99, huntLast: false, forceRandom: false };
+  G.autopilot = true;
+}
+if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot };
 function lockPointer() {
   if (DEBUG) { G.state = 'playing'; $('pause').classList.add('hidden'); return; }
   try {
