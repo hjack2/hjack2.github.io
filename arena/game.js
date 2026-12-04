@@ -170,7 +170,7 @@ const CHARS = [
     color: 0xff70e0, hair: 0x5ad0ff, outfit: 0xffffff, accent: 0xff3ac8, hp: 95, speed: 1.05,
     main: { name: 'Sound Wave', desc: 'piercing musical notes', kind: 'proj', rate: 0.28, dmg: 17, speed: 40, size: 0.35, knock: 1.5, pierce: true,
       life: 0.9, vis: 'note', color: 0xff8ae8, sfx: 'note', pref: 14, verb: 'serenaded', fx: 'spark' },
-    off: { name: 'Song Swap', cd: 1.5, desc: 'switch your song: Courage (you and allies within 12m deal +20% damage) or Healing (+6 HP/s)' },
+    off: { name: 'Song Swap', cd: 1.5, desc: 'switch your song: Courage (you and allies within 12m deal +20% damage) or Healing (+6 HP/s)', descDM: 'switch your song: Courage (+20% damage) or Healing (+6 HP/s)' },
     def: { name: 'Bass Drop', cd: 9, desc: 'a booming shockwave that blasts away everyone within 7m' },
     passive: { name: 'Crescendo', desc: 'hitting the same target again and again stacks +6% damage, up to +36%' },
     ult: { name: 'Live Concert', desc: 'for 8s your song reaches 24m and is twice as strong, and every beat hurts enemies in range' },
@@ -219,9 +219,9 @@ const CHARS = [
     main: { name: 'Seed Burst', desc: 'arcing seeds that burst into a spray of petals', kind: 'proj', rate: 0.42, dmg: 20, speed: 34, size: 0.24, splash: 10, radius: 1.8, knock: 2,
       grav: 0.6, lift: 0.08, life: 2.6, vis: 'petal', color: 0xff9ac8, sfx: 'petal', pref: 13, verb: 'pollinated', fx: 'petalPop' },
     off: { name: 'Thorn Bind', cd: 8, desc: 'brambles erupt where you aim: 25 damage and enemies rooted for 2.5s' },
-    def: { name: 'Blooming Garden', cd: 14, desc: 'plant a garden at your feet that heals you and your allies 12 HP/s for 5s' },
+    def: { name: 'Blooming Garden', cd: 14, desc: 'plant a garden at your feet that heals you and your allies 12 HP/s for 5s', descDM: 'plant a garden at your feet that heals you 12 HP/s for 5s' },
     passive: { name: 'Photosynthesis', desc: 'regenerate 3 HP/s after 3s without taking damage' },
-    ult: { name: 'Eternal Spring', desc: 'a colossal bloom: allies within 20m heal 60, enemies within 14m are rooted and take 45' },
+    ult: { name: 'Eternal Spring', desc: 'a colossal bloom: allies within 20m heal 60, enemies within 14m are rooted and take 45', descDM: 'a colossal bloom: you heal 60, enemies within 14m are rooted and take 45' },
     quotes: {
       kill: ['Back to the soil with you~', 'Nipped in the bud!', 'Pushing up daisies!', 'You wilted so fast!', 'Bloom where you\'re planted... oh wait.'],
       death: ['My petals... are falling...', 'Water me... please...', 'Wilting...', 'Spring... will come again...'],
@@ -282,7 +282,7 @@ const CHARS = [
     off: { name: 'Counting Sheep', cd: 8, desc: 'three bouncing dream-sheep that put whoever they hit to sleep' },
     def: { name: 'Dream Walk', cd: 10, desc: 'slip through a dream: untouchable and drift 9m in your movement direction' },
     passive: { name: 'Sweet Dreams', desc: '+50% damage to sleeping enemies (it wakes them up)' },
-    ult: { name: 'Lullaby', desc: 'everyone within 18m falls asleep for 3.5s, and your allies heal 30' },
+    ult: { name: 'Lullaby', desc: 'everyone within 18m falls asleep for 3.5s, and your allies heal 30', descDM: 'every enemy within 18m falls asleep for 3.5s, and you heal 30' },
     quotes: {
       kill: ['Nighty-night~', 'Sweet dreams forever...', 'Shh... sleep now...', 'Counting you out. One... sheep...', 'Zzz... oh, did I win?'],
       death: ['Five more... minutes...', 'Is this... a nightmare...?', 'Zzz... ugh...', 'I\'ll wake up... soon...'],
@@ -292,8 +292,8 @@ const CHARS = [
   },
   {
     id: 'brawler', name: 'Rin Starfist', title: 'Magical Girl of Strength', icon: '✊', style: 'brawler',
-    color: 0xff5a3a, hair: 0xff9a5a, outfit: 0x2a2a3a, accent: 0xffd23a, hp: 125, speed: 1.05,
-    main: { name: 'Star Knuckles', desc: 'a flurry of left-right punches', kind: 'melee', twin: true, rate: 0.3, dmg: 16, range: 2.3, arc: 0.3, knock: 3, color: 0xffd23a, sfx: 'hit', pref: 1.6, verb: 'punched out' },
+    color: 0xff5a3a, hair: 0xff9a5a, outfit: 0x2a2a3a, accent: 0xffd23a, hp: 140, speed: 1.12,
+    main: { name: 'Star Knuckles', desc: 'a flurry of left-right punches', kind: 'melee', twin: true, rate: 0.3, dmg: 18, range: 2.7, arc: 0.36, knock: 3, color: 0xffd23a, sfx: 'hit', pref: 1.6, verb: 'punched out' },
     off: { name: 'Rising Comet', cd: 7, desc: 'rocket forward fist-first, hitting everyone in your path for 35 and launching them' },
     def: { name: 'Iron Body', cd: 13, desc: 'for 3.5s take 55% less damage, shrug off slows and charms, and gain 3 Power' },
     passive: { name: 'Power Up', desc: 'every hit builds Power (max 10): +5% damage and +2% speed each; it fades if you stop fighting' },
@@ -2885,7 +2885,7 @@ function damage(t, amt, attacker, src, push, env) {
     if (G.def && !isFoe(attacker)) amt *= attacker.tower ? modVal('towers') : modVal('power') * cmdrBoost(attacker);
     if (t.cmdMarkT > G.time) amt *= 1.2; // marked by the Commander
     if (S.iron > 0) amt *= 0.45; // Iron Body
-    if (attacker.hunter && t.rival) amt *= 1.4; // hunters know exactly where a hunter is weakest
+    if ((attacker.hunter || attacker.huntPerk) && t.rival) amt *= 1.4; // hunters know exactly where a hunter is weakest
     if (t.char.id === 'thorn' && src && src.kind === 'melee' && attacker.alive) damage(attacker, amt * 0.2, t, SK.thorn); // Bramble Skin
     amt = passiveOut(attacker, t, amt, src);
     if (S.sleep > 0 && S.sleepGrace <= 0) S.sleep = 0; // a hit wakes you up
@@ -3516,7 +3516,7 @@ function charTick(a, dt) { // per-frame upkeep for the newer girls' mechanics
       S.pound = 0;
       const c = new THREE.Vector3(a.pos.x, a.pos.y + 0.5, a.pos.z);
       const col = a.poundCol || 0xfff0b0;
-      explode(c, a, a.poundDmg || 45, 6, 11, null, a.poundSrc || SK.moonPound);
+      explode(c, a, a.poundDmg || 45, 6, 11, a, a.poundSrc || SK.moonPound); // the slam never hurts the girl doing it
       ring(a.pos, col, 0.5, 7, 0.5); boom(c, 4, col, 0.35);
       burst(c, 50, 9, [col, 0xffffff, a.char.accent], 0.6, 0.12, 0.3);
       playAt('boom', a, 0.8);
@@ -4417,6 +4417,7 @@ function perceive(b) {
     if (G.def && o.rival && !isFoe(b)) s *= 0.25; // the girls know the rival is the real threat
     if (G.def && b.rival && o.isPlayer) s *= 0.5; // ...and she wants the shrine's chosen one most of all
     if (b.hunter && o.rival) s *= 0.05; // the hunter hunters only have eyes for their prey
+    else if (b.huntPerk && o.rival) s *= 0.3;
     if (o.qAir && b.char.main.kind !== 'melee') s *= 0.6; // shoot the Queen down while she's in the sky
     if (s < bestScore) { bestScore = s; best = o; }
   }
@@ -4616,6 +4617,7 @@ function updateGirlMesh(b, dt) {
   m.arms[1].rotation.z = S.parry > 0 ? 0.9 : 0;
   m.head.rotation.x = -b.pitch * 0.4;
   if (S.transforming > 0) { m.arms[0].rotation.z = -2.6; m.arms[1].rotation.x = Math.PI; }
+  if (b.clashing) { m.arms[0].rotation.set(Math.PI / 2, 0, -0.25); m.arms[1].rotation.set(Math.PI / 2, 0, 0.25); }
   b.flash = Math.max(0, b.flash - dt * 6);
   const fr = b.flash + (S.charm > 0 ? 0.3 : 0);
   for (const mat of m.flashMats) mat.emissive.setRGB(fr, fr * 0.5, fr * 0.75);
@@ -5295,6 +5297,7 @@ function updateDefense(dt) {
   updateDarkness(dt);
   updateHunters(dt);
   updateCommander(dt);
+  updateClash(dt);
   if (D.eventMsgT > 0 && (D.eventMsgT -= dt) <= 0 && D.event) {
     centerMsg(`☾ ${D.event.name} ☾`, 3, D.event.desc);
     feed(`<b style="color:#c070ff">☾ Evil event: ${D.event.name}</b>`);
@@ -5635,11 +5638,11 @@ const HUNTERS = ['sword', 'guns'];
 const HUNTER_LINES = {
   sword: {
     in: ['A rival magical girl preying on the shrine? Then I\'m hunting YOU.', 'You hunt magical girls? Cute. I hunt hunters.', 'Akane Blade, hunter of hunters. Draw, witch!'],
-    out: ['Prey\'s gone. I\'ll be out in the dark if another one shows.', 'Hmph. Call me when the next hunter crawls out.'],
+    stay: ['The hunt\'s over, but the night isn\'t. My blade is yours, shrine.', 'I came for the hunter... but I\'ll stay for all of you.'],
   },
   guns: {
     in: ['Target acquired. The bounty on your head just doubled.', 'Hunters always forget to check behind them.', 'Noir Bullet. I\'m the last thing a hunter ever sees.'],
-    out: ['Contract complete. Stay alive, shrine girls.', 'Bounty collected. Back into the shadows.'],
+    stay: ['...This shrine is in worse shape than I thought. Fine. I\'m staying.', 'More hunters will come. I\'ll be right here waiting for them.'],
   },
 };
 function setupHunters() {
@@ -5648,7 +5651,7 @@ function setupHunters() {
     let a = G.actors.find((o) => !o.isPlayer && o.char.id === id && !o.hunter);
     if (!a) { a = makeActor(CHAR_BY_ID[id], false, ''); a.team = 'light'; G.actors.push(a); }
     Object.assign(a, { hunter: true, benched: true, eliminated: true, alive: false, joinWave: Infinity });
-    a.char = { ...a.char, hp: Math.round(CHAR_BY_ID[id].hp * 1.6) }; // seasoned hunters: much tougher than they look
+    a.char = { ...a.char, hp: Math.round(CHAR_BY_ID[id].hp * 1.3) }; // seasoned hunters: tougher than they look
     if (a.mesh) a.mesh.group.visible = false;
   }
 }
@@ -5661,15 +5664,13 @@ function updateHunters(dt) {
     if (a.benched) {
       if (rivals.length && D.state === 'fight') {
         a.hunterWait = (a.hunterWait ?? (a.char.id === 'sword' ? rand(2, 3.5) : rand(3.5, 5.5))) - dt;
-        if (G.time < (a.hunterBack || 0)) continue; // still licking her wounds
         if (a.hunterWait <= 0) { a.hunterWait = undefined; hunterArrive(a, pick(rivals)); }
       } else a.hunterWait = undefined;
       continue;
     }
     if (!a.alive || a.hfly) continue;
     a.hunterIdle = rivals.length ? 0 : (a.hunterIdle || 0) + dt;
-    if (a.hunterIdle > 4) hunterLeave(a);
-    else if (a.health < maxHp(a) * 0.28 && a.st.form <= 0) hunterLeave(a, true); // a hunter knows when to disappear
+    if (a.hunterIdle > 3) hunterStay(a); // the hunt is done, but the shrine still needs her
   }
 }
 function hunterArrive(a, r) {
@@ -5697,19 +5698,11 @@ function hunterArrive(a, r) {
   play('wind', land, 0.8);
   recountGirls();
 }
-function hunterLeave(a, hurt) {
-  if (hurt) a.hunterBack = G.time + 25;
-  const D = G.def, C = D.crystal.pos;
-  const LC = W.def.light;
-  const away = LC ? LC.axis.clone() : new THREE.Vector3(a.pos.x - C.x, 0, a.pos.z - C.z);
-  if (away.lengthSq() < 1) away.set(1, 0, 0);
-  away.normalize();
-  a.hfly = { t: 0, dur: 1.6, from: a.pos.clone(), land: a.pos.clone().addScaledVector(away, 45).add(tv.set(0, 24, 0)), out: true };
-  a.protect = 3;
-  if (hurt) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(['Tch... I\'m cut up. Falling back, finish her for me!', 'I\'m hit! Pulling out, I\'ll be back for her!'])}"</i>`);
-  else hunterSay(a, 'out');
-  feed(`${nameTag(a)} <b style="color:#ff9a9a">vanishes back into the darkness...</b>`);
-  play('wind', a.pos, 0.6);
+function hunterStay(a) {
+  a.hunter = false; a.huntPerk = true;
+  hunterSay(a, 'stay');
+  feed(`${nameTag(a)} <b style="color:#ffd76a">stays to defend the shrine!</b>`);
+  recountGirls();
 }
 function hunterFly(a, dt) {
   const H = a.hfly;
@@ -5868,7 +5861,7 @@ function updateDarkness(dt) {
   if (D.event && D.event.id === 'eclipse') target *= 0.65;
   target += (D.mods && D.mods.lightAdd) || 0;
   dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
-  target += dk.boost;
+  target += dk.boost - (dk.queenDim && G.actors.some((a) => a.mob && a.mob.boss && a.alive) ? dk.queenDim : 0);
   if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
   dk.R += (target - dk.R) * Math.min(1, dt * 0.7);
   const R = dk.R;
@@ -6143,10 +6136,126 @@ function hikariRadiance(src) {
   requestAnimationFrame(() => { flash.style.transition = 'opacity 1.4s'; flash.style.opacity = 0; });
   play('bigBoom', C.pos, 0.6);
 }
-const QUEEN_PHASES = [ // [hp fraction, rivals she drags back, line]
-  [0.75, 2, 'Rise, my daughters! Defend your Queen!'],
-  [0.4, 3, 'You think you can defeat ME? Come back, ALL of you!'],
+const QUEEN_PHASES = [ // [hp fraction, rivals she drags back, line] — each cocoon ends a phase
+  [0.66, 2, 'Rise, my daughters! Defend your Queen!'],
+  [0.33, 3, 'You think you can defeat ME? Come back, ALL of you!'],
 ];
+const QUEEN_PHASE_INFO = [
+  null,
+  ['PHASE II · QUEEN OF THE ENDLESS NIGHT', 'Her wings tear wider. Shadow Lances rake the battlefield!', 'Enough games. Now you will see what a Queen of Night truly is!'],
+  ['PHASE III · THE VOID EMPRESS', 'The darkness surges! She channels the Abyssal Beam!', 'I am the void itself. Your light ends HERE!'],
+];
+function queenNextPhase(m) { // she emerges from her cocoon transformed
+  const D = G.def, n = m.phase, info = QUEEN_PHASE_INFO[n];
+  if (!info) return;
+  m.qStage = n;
+  centerMsg(`☠ ${info[0]} ☠`, 3.5, info[1]);
+  chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"${info[2]}"</i>`);
+  const w = m.mesh.body.userData.qwings;
+  if (w) w.forEach((x) => x.scale.multiplyScalar(1.3));
+  if (n === 1) { m.enraged = true; m.char.speed *= 1.3; m.cdF = 4; }
+  if (n === 2) { m.eternal = true; m.cdE = 6; if (D.dark) D.dark.queenDim = 8; }
+  ring(m.pos, 0xff2a6a, 1, 20, 1.2); flashLight(centerOf(m, tC), 0xff2a6a, 700, 1);
+  play('roar'); play('bigBoom', m.pos, 0.6);
+}
+function shadowLances(m) { // lines of dark spears raking toward the girls
+  const girls = G.actors.filter((o) => !isFoe(o) && o.alive && !o.tower && o.pos.distanceTo(m.pos) < 50).sort(() => Math.random() - 0.5).slice(0, 3);
+  const from = m.pos.clone().setY(m.qBase ?? m.pos.y);
+  for (const o of girls) {
+    const dir = tB.copy(o.pos).sub(from).setY(0).normalize().clone();
+    for (let k = 1; k <= 9; k++) after(k * 0.09, () => telegraph(from.clone().addScaledVector(dir, k * 3.2), 2.2, 1.0, 38 * m.dmgMul, m, { color: 0xff2a6a, src: SK.meteorDark }));
+  }
+  play('alarm', m.pos, 0.6);
+}
+/* --- the beam struggle: Hikari's Dawnstar Cannon against the Queen's Abyssal Beam --- */
+function startClash(h, q) {
+  const D = G.def;
+  const mk = (c, r) => { const o = mesh(new THREE.CylinderGeometry(r, r, 1, 18, 1, true), basic(c, { opacity: 0.9, add: true, side: THREE.DoubleSide })); o.material.fog = false; scene.add(o); return o; };
+  const ball = mesh(new THREE.SphereGeometry(1, 20, 14), basic(0xffffff, { opacity: 0.9, add: true })); ball.material.fog = false; scene.add(ball);
+  D.clash = { h, q, t: 0, dur: 8, bal: 0, hp: q.health, gold: mk(0xffe08a, 0.9), goldCore: mk(0xffffff, 0.4), dark: mk(0x9a3aff, 1.0), darkCore: mk(0x12001e, 0.45), ball, sfxT: 0 };
+  D.meshes.push(D.clash.gold, D.clash.goldCore, D.clash.dark, D.clash.darkCore, ball);
+  h.clashing = true; q.clashing = true;
+  centerMsg('☀ BEAM STRUGGLE ☠', 3, 'Hikari and the Queen lock beams! HIT THE QUEEN to push Hikari\'s light through!');
+  chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar:</b> <i>"${pick(['Dawnstar... CANNOOOON!', 'Take this! The light of every dawn! HAAAAA!', 'Everyone, lend me your strength! DAWNSTAR CANNON!'])}"</i>`);
+  chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"${pick(['ABYSSAL BEAM! Drown in the void!', 'Your little light against MY night? Pathetic!', 'I will snuff you out, First Girl!'])}"</i>`);
+  play('ult'); play('vortex', q.pos, 0.8);
+}
+function updateClash(dt) {
+  const D = G.def, K = D.clash;
+  if (!K) return;
+  const { h, q } = K;
+  K.t += dt;
+  const end = (win) => {
+    for (const o of [K.gold, K.goldCore, K.dark, K.darkCore, K.ball]) scene.remove(o);
+    h.clashing = false; q.clashing = false;
+    D.clash = null;
+    if (!h.alive || !q.alive) return;
+    if (win) { // the golden beam swallows the Queen
+      damage(q, q.char.hp * 0.05, h, SK.dawnBreak);
+      q.vuln = 5; q.st.shield = 0;
+      if (q.qAir) { q.qAir = false; q.qDive = true; q.qT = 9; }
+      const qc = centerOf(q, new THREE.Vector3());
+      boom(qc, 9, 0xffe08a, 0.6); burst(qc, 200, 16, [0xffe08a, 0xffffff, 0xfff4c0], 1.4, 0.22);
+      flashLight(qc, 0xffe08a, 900, 1);
+      centerMsg('☀ THE LIGHT BREAKS THROUGH! ☀', 2.5, 'The Queen is blasted out of the sky and staggered!');
+      chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar:</b> <i>"We did it! Thank you, everyone!"</i>`);
+      play('bigBoom', q.pos); play('phoenix', null, 0.6);
+    } else { // the void overwhelms her
+      damage(h, maxHp(h) * 0.22, q, SK.meteorDark);
+      h.vel.copy(tB.copy(h.pos).sub(q.pos).setY(0).normalize().multiplyScalar(14).setY(6));
+      const hc = centerOf(h, new THREE.Vector3());
+      boom(hc, 6, 0x9a3aff, 0.5); burst(hc, 120, 12, [0x9a3aff, 0x12001e, 0xff2a6a], 1.1, 0.2);
+      for (const o of G.actors) if (!isFoe(o) && o.alive && o !== h && o.pos.distanceTo(h.pos) < 8) damage(o, 25, q, SK.meteorDark);
+      centerMsg('☠ THE DARKNESS WINS... ☠', 2.5, 'Hikari is blasted back! Help her next time!');
+      chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"Ahahaha! Is that ALL the light you have left?"</i>`);
+      play('bigBoom', h.pos);
+    }
+  };
+  if (!h.alive || !q.alive || q.cocoon) { end(false); return; }
+  // the balance: the Queen pushes harder each phase, Hikari pushes steadily, and every hit on the Queen helps Hikari
+  const dealt = Math.max(0, K.hp - q.health); K.hp = q.health;
+  K.bal += dt * (0.05 - 0.035 * (q.qStage || 0) + rand(-0.12, 0.12)) + dealt / (q.char.hp * 0.045);
+  K.bal = clamp(K.bal, -1, 1);
+  if (K.bal >= 1 || K.bal <= -1 || K.t >= K.dur) { end(K.bal > 0); return; }
+  h.vel.set(0, 0, 0); q.vel.set(0, 0, 0);
+  const a = centerOf(h, new THREE.Vector3()).setY(h.pos.y + 1.5), b = centerOf(q, new THREE.Vector3());
+  h.yaw = Math.atan2(-(b.x - a.x), -(b.z - a.z));
+  q.yaw = Math.atan2(-(a.x - q.pos.x), -(a.z - q.pos.z));
+  const P = a.clone().lerp(b, 0.5 + K.bal * 0.42);
+  const place = (o, x, y, r) => { o.position.copy(x).lerp(y, 0.5); o.scale.set(r, Math.max(0.01, x.distanceTo(y)), r); o.quaternion.setFromUnitVectors(Y_UP, tB.copy(y).sub(x).normalize()); };
+  const wob = 1 + Math.sin(G.time * 40) * 0.12;
+  place(K.gold, a, P, wob * (1 + Math.max(0, K.bal) * 0.6)); place(K.goldCore, a, P, wob);
+  place(K.dark, b, P, wob * (1.2 + Math.max(0, -K.bal) * 0.6)); place(K.darkCore, b, P, wob);
+  K.ball.position.copy(P); K.ball.scale.setScalar(2.2 + Math.sin(G.time * 30) * 0.4);
+  K.ball.material.color.set(K.bal >= 0 ? 0xfff4c0 : 0xd0a0ff);
+  for (let k = 0; k < 4; k++) spawnPart(P, bv.set(rand(-1, 1), rand(-1, 1), rand(-1, 1)).normalize().multiplyScalar(rand(6, 14)), 0.5, 0.18, pick([0xffe08a, 0xffffff, 0x9a3aff, 0xff2a6a]));
+  if ((K.sfxT -= dt) <= 0) { K.sfxT = 0.35; play(pick(['zap', 'thunder']), P, 0.5); if (Math.random() < 0.4) flashLight(P, K.bal >= 0 ? 0xffe08a : 0x9a3aff, 300, 0.25); }
+  if (h.mesh) { h.mesh.arms[0].rotation.set(Math.PI / 2, 0, -0.2); h.mesh.arms[1].rotation.set(Math.PI / 2, 0, 0.2); }
+}
+function abyssalBeam(m) { // with no Hikari to stop her, she blasts the crystal itself
+  const D = G.def, C = D.crystal;
+  const from = centerOf(m, new THREE.Vector3());
+  const warn = mesh(new THREE.CylinderGeometry(0.15, 0.15, 1, 8), basic(0xff2a6a, { opacity: 0.6, add: true }));
+  scene.add(warn);
+  const place = (o, a, b, r) => { o.position.copy(a).lerp(b, 0.5); o.scale.set(r, a.distanceTo(b), r); o.quaternion.setFromUnitVectors(Y_UP, tB.copy(b).sub(a).normalize()); };
+  place(warn, from, C.center, 1);
+  temp(warn, 1.6, (o, f) => { o.material.opacity = 0.3 + 0.5 * Math.abs(Math.sin(f * 20)); });
+  centerMsg('☠ ABYSSAL BEAM ☠', 1.6, 'She is aiming at the crystal!');
+  play('alarm', C.center);
+  after(1.6, () => {
+    if (!m.alive || G.over) return;
+    const b = mesh(new THREE.CylinderGeometry(1, 1, 1, 16, 1, true), basic(0x9a3aff, { opacity: 0.85, add: true, side: THREE.DoubleSide }));
+    b.material.fog = false;
+    const core = mesh(new THREE.CylinderGeometry(0.4, 0.4, 1, 10, 1, true), basic(0x12001e, { opacity: 0.9, side: THREE.DoubleSide }));
+    scene.add(b, core);
+    const f0 = centerOf(m, new THREE.Vector3());
+    place(b, f0, C.center, 1.4); place(core, f0, C.center, 1);
+    temp(b, 2.5, (o, f) => { o.scale.x = o.scale.z = 1.4 * (1 - f * 0.6) + Math.sin(f * 60) * 0.1; o.material.opacity = 0.85 * (1 - f * f); });
+    temp(core, 2.5, (o, f) => { o.material.opacity = 0.9 * (1 - f); });
+    for (let k = 0; k < 10; k++) after(k * 0.25, () => { if (m.alive && !G.over) { damageCrystal(28 * m.dmgMul); burst(C.center, 10, 6, [0x9a3aff, 0xff2a6a, 0x12001e], 0.5, 0.12); } });
+    play('vortex', C.center, 1); play('bigBoom', C.center, 0.6);
+  });
+}
 function queenCocoon(m, n, line) {
   const D = G.def;
   const alive = new Set(G.actors.filter((a) => a.rival && a.alive).map((a) => a.char.id));
@@ -6170,6 +6279,7 @@ function queenCocoon(m, n, line) {
 }
 function breakCocoon(m, how) {
   m.cocoon = false;
+  after(2.6, () => { if (m.alive) queenNextPhase(m); });
   m.vuln = 4; // staggered: she takes extra damage for a few seconds
   if (m.cocoonMesh) m.cocoonMesh.visible = false;
   burst(centerOf(m, tC), 140, 14, [0x9a3aff, 0xffffff, 0xffd76a], 1.2, 0.2, 0.3);
@@ -6198,11 +6308,17 @@ function bossAbilities(m, dt) { // returns true while she is sealed in her cocoo
   }
   const ph = QUEEN_PHASES[m.phase];
   if (ph && m.health < m.char.hp * ph[0]) { m.phase++; queenCocoon(m, ph[1], ph[2]); return true; }
-  if (!m.eternal && m.health < m.char.hp * 0.15) {
-    m.eternal = true;
+  if (m.qStage === 2 && !m.desperate && m.health < m.char.hp * 0.12) {
+    m.desperate = true;
     centerMsg('ETERNAL NIGHT', 3, 'The Queen is desperate! Novas and meteors come faster!');
     chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"If I cannot have this world, NO ONE WILL!"</i>`);
     play('roar');
+  }
+  if (m.qStage >= 1 && (m.cdF = (m.cdF ?? 6) - dt) <= 0) { m.cdF = m.qStage === 2 ? 9 : 11; shadowLances(m); }
+  if (m.qStage === 2 && (m.cdE = (m.cdE ?? 6) - dt) <= 0 && !D.clash) {
+    m.cdE = m.desperate ? 16 : 20;
+    const h = G.actors.find((o) => o.ally && o.alive);
+    if (h) startClash(h, m); else abyssalBeam(m);
   }
   m.cdC -= dt; m.cdD -= dt;
   if (m.cdC <= 0) { // Shadow Nova: a huge blast around her, run!
@@ -6218,12 +6334,9 @@ function bossAbilities(m, dt) { // returns true while she is sealed in her cocoo
     for (let k = 0; k < 4; k++) telegraph(C.clone().add(tv.set(rand(-5, 5), 0, rand(-5, 5))), 3, 1.6 + k * 0.2, 35 * m.dmgMul, m, { meteor: true });
     play('meteor', C, 0.8);
   }
-  if (!m.enraged && m.health < m.char.hp * 0.5) {
-    m.enraged = true;
-    m.char.speed *= 1.35;
-    giveWard(m, Math.round(m.char.hp * 0.12), 8);
-    centerMsg('The Nightmare Queen is ENRAGED!', 2.5, 'She shields herself and calls her court!');
-    play('roar');
+  if (m.qStage >= 1 && !m.courtCalled) {
+    m.courtCalled = true;
+    giveWard(m, Math.round(m.char.hp * 0.08), 8);
     for (let k = 0; k < 4; k++) spawnMobAt(k % 2 ? 'hexer' : 'brute', m.pos.clone().setY((m.qBase ?? m.pos.y) + 0.2).add(tv.set(Math.cos(k * 1.57) * 4, 0, Math.sin(k * 1.57) * 4)), k === 0);
   }
   m.cdA -= dt; m.cdB -= dt;
@@ -6357,8 +6470,8 @@ const RIVAL_DEFS = [
   },
   {
     id: 'clock', name: 'Tick-Tock Kurumi', title: 'the Clockwork Doll', icon: '⏱', style: 'clock',
-    color: 0xc8a040, hair: 0x3a2a1a, outfit: 0x1e1a14, accent: 0xffd76a, hp: 110, speed: 1.05,
-    main: { name: 'Clock Hands', kind: 'proj', rate: 0.48, dmg: 17, speed: 60, size: 0.22, knock: 1.5, life: 1.4, vis: 'hand', color: 0xffd76a, sfx: 'clang', pref: 17, verb: 'clocked', fx: 'spark' },
+    color: 0xc8a040, hair: 0x3a2a1a, outfit: 0x1e1a14, accent: 0xffd76a, hp: 120, speed: 1.08,
+    main: { name: 'Clock Hands', kind: 'proj', rate: 0.44, dmg: 19, speed: 60, size: 0.22, knock: 1.5, life: 1.4, vis: 'hand', color: 0xffd76a, sfx: 'clang', pref: 17, verb: 'clocked', fx: 'spark' },
     off: { name: 'Time Bomb', cd: 8 }, def: { name: 'Overclock', cd: 12 }, ult: { name: 'Time Stop' },
     passive: { name: 'Rewind', desc: 'once per fight, at low health she rewinds her body to 60%' },
     quotes: {
@@ -6666,7 +6779,7 @@ const DAWN_PC = { // the secret playable Hikari: a little tamer than the real th
   ...DAWN, hp: 230, speed: 1.15,
   main: { ...DAWN.main, desc: 'twin homing prism lances that burst into light', fan: 2, fanSpread: 0.08, dmg: 15, rate: 0.36, size: 0.32, splash: 9, radius: 2, sfx: 'starShot' },
   off: { name: 'Judgment', cd: 7, desc: 'pillars of light crash down where you aim, and on up to two enemies near it' },
-  def: { name: 'Sanctuary', cd: 14, desc: 'heal 60 HP and ward yourself and every ally within 15m' },
+  def: { name: 'Sanctuary', cd: 14, desc: 'heal 60 HP and ward yourself and every ally within 15m', descDM: 'heal 60 HP and ward yourself, blasting nearby enemies away' },
   ult: { name: 'Prism Ray', desc: 'a colossal rainbow beam sweeps across where you aim, then a storm of feathers' },
   passive: { name: 'Wings of Dawn', desc: 'you glide when falling and slowly regenerate health' },
   quotes: { ...DAWN.quotes, ult: 'Every colour of the dawn... PRISM RAY!', transform: 'Light of the very first dawn... SERAPH FORM!' },
@@ -6685,6 +6798,7 @@ SKILL_FN.dawn = {
       healActor(o, 60); giveWard(o, 30, 6, 60);
       if (o !== a) beam(centerOf(a, tA), centerOf(o, tD), 0xffe08a, 0.05, 0.5);
     }
+    if (!G.def) for (const o of G.actors) if (isEnemy(a, o) && o.pos.distanceTo(a.pos) < 6) { damage(o, 15, a, SK.judgment, tB.copy(o.pos).sub(a.pos).setY(0).normalize().multiplyScalar(12).setY(5)); o.grounded = false; }
     ring(a.pos, 0xffe08a, 0.5, 6, 0.8);
     const dome = mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), basic(0xffe08a, { opacity: 0.3, add: true, side: THREE.DoubleSide }), a.pos.x, a.pos.y, a.pos.z);
     temp(dome, 1.4, (m, f) => { m.scale.setScalar(1 + f * 14); m.material.opacity = 0.3 * (1 - f); });
@@ -6729,6 +6843,9 @@ function dawnUpdate(a, dt) {
   S.charm = 0; S.frozen = 0; S.sticky = 0;
   a.sanctT -= dt; a.judgeT -= dt; a.breakT -= dt; a.hover += dt; a.prismT -= dt; a.featherT -= dt;
   const queen = G.actors.find((o) => o.mob && o.mob.boss && o.alive);
+  if (a.clashing) { a.mesh.formParts.visible = true; return; } // pouring everything into the Dawnstar Cannon
+  a.cannonT = (a.cannonT ?? 10) - dt;
+  if (queen && !queen.cocoon && !(queen.spawnT > 0) && !D.clash && a.cannonT <= 0 && queen.pos.distanceTo(a.pos) < 70) { a.cannonT = 26; startClash(a, queen); return; }
   const foes = G.actors.filter((o) => isFoe(o) && o.alive && !(o.spawnT > 0));
   a.mesh.formParts.visible = true;
   if (a.prismT <= 0 && foes.length) { a.prismT = 8; hikariPrism(a, centerOf(a, new THREE.Vector3()), 70); chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar:</b> <i>"PRISM RAY!"</i>`); }
@@ -6837,6 +6954,7 @@ function mobUpdate(m, dt) {
     if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
     return;
   }
+  if (d.queen && m.clashing) { queenGlide(m, 0, 0, dt); return; } // locked in the beam struggle
   if (d.queen) queenSky(m, dt);
   if (d.boss && bossAbilities(m, dt)) { m.vel.x = 0; m.vel.z = 0; if (d.queen) queenGlide(m, 0, 0, dt); else stepActor(m, 0, 0, false, dt); return; }
   if (d.mini) miniAbilities(m, dt);
@@ -7628,14 +7746,15 @@ document.addEventListener('keydown', (e) => { // or just type it anywhere on the
   cheatBuf = (cheatBuf + e.key.toUpperCase()).slice(-12);
   if (CHEATS.some((c) => cheatBuf.endsWith(c))) { tryCheat(CHEATS.find((c) => cheatBuf.endsWith(c))); cheatBuf = ''; }
 });
+const dsc = (k) => (settings.mode !== 'defense' && k.descDM) || k.desc;
 function syncMenu() {
   const c = CHAR_BY_ID[settings.char];
   document.querySelectorAll('.charGrid button').forEach((b) => b.classList.toggle('on', b.dataset.char === settings.char));
   $('charInfo').style.setProperty('--c', hex(c.color));
   $('charInfo').innerHTML = `<b>${c.icon} ${c.name}</b>, ${c.title} · ${c.hp} HP${c.speed > 1 ? ` · ${Math.round((c.speed - 1) * 100)}% faster` : ''}<br>
     <b>Weapon:</b> ${c.main.name}, ${c.main.desc}<br>
-    <b>Right click:</b> ${c.off.name}, ${c.off.desc} · <b>E:</b> ${c.def.name}, ${c.def.desc}<br>
-    <b>Q ultimate:</b> ${c.ult.name}, ${c.ult.desc}<br>
+    <b>Right click:</b> ${c.off.name}, ${dsc(c.off)} · <b>E:</b> ${c.def.name}, ${dsc(c.def)}<br>
+    <b>Q ultimate:</b> ${c.ult.name}, ${dsc(c.ult)}<br>
     <b>Passive:</b> ${c.passive.name}, ${c.passive.desc}`;
   document.querySelectorAll('#levelChoices button').forEach((b) => b.classList.toggle('on', +b.dataset.level === settings.level));
   document.querySelectorAll('#modeChoices button').forEach((b) => b.classList.toggle('on', b.dataset.mode === settings.mode));
