@@ -625,6 +625,38 @@ const CHARS = [
       transform: 'Wish upon me! MILKY WAY PRINCESS FORM!',
     },
   },
+  {
+    id: 'blades', name: 'Tsurugi Kagerou', title: 'Magical Girl of a Thousand Blades', icon: '🗡', style: 'blades',
+    color: 0xb89aff, hair: 0xd8d0f0, outfit: 0x2a2244, accent: 0xb89aff, hp: 100, speed: 1.02,
+    main: { name: 'Phantom Blades', desc: 'illusion swords flash out of little portals behind you and fly at your aim', kind: 'proj', rate: 0.24, dmg: 11, speed: 64, size: 0.22, knock: 1, life: 1.3, vis: 'phantom', color: 0xb89aff, sfx: 'slash', pref: 17, verb: 'cut down', fx: 'spark', portal: true },
+    off: { name: 'Blade Volley', cd: 8, desc: 'eight portals open behind you and fire a volley of swords at your target' },
+    def: { name: 'Mirage Veil', cd: 11, desc: 'fade into an illusion: invisible for 2s with a 35-point ward' },
+    ult: { name: 'Armoury of Illusions', desc: 'for 5s a wall of portals opens behind you and rains endless swords on every enemy in front of you' },
+    passive: { name: 'Blade Hoard', desc: 'every 4th shot fires two extra swords' },
+    passive2: { name: 'Illusory Body', desc: '15% of projectiles pass straight through you' },
+    quotes: {
+      kill: ['Not one of my blades is real. You still lost.', 'Pick a sword, any sword~', 'A thousand cuts!', 'Did you see that coming? No? Thought not.', 'Sheathed.'],
+      death: ['Just... an illusion...', 'My blades... fade...', 'The mirage... breaks...', 'Out of... swords...'],
+      ult: 'Every blade I\'ve ever dreamed of, come forth! ARMOURY OF ILLUSIONS!',
+      transform: 'Steel made of dreams! PHANTOM SWORD SAINT FORM!',
+    },
+  },
+  {
+    id: 'rainbow', name: 'Nanami Nijiiro', title: 'Magical Girl of the Rainbow', icon: '🌈', style: 'rainbow',
+    color: 0xff5a8a, hair: 0xfff0f8, outfit: 0x5ac8ff, accent: 0xffd23a, hp: 100, speed: 1.05,
+    main: { name: 'Spectrum Shot', desc: 'quick bolts that cycle through all seven colours of the rainbow', kind: 'proj', rate: 0.15, dmg: 10, speed: 62, size: 0.2, knock: 0.5, life: 1.4, vis: 'rainbow', color: 0xff3a3a, sfx: 'starShot', pref: 15, verb: 'over the rainbow\'d', fx: 'spark', rainbowCycle: true },
+    off: { name: 'Rainbow Bridge', cd: 8, desc: 'leap forward on a rainbow arc and land with a prismatic shockwave for 30' },
+    def: { name: 'After the Rain', cd: 12, desc: 'heal yourself for 30 and allies within 10m for 20, and wash away slows' },
+    ult: { name: 'Double Rainbow', desc: 'two huge rainbows arc down along your aim: 65 damage to enemies under them, and allies beneath heal 30' },
+    passive: { name: 'Full Spectrum', desc: 'hit an enemy with all seven colours within 5s and they burst for 30' },
+    passive2: { name: 'Silver Lining', desc: 'dropping below 30% health grants a 40-point ward (every 20s)' },
+    quotes: {
+      kill: ['Every colour at once!', 'Somewhere over the rainbow~', 'Pot of gold for me!', 'Rain, rain, go away!', 'Prismatic!'],
+      death: ['The colours... fade...', 'Just... grey now...', 'The rain... came back...', 'No more... rainbows...'],
+      ult: 'After every storm comes... DOUBLE RAINBOW!',
+      transform: 'Red, orange, yellow, green, blue, indigo, violet! SPECTRUM SOVEREIGN FORM!',
+    },
+  },
 ];
 const CHAR_BY_ID = Object.fromEntries(CHARS.map((c) => [c.id, c]));
 
@@ -1873,7 +1905,7 @@ function buildViewWeapon(id) {
     }
     g.userData.fists = fists;
     muzzles.push(new THREE.Vector3(0, 0, -0.4));
-  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone', 'blizzard', 'gem', 'paint', 'science', 'spear', 'duelist', 'star', 'blitz', 'paladin'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
+  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone', 'blizzard', 'gem', 'paint', 'science', 'spear', 'duelist', 'star', 'blitz', 'paladin', 'blades', 'rainbow'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
     const pr = buildHandProp(id);
     pr.rotation.x = Math.PI / 2; pr.scale.setScalar(0.5); pr.position.set(0, -0.03, 0.18);
     g.add(pr);
@@ -2080,6 +2112,14 @@ function buildHandProp(id) {
   } else if (id === 'star') { // a wand with a big twinkling star
     g.add(yStick(0.018, 0.55, std(0xff9ad8), -0.8));
     const st = mesh(GEO.star, glow(0xffe05a, 2.6), 0, -1.15, 0); st.scale.setScalar(0.1); st.rotation.x = Math.PI / 2; g.add(st);
+  } else if (id === 'blades') { // a single glowing phantom sword
+    g.add(yStick(0.02, 0.15, std(0x2a2244), -0.58));
+    g.add(mesh(new THREE.BoxGeometry(0.2, 0.03, 0.04), glow(0xb89aff, 1.8), 0, -0.67, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.045, 0.85, 0.012), new THREE.MeshStandardMaterial({ color: 0xf4f0ff, emissive: 0xb89aff, emissiveIntensity: 0.6, transparent: true, opacity: 0.85, metalness: 0.8, roughness: 0.1 }), 0, -1.1, 0));
+  } else if (id === 'rainbow') { // a wand topped with a little rainbow and a cloud
+    g.add(yStick(0.018, 0.5, std(0xffffff), -0.78));
+    RAINBOW.forEach((col, k) => { if (k % 2) return; g.add(mesh(new THREE.TorusGeometry(0.13 - k * 0.012, 0.012, 6, 16, Math.PI), glow(col, 2), 0, -1.08, 0).rotateX(Math.PI / 2).rotateZ(Math.PI / 2)); });
+    g.add(mesh(new THREE.SphereGeometry(0.05, 8, 6), std(0xffffff, { r: 0.9 }), 0, -1.05, 0.05));
   } else if (id === 'paladin') { // a massive dark lance with a vamplate
     g.add(yStick(0.03, 0.4, std(0x1a1a2a, { m: 0.6 }), -0.65));
     const vp = mesh(new THREE.ConeGeometry(0.16, 0.3, 12, 1, true), std(0x3a3a5a, { m: 0.9, r: 0.25, side: THREE.DoubleSide }), 0, -0.9, 0); g.add(vp);
@@ -2558,6 +2598,22 @@ function makeGirl(c) {
       const st = mesh(GEO.star, glow(0xffe05a, 2.4), sx * 0.25, 0.08, 0.06); st.scale.setScalar(0.06); head.add(st);
     }
     for (let k = 0; k < 6; k++) { const st = mesh(GEO.star, glow(0xffe05a, 2.2), Math.cos(k * 1.047) * 0.28, 0.38, Math.sin(k * 1.047) * 0.28); st.scale.setScalar(0.035); st.rotation.x = -Math.PI / 2; head.add(st); }
+  } else if (c.style === 'blades') { // long straight silver-lavender hair, a hime fringe, a long coat and a halo of floating swords
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.5, 0.15); back.scale.set(1.3, 2.6, 0.6); head.add(back);
+    const fr = mesh(new THREE.BoxGeometry(0.44, 0.08, 0.06), hair, 0, 0.12, -0.22); head.add(fr);
+    for (const sx of [-1, 1]) { const lk = mesh(new THREE.BoxGeometry(0.06, 0.4, 0.08), hair, sx * 0.22, -0.12, -0.12); head.add(lk); }
+    const coat = mesh(new THREE.CylinderGeometry(0.33, 0.52, 1.0, 14, 1, true), std(0x2a2244, { r: 0.7, side: THREE.DoubleSide }), 0, 0.75, 0.02); g.add(coat);
+    const trim = mesh(new THREE.TorusGeometry(0.52, 0.02, 6, 28), glow(0xb89aff, 1.6), 0, 0.26, 0.02); trim.rotation.x = Math.PI / 2; g.add(trim);
+    const halo = new THREE.Group(); halo.position.set(0, 1.55, 0.35);
+    for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2, sw = new THREE.Group(); sw.add(mesh(new THREE.BoxGeometry(0.04, 0.42, 0.012), glow(0xd8d0f0, 1.6), 0, 0.21, 0)); sw.add(mesh(new THREE.BoxGeometry(0.12, 0.02, 0.02), glow(0xb89aff, 2), 0, 0, 0)); sw.position.set(Math.cos(ang) * 0.42, Math.sin(ang) * 0.42, 0); sw.rotation.z = ang - Math.PI / 2; halo.add(sw); }
+    g.add(halo); g.userData.halo = halo;
+  } else if (c.style === 'rainbow') { // white hair streaked with every colour, cloud clips and a tiny rainbow over her head
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.2, 0.14); back.scale.set(1.25, 1.5, 0.7); head.add(back);
+    RAINBOW.forEach((col, k) => { const st = mesh(new THREE.SphereGeometry(0.05, 8, 6), std(col, { r: 0.7 }), -0.18 + k * 0.06, -0.3 - Math.abs(k - 3) * 0.03, 0.27); st.scale.set(0.8, 3.2, 0.6); head.add(st); });
+    for (const sx of [-1, 1]) { const tl = mesh(new THREE.SphereGeometry(0.11, 12, 10), hair, sx * 0.3, -0.2, 0.06); tl.scale.set(0.75, 2, 0.75); head.add(tl); for (let k = 0; k < 3; k++) head.add(mesh(new THREE.SphereGeometry(0.045, 8, 6), std(0xffffff, { r: 0.9 }), sx * (0.26 + k * 0.035), 0.08 + (k % 2) * 0.03, 0.05)); }
+    const arc = new THREE.Group(); RAINBOW.forEach((col, k) => arc.add(mesh(new THREE.TorusGeometry(0.3 - k * 0.02, 0.012, 6, 20, Math.PI), glow(col, 1.8)))); arc.position.set(0, 0.28, 0.05); head.add(arc);
+    const sk = mesh(new THREE.CylinderGeometry(0.3, 0.5, 0.35, 14, 1, true), std(0x5ac8ff, { r: 0.8, side: THREE.DoubleSide }), 0, 0.72, 0); g.add(sk);
+    RAINBOW.forEach((col, k) => { const band = mesh(new THREE.TorusGeometry(0.5 - k * 0.004, 0.012, 4, 28), std(col), 0, 0.56 + k * 0.012, 0); band.rotation.x = Math.PI / 2; g.add(band); });
   } else if (c.style === 'paladin') { // a full great-helm with a plume, pauldrons, a breastplate and a tabard; long silver hair beneath
     const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.5, 0.16); back.scale.set(1.3, 2.6, 0.6); head.add(back);
     const helm = new THREE.Group();
@@ -2885,7 +2941,7 @@ const newStatus = () => ({
   burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
   sleep: 0, sleepGrace: 0, pound: 0, pounce: 0, wheel: 0, frenzy: 0, comet: 0, iron: 0, limit: 0,
   slow: 0, nap: 0, scope: 0, swallow: 0, finale: 0, court: 0, charge: 0,
-  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0, viral: 0, blizz: 0, riposte: 0, starry: 0, shieldWall: 0,
+  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0, viral: 0, blizz: 0, riposte: 0, starry: 0, shieldWall: 0, armory: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -3394,6 +3450,18 @@ function projMesh(cfg) {
     const tip = mesh(new THREE.ConeGeometry(0.3, 1.2, 4), basic(cfg.color)); tip.rotation.x = -Math.PI / 2; tip.position.z = -3.5; m.add(tip);
     const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.3, add: true })); h.scale.set(0.7, 0.7, 4); m.add(h);
     m.userData.face = true;
+  } else if (v === 'phantom') { // a ghostly illusion sword, point first
+    m = new THREE.Group();
+    const bl = mesh(new THREE.BoxGeometry(0.22, 0.06, 3.2), basic(0xf4f0ff, { opacity: 0.9 })); bl.position.z = -0.6; m.add(bl);
+    const tip = mesh(new THREE.ConeGeometry(0.16, 0.7, 4), basic(0xf4f0ff, { opacity: 0.9 })); tip.rotation.x = -Math.PI / 2; tip.position.z = -2.5; tip.scale.z = 0.35; m.add(tip);
+    m.add(mesh(new THREE.BoxGeometry(1.1, 0.14, 0.18), basic(cfg.color), 0, 0, 1.0));
+    const gr = mesh(new THREE.BoxGeometry(0.16, 0.16, 0.9), basic(0x2a2244)); gr.position.z = 1.5; m.add(gr);
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.3, add: true })); h.scale.set(0.5, 0.5, 2.4); h.position.z = -0.4; m.add(h);
+    m.userData.face = true;
+  } else if (v === 'rainbow') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, basic(cfg.color)));
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.35, add: true })); h.scale.setScalar(1.6); m.add(h);
   } else if (v === 'twinkle') {
     m = new THREE.Group();
     m.add(mesh(GEO.star, basic(cfg.color)));
@@ -3452,6 +3520,8 @@ function projMesh(cfg) {
   return wrap;
 }
 function shoot(a, cfg) {
+  if (cfg.rainbowCycle) { cfg._r ||= RAINBOW.map((col, k) => ({ ...cfg, color: col, hue: k, rainbowCycle: false })); cfg = cfg._r[a.rbN = ((a.rbN || 0) + 1) % 7]; }
+  if (cfg.portal) { portalShot(a, cfg); if ((a.bladeN = (a.bladeN || 0) + 1) % 4 === 0) { portalShot(a, cfg); portalShot(a, cfg); } return; }
   if (cfg.paintCycle) { cfg._v ||= PAINT_COLS.map((col, k) => ({ ...cfg, color: col, paintKind: k, paintCycle: false })); cfg = cfg._v[a.paintN = ((a.paintN || 0) + 1) % 3]; }
   const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
   const m = projMesh(cfg);
@@ -4757,6 +4827,7 @@ function newGirlTick(a, dt) { // per-frame upkeep for the newest girls (and ever
 function passiveOut2(A, t, amt, src) {
   amt = passiveOut3(A, t, amt, src);
   amt = passiveOut4(A, t, amt, src);
+  amt = passiveOut5(A, t, amt, src);
   const id = A.char.id, S = A.st, main = src === A.char.main, d = A.pos.distanceTo(t.pos);
   const air = !A.grounded && !A.padFlight;
   if (id === 'reaper' && main && t.health < maxHp(t) * 0.35) amt *= 1.5;
@@ -4792,6 +4863,8 @@ function passiveIn(t, attacker, amt, src) {
   amt = passiveIn3(t, attacker, amt, src);
   if (amt <= 0) return 0;
   amt = passiveIn4(t, attacker, amt, src);
+  amt = passiveIn5(t, attacker, amt, src);
+  if (amt <= 0) return 0;
   if (id === 'paladin') amt *= 0.8;
   if (amt <= 0) return 0;
   if (S.nap > 0) amt *= 0.3;
@@ -4808,6 +4881,7 @@ function passiveIn(t, attacker, amt, src) {
 function passiveAfter2(A, t, dealt, src) {
   passiveAfter3(A, t, dealt, src);
   passiveAfter4(A, t, dealt, src);
+  passiveAfter5(A, t, dealt, src);
   const id = A.char.id, main = src === A.char.main;
   A.hitTgt = t; A.hitTgtT = G.time;
   if (id === 'laser' && main) { A.heat = Math.min(10, (A.heat || 0) + 1); A.heatT = G.time; }
@@ -5392,7 +5466,7 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral', 'viral', 'blizz', 'riposte', 'starry', 'shieldWall']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral', 'viral', 'blizz', 'riposte', 'starry', 'shieldWall', 'armory']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
   if (S.poison > 0) { S.poison -= dt; poisonTick(a, dt); }
   if (a.cata > 0 && G.time > (a.cataT || 0)) a.cata = 0;
   if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
@@ -5629,6 +5703,9 @@ function planPath(b) {
   else if (b.hunter && G.def && G.actors.some((o) => o.rival && o.alive)) goal = G.actors.filter((o) => o.rival && o.alive).sort((x, y) => x.pos.distanceTo(b.pos) - y.pos.distanceTo(b.pos))[0].pos;
   else if (b.intercept && G.def) goal = squadCentre(b.intercept).add(tv.set(rand(-2, 2), 0, rand(-2, 2))); // cutting off a kill squad
   else if (b.raid && G.def) goal = b.raid.state === 'gather' ? b.raid.rally.clone().add(tv.set(rand(-2, 2), 0, rand(-2, 2))) : b.raid.target.pos.clone().add(tv.set(rand(-2.5, 2.5), 0, rand(-2.5, 2.5))); // the strike team
+  else if (G.def && b.fallbackT > G.time && !b.raid) goal = G.def.crystal.pos.clone().add(tv.set(rand(-6, 6), 0, rand(-6, 6))); // the Commander's fall-back order
+  else if (G.def && b.buildOrder && !b.raid) { if (b.buildOrder.alive || G.time > b.buildOrderT) b.buildOrder = null; else goal = b.buildOrder.pos.clone().add(tv.set(rand(-1, 1), 0, rand(-1, 1))); } // ordered to raise a fallen tower
+  if (goal) {}
   else if (b.homeGuard && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-9, 9), 0, rand(-9, 9))); // held back to guard the shrine while the strike team is out
   else if (b.commander && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-7, 7), 0, rand(-7, 7))); // she holds the line at the shrine
   else if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r * 0.7) goal = W.nodes[W.centerNode];
@@ -5689,6 +5766,7 @@ function perceive(b) {
     if (o === b.lastAttacker && G.time - b.lastAttackT < 3) s *= 0.5;
     if (o.st.form > 0) s *= 1.4; // a little wary of transformed girls
     if (G.def && o.rival && !isFoe(b)) s *= 0.25; // the girls know the rival is the real threat
+    if (o.cmdMarkT > G.time && !isFoe(b) && d < 45) s *= 0.4; // the Commander called this one out: focus fire
     if (G.def && b.rival && o.isPlayer) s *= 0.5; // ...and she wants the shrine's chosen one most of all
     if (o.mob && o.mob.construct && !b.raid && !b.isPlayer && d > 26) continue; // nobody wanders out alone for a construct
     if (b.raid && o === b.raid.target) s *= b.raid.state === 'strike' ? 0.1 : 0.5;
@@ -6608,7 +6686,7 @@ function makeTower(p) {
   };
 }
 function towerDown(T) {
-  if (Math.random() < 0.6) cmdSay('tower');
+  if (G.def.state !== 'fight' && Math.random() < 0.6) cmdSay('tower'); // mid-fight she gives a direct rebuild order instead
   T.alive = false;
   T.health = 0;
   T.st = newStatus();
@@ -7431,6 +7509,45 @@ function cmdrBoost(att) { // the commander's presence makes nearby defenders fig
   const c = G.def.cmdr;
   return c && c.alive && att !== c && att.pos && att.pos.distanceTo(c.pos) < CMD_R ? 1.12 : 1;
 }
+function cmdFallBack() { // pull everyone who isn't on a strike team back to the crystal
+  const c = G.def.cmdr, n = [];
+  for (const o of G.actors) if (o.alive && !isFoe(o) && o.ai && !o.isPlayer && !o.raid && !o.tower && !o.commander) { o.fallbackT = G.time + 9; o.ai.path = null; o.ai.repathT = 0; o.st.speed = Math.max(o.st.speed, 3); n.push(o); }
+  if (c && n.length) for (const o of n.slice(0, 8)) beam(centerOf(c, tA), centerOf(o, tD), 0xffd76a, 0.03, 0.4);
+}
+const CMD_ORDERS2 = {
+  build: ['{n}, get to that ruined tower and raise it!', '{n}! Rebuild that tower, I\'ll cover you!', 'We need that tower back. {n}, on it!'],
+  inspire: ['For the shrine! Show them what magical girls are made of!', 'Hearts high, girls! We do NOT break!', 'Give it everything! I believe in every one of you!'],
+  shield: ['{n}, hang on! I\'ve got you!', 'Stay with me, {n}!', '{n}, fall back behind me!'],
+};
+function cmdOrders(c, dt) { // the Commander's tactical calls on top of rallies and marks
+  const D = G.def;
+  // tower down mid-fight: send the nearest healthy girl to rebuild it
+  const ruin = D.towers.find((T) => !T.alive && !G.actors.some((o) => o.buildOrder === T));
+  if (ruin && G.time > (c.buildT || 0) && D.state === 'fight') {
+    c.buildT = G.time + 15;
+    const pick1 = G.actors.filter((o) => o.alive && !isFoe(o) && o.ai && !o.isPlayer && !o.raid && !o.tower && !o.commander && !o.intercept && o.health > maxHp(o) * 0.5).sort((x, y) => x.pos.distanceTo(ruin.pos) - y.pos.distanceTo(ruin.pos))[0];
+    if (pick1) { pick1.buildOrder = ruin; pick1.buildOrderT = G.time + 20; pick1.ai.path = null; pick1.ai.repathT = 0; cmdSay('raid', pick(CMD_ORDERS2.build).replace('{n}', pick1.name.split(' ')[0])); }
+  }
+  // a rival or boss on the field: a battle cry that empowers everyone near her
+  const big = G.actors.some((o) => o.alive && (o.rival || o.isBoss) && !(o.spawnT > 0));
+  if (big && G.time > (c.inspireT || 0)) {
+    c.inspireT = G.time + 30;
+    for (const o of G.actors) if (o.alive && !isFoe(o) && !o.tower && o.pos.distanceTo(c.pos) < CMD_R * 1.5) { o.st.empower = Math.max(o.st.empower, 6); o.st.speed = Math.max(o.st.speed, 3); }
+    ring(c.pos, 0xff8a3a, 0.6, CMD_R * 1.5, 0.8); burst(centerOf(c, tC), 40, 8, [0xffd76a, 0xff8a3a, 0xffffff], 0.6, 0.12);
+    play('roar', c.pos, 0.5);
+    cmdSay('raid', pick(CMD_ORDERS2.inspire));
+  }
+  // a girl about to drop close by: she throws her a ward
+  if (G.time > (c.shieldT || 0)) {
+    const t = G.actors.find((o) => o.alive && !isFoe(o) && !o.tower && o !== c && o.health < maxHp(o) * 0.25 && o.pos.distanceTo(c.pos) < 22 && o.lastHurtT > G.time - 1.5);
+    if (t) {
+      c.shieldT = G.time + 12;
+      giveWard(t, 45, 4);
+      beam(centerOf(c, tA), centerOf(t, tD), 0xffd76a, 0.06, 0.5); ring(t.pos, 0xffd76a, 0.4, 2, 0.5);
+      if (!t.isPlayer && Math.random() < 0.5) cmdSay('raid', pick(CMD_ORDERS2.shield).replace('{n}', t.name.split(' ')[0]));
+    }
+  }
+}
 function updateCommander(dt) {
   const D = G.def, c = D.cmdr;
   if (!c) return;
@@ -7440,7 +7557,8 @@ function updateCommander(dt) {
   if (D.state !== 'fight') return;
   c.rallyT -= dt; c.markT -= dt;
   const C = D.crystal;
-  if (C.hp < C.max * 0.45 && !c.warned['c' + D.wave]) { c.warned['c' + D.wave] = 1; cmdSay('crystal'); }
+  if (C.hp < C.max * 0.45 && !c.warned['c' + D.wave]) { c.warned['c' + D.wave] = 1; cmdSay('crystal'); cmdFallBack(); }
+  cmdOrders(c, dt);
   if (c.rallyT <= 0) { // Rally: heal and ward everyone close by
     const near = G.actors.filter((o) => !isFoe(o) && o.alive && !o.tower && o.pos.distanceTo(c.pos) < CMD_R);
     const hurt = near.filter((o) => o.health < maxHp(o) * 0.75);
@@ -9084,7 +9202,129 @@ Object.assign(BOT_SKILL, {
   star: { off: (b, d) => d < 28, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.55, ult: (b, d) => d < 22 },
   blitz: { off: (b, d) => d > 3 && d < 14, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.7, ult: (b, d) => d < 20 },
 });
+/* ---------------- Tsurugi (illusion blades) and Nanami (rainbow) ---------------- */
+SK.phantomVolley = { dmg: 16, speed: 72, size: 0.24, knock: 1.5, life: 1.3, vis: 'phantom', color: 0xd8b8ff, verb: 'skewered by a volley of blades', fx: 'spark' };
+SK.armory = { dmg: 8, speed: 70, size: 0.22, knock: 0.6, life: 1.4, vis: 'phantom', color: 0xffd76a, verb: 'buried under a thousand swords', fx: 'spark' };
+SK.prismBurst = { verb: 'split into seven colours' };
+SK.rainbowLand = { verb: 'flattened by a rainbow' };
+SK.doubleRainbow = { verb: 'lost under a double rainbow' };
+const RAINBOW = [0xff3a3a, 0xff8a2a, 0xffe03a, 0x5aff6a, 0x3aa8ff, 0x5a3aff, 0xc83aff];
+function aimPointOf(a) { // where a girl is aiming: her target for bots, the crosshair for the player
+  if (!a.isPlayer && a.ai && a.ai.target && a.ai.target.alive && a.ai.visible) return centerOf(a.ai.target, new THREE.Vector3());
+  const eye = eyeOf(a, new THREE.Vector3()), dir = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+  return eye.addScaledVector(dir, Math.max(4, Math.min(60, rayWorld(eye, dir, 60))));
+}
+function portalShot(a, cfg, at, spread = 1) { // a little portal opens behind her shoulder and a sword flies out
+  const eye = eyeOf(a, new THREE.Vector3()), s = Math.sin(a.yaw), c = Math.cos(a.yaw);
+  const side = rand(-1.6, 1.6) * spread, up = rand(0.3, 1.5) * spread, back = 0.6 + rand(0, 0.6) * (spread - 1);
+  const pos = eye.add(tv.set(c * side + s * back, up, -s * side + c * back));
+  const target = at || aimPointOf(a);
+  const vel = target.clone().sub(pos).normalize().multiplyScalar(cfg.speed);
+  spawnProjAt(a, cfg, pos, vel);
+  const ring = mesh(new THREE.TorusGeometry(0.42, 0.05, 6, 20), basic(cfg.color, { opacity: 0.9, add: true }), pos.x, pos.y, pos.z);
+  ring.lookAt(pos.clone().add(vel));
+  const disc = mesh(new THREE.CircleGeometry(0.4, 16), basic(0x1a0a2a, { opacity: 0.7, side: THREE.DoubleSide })); ring.add(disc);
+  temp(ring, 0.45, (m, f) => { m.scale.setScalar(f < 0.2 ? f * 5 : 1 - (f - 0.2) * 1.25); });
+}
+SKILL_FN.blades = {
+  off(a) {
+    const t = a.isPlayer ? aimedFoe(a, 45) : fightTarget(a, 45), id = G.matchId;
+    for (let k = 0; k < 8; k++) after(k * 0.06, () => { if (G.matchId !== id || !a.alive) return; portalShot(a, SK.phantomVolley, t && t.alive ? centerOf(t, new THREE.Vector3()) : null, 1.3); });
+    playAt('slash', a, 1.4);
+  },
+  def(a) {
+    a.st.invis = Math.max(a.st.invis, 2); giveWard(a, 35, 3);
+    burst(centerOf(a, tC), 30, 5, [0xb89aff, 0xffffff, 0xd8d0f0], 0.5, 0.1);
+    for (let k = 0; k < 6; k++) { const sw = mesh(new THREE.BoxGeometry(0.05, 0.9, 0.12), glow(0xb89aff, 2), 0, 0, 0); const ang = k / 6 * Math.PI * 2; temp(sw, 0.8, (m, f) => { const r = 1 + f; m.position.set(a.pos.x + Math.cos(ang + f * 4) * r, a.pos.y + 1.2, a.pos.z + Math.sin(ang + f * 4) * r); m.material.opacity = 1 - f; m.material.transparent = true; }); }
+    playAt('prism', a, 0.9);
+  },
+  ult(a) { a.st.armory = 5; a.armoryT = 0; ring(a.pos, 0xffd76a, 0.6, 6, 0.6); playAt('prism', a, 1.5); },
+};
+SKILL_FN.rainbow = {
+  off(a) {
+    const f = fwdOf(a);
+    a.vel.set(f.x * 15, 13, f.z * 15); a.grounded = false; a.padFlight = false;
+    a.rbLeap = true; a.rbLeapT = G.time;
+    ring(a.pos, RAINBOW[0], 0.3, 2.5, 0.4); playAt('jump', a, 1.2);
+  },
+  def(a) {
+    healActor(a, 30); a.st.slow = 0; a.st.chill = 0;
+    for (const o of G.actors) if (o !== a && o.alive && !isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 10) { healActor(o, 20); o.st.slow = 0; o.st.chill = 0; beam(centerOf(a, tA), centerOf(o, tD), pick(RAINBOW), 0.04, 0.4); }
+    RAINBOW.forEach((col, k) => ring(a.pos, col, 0.5, 2 + k * 1.2, 0.6, k * 0.04));
+    playAt('heal', a, 1.2);
+  },
+  ult(a) {
+    const f = fwdOf(a), yaw = a.yaw, id = G.matchId, from = a.pos.clone();
+    for (const sx of [-1.6, 1.6]) {
+      const g = new THREE.Group();
+      RAINBOW.forEach((col, k) => g.add(mesh(new THREE.TorusGeometry(15 - k * 0.45, 0.22, 6, 48, Math.PI), basic(col, { opacity: 0.85, add: true, side: THREE.DoubleSide }))));
+      g.position.set(from.x + f.x * 15 + f.z * sx, from.y, from.z + f.z * 15 - f.x * sx);
+      g.rotation.y = yaw + Math.PI / 2;
+      temp(g, 2.4, (m, t) => { const s = Math.min(1, t * 5); m.scale.set(1, s, 1); m.children.forEach((c) => { c.material.opacity = 0.85 * (t < 0.6 ? 1 : (1 - t) / 0.4); }); });
+    }
+    after(0.45, () => {
+      if (G.matchId !== id) return;
+      for (const o of lineFoes(a, from, f, 31, 4)) { damage(o, 65, a, SK.doubleRainbow, tB.set(0, 5, 0)); burst(centerOf(o, tC), 20, 6, RAINBOW, 0.5, 0.12); }
+      for (const o of G.actors) {
+        if (!o.alive || o.tower || isEnemy(a, o)) continue;
+        const dx = o.pos.x - from.x, dz = o.pos.z - from.z, t = Math.max(0, Math.min(31, dx * f.x + dz * f.z));
+        if (Math.hypot(dx - f.x * t, dz - f.z * t) < 4.5) healActor(o, 30);
+      }
+    });
+    playAt('prism', a, 1.6);
+  },
+};
+BOT_SKILL.blades = { off: (b, d) => d < 40, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b, d) => d < 35 };
+BOT_SKILL.rainbow = { off: (b, d) => d > 6 && d < 16, def: (b, d, hurt) => b.health < maxHp(b) * 0.6 || G.actors.some((o) => o !== b && o.alive && !isEnemy(b, o) && !o.tower && o.health < maxHp(o) * 0.5 && o.pos.distanceTo(b.pos) < 10), ult: (b, d) => d < 28 };
+function newGirlTick5(a, dt) {
+  const S = a.st, id = a.char.id;
+  if (!a.alive) return;
+  if (id === 'blades') {
+    const halo = a.mesh && a.mesh.group.userData.halo;
+    if (halo) halo.rotation.z += dt * (S.armory > 0 ? 6 : 0.8);
+    if (S.armory > 0 && (a.armoryT -= dt) <= 0) {
+      a.armoryT = 0.11;
+      const eye = eyeOf(a, tC), f = fwdOf(a);
+      const foes = G.actors.filter((o) => isEnemy(a, o) && o.alive && !o.tower && o.pos.distanceTo(a.pos) < 40 && (o.pos.x - a.pos.x) * f.x + (o.pos.z - a.pos.z) * f.z > 0 && canSee(eye, o));
+      const t = foes.length ? pick(foes) : null;
+      portalShot(a, SK.armory, t ? centerOf(t, new THREE.Vector3()).add(tv.set(rand(-0.4, 0.4), rand(-0.3, 0.3), rand(-0.4, 0.4))) : aimPointOf(a).add(tv.set(rand(-3, 3), rand(-1, 1), rand(-3, 3))), 2.4);
+      if (Math.random() < 0.3) play('slash', a.pos, 0.25);
+    }
+  }
+  if (id === 'rainbow') {
+    if (a.rbLeap) {
+      if (Math.random() < dt * 40) spawnPart(tC.set(a.pos.x, a.pos.y + 0.6, a.pos.z), bv.set(0, 0, 0), 0.9, 0.16, pick(RAINBOW));
+      if (a.grounded && G.time > a.rbLeapT + 0.25) {
+        a.rbLeap = false;
+        for (const o of G.actors) if (isEnemy(a, o) && o.alive && !o.tower && o.pos.distanceTo(a.pos) < 4.5 + o.hr) damage(o, 30, a, SK.rainbowLand, tB.copy(o.pos).sub(a.pos).setY(0).normalize().multiplyScalar(6).setY(4));
+        RAINBOW.forEach((col, k) => ring(a.pos, col, 0.4, 1 + k * 0.6, 0.5, k * 0.03));
+        play('bigBoom', a.pos, 0.4);
+      } else if (G.time > a.rbLeapT + 3) a.rbLeap = false;
+    }
+    if (a.health < maxHp(a) * 0.3 && G.time > (a.liningT || 0)) { a.liningT = G.time + 20; giveWard(a, 40, 5); RAINBOW.forEach((col, k) => ring(a.pos, col, 0.3, 1 + k * 0.25, 0.5)); if (a.isPlayer) centerMsg('🌈 Silver Lining 🌈', 1); }
+  }
+}
+function passiveOut5(A, t, amt, src) { return amt; }
+function passiveIn5(t, attacker, amt, src) {
+  if (t.char.id === 'blades' && src && src.speed && Math.random() < 0.15) { burst(centerOf(t, tC), 8, 3, [0xb89aff, 0xffffff], 0.3, 0.06); return 0; }
+  return amt;
+}
+function passiveAfter5(A, t, dealt, src) {
+  if (A.char.id === 'rainbow' && src && src.hue !== undefined && t.alive && !t.tower) {
+    if (t.rbBy !== A || G.time - t.rbT > 5) { t.rbBy = A; t.rbMask = 0; }
+    t.rbT = G.time; t.rbMask |= 1 << src.hue;
+    if (t.rbMask === 127) {
+      t.rbMask = 0;
+      const id = G.matchId;
+      after(0.01, () => { if (G.matchId === id && t.alive) damage(t, 30, A, SK.prismBurst); });
+      burst(centerOf(t, tC), 30, 7, RAINBOW, 0.5, 0.12);
+      RAINBOW.forEach((col, k) => ring(t.pos, col, 0.25, 0.8 + k * 0.25, 0.4));
+      play('prism', t.pos, 0.6);
+    }
+  }
+}
 function newGirlTick3(a, dt) {
+  newGirlTick5(a, dt);
   const S = a.st, id = a.char.id;
   if (!a.alive) return;
   if (id === 'blizzard') {
