@@ -2,6 +2,24 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Hikari cheat button, OP Hikari and a hungrier darkness
+
+- **Cheat button:** the secret code is gone. A **☀ Cheat: play as Hikari** button on the main menu now toggles Hikari Dawnstar on or off.
+- **Playable Hikari is much stronger:**
+  - 400 HP and faster movement.
+  - Three-lance fan with bigger bursts.
+  - Judgment every 4s and Sanctuary every 8s.
+- **New passive, The First Magical Girl** (when you're the one playing her):
+  - 50% more damage.
+  - 40% less damage taken.
+  - 8 HP/s regen.
+  - Skills and ultimate recharge far faster.
+- **The darkness advances faster and further:**
+  - It takes most of its ground in the early waves.
+  - It creeps forward the longer each wave drags on.
+  - It eats more light as the crystal cracks.
+  - On the Starlight Corridor it now reaches up the shrine hill.
+
 ## The shrine hill (425101f)
 
 - **Starlight Corridor:** the shrine now sits on top of a hill.

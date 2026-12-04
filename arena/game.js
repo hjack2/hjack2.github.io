@@ -1239,7 +1239,7 @@ function defStarHall() {
   L.prism = new THREE.Vector3(0, 0, 0);
   L.prismAlt = new THREE.Vector3(-22, 0, -6);
   L.shrine = new THREE.Vector3(-81, 9, 0); // where the crystal stands in Shrine Defense: atop the hill
-  L.light = { axis: new THREE.Vector3(1, 0, 0), r0: 134, r1: 36, half: LZ };
+  L.light = { axis: new THREE.Vector3(1, 0, 0), r0: 130, r1: 24, half: LZ };
   L.portals = [[52, 0, -6], [52, 0, 6], [53.5, 0, 0]].map((p) => new THREE.Vector3(...p));
   // defences are thickest round the shrine and thin out down the corridor towards the dark
   L.towers = [[-66, 8, -10], [-66, 8, 10], [-76, 8, -20], [-76, 8, 20], [-93, 8, -14], [-93, 8, 14], // the plateau
@@ -4436,7 +4436,8 @@ function charTick(a, dt) { // per-frame upkeep for the newer girls' mechanics
   newGirlTick(a, dt);
   if (id === 'flower' && G.time - a.lastHurtT > 3) healActor(a, 3 * dt);
   if ((id === 'fallen' || (id === 'dawn' && !a.ally)) && !a.rival && !a.grounded && a.vel.y < -3 && S.pound <= 0) a.vel.y = -3; // glide on wings
-  if (id === 'dawn' && !a.ally) healActor(a, 2.5 * dt);
+  if (id === 'dawn' && !a.ally) healActor(a, (a.isPlayer ? 8 : 2.5) * dt);
+  if (id === 'dawn' && a.isPlayer && a.alive) { a.ult = Math.min(100, a.ult + 4 * dt); a.cdOff = Math.max(0, a.cdOff - 0.6 * dt); a.cdDef = Math.max(0, a.cdDef - 0.6 * dt); } // the cheat: she's the real deal
   if (id === 'clock' && !a.rival && !a.rewound && a.alive && a.health < maxHp(a) * 0.3) { // Rewind, once per life
     a.rewound = true; a.health = Math.max(a.health, a.char.hp * 0.6);
     for (let k = 0; k < 3; k++) ring(a.pos, 0xffd76a, 0.3 + k, 5 + k * 2, 0.8, 0.5 + k * 0.5);
@@ -7354,7 +7355,7 @@ function totemUpdate(m, dt) {
   }
 }
 /* --- the encroaching darkness, evil events and Hikari's help from afar --- */
-const LIGHT_R0 = 46, LIGHT_R1 = 13;
+const LIGHT_R0 = 46, LIGHT_R1 = 11;
 const EVENT_WAVES = [3, 5, 7, 9, 11, 13, 15, 17, 19];
 const EVENTS = {
   bloodmoon: { name: 'Blood Moon', desc: 'A red moon rises. Every nightmare is empowered, even inside the light!' },
@@ -7688,9 +7689,10 @@ function buildDarkLine(LC) { // a wall of night that advances down the corridor
 const FOG_DARK = new THREE.Color(0x160a26), FOG_BLOOD = new THREE.Color(0x3a0a14);
 function updateDarkness(dt) {
   const D = G.def, dk = D.dark, C = D.crystal;
-  const prog = clamp((D.wave - 1) / (MAX_WAVE - 1), 0, 1);
+  const prog = Math.pow(clamp((D.wave - 1) / (MAX_WAVE - 1), 0, 1), 0.65); // it swallows the most ground early on
   const LR = lightCfg();
-  let target = (LR.r0 + (LR.r1 - LR.r0) * prog) * (0.75 + 0.25 * C.hp / C.max); // the shrine falters as the crystal cracks
+  let target = (LR.r0 + (LR.r1 - LR.r0) * prog) * (0.68 + 0.32 * C.hp / C.max); // the shrine falters as the crystal cracks
+  if (D.state === 'fight') target -= Math.min((LR.r0 - LR.r1) * 0.14, D.fightT * 0.18); // and it creeps forward the longer each wave drags on
   if (D.event && D.event.id === 'eclipse') target *= 0.65;
   target += (D.mods && D.mods.lightAdd) || 0;
   dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
@@ -7698,6 +7700,7 @@ function updateDarkness(dt) {
   target -= 6 * G.actors.filter((a) => a.alive && a.mob && a.mob.construct === 'obelisk' && !(a.buildT > 0)).length; // obelisks drink the light
   target += dk.boost - (dk.queenDim && G.actors.some((a) => a.mob && a.mob.boss && a.alive) ? dk.queenDim : 0);
   if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
+  target = Math.max(9, target);
   dk.R += (target - dk.R) * Math.min(1, dt * 0.7);
   const R = dk.R;
   dk.lvl = clamp((LR.r0 - R) / (LR.r0 - LR.r1 + 2), 0, 1);
@@ -9364,8 +9367,9 @@ function newGirlTick5(a, dt) {
     if (a.health < maxHp(a) * 0.3 && G.time > (a.liningT || 0)) { a.liningT = G.time + 20; giveWard(a, 40, 5); RAINBOW.forEach((col, k) => ring(a.pos, col, 0.3, 1 + k * 0.25, 0.5)); if (a.isPlayer) centerMsg('🌈 Silver Lining 🌈', 1); }
   }
 }
-function passiveOut5(A, t, amt, src) { return amt; }
+function passiveOut5(A, t, amt, src) { return A.isPlayer && A.char.id === 'dawn' ? amt * 1.5 : amt; }
 function passiveIn5(t, attacker, amt, src) {
+  if (t.isPlayer && t.char.id === 'dawn') amt *= 0.6;
   if (t.char.id === 'blades' && src && src.speed && Math.random() < 0.15) { burst(centerOf(t, tC), 8, 3, [0xb89aff, 0xffffff], 0.3, 0.06); return 0; }
   return amt;
 }
@@ -9929,12 +9933,13 @@ const DAWN = {
 SK.judgment = { verb: 'judged' };
 SK.dawnBreak = { verb: 'purified' };
 const DAWN_PC = { // the secret playable Hikari: a little tamer than the real thing, but only a little
-  ...DAWN, hp: 230, speed: 1.15,
-  main: { ...DAWN.main, desc: 'twin homing prism lances that burst into light', fan: 2, fanSpread: 0.08, dmg: 15, rate: 0.36, size: 0.32, splash: 9, radius: 2, sfx: 'starShot' },
-  off: { name: 'Judgment', cd: 7, desc: 'pillars of light crash down where you aim, and on up to two enemies near it' },
-  def: { name: 'Sanctuary', cd: 14, desc: 'heal 60 HP and ward yourself and every ally within 15m', descDM: 'heal 60 HP and ward yourself, blasting nearby enemies away' },
+  ...DAWN, hp: 400, speed: 1.3,
+  main: { ...DAWN.main, desc: 'a fan of three homing prism lances that burst into light', fan: 3, fanSpread: 0.1, dmg: 24, rate: 0.26, size: 0.36, splash: 14, radius: 3, sfx: 'starShot' },
+  off: { name: 'Judgment', cd: 4, desc: 'pillars of light crash down where you aim, and on up to two enemies near it' },
+  def: { name: 'Sanctuary', cd: 8, desc: 'heal 60 HP and ward yourself and every ally within 15m', descDM: 'heal 60 HP and ward yourself, blasting nearby enemies away' },
   ult: { name: 'Prism Ray', desc: 'a colossal rainbow beam sweeps across where you aim, then a storm of feathers' },
-  passive: { name: 'Wings of Dawn', desc: 'you glide when falling and slowly regenerate health' },
+  passive: { name: 'Wings of Dawn', desc: 'you glide when falling and regenerate 8 HP a second' },
+  passive2: { name: 'The First Magical Girl', desc: 'you deal 50% more damage, take 40% less, and your skills and ultimate recharge far faster' },
   quotes: { ...DAWN.quotes, ult: 'Every colour of the dawn... PRISM RAY!', transform: 'Light of the very first dawn... SERAPH FORM!' },
 };
 CHAR_BY_ID.dawn = DAWN_PC;
@@ -10955,25 +10960,21 @@ function renderChars() {
   $('rivalChoices').innerHTML = RIVAL_DEFS.map(charBtn).join('');
   document.querySelectorAll('.charGrid button').forEach((b) => b.addEventListener('click', () => { settings.char = b.dataset.char; saveSettings(); syncMenu(); }));
 }
-const CHEATS = ['HIKARI', 'DAWNSTAR', 'FIRSTLIGHT'];
-function tryCheat(code) {
-  code = code.toUpperCase().replace(/[^A-Z]/g, '');
-  if (!CHEATS.includes(code)) return false;
+function toggleDawn() { // cheat: play as Hikari Dawnstar
   settings.cheatDawn = !settings.cheatDawn;
   if (!settings.cheatDawn && settings.char === 'dawn') settings.char = 'love';
   if (settings.cheatDawn) settings.char = 'dawn';
-  saveSettings(); renderChars(); syncMenu();
-  $('cheatMsg').textContent = settings.cheatDawn ? '☀ Hikari Dawnstar unlocked! She can appear in Deathmatch too.' : 'Hikari has returned to the sky.';
-  return true;
+  saveSettings(); renderChars(); syncMenu(); syncCheat();
+  $('cheatMsg').textContent = settings.cheatDawn ? 'Hikari Dawnstar unlocked! She can appear in Deathmatch too.' : 'Hikari has returned to the sky.';
+}
+function syncCheat() {
+  const b = $('cheatBtn');
+  b.textContent = settings.cheatDawn ? '☀ Cheat ON: Hikari Dawnstar' : '☀ Cheat: play as Hikari';
+  b.classList.toggle('on', !!settings.cheatDawn);
 }
 renderChars();
-$('cheatCode').addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') { if (tryCheat(e.target.value)) e.target.value = ''; else $('cheatMsg').textContent = 'Nothing happens...'; } });
-let cheatBuf = '';
-document.addEventListener('keydown', (e) => { // or just type it anywhere on the menu
-  if (G.state !== 'menu' || e.target === $('cheatCode') || e.key.length !== 1) return;
-  cheatBuf = (cheatBuf + e.key.toUpperCase()).slice(-12);
-  if (CHEATS.some((c) => cheatBuf.endsWith(c))) { tryCheat(CHEATS.find((c) => cheatBuf.endsWith(c))); cheatBuf = ''; }
-});
+$('cheatBtn').addEventListener('click', toggleDawn);
+syncCheat();
 const dsc = (k) => (settings.mode !== 'defense' && k.descDM) || k.desc;
 function syncMenu() {
   const c = CHAR_BY_ID[settings.char];
