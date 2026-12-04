@@ -782,6 +782,7 @@ function play(name, pos = null, vol = 1) {
     if (gain < 0.03) return;
     if (d > 0.5) pan = clamp((dx * Math.cos(p.yaw) - dz * Math.sin(p.yaw)) / d, -1, 1) * 0.8;
   }
+  if (!Number.isFinite(gain + pan)) return;
   const g = actx.createGain();
   g.gain.value = gain;
   if (actx.createStereoPanner) {
@@ -1872,7 +1873,7 @@ function buildViewWeapon(id) {
     }
     g.userData.fists = fists;
     muzzles.push(new THREE.Vector3(0, 0, -0.4));
-  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone', 'blizzard', 'gem', 'paint', 'science', 'spear', 'duelist', 'star', 'blitz'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
+  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone', 'blizzard', 'gem', 'paint', 'science', 'spear', 'duelist', 'star', 'blitz', 'paladin'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
     const pr = buildHandProp(id);
     pr.rotation.x = Math.PI / 2; pr.scale.setScalar(0.5); pr.position.set(0, -0.03, 0.18);
     g.add(pr);
@@ -2079,6 +2080,11 @@ function buildHandProp(id) {
   } else if (id === 'star') { // a wand with a big twinkling star
     g.add(yStick(0.018, 0.55, std(0xff9ad8), -0.8));
     const st = mesh(GEO.star, glow(0xffe05a, 2.6), 0, -1.15, 0); st.scale.setScalar(0.1); st.rotation.x = Math.PI / 2; g.add(st);
+  } else if (id === 'paladin') { // a massive dark lance with a vamplate
+    g.add(yStick(0.03, 0.4, std(0x1a1a2a, { m: 0.6 }), -0.65));
+    const vp = mesh(new THREE.ConeGeometry(0.16, 0.3, 12, 1, true), std(0x3a3a5a, { m: 0.9, r: 0.25, side: THREE.DoubleSide }), 0, -0.9, 0); g.add(vp);
+    const ln = mesh(new THREE.ConeGeometry(0.1, 1.9, 10), std(0x2a2a3a, { m: 0.9, r: 0.25 }), 0, -2.0, 0); ln.rotation.x = Math.PI; g.add(ln);
+    g.add(mesh(new THREE.BoxGeometry(0.02, 1.6, 0.02), glow(0xb83aff, 2), 0, -1.95, -0.06));
   } else if (id === 'blitz') { // a short sword with a crackling edge
     g.add(yStick(0.02, 0.15, std(0x2a2a3a), -0.58));
     g.add(mesh(new THREE.BoxGeometry(0.16, 0.025, 0.04), std(0xffc83a, { m: 0.8 }), 0, -0.66, 0));
@@ -2552,6 +2558,23 @@ function makeGirl(c) {
       const st = mesh(GEO.star, glow(0xffe05a, 2.4), sx * 0.25, 0.08, 0.06); st.scale.setScalar(0.06); head.add(st);
     }
     for (let k = 0; k < 6; k++) { const st = mesh(GEO.star, glow(0xffe05a, 2.2), Math.cos(k * 1.047) * 0.28, 0.38, Math.sin(k * 1.047) * 0.28); st.scale.setScalar(0.035); st.rotation.x = -Math.PI / 2; head.add(st); }
+  } else if (c.style === 'paladin') { // a full great-helm with a plume, pauldrons, a breastplate and a tabard; long silver hair beneath
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.5, 0.16); back.scale.set(1.3, 2.6, 0.6); head.add(back);
+    const helm = new THREE.Group();
+    const plate = std(0x3a3a5a, { m: 0.9, r: 0.25 });
+    const dome = mesh(new THREE.SphereGeometry(0.3, 18, 14), plate, 0, 0.02, 0); dome.scale.set(1, 1.1, 1.05); helm.add(dome);
+    helm.add(mesh(new THREE.BoxGeometry(0.34, 0.035, 0.05), glow(0xb83aff, 2.4), 0, 0.02, -0.29));
+    helm.add(mesh(new THREE.BoxGeometry(0.03, 0.2, 0.05), plate, 0, -0.1, -0.3));
+    const crest = mesh(new THREE.BoxGeometry(0.04, 0.12, 0.5), std(0xb83aff, { r: 0.8 }), 0, 0.33, 0.08); helm.add(crest);
+    const plume = mesh(new THREE.SphereGeometry(0.1, 10, 8), std(0x6a1a9a, { r: 0.9 }), 0, 0.3, 0.38); plume.scale.set(0.6, 0.8, 2.2); plume.rotation.x = 0.5; helm.add(plume);
+    head.add(helm); g.userData.helm = helm;
+    const plates = [];
+    for (const sx of [-1, 1]) { const pd = mesh(new THREE.SphereGeometry(0.2, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), plate, sx * 0.33, 1.32, 0); pd.scale.set(1.2, 0.8, 1.1); g.add(pd); plates.push(pd); const tr = mesh(new THREE.TorusGeometry(0.18, 0.02, 6, 16, Math.PI), glow(0xb83aff, 1.6), sx * 0.33, 1.33, 0); tr.rotation.y = Math.PI / 2; g.add(tr); plates.push(tr); }
+    const chest = mesh(new THREE.SphereGeometry(0.3, 14, 10), plate, 0, 1.1, -0.05); chest.scale.set(1.05, 1.1, 0.75); g.add(chest); plates.push(chest);
+    const tab = mesh(new THREE.PlaneGeometry(0.34, 0.75), std(0x1a1a2a, { r: 0.8, side: THREE.DoubleSide }), 0, 0.55, -0.27); tab.rotation.y = Math.PI; g.add(tab);
+    const emb = mesh(GEO.star, glow(0xb83aff, 2), 0, 0.72, -0.28); emb.scale.setScalar(0.08); g.add(emb);
+    const cape = mesh(new THREE.ConeGeometry(0.55, 1.4, 14, 1, true), std(0x2a0a3a, { r: 0.7, side: THREE.DoubleSide }), 0, 0.95, 0.15); g.add(cape);
+    g.userData.plates = plates;
   } else if (c.style === 'blitz') { // a sharp black bob, a visor and a kite shield on her arm
     const bob = mesh(new THREE.SphereGeometry(0.26, 16, 12), hair, 0, 0.01, 0.05); bob.scale.set(1.03, 0.92, 1); head.add(bob);
     const vis = mesh(new THREE.BoxGeometry(0.42, 0.06, 0.1), glow(0xffc83a, 1.8), 0, 0.03, -0.2); head.add(vis);
@@ -3675,6 +3698,7 @@ function damage(t, amt, attacker, src, push, env) {
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
     if (G.def && !isFoe(attacker)) amt *= attacker.tower ? modVal('towers') : modVal('power') * cmdrBoost(attacker);
+    if (G.def) amt = defBonus(attacker, t, amt, src);
     if (t.cmdMarkT > G.time) amt *= 1.2; // marked by the Commander
     if (S.iron > 0) amt *= 0.45; // Iron Body
     if ((attacker.hunter || attacker.huntPerk) && t.rival) amt *= 1.4; // hunters know exactly where a hunter is weakest
@@ -3725,7 +3749,7 @@ function damage(t, amt, attacker, src, push, env) {
 
 /* ---------------- passives ---------------- */
 // how much knockback moves someone: the Queen and totems are immovable, brutes and elites are hard to shove
-const knockMul = (a) => a.mob && a.mob.construct ? 0 : a.rival ? 0.4 : a.char && a.char.id === 'android' ? 0.5 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
+const knockMul = (a) => a.mob && a.mob.construct ? 0 : a.char && a.char.id === 'paladin' ? 0.25 : a.rival ? 0.4 : a.char && a.char.id === 'android' ? 0.5 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
 const maxHp = (a) => a.char.hp + (a.st.form > 0 ? 150 : 0);
 function healActor(a, n) {
   if (!a.alive || n <= 0) return;
@@ -3885,7 +3909,7 @@ function mobDeath(v, killer) {
   if (!killer && v.lastAttacker && G.time - v.lastAttackT < 4) killer = v.lastAttacker;
   if (v.mob.construct) constructDeath(v, killer);
   const boss = v.mob.boss, mini = v.mob.mini;
-  if (G.def) earn(v.mob.totem ? 12 : mini ? 25 : boss ? 0 : v.char.id === 'gloom' ? 1 : 2 + (v.elite ? 3 : 0), centerOf(v, new THREE.Vector3()));
+  if (G.def) earn((v.mob.totem ? 12 : mini ? 25 : boss ? 0 : v.char.id === 'gloom' ? 1 : 2 + (v.elite ? 3 : 0)) * (mini || v.elite ? modVal('bounty') : 1), centerOf(v, new THREE.Vector3()));
   if (killer && !killer.mob) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 3);
@@ -4768,6 +4792,7 @@ function passiveIn(t, attacker, amt, src) {
   amt = passiveIn3(t, attacker, amt, src);
   if (amt <= 0) return 0;
   amt = passiveIn4(t, attacker, amt, src);
+  if (id === 'paladin') amt *= 0.8;
   if (amt <= 0) return 0;
   if (S.nap > 0) amt *= 0.3;
   if (id === 'android') amt *= 0.88;
@@ -5423,7 +5448,7 @@ function updateStatus(a, dt) {
     }
   }
   // cooldowns (3x faster in ultimate form), passive ult charge
-  const cdRate = (S.form > 0 ? 3 : 1) * (a.char.id === 'clock' ? 1.2 : 1); // Kurumi's Haste
+  const cdRate = (S.form > 0 ? 3 : 1) * (a.char.id === 'clock' ? 1.2 : 1) * (G.def && G.def.event && G.def.event.id === 'silence' && !isFoe(a) ? 0.55 : 1); // Kurumi's Haste
   a.cdOff = Math.max(0, a.cdOff - dt * cdRate);
   a.cdDef = Math.max(0, a.cdDef - dt * cdRate);
   if (S.form <= 0 && !a.guard) a.ult = Math.min(100, a.ult + (dt * 100 * (G.def && !isFoe(a) ? modVal('ult') : 1)) / ULT_IDLE_TIME);
@@ -5453,6 +5478,8 @@ function anyOverlap(x, y, z) {
   return false;
 }
 function moveActor(a, dt) {
+  if (!Number.isFinite(a.vel.x + a.vel.y + a.vel.z)) a.vel.set(0, 0, 0); // never let a stray NaN fling anyone into the void
+  if (a.alive && !Number.isFinite(a.health)) a.health = maxHp(a) * 0.5;
   const p = a.pos, v = a.vel, wasGrounded = a.grounded;
   p.x += v.x * dt;
   for (const b of W.boxes) {
@@ -5490,7 +5517,7 @@ function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
     * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
-    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (S.feral > 0 ? 1.25 : 1) * (S.blizz > 0 ? 1.2 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1)
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (S.feral > 0 ? 1.25 : 1) * (S.blizz > 0 ? 1.2 : 1) * (a.oathbroken ? 1.3 : 1) * (a.raid && a.raid.buff && a.raid.buff.speed || 1) * (G.def && G.def.hasteWave === G.def.wave && !isFoe(a) ? 1.2 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1)
     * (S.slow > 0 ? 0.85 : 1) * (S.scope > 0 ? 0.55 : 1) * (S.nap > 0 ? 0.3 : 1) * (1 + 0.03 * (a.fans || 0)) * (a.char.id === 'vamp' ? (a.health < maxHp(a) * 0.5 ? 1.2 : 1.1) : a.char.id === 'lightning' ? 1.08 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
@@ -5600,6 +5627,7 @@ function planPath(b) {
     goal = girls.length ? (Math.random() < 0.75 ? girls[0] : pick(girls)).pos : G.def.crystal.pos.clone().add(tv.set(rand(-8, 8), 0, rand(-8, 8)));
   }
   else if (b.hunter && G.def && G.actors.some((o) => o.rival && o.alive)) goal = G.actors.filter((o) => o.rival && o.alive).sort((x, y) => x.pos.distanceTo(b.pos) - y.pos.distanceTo(b.pos))[0].pos;
+  else if (b.intercept && G.def) goal = squadCentre(b.intercept).add(tv.set(rand(-2, 2), 0, rand(-2, 2))); // cutting off a kill squad
   else if (b.raid && G.def) goal = b.raid.state === 'gather' ? b.raid.rally.clone().add(tv.set(rand(-2, 2), 0, rand(-2, 2))) : b.raid.target.pos.clone().add(tv.set(rand(-2.5, 2.5), 0, rand(-2.5, 2.5))); // the strike team
   else if (b.homeGuard && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-9, 9), 0, rand(-9, 9))); // held back to guard the shrine while the strike team is out
   else if (b.commander && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-7, 7), 0, rand(-7, 7))); // she holds the line at the shrine
@@ -6126,7 +6154,7 @@ const RAID_LINES = {
 function raidSay(a, kind, c) { if (a && a.alive) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(RAID_LINES[kind]).replace('{c}', c || 'construct').replace('{n}', (D_raidNames || 'everyone'))}"</i>`); }
 let D_raidNames = '';
 function raidPool() {
-  return G.actors.filter((a) => a.alive && !isFoe(a) && a.ai && !a.isPlayer && !a.guard && !a.commander && !a.ally && !a.benched && !a.tower && !a.hunter && a.char.hp < 500);
+  return G.actors.filter((a) => a.alive && !isFoe(a) && a.ai && !a.isPlayer && !a.guard && !a.commander && !a.ally && !a.benched && !a.tower && !a.hunter && !a.intercept && a.char.hp < 500);
 }
 function rallyPoint(target) { // the last safe spot inside the light on the way to the construct
   const C = G.def.crystal.pos, R = G.def.dark.R;
@@ -6184,7 +6212,7 @@ function planOperation() { // the Commander decides whether, when and who
   const target = cons.sort((x, y) => rate(y) - rate(x))[0];
   const depth = Math.max(0, lightDist(target.pos) - D.dark.R), name = target.mob.name;
   const say = (kind, key) => { const w = target.cmdWarn ||= {}; if (!w[key] && G.time > (c.raidTalkT || 0)) { w[key] = 1; c.raidTalkT = G.time + 30; cmdSay('raid', cmdLine(kind, { c: name })); } };
-  if (depth > 26) { say('tooFar', 'far' + D.wave); return; }
+  if (depth > 26 + 8 * Math.min(2, D.supplies || 0)) { say('tooFar', 'far' + D.wave); return; }
   // team size grows with the job: deeper, tougher constructs need more girls
   const need = Math.min(5, 3 + (depth > 12 ? 1 : 0) + (target.health > 2200 ? 1 : 0));
   const pool = raidPool().filter((a) => a.health > maxHp(a) * 0.55);
@@ -6200,6 +6228,8 @@ function planOperation() { // the Commander decides whether, when and who
   const stay = G.actors.filter((a) => a.alive && !isFoe(a) && !set.has(a) && a.ai && !a.tower && !a.isPlayer && !a.commander && !a.benched && lightDist(a.pos) < D.dark.R + 4);
   launchRaid(target, team, stay);
   const lead = team[0];
+  const kit = D.raid.kit;
+  if (kit.length) after(1.6, () => { cmdSay('raid', `I'm spending ${kit.length} of our supplies on you: ${kit.map((k) => RAID_KIT[k].icon + ' ' + RAID_KIT[k].name).join(' and ')}. Make them count!`); feed(`<b style="color:#ffd76a">📦 Strike team equipped: ${kit.map((k) => RAID_KIT[k].name).join(', ')}</b>`); });
   cmdSay('raid', cmdLine(stay.length ? 'plan' : 'planSolo', { t: `the ${name}`, team: firstNames(team), lead: lead.name.split(' ')[0], home: firstNames(stay.slice(0, 4)) || 'Everyone else' }));
 }
 function launchRaid(target, members, stay) {
@@ -6207,6 +6237,9 @@ function launchRaid(target, members, stay) {
   D.raid = { target, members, rally: rallyPoint(target), state: 'gather', t: 0, home: stay || [], led: !!(D.cmdr && D.cmdr.alive) };
   for (const m of members) { m.raid = D.raid; m.ai.path = null; m.ai.repathT = 0; m.ai.retreat = false; }
   for (const h of D.raid.home) { h.homeGuard = true; if (h.ai) { h.ai.path = null; h.ai.repathT = 0; } }
+  const depth = Math.max(0, lightDist(target.pos) - D.dark.R);
+  if (D.raid.led) D.raid.kit = equipRaid(D.raid, depth);
+  else { D.raid.buff = { dmg: D.mods.vanguard ? 1.25 : 1, guard: D.mods.vanguard ? 0.8 : 1 }; D.raid.kit = []; }
   D.objective = `⚔ Strike team (${members.length}) → ${target.mob.name}`;
   feed(`<b style="color:#ffd76a">⚔ ${members.map(nameTag).join(', ')} set out to destroy the ${target.mob.name}!</b>`);
 }
@@ -6251,6 +6284,7 @@ function updateRaid(dt) {
     return;
   }
   R.t += dt;
+  if (R.buff && R.buff.regen) for (const m of R.members) if (m.alive && m.raid) healActor(m, R.buff.regen * dt);
   for (const m of R.members) if (m.raid && m.alive && m.health < maxHp(m) * 0.3) { m.raid = null; m.ai.path = null; m.ai.retreat = true; } // too hurt: she heads home
   const live = R.members.filter((m) => m.alive && m.raid);
   if (!R.target.alive) { endRaid('win'); return; }
@@ -6454,6 +6488,7 @@ function spawnMobAt(type, pos, elite = false) {
 }
 function spawnMob(entry) {
   if (entry === 'rival') { spawnRival(); return; }
+  if (entry === 'leader:paladin') { spawnRival(G.player.char.id === 'paladin' ? {} : { id: 'paladin', leader: true }); return; }
   if (entry === 'leader') { spawnRival(G.player.char.id === 'eclipse' ? {} : { id: 'eclipse', leader: true }); return; }
   const mini = entry.startsWith('mini:'), forced = entry.endsWith('*'), D = G.def;
   const type = mini ? entry.slice(5) : forced ? entry.slice(0, -1) : entry;
@@ -6844,6 +6879,7 @@ function waveList(n) {
   (MINI_WAVES[n] || []).forEach((t, k) => L.splice(Math.floor(L.length * (0.2 + 0.35 * k)), 0, 'mini:' + t));
   for (let k = 0; k < (RIVAL_WAVES[n] || 0); k++) L.splice(Math.floor(L.length * (0.35 + 0.3 * k)), 0, 'rival');
   if (n === LEADER_WAVE) L.splice(Math.floor(L.length * 0.6), 0, 'leader');
+  if (n === PALADIN_WAVE) L.splice(Math.floor(L.length * 0.55), 0, 'leader:paladin');
   return L;
 }
 function startWave() {
@@ -6920,6 +6956,7 @@ function updateDefense(dt) {
     if (!a.alive || isFoe(a) || flatDist(a.pos, C.pos) > 7 || Math.abs(a.pos.y - C.pos.y) > 4) continue;
     if (a.health < maxHp(a)) { a.health = Math.min(maxHp(a), a.health + (D.state === 'fight' ? (a.isPlayer ? 8 : 14) : 25) * modVal('sanct') * dt); if (Math.random() < dt * 4) spawnPart(centerOf(a, tC), bv.set(0, 1.2, 0), 0.8, 0.07, 0xff9ad0); }
   }
+  if (D.mods.regen) for (const a of G.actors) if (a.alive && !isFoe(a) && !a.tower && a.health < maxHp(a)) a.health = Math.min(maxHp(a), a.health + D.mods.regen * dt);
   if (D.allyT > 0 && (D.allyT -= dt) <= 0) spawnDawn();
   if (D.totem && !D.totem.alive) {
     D.totem = null;
@@ -6934,6 +6971,7 @@ function updateDefense(dt) {
   updateStructs(dt);
   updateConstructs(dt);
   updateRaid(dt);
+  updateKillSquad(dt);
   if (D.state === 'break') {
     D.breakT -= dt;
     if (D.breakT <= 0) startWave();
@@ -6991,7 +7029,7 @@ const SHOP = [
   { id: 'omamori', icon: '🧧', name: 'Omamori Charm', desc: 'Passive: all defenders take 7% less damage', cost: 50 },
   { id: 'elixir', icon: '🧪', name: 'Starlight Elixir', desc: 'Every girl is fully healed and her ultimate charged', cost: 30 },
 ];
-const shopCost = (it) => Math.round(it.cost * Math.pow(1.4, G.def.shopN[it.id] || 0));
+const shopCost = (it) => Math.round(it.cost * Math.pow(it.grow || 1.4, G.def.shopN[it.id] || 0));
 function earn(n, at) {
   const D = G.def;
   if (!D || n <= 0) return;
@@ -7044,7 +7082,8 @@ function buy(it) {
   else if (it.id === 'hire') after(0.05, () => spawnGuard());
   else if (it.id === 'ofuda') D.mods.power = (D.mods.power || 1) * 1.08;
   else if (it.id === 'omamori') D.mods.guard = (D.mods.guard || 1) * 0.93;
-  else if (it.id === 'elixir') for (const a of G.actors) if (!isFoe(a) && a.alive && !a.tower) { a.health = maxHp(a); if (!a.guard) a.ult = 100; }
+  else if (it.id === 'elixir') { for (const a of G.actors) if (!isFoe(a) && a.alive && !a.tower) { a.health = maxHp(a); if (!a.guard) a.ult = 100; } }
+  else buyExtra(it, at);
   D.coins -= c;
   D.shopN[it.id] = (D.shopN[it.id] || 0) + 1;
   feed(`<b style="color:#ffd76a">🪙 Bought: ${it.name}</b>`);
@@ -7068,6 +7107,7 @@ function makeStructure(kind, at) {
     g.add(mesh(new THREE.ConeGeometry(0.55, 0.4, 6), std(0xa8a098, { r: 0.9 }), 0, 2.3, 0));
     const zone = mesh(new THREE.CircleGeometry(8, 40), basic(0xffe08a, { opacity: 0.12, add: true, side: THREE.DoubleSide }), 0, 0.07, 0); zone.rotation.x = -Math.PI / 2; g.add(zone);
     const rim = mesh(new THREE.TorusGeometry(8, 0.05, 6, 60), basic(0xffd76a, { opacity: 0.6, add: true }), 0, 0.1, 0); rim.rotation.x = Math.PI / 2; g.add(rim);
+  } else if (buildExtraStruct(kind, g)) { // holy mines and war banners
   } else { // a shrine bell on a little frame
     for (const sx of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 6), std(0xa02a2a, { r: 0.7 }), sx * 0.7, 1.2, 0));
     g.add(mesh(new THREE.BoxGeometry(1.8, 0.14, 0.2), std(0xa02a2a, { r: 0.7 }), 0, 2.4, 0));
@@ -7085,6 +7125,7 @@ function updateStructs(dt) {
   const D = G.def;
   for (const S of D.structs || []) {
     S.t -= dt;
+    if (updateExtraStruct(S)) continue;
     if (S.kind === 'lantern') { if (Math.random() < dt * 6) spawnPart(tC.set(S.pos.x + rand(-6, 6), S.pos.y + 0.3, S.pos.z + rand(-6, 6)), bv.set(0, 0.8, 0), 1.2, 0.07, 0xffe08a); continue; }
     if (S.g.userData.bell) S.g.userData.bell.rotation.z = Math.sin(G.time * 6) * Math.max(0, S.t + 1) * 0.3;
     if (S.t > 0 || D.state !== 'fight') continue;
@@ -7095,6 +7136,7 @@ function updateStructs(dt) {
     play('note', S.pos, 0.6);
     for (const a of near) { damage(a, 18 + D.wave * 1.5, null, SK.judgment); addChill(a); a.st.empower = 0; }
   }
+  if (D.structs && D.structs.some((S) => S.dead)) D.structs = D.structs.filter((S) => !S.dead);
 }
 function shopKey(e) {
   if (G.state !== 'shop') return false;
@@ -7403,8 +7445,8 @@ function updateCommander(dt) {
     const near = G.actors.filter((o) => !isFoe(o) && o.alive && !o.tower && o.pos.distanceTo(c.pos) < CMD_R);
     const hurt = near.filter((o) => o.health < maxHp(o) * 0.75);
     if (hurt.length || c.rallyT < -6) {
-      c.rallyT = 20;
-      for (const o of near) { healActor(o, o.guard ? 35 : 25); if (o.guard) giveWard(o, 25, 6); beam(centerOf(c, tA), centerOf(o, tD), 0xffd76a, 0.04, 0.5); }
+      c.rallyT = 20 / modVal('banner');
+      for (const o of near) { healActor(o, (o.guard ? 35 : 25) * (modVal('banner') > 1 ? 1.5 : 1)); if (o.guard) giveWard(o, 25, 6); beam(centerOf(c, tA), centerOf(o, tD), 0xffd76a, 0.04, 0.5); }
       ring(c.pos, 0xffd76a, 0.5, CMD_R, 0.8); ring(c.pos, 0xffffff, 0.4, 6, 0.6, 0.2);
       play('heal', c.pos, 0.7);
       cmdSay('rally');
@@ -7474,6 +7516,7 @@ function updateDarkness(dt) {
   if (D.event && D.event.id === 'eclipse') target *= 0.65;
   target += (D.mods && D.mods.lightAdd) || 0;
   dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
+  if (D.event && D.event.id === 'darktide' && D.state === 'fight') target -= Math.min(16, D.fightT * 0.25);
   target -= 6 * G.actors.filter((a) => a.alive && a.mob && a.mob.construct === 'obelisk' && !(a.buildT > 0)).length; // obelisks drink the light
   target += dk.boost - (dk.queenDim && G.actors.some((a) => a.mob && a.mob.boss && a.alive) ? dk.queenDim : 0);
   if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
@@ -7540,7 +7583,7 @@ function startEvent(id) {
     scene.add(g); D.meshes.push(g); D.riftMesh = g;
     ring(D.rift, 0xc040ff, 1, 8, 1);
   }
-  D.curseT = 4;
+  D.curseT = 4; D.reinforced = false; D.meteorT = 3;
 }
 function endEvent() {
   const D = G.def;
@@ -7552,6 +7595,7 @@ function endEvent() {
 function updateEvent(dt) {
   const D = G.def, E = D.event, C = D.crystal;
   if (!E) return;
+  updateEvent2(dt);
   if (E.id === 'corruption') {
     const guarded = G.actors.some((a) => !isFoe(a) && a.alive && !a.benched && flatDist(a.pos, C.pos) < 6 && Math.abs(a.pos.y - C.pos.y) < 3);
     D.objective = guarded ? '✦ Purifying the crystal...' : '⚠ CORRUPTION! Stand next to the crystal!';
@@ -7576,10 +7620,10 @@ function holyPulse(dt) { // the shrine radiates light: nightmares crowding the c
   const D = G.def, C = D.crystal;
   D.pulseT = (D.pulseT ?? 2) - dt;
   if (D.pulseT > 0) return;
-  const near = G.actors.filter((a) => isFoe(a) && a.alive && flatDist(a.pos, C.pos) < 6 && Math.abs(a.pos.y - C.pos.y) < 4);
+  const PR = 6 * modVal('pulseR'), near = G.actors.filter((a) => isFoe(a) && a.alive && flatDist(a.pos, C.pos) < PR && Math.abs(a.pos.y - C.pos.y) < 4);
   if (!near.length) { D.pulseT = 0.3; return; }
   D.pulseT = D.mods.pulse ? 2.5 : 3.5;
-  ring(C.pos, 0xffe08a, 0.5, 7, 0.5);
+  ring(C.pos, 0xffe08a, 0.5, PR + 1, 0.5);
   burst(C.center, 40, 8, [0xffe08a, 0xffffff], 0.5, 0.12);
   play('wave', C.pos, 0.5);
   for (const a of near) {
@@ -8179,6 +8223,21 @@ const RIVAL_DEFS = [
       ult: 'Try to keep up! SONIC BLITZ!', transform: 'Faster than light itself! DARK FORM: THUNDER PALADIN!',
     },
   },
+  {
+    id: 'paladin', leader: true, name: 'Dame Gloria Ironvow', title: 'the Black Paladin', icon: '⚜', style: 'paladin',
+    color: 0x3a3a5a, hair: 0xd8d8e8, outfit: 0x1a1a2a, accent: 0xb83aff, hp: 165, speed: 0.92,
+    main: { name: 'Dread Lance', kind: 'melee', rate: 0.85, dmg: 30, range: 4.6, arc: 0.45, knock: 6, color: 0xb83aff, sfx: 'slash', pref: 3.6, verb: 'impaled' },
+    off: { name: 'Lance Charge', cd: 8 }, def: { name: 'Aegis of Night', cd: 13 }, ult: { name: 'Judgement Spire' },
+    passive: { name: 'Full Plate', desc: 'takes 20% less damage and can barely be knocked around' },
+    passive2: { name: 'Oath of the Coven', desc: 'in Shrine Defense, nightmares and rivals within 12m of her take 15% less damage' },
+    quotes: {
+      intro: 'Kneel, children of the light. I am the coven\'s sword, and your shrine ends here.',
+      kill: ['Judgement is passed.', 'Kneel. Forever.', 'Your light was never enough.'],
+      death: ['My oath... fulfilled... at last...', 'The coven... will avenge...'],
+      phase2: 'You broke my armour. Now you face what was inside it. OATHBREAKER!',
+      ult: 'By the oath of night! JUDGEMENT SPIRE!', transform: 'Armour of the abyss, bind me! DARK FORM: DREAD CRUSADER!',
+    },
+  },
 ];
 const RIVAL_DESC = {
   thorn: ['a fan of three cursed thorns', 'brambles erupt under your target and root them', 'drain everyone nearby and wrap yourself in a withered ward', 'six bramble snares bloom around your prey'],
@@ -8189,6 +8248,7 @@ const RIVAL_DESC = {
   eclipse: ['homing orbs of black-sun fire', 'brand the ground under your target: it erupts in corona fire', 'slip away through the penumbra, wrapped in a dark ward', 'a black sun rises: corona fire strikes the five nearest enemies'],
   venom: ['homing globs of poison spit', 'a pool of acid bubbles up under your target, slowing and melting anyone inside', 'shed your skin: heal, shake off every slow and charm, and slither away fast', 'for 6s a cloud of miasma 9m around you chokes, slows and poisons every enemy'],
   mirror: ['a fan of three glass shards', 'hurl a prism that shatters into a ring of shards on impact', 'for 1.8s every projectile that hits you is reflected back at its shooter', 'trap up to three enemies in halls of mirrors that blast them for 55'],
+  paladin: ['heavy, far-reaching lance thrusts', 'lower your lance and charge, skewering everyone in your path', 'raise the Aegis of Night: a heavy ward and 55% less damage for 3s', 'a colossal spire of judgement crashes down on your target, ringed by smaller ones'],
   blitz: ['lightning-fast sword strikes behind a shield that blocks hits from the front', 'charge shield-first, bowling over everyone in your path', 'brace your shield: for 2s it blocks 90% of damage from the front', 'blitz between up to six enemies, striking each one'],
   phone: ['a spam of homing notifications', 'snap a flash photo: everyone in front of you takes 22 and is dazzled and slowed', 'Do Not Disturb: nothing can touch you for 1.6s, and you wander off faster', 'for 6s, homing likes rain on every enemy within 25m'],
   beast: ['savage claw swipes', 'pounce on your prey and maul everyone where you land for 35', 'a feral howl: heal, speed up, and slow every enemy within 9m', 'for 7s: +30% damage, +25% speed, and claw hits heal you for a quarter of the damage'],
@@ -9097,7 +9157,306 @@ function passiveAfter4(A, t, dealt, src) {
     if (Math.random() < 0.1) { A.cdOff = Math.max(0, A.cdOff - 1); A.cdDef = Math.max(0, A.cdDef - 1); }
   }
 }
+/* ---------------- Dame Gloria Ironvow, the Black Paladin: the coven's second leader ---------------- */
+const PALADIN_WAVE = 14;
+SK.lanceCharge = { verb: 'lanced' };
+SK.judgeSpire = { verb: 'judged' };
+SK.unholySmite = { verb: 'smitten' };
+SKILL_FN.paladin = {
+  off(a) {
+    const t = a.isPlayer ? null : rivalFoe(a, 24);
+    if (t) a.yaw = faceYaw(t.pos.x - a.pos.x, t.pos.z - a.pos.z);
+    const f = fwdOf(a), from = a.pos.clone();
+    a.vel.set(f.x * 24, 1.5, f.z * 24); a.grounded = false; a.padFlight = false; a.st.blinkInv = 0.3;
+    for (const o of lineFoes(a, from, f, 12, 2)) damage(o, 40, a, SK.lanceCharge, tB.set(f.x * 12, 7, f.z * 12));
+    for (let k = 0; k < 20; k++) spawnPart(tC.set(from.x + f.x * k * 0.6, from.y + rand(0.3, 2), from.z + f.z * k * 0.6), bv.set(0, 0.4, 0), 0.5, 0.14, pick([0xb83aff, 0x3a3a5a, 0xffffff]));
+    playAt('dash', a, 1.4); playAt('roar', a, 0.4);
+  },
+  def(a) { giveWard(a, a.rival ? Math.round(maxHp(a) * 0.08) : 60, 5); a.st.iron = 3; ring(a.pos, 0xb83aff, 0.4, 2.6, 0.6); burst(centerOf(a, tC), 30, 4, [0xb83aff, 0xc8c8d8], 0.5, 0.1); playAt('clang', a, 1.3); },
+  ult(a) {
+    const t = a.isPlayer ? aimedFoe(a, 40) : rivalFoe(a, 40);
+    const at = t ? t.pos.clone() : aimPoint(a, 30);
+    telegraph(at, 5, 1.3, 80, a, { color: 0xb83aff, src: SK.judgeSpire });
+    for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2; telegraph(at.clone().add(tv.set(Math.cos(ang) * 6.5, 0, Math.sin(ang) * 6.5)), 2.5, 1.6, 35, a, { color: 0x7a2aaa, src: SK.judgeSpire }); }
+    const sp = new THREE.Group();
+    const shaft = mesh(new THREE.ConeGeometry(1.1, 16, 8), basic(0xb83aff, { opacity: 0.75, add: true })); shaft.rotation.x = Math.PI; sp.add(shaft);
+    temp(sp, 1.3, (m, f) => { m.position.set(at.x, at.y + 8 + 30 * (1 - f) * (1 - f), at.z); });
+    playAt('roar', a, 0.9);
+  },
+};
+BOT_SKILL.paladin = { off: (b, d) => d > 4 && d < 18, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.7, ult: (b, d) => d < 35 };
+function paladinAscend(a) { // her armour shatters, and what's inside is worse
+  a.leaderPhase = 2;
+  a.health = a.char.hp;
+  a.darkForm = true; a.oathbroken = true;
+  a.dmgMul *= 1.2;
+  a.novaT = G.time + 5;
+  a.st.burn = 0; a.st.sticky = 0; a.st.chill = 0; a.st.frozen = 0; a.st.sleep = 0;
+  startTransform(a);
+  const U = a.mesh.group.userData;
+  if (U.helm) { burst(tC.set(a.pos.x, a.pos.y + a.hh, a.pos.z), 40, 8, [0x3a3a5a, 0xc8c8d8, 0xb83aff], 0.7, 0.14); U.helm.visible = false; }
+  (U.plates || []).forEach((p) => { p.visible = false; });
+  centerMsg('⚜ OATHBREAKER ⚜', 3.5, `${a.name}'s armour shatters · PHASE 2: faster, deadlier, unholy!`);
+  feed(`${nameTag(a)} broke her oath: <b style="color:#b83aff">Phase 2</b>!`);
+  chatLine(`<b style="color:${hex(a.char.accent)}">${a.char.icon} ${a.name}:</b> <i>"${a.char.quotes.phase2}"</i>`);
+  flashLight(centerOf(a, tC), 0xb83aff, 500, 0.8);
+  play('roar'); play('bigBoom', a.pos, 0.7);
+}
+function unholySmite(a) { // phase 2: unholy light crashes down on the girls nearest her
+  const girls = G.actors.filter((o) => isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 30).sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos)).slice(0, 4);
+  for (const o of girls) { telegraph(o.pos.clone().addScaledVector(o.vel, 0.3), 3.5, 1.1, 45, a, { color: 0xb83aff, src: SK.unholySmite }); beam(centerOf(a, tA), centerOf(o, tD), 0xb83aff, 0.04, 0.5); }
+  ring(a.pos, 0xb83aff, 0.6, 8, 0.6);
+  play('alarm', a.pos, 0.5);
+}
+const paladinOath = (t) => { const P = G.def && G.def.paladin; return P && P.alive && P !== t && isFoe(t) && P.pos.distanceTo(t.pos) < 12; };
+
+/* ---------------- more evil events ---------------- */
+Object.assign(EVENTS, {
+  meteor: { name: 'Meteor Shower', desc: 'Dark meteors rain on the shrine and the Star Towers! Watch the sky!' },
+  silence: { name: 'Silence', desc: 'A hush falls over the shrine. Your skills recharge much more slowly!' },
+  frenzy: { name: 'Nightmare Frenzy', desc: 'The nightmares are in a frenzy. They\'re faster and hit harder!' },
+  darktide: { name: 'Dark Tide', desc: 'The darkness keeps rolling in. The light shrinks the longer this wave lasts!' },
+  reinforce: { name: 'Reinforcements', desc: 'Another pack of nightmares is waiting in the dark. Don\'t relax when the wave thins out!' },
+  drain: { name: 'Life Drain', desc: 'Every nightmare alive drains light from the crystal. Kill them fast!' },
+});
+EVENT_WAVES.splice(0, EVENT_WAVES.length, 3, 5, 7, 9, 11, 12, 13, 14, 15, 16, 17, 19);
+function updateEvent2(dt) {
+  const D = G.def, E = D.event, C = D.crystal;
+  if (!E) return;
+  if (E.id === 'meteor' && (D.meteorT = (D.meteorT ?? 3) - dt) <= 0) {
+    D.meteorT = 5.5;
+    const owner = G.actors.find((a) => a.mob && a.alive && !a.mob.construct);
+    if (!owner) return;
+    const towers = D.towers.filter((T) => T.alive);
+    for (let k = 0; k < 3; k++) {
+      const at = towers.length && Math.random() < 0.5 ? pick(towers).pos.clone().add(tv.set(rand(-1.5, 1.5), 0, rand(-1.5, 1.5))) : C.pos.clone().add(tv.set(rand(-11, 11), 0, rand(-11, 11)));
+      telegraph(at, 3, 1.6 + k * 0.3, 32 * owner.dmgMul, owner, { color: 0xff6a2a, src: SK.meteorDark, meteor: true });
+    }
+    play('meteor', C.pos, 0.6);
+  }
+  if (E.id === 'frenzy' && (D.frenzyT = (D.frenzyT ?? 0) - dt) <= 0) { D.frenzyT = 0.5; for (const a of G.actors) if (a.alive && a.mob && !a.mob.construct && !a.mob.boss) { a.st.speed = Math.max(a.st.speed, 0.7); a.st.empower = Math.max(a.st.empower, 0.7); } }
+  if (E.id === 'reinforce' && !D.reinforced && !D.queue.length && G.actors.filter((a) => a.alive && isFoe(a) && !isConstruct(a)).length < 6) {
+    D.reinforced = true;
+    const n = Math.max(4, Math.round(D.wave * D.crowd * 0.5));
+    const kinds = D.wave >= 8 ? ['gloom', 'brute', 'hexer', 'stalker', 'knight', 'spitter'] : ['gloom', 'gloom', 'brute', 'hexer'];
+    for (let k = 0; k < n; k++) D.queue.push(pick(kinds));
+    centerMsg('☾ Reinforcements! ☾', 2.5, `${n} more nightmares crawl out of the dark!`);
+    play('roar', null, 0.6);
+  }
+  if (E.id === 'drain') {
+    const n = G.actors.filter((a) => a.alive && a.mob && !a.mob.construct).length;
+    if (n) { C.hp -= n * 0.35 * dt; C.hurtT = 0.1; if (C.hp <= 0) damageCrystal(1); if (Math.random() < dt * n * 0.5) spawnPart(tC.copy(C.center).add(bv.set(rand(-1, 1), rand(-1, 1), rand(-1, 1))), bv.set(rand(-3, 3), -1, rand(-3, 3)), 0.8, 0.1, 0x7a2aaa); }
+  }
+}
+
+/* ---------------- more blessings and shrine-shop wares ---------------- */
+BOONS.push(
+  { id: 'crit', icon: '✨', name: 'Lucky Stars', desc: 'Defenders\' hits have an 8% chance to deal double damage', apply: (M) => { M.crit = (M.crit || 0) + 0.08; } },
+  { id: 'thorns', icon: '🌹', name: 'Briar Ward', desc: 'Nightmares that hit a defender up close take 30% of it back', apply: (M) => { M.thorns = (M.thorns || 0) + 0.3; } },
+  { id: 'bounty', icon: '💰', name: 'Bounty Board', desc: 'Elites, minibosses and rivals pay out 2.5× coins', once: true, apply: (M) => { M.bounty = 2.5; } },
+  { id: 'regen', icon: '🌿', name: 'Morning Dew', desc: 'All defenders slowly regenerate health (2 HP/s)', apply: (M) => { M.regen = (M.regen || 0) + 2; } },
+  { id: 'radiant', icon: '🔆', name: 'Radiant Ward', desc: 'The shrine\'s Holy Pulse reaches 50% farther', apply: (M) => { M.pulseR = (M.pulseR || 1) * 1.5; } },
+  { id: 'execute', icon: '🗡', name: 'Merciful End', desc: 'Defenders deal +40% damage to enemies below 25% health', apply: (M) => { M.execute = (M.execute || 1) * 1.4; } },
+  { id: 'vanguard', icon: '🚩', name: 'Vanguard\'s Oath', desc: 'Strike teams deal +25% damage and take 20% less on raids', apply: (M) => { M.vanguard = 1; } },
+  { id: 'banner', icon: '🎖', name: 'Commander\'s Banner', desc: 'The Commander rallies twice as often, and her rally heals 50% more', apply: (M) => { M.banner = (M.banner || 1) * 2; } },
+);
+SHOP.push(
+  { id: 'supplies', icon: '📦', name: 'Shrine Supplies', desc: 'Resources the Commander spends to equip strike teams for raids', cost: 30, grow: 1.12 },
+  { id: 'mines', icon: '💥', name: 'Holy Mines', desc: 'Six blessed mines around the edge of the light: they blast nightmares that step on them', cost: 45 },
+  { id: 'banner', icon: '🚩', name: 'War Banner', desc: 'A banner where you stand: defenders within 9m deal +15% damage', cost: 55 },
+  { id: 'sabotage', icon: '🧨', name: 'Saboteur\'s Charm', desc: 'Every darkness construct standing right now loses half its health', cost: 35 },
+  { id: 'haste', icon: '📯', name: 'Scroll of Haste', desc: 'Next wave only: every defender moves 20% faster and attacks harder', cost: 30 },
+);
+SK.mine = { verb: 'blown up by a holy mine' };
+SK.briar = { verb: 'pricked by the Briar Ward' };
+const inBanner = (p) => !!(G.def && G.def.structs && p && G.def.structs.some((S) => S.kind === 'banner' && flatDist(S.pos, p) < 9));
+function buyExtra(it, at) { // the newer shop wares
+  const D = G.def, C = D.crystal.pos;
+  if (it.id === 'supplies') { D.supplies = (D.supplies || 0) + 1; D.suppliesSeen = true; }
+  else if (it.id === 'mines') {
+    const R = Math.max(8, D.dark.R - 3);
+    for (let k = 0; k < 6; k++) { const ang = k / 6 * Math.PI * 2 + rand(-0.2, 0.2); makeStructure('mine', C.clone().add(tv.set(Math.cos(ang) * R, 0, Math.sin(ang) * R))); }
+  } else if (it.id === 'banner') makeStructure('banner', at);
+  else if (it.id === 'sabotage') { for (const k of livingConstructs()) { damage(k, k.health * 0.5, null, SK.mine); burst(centerOf(k, tC), 40, 8, [0xffd76a, 0xff6a2a], 0.6, 0.12); } }
+  else if (it.id === 'haste') D.hasteWave = D.wave + 1;
+  else return false;
+  return true;
+}
+function buildExtraStruct(kind, g) {
+  if (kind === 'mine') {
+    g.add(mesh(new THREE.CylinderGeometry(0.4, 0.45, 0.15, 12), std(0xb8b0a8, { r: 0.8 }), 0, 0.08, 0));
+    g.add(mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.05, 12), glow(0xffd76a, 2), 0, 0.18, 0));
+    return true;
+  }
+  if (kind === 'banner') {
+    g.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 3.2, 6), std(0x8a5a2a, { r: 0.8 }), 0, 1.6, 0));
+    const fl = mesh(new THREE.PlaneGeometry(1, 1.3), std(0xff5a5a, { r: 0.7, side: THREE.DoubleSide, e: 0x5a1a1a, ei: 0.3 }), 0.5, 2.5, 0); g.add(fl); g.userData.flag = fl;
+    g.add(mesh(GEO.star, glow(0xffd76a, 2.2), 0.5, 2.5, 0.01)).scale.setScalar(0.15);
+    const zone = mesh(new THREE.RingGeometry(8.8, 9, 48), basic(0xff5a5a, { opacity: 0.4, add: true, side: THREE.DoubleSide }), 0, 0.08, 0); zone.rotation.x = -Math.PI / 2; g.add(zone);
+    return true;
+  }
+  return false;
+}
+function updateExtraStruct(S) { // true when handled
+  const D = G.def;
+  if (S.kind === 'banner') { if (S.g.userData.flag) S.g.userData.flag.rotation.y = Math.sin(G.time * 2) * 0.3; return true; }
+  if (S.kind !== 'mine') return false;
+  if (S.dead || D.state !== 'fight') return true;
+  const hit = G.actors.filter((o) => o.alive && isFoe(o) && !isConstruct(o) && !(o.mob && o.mob.fly) && flatDist(o.pos, S.pos) < 2 && Math.abs(o.pos.y - S.pos.y) < 2);
+  if (!hit.length) return true;
+  S.dead = true; scene.remove(S.g);
+  for (const o of G.actors) if (o.alive && isFoe(o) && flatDist(o.pos, S.pos) < 4.5) damage(o, 70 + D.wave * 4, null, SK.mine, tB.copy(o.pos).sub(S.pos).setY(0).normalize().multiplyScalar(8).setY(6));
+  boom(S.pos.clone().setY(S.pos.y + 0.5), 4.5, 0xffd76a, 0.4); burst(S.pos.clone().setY(S.pos.y + 0.5), 40, 8, [0xffd76a, 0xffffff, 0xff6a2a], 0.6, 0.12);
+  play('boom', S.pos, 0.9);
+  return true;
+}
+function defBonus(attacker, t, amt, src) { // blessings, banners, raid supplies and the like
+  const D = G.def, M = D.mods, proj = src && src.speed;
+  if (!isFoe(attacker) && !attacker.tower) {
+    if (M.crit && Math.random() < M.crit) { amt *= 2; if (Math.random() < 0.5) burst(centerOf(t, tC), 8, 4, [0xffd76a, 0xffffff], 0.3, 0.06); }
+    if (M.execute && t.health < maxHp(t) * 0.25) amt *= M.execute;
+    if (inBanner(attacker.pos)) amt *= 1.15;
+    if (D.hasteWave === D.wave && D.state === 'fight') amt *= 1.1;
+    if (attacker.raid && attacker.raid.buff) amt *= attacker.raid.buff.dmg || 1;
+  }
+  if (!isFoe(t) && !t.tower) {
+    if (t.raid && t.raid.buff) amt *= t.raid.buff.guard || 1;
+    if (M.thorns && isFoe(attacker) && !proj && attacker.alive && !(attacker.mob && attacker.mob.boss)) damage(attacker, amt * M.thorns, null, SK.briar);
+  }
+  if (paladinOath(t)) amt *= 0.85;
+  return amt;
+}
+
+/* ---------------- the Commander spends shrine supplies on her strike teams ---------------- */
+const RAID_KIT = {
+  arms: { name: 'Blessed Armaments', icon: '⚔', apply: (R) => { R.buff.dmg = (R.buff.dmg || 1) * 1.25; } },
+  ofuda: { name: 'Protective Ofuda', icon: '📜', apply: (R) => { for (const m of R.members) giveWard(m, 45, 40); } },
+  swift: { name: 'Swift Charms', icon: '💨', apply: (R) => { R.buff.speed = 1.2; } },
+  draught: { name: 'Healing Draughts', icon: '🧪', apply: (R) => { for (const m of R.members) m.health = maxHp(m); R.buff.regen = 3; } },
+};
+function equipRaid(R, depth) {
+  const D = G.def;
+  R.buff = { dmg: 1, guard: 1 };
+  if (D.mods.vanguard) { R.buff.dmg *= 1.25; R.buff.guard *= 0.8; }
+  const have = D.supplies || 0;
+  if (!have) {
+    if (!D.supplyHint) { D.supplyHint = true; after(2, () => cmdSay('raid', 'If we had shrine supplies from the shop, I could equip strike teams properly. Think about it!')); }
+    return [];
+  }
+  const avgHp = R.members.reduce((s, m) => s + m.health / maxHp(m), 0) / R.members.length;
+  const want = [];
+  if (avgHp < 0.85) want.push('draught');
+  if (R.target.health > 1500) want.push('arms');
+  if (depth > 12) want.push('swift');
+  want.push('ofuda', 'arms', 'swift');
+  const n = Math.min(have, depth > 14 || R.target.health > 2200 || D.state === 'fight' ? 2 : 1);
+  const kit = [...new Set(want)].slice(0, n);
+  D.supplies -= kit.length;
+  for (const k of kit) RAID_KIT[k].apply(R);
+  const c = D.cmdr;
+  if (c && c.alive) for (const m of R.members) beam(centerOf(c, tA), centerOf(m, tD), 0xffd76a, 0.04, 0.6);
+  return kit;
+}
+
+/* ---------------- kill squads: when the shrine holds too well, the darkness gets clever ---------------- */
+const SQUAD_LINES = {
+  warn: ['Kill squad incoming, they\'re after {t}! {i}, intercept them!', 'The nightmares are hunting {t}! {i}, cut them off!', 'I see a hunting party heading for {t}! {i}, go!'],
+  warnNone: ['Kill squad heading for {t}! Everyone, watch it!'],
+  retreat: ['{t}, fall back to the crystal, NOW!'],
+  broken: ['The kill squad is broken! Good work!', 'Squad destroyed! They\'ll think twice next time!'],
+  lost: ['They got {t}... stay together, everyone!'],
+};
+const sqLine = (k, v) => pick(SQUAD_LINES[k]).replace('{t}', v.t || '').replace('{i}', v.i || '');
+function squadTargets() {
+  const D = G.def, C = D.crystal.pos, out = [];
+  for (const T of D.towers) if (T.alive) out.push({ o: T, s: 6 + flatDist(T.pos, C) * 0.4, name: 'a Star Tower' });
+  for (const a of G.actors) {
+    if (!a.alive || isFoe(a) || a.tower || a.benched || a.ally) continue;
+    const alone = !G.actors.some((o) => o !== a && o.alive && !isFoe(o) && !o.tower && o.pos.distanceTo(a.pos) < 9);
+    if (a.commander) out.push({ o: a, s: 14, name: 'the Commander' });
+    else if (a.isPlayer) out.push({ o: a, s: 4 + (a.frags || 0) * 0.6, name: 'YOU' });
+    else out.push({ o: a, s: (alone ? 8 : 2) + flatDist(a.pos, C) * 0.3 + (1 - a.health / maxHp(a)) * 6, name: a.name.split(' ')[0] });
+  }
+  return out;
+}
+function updateKillSquad(dt) {
+  const D = G.def, S = D.squad;
+  if (S) {
+    S.t += dt;
+    const live = S.members.filter((m) => m.alive);
+    if (S.mark) S.mark.visible = S.target.alive;
+    if (!live.length) {
+      cmdSay('raid', sqLine('broken', {}));
+      earn(30, centerOf(S.target.alive ? S.target : D.crystal, new THREE.Vector3()));
+      centerMsg('✦ Kill squad destroyed! ✦', 2, '+30 coins');
+      endSquad(); return;
+    }
+    if (!S.target.alive) {
+      feed(`<b style="color:#ff5a8a">☠ The kill squad got ${S.name}!</b>`);
+      cmdSay('raid', sqLine('lost', { t: S.name === 'YOU' ? 'you' : S.name }));
+      endSquad(); return;
+    }
+    if (S.t > 90) { endSquad(); return; }
+    for (const m of live) if (Math.random() < dt * 3) spawnPart(tC.set(m.pos.x, m.pos.y + m.hh + 0.5, m.pos.z), bv.set(0, 0.8, 0), 0.5, 0.12, 0xff2a4a);
+    return;
+  }
+  if (D.state !== 'fight' || D.wave < 6 || D.squadWave === D.wave || D.fightT < 12 || D.wave === MAX_WAVE) return;
+  if ((D.squadCheckT = (D.squadCheckT ?? 5) - dt) > 0) return;
+  D.squadCheckT = 5;
+  const T = shrineThreat(), C = D.crystal;
+  const strong = C.hp > C.max * 0.6 && T.near < 8 && homeStrength(null) >= 5 && towersUp() >= 2 && (D.queue.length > 2 || T.far + T.near >= 6);
+  if (DEBUG) G.sqDbg = `hp${Math.round(C.hp / C.max * 100)} near${T.near} far${T.far} home${homeStrength(null).toFixed(1)} tw${towersUp()} q${D.queue.length}`;
+  if (!strong || Math.random() < 0.35) return;
+  D.squadWave = D.wave;
+  const cands = squadTargets().map((c) => ({ ...c, s: c.s * rand(0.7, 1.3) })).sort((x, y) => y.s - x.s);
+  if (!cands.length) return;
+  const tg = cands[0];
+  // they come in from the gate closest to their prey
+  const gate = D.gates.slice().sort((x, y) => flatDist(x.pos, tg.o.pos) - flatDist(y.pos, tg.o.pos))[0];
+  const n = Math.min(7, 4 + Math.floor(D.wave / 6));
+  const kinds = D.wave >= 10 ? ['stalker', 'knight', 'brute', 'stalker', 'spitter', 'hexer', 'knight'] : ['stalker', 'brute', 'stalker', 'gloom', 'hexer'];
+  const members = [];
+  for (let k = 0; k < n; k++) {
+    const m = spawnMobAt(kinds[k % kinds.length], gate.pos.clone().add(tv.set(rand(-2.5, 2.5), 0.2, rand(-2.5, 2.5))), D.wave >= 12 && k < 2);
+    members.push(m);
+  }
+  const Sq = { target: tg.o, name: tg.name, members, t: 0, intercept: [] };
+  for (const m of members) m.squad = Sq;
+  const mk = mesh(new THREE.TorusGeometry(0.9, 0.06, 6, 24), basic(0xff2a4a, { opacity: 0.9, add: true })); mk.rotation.x = Math.PI / 2;
+  temp(mk, 95, (m) => { if (Sq.target.alive) m.position.set(Sq.target.pos.x, Sq.target.pos.y + (Sq.target.hh || 2) + 0.6, Sq.target.pos.z); m.rotation.z += 0.05; if (D.squad !== Sq) m.visible = false; });
+  Sq.mark = mk;
+  D.squad = Sq;
+  D.objective = `☠ Kill squad hunting ${tg.name}!`;
+  centerMsg('☠ KILL SQUAD ☠', 3, tg.name === 'YOU' ? 'A squad of nightmares is hunting YOU!' : `The nightmares are sending a squad after ${tg.name}!`);
+  feed(`<b style="color:#ff5a8a">☠ A kill squad of ${n} nightmares is hunting ${tg.name}!</b>`);
+  play('alarm', null, 0.6);
+  // the Commander sends interceptors
+  const c = D.cmdr;
+  if (c && c.alive) {
+    const pool = raidPool().filter((a) => a !== tg.o && a.health > maxHp(a) * 0.5).sort((x, y) => x.pos.distanceTo(gate.pos) - y.pos.distanceTo(gate.pos)).slice(0, 2);
+    for (const a of pool) { a.intercept = Sq; a.ai.path = null; a.ai.repathT = 0; }
+    Sq.intercept = pool;
+    const tn = tg.name === 'YOU' ? 'you' : tg.name;
+    cmdSay('raid', pool.length ? sqLine('warn', { t: tn, i: firstNames(pool) }) : sqLine('warnNone', { t: tn }));
+    if (tg.o.ai && !tg.o.commander && !tg.o.guard) { tg.o.ai.retreat = true; after(1.2, () => cmdSay('raid', sqLine('retreat', { t: tg.name }))); }
+  }
+}
+function endSquad() {
+  const D = G.def, S = D.squad;
+  if (!S) return;
+  for (const m of S.members) m.squad = null;
+  for (const a of S.intercept) { a.intercept = null; if (a.ai) { a.ai.path = null; a.ai.repathT = 0; } }
+  if (S.mark) S.mark.visible = false;
+  if (D.objective && D.objective.startsWith('☠ Kill squad')) D.objective = '';
+  D.squad = null;
+}
+function squadCentre(S) {
+  const live = S.members.filter((m) => m.alive);
+  if (!live.length) return S.target.pos.clone();
+  const c = new THREE.Vector3(); for (const m of live) c.add(m.pos); return c.divideScalar(live.length);
+}
 function leaderAscend(a) { // the coven's leader refuses to fall: her second phase
+  if (a.char.id === 'paladin') { paladinAscend(a); return; }
   a.leaderPhase = 2;
   a.health = a.char.hp;
   a.darkForm = true;
@@ -9163,6 +9522,7 @@ function spawnRival(opts = {}) {
   const aura = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(R.accent, { opacity: 0.8, add: true }), 0, 0.06, 0); aura.rotation.x = Math.PI / 2;
   a.mesh.group.add(aura);
   a.aura = aura;
+  if (id === 'paladin') D.paladin = a;
   G.actors.push(a);
   spawnActor(a);
   a.pos.copy(opts.at || gatePos()).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
@@ -9176,7 +9536,7 @@ function spawnRival(opts = {}) {
   temp(pillar, 1.2, (m, f) => { m.material.opacity = 0.5 * (1 - f); m.scale.set(1 - f * 0.7, 1, 1 - f * 0.7); });
   if (opts.revived) feed(`The Queen dragged ${nameTag(a)} back from defeat!`);
   else if (opts.leader) {
-    centerMsg(`⚠ ${a.name} ⚠`, 3.5, `${R.title} · the rivals' leader has come for the shrine herself!`);
+    centerMsg(`⚠ ${a.name} ⚠`, 3.5, id === 'paladin' ? `${R.title} · the coven's sword has come to break the shrine!` : `${R.title} · the rivals' leader has come for the shrine herself!`);
     feed(`The leader of the rival coven, ${nameTag(a)}, has arrived!`);
   } else {
     centerMsg(`⚠ ${a.name} ⚠`, 3, `${R.title} · a rival magical girl has appeared!`);
@@ -9221,9 +9581,9 @@ function rivalTick(a, dt) {
   if (a.leaderPhase === 1 && G.time > (a.rallyT || 0)) { // the leader rallies her coven and the nightmares around her
     a.rallyT = G.time + 12;
     for (const o of G.actors) if (o !== a && o.alive && isFoe(o) && !(o.mob && o.mob.boss) && o.pos.distanceTo(a.pos) < 20) o.st.empower = Math.max(o.st.empower, 6);
-    ring(a.pos, 0xffa83a, 1, 20, 0.8);
+    ring(a.pos, a.char.accent, 1, 20, 0.8);
   }
-  if (a.leaderPhase === 2 && a.st.transforming <= 0 && G.time > a.novaT) { a.novaT = G.time + 10; coronaNova(a); }
+  if (a.leaderPhase === 2 && a.st.transforming <= 0 && G.time > a.novaT) { a.novaT = G.time + (a.char.id === 'paladin' ? 9 : 10); if (a.char.id === 'paladin') unholySmite(a); else coronaNova(a); }
   if (a.leaderCrown) a.leaderCrown.rotation.z = G.time;
   if (!a.darkForm && !a.leaderPhase && a.health < a.char.hp * 0.5 && a.st.transforming <= 0 && a.st.frozen <= 0) {
     a.darkForm = true;
@@ -9240,7 +9600,7 @@ function rivalDeath(v, killer, env) {
   feed(`${hero ? nameTag(hero) : 'The girls'} ${how} ${nameTag(v)}!`);
   const C = G.def.crystal, ruin = G.def.towers.find((T) => !T.alive);
   C.hp = Math.min(C.max, C.hp + 200);
-  earn(35, centerOf(v, new THREE.Vector3()));
+  earn(35 * modVal('bounty'), centerOf(v, new THREE.Vector3()));
   if (ruin) reviveTower(ruin, 0.6);
   centerMsg(`✦ ${v.name} defeated! ✦`, 2.5, ruin ? 'Her dark magic fades... the crystal recovers and a Star Tower is restored!' : 'Her dark magic fades... the crystal recovers.');
   say(v, 'death');
@@ -9502,6 +9862,7 @@ function mobUpdate(m, dt) {
       const T = nearestTower(m.pos, D.event && D.event.id === 'siege' ? 32 : d.siege ? 18 : d.fly ? 22 : 9);
       if (T && (!best || (d.siege && flatDist(T.pos, m.pos) < bd + 4))) best = T;
     }
+    if (m.squad && m.squad.target.alive && !(best && !best.tower && best !== m.squad.target && best.pos.distanceTo(m.pos) < 4)) best = m.squad.target; // a kill squad keeps its eyes on the prize
     ai.target = best;
   }
   const tgt = ai.target && ai.target.alive && ai.target.st.invis <= 0 ? ai.target : null;
@@ -9592,7 +9953,8 @@ function mobUpdate(m, dt) {
     }
     if (d.ward && m.cdC <= 0) { m.cdC = rand(8, 11); hexWard(m); }
     if (d.blink && m.cdB <= 0 && !tgt.tower && dist < 5) { m.cdB = 6; if (mobBlink(m, tgt.pos)) return; }
-    if (tgt.tower && dist > 8 && !d.ranged) followPath(tgt.pos);
+    const hunt = m.squad && tgt === m.squad.target && (!d.ranged || dist > d.range * 0.8);
+    if ((tgt.tower && !d.ranged || hunt) && dist > 8) followPath(tgt.pos);
     else if (d.ranged && dist < d.range && !(d.boss && dist < reach)) {
       shootAt(centerOf(tgt, tD));
       if (dist < 6 && !d.boss) { wx = -dx / dist; wz = -dz / dist; }
@@ -10075,6 +10437,8 @@ function updateHUD(dt) {
     const pips = D.towers.map((T) => T.alive ? `<span style="color:${T.health > TOWER_HP * 0.5 ? '#ffd76a' : '#ff7a5a'}">✦</span>` : '<span style="opacity:0.35">✧</span>').join('');
     $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${Math.min(60, up * 10)}% · <span style="color:#fff0b0">☀ light ${Math.round(D.dark.R)}m</span>`
       + (D.event ? ` · <b style="color:#c070ff">☾ ${D.event.name}</b>` : '')
+      + (D.suppliesSeen || D.supplies ? ` · <b style="color:#ffd76a">📦 ${D.supplies || 0} supplies</b>` : '')
+      + (D.hasteWave === D.wave ? ' · <b style="color:#7fe7ff">📯 Haste</b>' : '')
       + (D.objective ? ` · <b style="color:#ff5a8a">${D.objective}</b>` : '')
       + (near ? ` · <b style="color:#7fe7ff">Rebuilding ${Math.floor(near.rebuild * 100)}%</b>` : '');
     const hik = G.actors.find((a) => a.ally);
@@ -10196,7 +10560,7 @@ function autopilot() { // debug: let the bot brain drive the player so whole run
     strafe: 1, strafeT: 0, path: null, pi: 0, repathT: 0, stuck: 0, lastSeen: new THREE.Vector3(), lastSeenT: -99, huntLast: false, forceRandom: false };
   G.autopilot = true;
 }
-if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene };
+if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy };
 function lockPointer() {
   if (DEBUG) { G.state = 'playing'; $('pause').classList.add('hidden'); return; }
   try {
