@@ -664,7 +664,17 @@ const DIFFS = {
   easy:   { react: 0.85, turn: 4,   err: 2.6, fireMul: 1.8,  speed: 0.8,  jump: 0.25, lead: 0.3, skill: 0.5 },
   normal: { react: 0.5,  turn: 6.5, err: 1.5, fireMul: 1.35, speed: 0.92, jump: 0.55, lead: 0.6, skill: 1 },
   hard:   { react: 0.3,  turn: 10,  err: 0.85, fireMul: 1.1, speed: 1.0,  jump: 0.9,  lead: 0.9, skill: 1.6 },
+  nightmare: { react: 0.2, turn: 14, err: 0.55, fireMul: 1.0, speed: 1.06, jump: 1, lead: 1, skill: 2.2 },
 };
+// Shrine Defense: how much tougher, harder-hitting and more numerous the nightmares are
+const DEF_DIFF = {
+  easy:      { hp: 0.75, dmg: 0.75, crowd: 0.85, elite: 0.6, cap: 0 },
+  normal:    { hp: 1.15, dmg: 1.15, crowd: 1.1,  elite: 1.15, cap: 2 },
+  hard:      { hp: 1.45, dmg: 1.35, crowd: 1.25, elite: 1.6, cap: 5 },
+  nightmare: { hp: 1.85, dmg: 1.6,  crowd: 1.45, elite: 2.3, cap: 9 },
+};
+const DD = () => DEF_DIFF[settings.diff] || DEF_DIFF.normal;
+const maxMobs = () => MAX_MOBS + DD().cap;
 
 /* ---------------- settings ---------------- */
 const SETTINGS_KEY = 'gabboArena.settings';
@@ -6185,7 +6195,7 @@ function constructUpdate(m, dt) {
       m.cdA = rand(8, 10);
       if (m.forgeWave !== D.wave) { m.forgeWave = D.wave; m.forgeN = 0; }
       const fueled = D.queue.length || G.actors.some((a) => isFoe(a) && a.alive && !isConstruct(a) && !a.forged); // it only feeds a wave that's still going
-      if (fueled && m.forgeN < 4 + Math.floor(D.wave / 4) && G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length < MAX_MOBS) {
+      if (fueled && m.forgeN < 4 + Math.floor(D.wave / 4) && G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length < maxMobs()) {
         m.forgeN++;
         const type = pick(D.wave >= 8 ? ['gloom', 'gloom', 'bomber', 'stalker', 'knight'] : ['gloom', 'gloom', 'bomber']);
         const s = spawnMobAt(type, m.pos.clone().add(tv.set(rand(-2.5, 2.5), 0.3, rand(-2.5, 2.5))));
@@ -6539,12 +6549,12 @@ function makeMobMesh(d, elite) {
 }
 function makeMob(type, elite = false) {
   const d = MOBS[type], D = G.def;
-  const wmul = d.boss ? 1 : 1 + 0.045 * Math.max(0, D.wave - 1);
-  const hp = Math.round(d.hp * D.hpMul * wmul * (elite ? 2.2 : 1) * (d.mini ? 0.5 + 0.5 * D.crowd : 1));
+  const wmul = d.boss ? 1 : 1 + 0.05 * Math.max(0, D.wave - 1);
+  const hp = Math.round(d.hp * D.hpMul * wmul * (elite ? 2.2 : 1) * (d.mini ? 0.5 + 0.5 * Math.min(1, D.crowd) : 1));
   const c = { id: 'mob', mob: true, name: (elite ? '★ Elite ' : '') + d.name, icon: '☠', color: elite ? 0xffd76a : d.eye, accent: d.color, hp, speed: d.speed * (elite ? 1.1 : 1), main: { kind: 'mob', rate: d.rate } };
   const a = makeActor(c, false);
   Object.assign(a, { mob: d, team: 'dark', hr: d.hr * (elite ? 1.2 : 1), hh: d.hh * (elite ? 1.2 : 1), health: c.hp, spawnT: 0.5, elite, eliteT: 3,
-    dmgMul: (1 + 0.03 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1), cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false,
+    dmgMul: (1 + 0.035 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1) * DD().dmg, cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false,
     isBoss: !!(d.boss || d.mini), mA: rand(4, 6), mB: rand(6, 8), splits: 0 });
   a.mesh = makeMobMesh(d, elite);
   scene.add(a.mesh.group);
@@ -6570,7 +6580,7 @@ function spawnMob(entry) {
   if (entry === 'leader') { spawnRival(G.player.char.id === 'eclipse' ? {} : { id: 'eclipse', leader: true }); return; }
   const mini = entry.startsWith('mini:'), forced = entry.endsWith('*'), D = G.def;
   const type = mini ? entry.slice(5) : forced ? entry.slice(0, -1) : entry;
-  const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.4, 0.04 + D.wave * 0.025) + (D.event && D.event.id === 'hexstorm' ? 0.25 : 0) : 0;
+  const eliteChance = !mini && D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? Math.min(0.6, (0.04 + D.wave * 0.025) * DD().elite) + (D.event && D.event.id === 'hexstorm' ? 0.25 : 0) : 0;
   const gate = D.rift && type !== 'boss' && Math.random() < 0.35 ? D.rift : gatePos();
   const m = spawnMobAt(type, gate.clone().add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5))), forced || Math.random() < eliteChance);
   if (forced) { feed(`<b style="color:#ffd76a">${m.name}</b> has entered the battlefield!`); play('roar', m.pos, 0.8); }
@@ -6895,8 +6905,8 @@ function startDefense() {
   C.center = C.pos.clone().add(new THREE.Vector3(0, 2, 0));
   const vis = buildCrystal(C.pos);
   C.vis = vis.group; C.parts = vis;
-  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 10, crystal: C, hpMul: 0.8 + girls * 0.15, result: null, meshes: [vis.group], towers: [], totem: null, objective: '', rivalsUsed: [],
-    event: null, eventsUsed: [], fightT: 0, aidDone: false, aidN: 0, lastAid: -99, crowd: 1 };
+  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 10, crystal: C, hpMul: (0.8 + girls * 0.15) * DD().hp, result: null, meshes: [vis.group], towers: [], totem: null, objective: '', rivalsUsed: [],
+    event: null, eventsUsed: [], fightT: 0, aidDone: false, aidN: 0, lastAid: -99, crowd: DD().crowd };
   // the final defence: you start alone, and the others arrive as the waves go on
   const bots = G.actors.filter((a) => !a.isPlayer);
   bots.forEach((a, k) => { a.benched = true; a.eliminated = true; a.joinWave = 2 + Math.floor((k * 14) / bots.length); });
@@ -7057,8 +7067,8 @@ function updateDefense(dt) {
   }
   const alive = G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length; // constructs don't hold up the wave
   D.spawnT -= dt;
-  if (D.queue.length && D.spawnT <= 0 && alive < MAX_MOBS) {
-    D.spawnT = D.wave === MAX_WAVE ? 0.4 : Math.max(0.3, 0.6 - D.wave * 0.025);
+  if (D.queue.length && D.spawnT <= 0 && alive < maxMobs()) {
+    D.spawnT = (D.wave === MAX_WAVE ? 0.4 : Math.max(0.3, 0.6 - D.wave * 0.025)) / Math.sqrt(DD().crowd);
     spawnMob(D.queue.shift());
   }
   if (!D.queue.length && alive === 0) {
@@ -7282,7 +7292,7 @@ function totemUpdate(m, dt) {
   for (const o of G.actors) if (o.mob && o.alive && o !== m && o.pos.distanceTo(m.pos) < 18) o.st.empower = 0.6;
   if (m.cdA <= 0) { // spits out a fresh gloomling now and then
     m.cdA = 7;
-    if (G.actors.filter((a) => isFoe(a) && a.alive).length < MAX_MOBS) {
+    if (G.actors.filter((a) => isFoe(a) && a.alive).length < maxMobs()) {
       const g = spawnMobAt('gloom', m.pos.clone().add(tv.set(rand(-2, 2), 0.2, rand(-2, 2))));
       g.spawnT = 0.4;
       beam(tC.copy(m.pos).setY(m.pos.y + 3.7), centerOf(g, tD), 0xff2a6a, 0.08, 0.4);
@@ -7349,8 +7359,8 @@ function spawnGuard(kind, quiet) {
 }
 function recountGirls() {
   const D = G.def, n = G.actors.filter((a) => !isFoe(a) && !a.benched && !a.ally && !a.guard && !a.hunter && !a.eliminated).length + G.actors.filter((a) => a.guard && !a.eliminated).length * 0.3;
-  D.hpMul = 0.8 + n * 0.15;
-  D.crowd = Math.min(1, 0.4 + 0.12 * n);
+  D.hpMul = (0.8 + n * 0.15) * DD().hp;
+  D.crowd = Math.min(1, 0.4 + 0.12 * n) * DD().crowd;
 }
 function joinGirl(a, k) {
   a.benched = false; a.eliminated = false;
@@ -8118,7 +8128,7 @@ function bossAbilities(m, dt) { // returns true while she is sealed in her cocoo
   m.cdA -= dt; m.cdB -= dt;
   if (m.cdA <= 0) { // summon her court
     m.cdA = m.enraged ? 10 : 14;
-    if (G.actors.filter((a) => isFoe(a) && a.alive).length < MAX_MOBS) {
+    if (G.actors.filter((a) => isFoe(a) && a.alive).length < maxMobs()) {
       for (let k = 0; k < 4; k++) spawnMobAt(k === 3 ? 'bomber' : 'gloom', m.pos.clone().setY((m.qBase ?? m.pos.y) + 0.2).add(tv.set(Math.cos(k * 1.57 + 0.7) * 3.5, 0, Math.sin(k * 1.57 + 0.7) * 3.5)));
       ring(m.pos, 0x9a3aff, 1, 7, 0.7);
       play('roar', m.pos, 0.6);
@@ -8137,7 +8147,7 @@ function miniAbilities(m, dt) {
   const d = m.mob, mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
   m.mA -= dt; m.mB -= dt;
   const girls = G.actors.filter((o) => o.alive && !isFoe(o) && o.st.invis <= 0 && o.pos.distanceTo(m.pos) < 40);
-  const crowd = () => G.actors.filter((a) => isFoe(a) && a.alive).length < MAX_MOBS;
+  const crowd = () => G.actors.filter((a) => isFoe(a) && a.alive).length < maxMobs();
   if (d.mini === 'colossus') {
     const f = m.health / m.char.hp;
     if ((m.splits === 0 && f < 0.5) || (m.splits === 1 && f < 0.25)) { // sheds chunks of itself as gloomlings
@@ -9753,7 +9763,7 @@ function spawnRival(opts = {}) {
   if (!D.rivalsUsed.includes(id)) D.rivalsUsed.push(id);
   const base = RIVALS[id], R = base;
   const pair = (opts.hpFrac || ((RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1)) * (opts.leader ? 1.25 : 1); // when two show up together, each is a little frailer
-  const hp = Math.round(base.hp * 4.5 * pair * (0.5 + 0.5 * D.crowd) * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
+  const hp = Math.round(base.hp * 4.5 * pair * (0.5 + 0.5 * Math.min(1, D.crowd)) * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
   const c = { ...base, rival: true, hp, speed: base.speed * 1.05 };
   const a = makeActor(c, false);
   Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.1, 0.78 + 0.015 * D.wave), wardT: 8, darkForm: false, leaderPhase: opts.leader && !opts.revived ? 1 : 0 });
