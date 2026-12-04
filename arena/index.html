@@ -25,10 +25,12 @@
 
     /* ---------- overlays ---------- */
     .overlay {
-      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      position: fixed; inset: 0; display: flex; align-items: flex-start; justify-content: center;
       background: radial-gradient(ellipse at 50% 30%, rgba(255, 122, 195, 0.25), rgba(26, 11, 38, 0.82) 70%);
       z-index: 20; padding: 16px; overflow-y: auto;
     }
+    .overlay > .panel { margin: auto; } /* centred when it fits, scrolls from the top when it doesn't */
+    #menu > .panel { width: min(1080px, 100%); }
     .panel {
       width: min(760px, 100%); padding: 28px 32px; border-radius: 28px;
       background: var(--panel); backdrop-filter: blur(10px);
@@ -160,7 +162,7 @@
     #endSub { color: var(--pink2); }
 
     /* character select */
-    .charGrid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+    .charGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 6px; }
     .charGrid button {
       font: inherit; color: #fff; cursor: pointer; padding: 10px 8px 8px; border-radius: 16px; text-align: center;
       border: 2px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); transition: all 0.15s;
