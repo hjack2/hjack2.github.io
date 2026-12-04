@@ -43,11 +43,11 @@ const CHARS = [
   {
     id: 'water', name: 'Marina Tide', title: 'Magical Girl of Water', icon: '💧', style: 'long',
     color: 0x4fb8ff, hair: 0x6fc8ff, outfit: 0x1f5fb0, accent: 0x9fe8ff, hp: 110, speed: 1.0,
-    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 8, speed: 52, size: 0.15, splash: 3, radius: 1.2, knock: 2.2,
+    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 10, speed: 60, size: 0.2, splash: 4, radius: 1.4, knock: 2.2,
       life: 2.5, vis: 'drop', color: 0x5fc8ff, sfx: 'water', pref: 12, verb: 'soaked', fx: 'drip' },
-    off: { name: 'Riptide Wave', cd: 7, desc: 'a wide wave that blasts enemies away' },
-    def: { name: 'Bubble Barrier', cd: 12, desc: 'take 75% less damage for 3.5s' },
-    ult: { name: 'Maelstrom', desc: 'a whirlpool that drags enemies in and drowns them' },
+    off: { name: 'Riptide Wave', cd: 6, desc: 'a wide wave that blasts enemies away' },
+    def: { name: 'Bubble Barrier', cd: 11, desc: 'take 75% less damage and heal 30 HP over 3.5s' },
+    ult: { name: 'Maelstrom', desc: 'a whirlpool that drags enemies in, drowns them, then crashes down as a tidal wave' },
     quotes: {
       kill: ['Washed away~', 'Go with the flow!', 'The tide always wins.', 'You\'re all wet!', 'Splash! Next!'],
       death: ['Glub... glub...', 'I\'m... evaporating...', 'The current... turned...', 'Ugh, low tide...'],
@@ -2066,8 +2066,8 @@ function checkWin() {
 const SK = {
   heartbreaker: { dmg: 50, splash: 45, radius: 4.2, knock: 9, speed: 26, size: 0.42, life: 4, vis: 'bigHeart', color: 0xff4f9a, charm: 1.3, verb: 'heartbroke', fx: 'heartBoom' },
   infatuation: { dmg: 0, splash: 85, radius: 9, knock: 6, speed: 22, size: 0.9, life: 5, vis: 'giantHeart', color: 0xff3f8a, charm: 3, verb: 'infatuated', fx: 'ultHeart' },
-  riptide: { dmg: 45, knock: 17, speed: 30, size: 1.4, life: 0.8, vis: 'wave', color: 0x5fc8ff, pierce: true, flat: true, verb: 'swept away', fx: 'splash' },
-  maelstrom: { dmg: 15, splash: 20, radius: 3, knock: 0, speed: 28, size: 0.5, life: 3, vis: 'orb', color: 0x3fa8ff, vortex: true, verb: 'drowned', fx: 'splash' },
+  riptide: { dmg: 60, knock: 17, speed: 30, size: 1.9, life: 0.8, vis: 'wave', color: 0x5fc8ff, pierce: true, flat: true, verb: 'swept away', fx: 'splash' },
+  maelstrom: { dmg: 25, splash: 30, radius: 3.5, knock: 0, speed: 28, size: 0.5, life: 3, vis: 'orb', color: 0x3fa8ff, vortex: true, verb: 'drowned', fx: 'splash' },
   grenade: { dmg: 0, splash: 85, radius: 4.3, knock: 11, speed: 22, size: 0.22, life: 2.5, vis: 'grenade', color: 0x222222, grav: 1, verb: 'blew up', fx: 'blackBoom' },
   bloodMoon: { dmg: 130, knock: 10, speed: 38, size: 2.2, life: 1.4, vis: 'crescent', color: 0xff2a3a, pierce: true, verb: 'bisected', fx: 'slashBoom' },
   chain: { verb: 'chain-zapped' },
@@ -2087,7 +2087,7 @@ const SKILL_FN = {
   },
   water: {
     off(a) { shoot(a, SK.riptide); playAt('wave', a); },
-    def(a) { a.st.bubble = 3.5; playAt('bubble', a); },
+    def(a) { a.st.bubble = 3.5; a.st.heal = 3.5; a.st.healRate = 30 / 3.5; playAt('bubble', a); },
     ult(a) { shoot(a, SK.maelstrom); },
   },
   lightning: {
@@ -2313,11 +2313,19 @@ function updateVortices(dt) {
       const dx = v.pos.x - a.pos.x, dz = v.pos.z - a.pos.z, d = Math.hypot(dx, dz);
       if (d > v.r || Math.abs(a.pos.y - v.pos.y) > 5) continue;
       const pull = (S) => S.bubble > 0 ? 0.4 : 1;
-      a.vel.x += (dx / (d || 1)) * 26 * dt * pull(a.st);
-      a.vel.z += (dz / (d || 1)) * 26 * dt * pull(a.st);
-      if (doTick) damage(a, 8, v.owner, SK.vortex);
+      a.vel.x += (dx / (d || 1)) * 42 * dt * pull(a.st);
+      a.vel.z += (dz / (d || 1)) * 42 * dt * pull(a.st);
+      if (doTick) damage(a, 12, v.owner, SK.vortex);
     }
-    if (v.t <= 0) { scene.remove(v.g); G.vortices.splice(i, 1); }
+    if (v.t <= 0) { // the whirlpool collapses into a crashing tidal wave
+      scene.remove(v.g); G.vortices.splice(i, 1);
+      tC.copy(v.pos); tC.y += 1;
+      explode(tC.clone(), v.owner, 70, 7, 12, null, SK.vortex);
+      boom(tC, 7, 0x3fa8ff, 0.5);
+      burst(tC, 80, 12, [0x3fa8ff, 0x9fe8ff, 0xffffff], 1, 0.16, 0.5);
+      ring(v.pos, 0x9fe8ff, 1, 9, 0.6, 0);
+      play('bigBoom', v.pos);
+    }
   }
 }
 
