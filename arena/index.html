@@ -200,6 +200,12 @@
     #crystalFill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff7ac3, #b99bff, #7fe7ff); transition: width 0.2s; }
     #towerLine { margin-top: 5px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
     #crystalBar.hurt .bar { border-color: #ff4a6a; box-shadow: 0 0 16px #ff4a6a; }
+    #bossBar { margin: 8px auto 0; width: 92%; }
+    #bossName { font-size: 0.9rem; font-weight: 800; letter-spacing: 0.06em; text-shadow: 0 1px 4px #000; margin-bottom: 3px; }
+    #bossName small { opacity: 0.75; font-weight: 600; margin-left: 6px; }
+    #bossBar .bar { height: 13px; border-color: rgba(255, 90, 140, 0.6); }
+    #bossFill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #6a0a3a, #ff2a6a); transition: width 0.15s; }
+    #bossWard { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(190, 140, 255, 0.55); transition: width 0.15s; }
     #crystalText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; color: #fff; }
     #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 15; transition: opacity 0.6s; }
   </style>
@@ -227,6 +233,7 @@
       <div id="waveLine"></div>
       <div class="bar"><div id="crystalFill"></div><span id="crystalText"></span></div>
       <div id="towerLine"></div>
+      <div id="bossBar" class="hidden"><div id="bossName"></div><div class="bar"><div id="bossFill"></div><div id="bossWard"></div></div></div>
     </div>
     <div id="killfeed"></div>
     <div id="centerMsg"></div>
@@ -274,7 +281,7 @@
         <div class="choices" id="modeChoices" style="grid-template-columns: repeat(3, 1fr)">
           <button data-mode="dm"><b>Deathmatch</b><small>First magical girl to 15 frags wins.</small></button>
           <button data-mode="royale"><b>Royale</b><small>3 lives each. Shrinking star barrier. Last one standing.</small></button>
-          <button data-mode="defense"><b>Shrine Defense</b><small>Co-op! Guard the Shrine Crystal and its Star Towers through 10 waves of nightmares.</small></button>
+          <button data-mode="defense"><b>Shrine Defense</b><small>Co-op! Guard the Shrine Crystal and its Star Towers through 20 waves of nightmares, minibosses and evil rival magical girls.</small></button>
         </div>
       </div>
       <div class="row">
