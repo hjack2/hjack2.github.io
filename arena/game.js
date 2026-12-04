@@ -1760,7 +1760,7 @@ function buildViewWeapon(id) {
     }
     g.userData.fists = fists;
     muzzles.push(new THREE.Vector3(0, 0, -0.4));
-  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
+  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
     const pr = buildHandProp(id);
     pr.rotation.x = Math.PI / 2; pr.scale.setScalar(0.5); pr.position.set(0, -0.03, 0.18);
     g.add(pr);
@@ -1942,6 +1942,10 @@ function buildHandProp(id) {
     g.add(yStick(0.018, 0.3, std(0xc8c8d8, { m: 0.9 }), -0.68));
     g.add(mesh(new THREE.TorusGeometry(0.13, 0.02, 6, 24), std(0xff8ae8, { m: 0.8 }), 0, -0.98, 0));
     g.add(mesh(new THREE.CircleGeometry(0.12, 24), new THREE.MeshStandardMaterial({ color: 0xd8f4ff, metalness: 1, roughness: 0.05, emissive: 0x6a8aff, emissiveIntensity: 0.4, side: THREE.DoubleSide }), 0, -0.98, 0));
+  } else if (id === 'phone') { // a smartphone in a cute bunny case, screen glowing
+    g.add(mesh(new THREE.BoxGeometry(0.17, 0.3, 0.025), std(0xff9ac8, { r: 0.5 }), 0, -0.72, 0));
+    g.add(mesh(new THREE.PlaneGeometry(0.14, 0.26), basic(0xd8ccff), 0, -0.72, -0.014).rotateY(Math.PI));
+    for (const sx of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.03, 8, 6), std(0xff9ac8), sx * 0.05, -0.55, 0.01); e.scale.set(0.7, 2.2, 0.5); g.add(e); }
   } else if (id === 'beast') { // bare claws
     for (let k = 0; k < 3; k++) { const cl = mesh(new THREE.ConeGeometry(0.02, 0.28, 4), glow(0xff3a3a, 1.2), (k - 1) * 0.05, -0.72, 0); cl.rotation.x = Math.PI; g.add(cl); }
     g.add(mesh(new THREE.SphereGeometry(0.07, 8, 6), std(0x4a4a5a, { r: 0.9 }), 0, -0.56, 0));
@@ -2361,6 +2365,16 @@ function makeGirl(c) {
     for (const sx of [-1, 1]) { head.add(mesh(new THREE.ConeGeometry(0.08, 0.22, 4), hair, sx * 0.15, 0.28, 0.04).rotateZ(-sx * 0.3)); head.add(mesh(new THREE.ConeGeometry(0.04, 0.12, 4), std(0xff8a8a), sx * 0.15, 0.27, 0).rotateZ(-sx * 0.3)); }
     const tail = mesh(new THREE.SphereGeometry(0.14, 12, 10), hair, 0, 0.75, 0.42); tail.scale.set(0.9, 2.6, 0.9); tail.rotation.x = -0.9; g.add(tail);
     const tip = mesh(new THREE.SphereGeometry(0.08, 10, 8), std(0xe8e8f0), 0, 0.5, 0.75); g.add(tip);
+  } else if (c.style === 'phone') { // a messy bun, wireless earbuds, an oversized hoodie and a phone always in front of her face
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.12, 0.14); back.scale.set(1.25, 1.2, 0.7); head.add(back);
+    const bun = mesh(new THREE.SphereGeometry(0.12, 10, 8), hair, 0.03, 0.27, 0.12); bun.scale.set(1.1, 0.9, 1); head.add(bun);
+    for (let k = 0; k < 3; k++) { const st = mesh(new THREE.SphereGeometry(0.04, 6, 5), hair, rand(-0.1, 0.12), 0.32 + rand(0, 0.06), 0.12 + rand(-0.05, 0.05)); st.scale.set(0.5, 1.6, 0.5); st.rotation.z = rand(-0.8, 0.8); head.add(st); }
+    head.add(mesh(new THREE.SphereGeometry(0.02, 6, 6), std(0x1a1a1a), 0.2, 0.08, -0.17));
+    for (const sx of [-1, 1]) head.add(mesh(new THREE.SphereGeometry(0.035, 8, 6), std(0xffffff, { r: 0.2 }), sx * 0.245, 0, 0));
+    const hood = mesh(new THREE.TorusGeometry(0.22, 0.08, 8, 20, Math.PI), std(0x8a7ab8, { r: 0.9 }), 0, 1.42, 0.12); hood.rotation.set(-1.2, 0, Math.PI); g.add(hood);
+    const sl = mesh(new THREE.SphereGeometry(0.4, 14, 10), std(0x8a7ab8, { r: 0.9 }), 0, 1.05, 0); sl.scale.set(1, 0.85, 0.85); g.add(sl);
+    const ph = mesh(new THREE.BoxGeometry(0.13, 0.22, 0.02), std(0xff9ac8, { r: 0.5 }), -0.05, 1.45, -0.4); ph.rotation.x = 0.3; g.add(ph);
+    const scr = mesh(new THREE.PlaneGeometry(0.11, 0.19), glow(0xd8ccff, 1.8), -0.05, 1.45, -0.389); scr.rotation.x = 0.3; g.add(scr);
   } else if (c.style === 'eclipse') { // waist-length black hair, a black-sun crown and a regal cape
     const back = mesh(new THREE.SphereGeometry(0.23, 14, 10), hair, 0, -0.55, 0.17); back.scale.set(1.4, 3.2, 0.6); head.add(back);
     for (const sx of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.09, 10, 8), hair, sx * 0.25, -0.35, -0.02); lock.scale.set(0.5, 2.4, 0.5); head.add(lock); }
@@ -2652,7 +2666,7 @@ const newStatus = () => ({
   burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
   sleep: 0, sleepGrace: 0, pound: 0, pounce: 0, wheel: 0, frenzy: 0, comet: 0, iron: 0, limit: 0,
   slow: 0, nap: 0, scope: 0, swallow: 0, finale: 0, court: 0, charge: 0,
-  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0,
+  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0, viral: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -2707,7 +2721,7 @@ function spawnActor(a) {
   a.cd = 0.3; a.cdOff = Math.min(a.cdOff, 2); a.cdDef = Math.min(a.cdDef, 2);
   a.st = newStatus();
   a.hist = [];
-  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false; a.fans = 0; a.heat = 0; a.cloaked = false; a.hoard = 0; a.floatT = 0; a.st.poison = 0;
+  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false; a.fans = 0; a.heat = 0; a.cloaked = false; a.hoard = 0; a.floatT = 0; a.batterySaved = false; a.st.poison = 0;
   if (a.mesh) { a.mesh.group.visible = true; a.mesh.group.scale.setScalar(1); a.mesh.formParts.visible = false; }
   burst(new THREE.Vector3(a.pos.x, a.pos.y + 1, a.pos.z), 30, 5, 'rainbow', 0.8, 0.1);
   playAt('pickup', a, 0.6);
@@ -3138,6 +3152,14 @@ function projMesh(cfg) {
     m.add(mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0x000000 })));
     const r = mesh(new THREE.TorusGeometry(1.15, 0.18, 8, 28), basic(cfg.color, { opacity: 0.9, add: true })); m.add(r);
     const h = mesh(GEO.sphere, basic(0x6a1a8a, { opacity: 0.35, add: true })); h.scale.setScalar(1.7); m.add(h);
+  } else if (v === 'notif' || v === 'like') {
+    m = new THREE.Group();
+    if (v === 'notif') {
+      m.add(mesh(new THREE.BoxGeometry(1.8, 1.1, 0.25), basic(0xffffff)));
+      m.add(mesh(new THREE.SphereGeometry(0.42, 10, 8), basic(0xff3a5a), 0.9, 0.55, 0.1));
+      m.add(mesh(new THREE.BoxGeometry(1.2, 0.12, 0.27), basic(0xb89aff), -0.1, 0.15, 0));
+      m.add(mesh(new THREE.BoxGeometry(0.9, 0.12, 0.27), basic(0xd8d8e8), -0.25, -0.2, 0));
+    } else { m.add(mesh(GEO.heart, basic(cfg.color))); const h = mesh(GEO.sphere, basic(0xffffff, { opacity: 0.3, add: true })); h.scale.setScalar(1.4); m.add(h); }
   } else if (v === 'rock') {
     m = mesh(new THREE.DodecahedronGeometry(1, 0), std(0x8a6a4a, { r: 0.95, e: 0x3a2a1a, ei: 0.2 }));
   } else if (v === 'shuriken') {
@@ -5112,7 +5134,7 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral', 'viral']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
   if (S.poison > 0) { S.poison -= dt; poisonTick(a, dt); }
   if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
   if (S.burn > 0) {
@@ -5345,6 +5367,7 @@ function planPath(b) {
   }
   else if (b.hunter && G.def && G.actors.some((o) => o.rival && o.alive)) goal = G.actors.filter((o) => o.rival && o.alive).sort((x, y) => x.pos.distanceTo(b.pos) - y.pos.distanceTo(b.pos))[0].pos;
   else if (b.raid && G.def) goal = b.raid.state === 'gather' ? b.raid.rally.clone().add(tv.set(rand(-2, 2), 0, rand(-2, 2))) : b.raid.target.pos.clone().add(tv.set(rand(-2.5, 2.5), 0, rand(-2.5, 2.5))); // the strike team
+  else if (b.homeGuard && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-9, 9), 0, rand(-9, 9))); // held back to guard the shrine while the strike team is out
   else if (b.commander && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-7, 7), 0, rand(-7, 7))); // she holds the line at the shrine
   else if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r * 0.7) goal = W.nodes[W.centerNode];
   else if (G.prism && G.prism.active && b.health > 35 && Math.random() < 0.8) goal = prismPos();
@@ -5882,21 +5905,98 @@ function rallyPoint(target) { // the last safe spot inside the light on the way 
   const n = nearestNode(best);
   return n !== undefined && W.nodes[n] ? new THREE.Vector3().copy(W.nodes[n]) : best;
 }
+const CMD_RAID = {
+  plan: ['{t} is our target. {team}: you\'re the strike team, {lead} leads. {home}, you hold the crystal with me. Move out!', 'Listen up! {team} go for {t}, {lead} has point. {home} stay on the shrine. Go, go!', 'Change of plan, girls. {team}, take out {t}. {lead}, bring them all home. {home}, guard the crystal!'],
+  planSolo: ['{t} is our target. {team}: strike team, {lead} leads. The towers and I will hold the shrine. Move out!'],
+  hold: ['That {c} has to go, but we can\'t spare anyone right now. Hold the line, we\'ll strike when it\'s quieter.', 'Not yet. I\'m not sending anyone into the dark while the shrine\'s this hot. Wait for my signal.', 'Patience! We go for the {c} the moment it\'s safe.'],
+  tooFar: ['That {c} is too deep in the dark. Nobody goes after it until we can reach it safely.', 'I won\'t throw your lives away on that {c}. We endure it, for now.'],
+  short: ['That {c} needs a proper team, and I don\'t have enough healthy girls. Patch yourselves up first!'],
+  recall: ['Strike team, abort! The shrine needs you, get back here NOW!', 'Recall! Recall! Everyone back to the crystal!'],
+  push: ['Strike team, it\'s nearly down! Finish it, fast, then get back here!', 'Don\'t stop now, it\'s almost broken! We\'ll hold!'],
+  win: ['Good work, strike team! Regroup at the crystal!', 'Target destroyed! Now get back inside the light, all of you!'],
+  lost: ['The strike team is broken... everyone, fall back to the shrine!'],
+};
+const cmdLine = (kind, vars = {}) => pick(CMD_RAID[kind]).replace(/\{(\w+)\}/g, (m, k) => vars[k] ?? m).replace(/^./, (ch) => ch.toUpperCase());
+const firstNames = (list) => list.map((m) => m.name.split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+const CON_PRIORITY = { forge: 3, obelisk: 2.5, mortar: 2.2, beacon: 1.8 };
+function shrineThreat() { // how much is pressing on the shrine right now
+  const D = G.def, C = D.crystal.pos;
+  let near = 0, far = 0;
+  for (const a of G.actors) {
+    if (!a.alive || !isFoe(a) || isConstruct(a)) continue;
+    const w = a.mob && a.mob.boss ? 20 : a.rival ? 8 : a.mob && a.mob.mini ? 6 : a.elite ? 3 : 1;
+    if (flatDist(a.pos, C) < 32) near += w; else far += w * 0.5;
+  }
+  const pending = D.state === 'fight' ? D.queue.length * 0.6 : (D.breakT < 6 ? 6 : 0);
+  return { near, far, pending, total: near + far + pending };
+}
+function homeStrength(exclude) { // who would still be guarding the crystal
+  const D = G.def, C = D.crystal.pos;
+  let s = 0;
+  for (const a of G.actors) {
+    if (!a.alive || isFoe(a) || a.benched || (exclude && exclude.has(a)) || a.raid) continue;
+    if (a.tower) { s += 0.6; continue; }
+    if (lightDist(a.pos) > D.dark.R + 4) continue;
+    s += a.guard || a.commander || a.isPlayer || a.ally ? 1.5 : a.health / maxHp(a);
+  }
+  return s;
+}
+function planOperation() { // the Commander decides whether, when and who
+  const D = G.def, c = D.cmdr, C = D.crystal.pos;
+  const cons = livingConstructs().filter((k) => !(k.buildT > 0));
+  if (!cons.length) return;
+  const T = shrineThreat(), crystalOk = D.crystal.hp > D.crystal.max * 0.3;
+  const rate = (k) => (CON_PRIORITY[k.mob.construct] || 2) * (k.mob.construct === 'obelisk' && D.dark.R < 30 ? 1.4 : 1) * (k.mob.construct === 'forge' && D.state === 'fight' ? 1.3 : 1) - Math.max(0, lightDist(k.pos) - D.dark.R) / 12 - k.health / 3000;
+  const target = cons.sort((x, y) => rate(y) - rate(x))[0];
+  const depth = Math.max(0, lightDist(target.pos) - D.dark.R), name = target.mob.name;
+  const say = (kind, key) => { const w = target.cmdWarn ||= {}; if (!w[key] && G.time > (c.raidTalkT || 0)) { w[key] = 1; c.raidTalkT = G.time + 30; cmdSay('raid', cmdLine(kind, { c: name })); } };
+  if (depth > 26) { say('tooFar', 'far' + D.wave); return; }
+  // team size grows with the job: deeper, tougher constructs need more girls
+  const need = Math.min(5, 3 + (depth > 12 ? 1 : 0) + (target.health > 2200 ? 1 : 0));
+  const pool = raidPool().filter((a) => a.health > maxHp(a) * 0.55);
+  if (pool.length < need) { if (raidPool().length >= need) say('short', 'short' + D.wave); else say('hold', 'hold' + D.wave); return; }
+  // the shrine has to be safe enough to spare them: it's held if what's left at home outweighs what's coming
+  const score = (a) => a.health / maxHp(a) * 2 - a.pos.distanceTo(target.pos) / 40 + (a.char.main.kind === 'melee' ? 0.3 : 0) + (BOT_SKILL[a.char.id] ? 0 : -1);
+  const team = pool.sort((x, y) => score(y) - score(x)).slice(0, need);
+  const set = new Set(team);
+  const home = homeStrength(set), pressure = T.near + T.pending * 0.6 + T.far * 0.3;
+  const safe = crystalOk && home >= 3 + pressure * 0.45 && T.near < 6;
+  const lull = T.near === 0 && (D.state === 'break' ? D.breakT > 6 : D.queue.length === 0 || D.spawnT > 4);
+  if (!safe || !(lull || (rate(target) > 2.6 && home >= 5 + pressure * 0.5))) { say('hold', 'hold' + D.wave); return; }
+  const stay = G.actors.filter((a) => a.alive && !isFoe(a) && !set.has(a) && a.ai && !a.tower && !a.isPlayer && !a.commander && !a.benched && lightDist(a.pos) < D.dark.R + 4);
+  launchRaid(target, team, stay);
+  const lead = team[0];
+  cmdSay('raid', cmdLine(stay.length ? 'plan' : 'planSolo', { t: `the ${name}`, team: firstNames(team), lead: lead.name.split(' ')[0], home: firstNames(stay.slice(0, 4)) || 'Everyone else' }));
+}
+function launchRaid(target, members, stay) {
+  const D = G.def;
+  D.raid = { target, members, rally: rallyPoint(target), state: 'gather', t: 0, home: stay || [], led: !!(D.cmdr && D.cmdr.alive) };
+  for (const m of members) { m.raid = D.raid; m.ai.path = null; m.ai.repathT = 0; m.ai.retreat = false; }
+  for (const h of D.raid.home) { h.homeGuard = true; if (h.ai) { h.ai.path = null; h.ai.repathT = 0; } }
+  D.objective = `⚔ Strike team (${members.length}) → ${target.mob.name}`;
+  feed(`<b style="color:#ffd76a">⚔ ${members.map(nameTag).join(', ')} set out to destroy the ${target.mob.name}!</b>`);
+}
 function endRaid(kind) {
   const D = G.def, R = D.raid;
   if (!R) return;
   const live = R.members.filter((m) => m.alive);
-  if (kind) raidSay(live[0], kind, R.target.mob.name);
+  const cmd = R.led && D.cmdr && D.cmdr.alive;
+  if (kind && cmd) cmdSay('raid', cmdLine(kind === 'abort' ? 'recall' : kind === 'win' ? 'win' : 'lost'));
+  else if (kind) raidSay(live[0], kind === 'lost' ? 'abort' : kind, R.target.mob.name);
   for (const m of R.members) { m.raid = null; if (m.ai) { m.ai.path = null; m.ai.repathT = 0; } }
+  for (const h of R.home) h.homeGuard = false;
+  if (D.objective && D.objective.startsWith('⚔')) D.objective = '';
   D.raid = null;
   D.raidCheckT = kind === 'win' ? 8 : 20;
 }
 function updateRaid(dt) {
-  const D = G.def, R = D.raid;
-  const busy = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a)) || (D.state === 'fight' && D.queue.length > 0 && D.spawnT < 3);
+  const D = G.def, R = D.raid, cmd = D.cmdr && D.cmdr.alive ? D.cmdr : null;
   if (!R) {
     if ((D.raidCheckT = (D.raidCheckT ?? 6) - dt) > 0) return;
     D.raidCheckT = 3;
+    if (cmd) { planOperation(); return; }
+    // no commander: the girls organise themselves, more cautiously
+    const busy = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a)) || (D.state === 'fight' && D.queue.length > 0 && D.spawnT < 3);
     const cons = livingConstructs().filter((c) => !(c.buildT > 0));
     if (!cons.length || busy || D.crystal.hp < D.crystal.max * 0.2) return;
     const pool = raidPool().filter((a) => a.health > maxHp(a) * 0.6);
@@ -5911,20 +6011,26 @@ function updateRaid(dt) {
     }
     pool.sort((x, y) => (y.health / maxHp(y) - x.health / maxHp(x)) || x.pos.distanceTo(target.pos) - y.pos.distanceTo(target.pos));
     const members = pool.slice(0, Math.min(4, Math.max(3, Math.ceil(pool.length / 2))));
-    D.raid = { target, members, rally: rallyPoint(target), state: 'gather', t: 0 };
-    for (const m of members) { m.raid = D.raid; m.ai.path = null; m.ai.repathT = 0; m.ai.retreat = false; }
-    D_raidNames = members.slice(1).map((m) => m.name.split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    launchRaid(target, members, []);
+    D_raidNames = firstNames(members.slice(1));
     raidSay(members[0], 'plan', target.mob.name);
-    cmdSay('raid', `A strike team is heading out for the ${target.mob.name}. Everyone else, cover the shrine!`);
-    feed(`<b style="color:#ffd76a">⚔ ${members.map(nameTag).join(', ')} set out to destroy the ${target.mob.name}!</b>`);
     return;
   }
   R.t += dt;
   for (const m of R.members) if (m.raid && m.alive && m.health < maxHp(m) * 0.3) { m.raid = null; m.ai.path = null; m.ai.retreat = true; } // too hurt: she heads home
   const live = R.members.filter((m) => m.alive && m.raid);
   if (!R.target.alive) { endRaid('win'); return; }
-  const threat = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a) && (a.rival || flatDist(a.pos, D.crystal.pos) < 20));
-  if (threat || live.length < 2 || R.t > 70) { endRaid('abort'); return; }
+  if (live.length < 2 || R.t > 75) { endRaid(live.length < 2 ? 'lost' : 'abort'); return; }
+  if (R.led && cmd) { // the Commander watches the shrine and calls them back only if the home guard can't cope
+    const T = shrineThreat(), home = homeStrength(null);
+    const nearlyDone = R.state === 'strike' && R.target.health < R.target.char.hp * 0.3;
+    const danger = T.near > home * 1.6 + 2 || D.crystal.hp < D.crystal.max * 0.3 || G.actors.some((a) => a.alive && a.mob && a.mob.boss);
+    if (danger && nearlyDone && !R.pushed && D.crystal.hp > D.crystal.max * 0.3) { R.pushed = true; cmdSay('raid', cmdLine('push')); }
+    else if (danger && !nearlyDone) { endRaid('abort'); return; }
+  } else {
+    const threat = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a) && (a.rival || flatDist(a.pos, D.crystal.pos) < 20));
+    if (threat) { endRaid('abort'); return; }
+  }
   if (R.state === 'gather' && (R.t > 10 || live.every((m) => flatDist(m.pos, R.rally) < 7))) {
     R.state = 'strike';
     for (const m of live) { m.ai.path = null; m.ai.repathT = 0; }
@@ -7811,6 +7917,20 @@ const RIVAL_DEFS = [
       ult: 'AWOOOO! BLOOD MOON FRENZY!', transform: 'The full moon rises! DARK FORM: ALPHA OF THE HUNT!',
     },
   },
+  {
+    id: 'phone', name: 'Akubi Sumaho', title: 'the Bored Magical Girl', icon: '📱', style: 'phone',
+    color: 0xb89aff, hair: 0xd8c8b0, outfit: 0x8a7ab8, accent: 0xff6a9a, hp: 110, speed: 0.98,
+    main: { name: 'Notification Spam', kind: 'proj', rate: 0.32, dmg: 11, speed: 52, size: 0.28, homing: 0.9, knock: 0.8, life: 1.8, vis: 'notif', color: 0xff3a5a, sfx: 'pop', pref: 16, verb: 'left on read', fx: 'spark' },
+    off: { name: 'Flash Photo', cd: 8 }, def: { name: 'Do Not Disturb', cd: 12 }, ult: { name: 'Gone Viral' },
+    passive: { name: 'Can\'t Be Bothered', desc: 'takes 20% less damage from enemies more than 15m away (she isn\'t even looking)' },
+    passive2: { name: 'Battery Saver', desc: 'the first time she drops below 25% health each life, she goes Do Not Disturb for 2s' },
+    quotes: {
+      intro: 'Ugh. Do I HAVE to? ...Fine. Hold on, let me post this first.',
+      kill: ['lol. ratio.', 'k.', 'Blocked and reported~', 'That was kinda mid.', '*takes selfie with you* ...okay you can go now.'],
+      death: ['Ugh... my battery\'s... dead...', 'Not before... I post this...', 'Whatever... this is so... cringe...'],
+      ult: 'Wait wait wait, this is gonna go viral. GONE VIRAL!', transform: 'Ugh, fine. Dark mode ON. DARK FORM: INFLUENCER OF THE ABYSS!',
+    },
+  },
 ];
 const RIVAL_DESC = {
   thorn: ['a fan of three cursed thorns', 'brambles erupt under your target and root them', 'drain everyone nearby and wrap yourself in a withered ward', 'six bramble snares bloom around your prey'],
@@ -7821,6 +7941,7 @@ const RIVAL_DESC = {
   eclipse: ['homing orbs of black-sun fire', 'brand the ground under your target: it erupts in corona fire', 'slip away through the penumbra, wrapped in a dark ward', 'a black sun rises: corona fire strikes the five nearest enemies'],
   venom: ['homing globs of poison spit', 'a pool of acid bubbles up under your target, slowing and melting anyone inside', 'shed your skin: heal, shake off every slow and charm, and slither away fast', 'for 6s a cloud of miasma 9m around you chokes, slows and poisons every enemy'],
   mirror: ['a fan of three glass shards', 'hurl a prism that shatters into a ring of shards on impact', 'for 1.8s every projectile that hits you is reflected back at its shooter', 'trap up to three enemies in halls of mirrors that blast them for 55'],
+  phone: ['a spam of homing notifications', 'snap a flash photo: everyone in front of you takes 22 and is dazzled and slowed', 'Do Not Disturb: nothing can touch you for 1.6s, and you wander off faster', 'for 6s, homing likes rain on every enemy within 25m'],
   beast: ['savage claw swipes', 'pounce on your prey and maul everyone where you land for 35', 'a feral howl: heal, speed up, and slow every enemy within 9m', 'for 7s: +30% damage, +25% speed, and claw hits heal you for a quarter of the damage'],
 };
 for (const r of RIVAL_DEFS) {
@@ -8287,6 +8408,7 @@ function newGirlTick2(a, dt) {
     }
     if (a.health < maxHp(a) * 0.35 && G.time > (a.secondT || 0)) { a.secondT = G.time + 25; healActor(a, a.rival ? maxHp(a) * 0.1 : 35); ring(a.pos, 0xff8ac8, 0.4, 2, 0.5); if (a.isPlayer) centerMsg('✚ Second Opinion! ✚', 0.9); }
   }
+  if (id === 'phone') phoneTick(a, dt);
   if (id === 'dragon' && S.scales > 0) { S.burn = 0; S.slow = 0; }
   if (id === 'venom') {
     S.poison = 0; S.slow = 0;
@@ -8312,6 +8434,7 @@ function passiveOut3(A, t, amt, src) {
 }
 function passiveIn3(t, attacker, amt, src) {
   const id = t.char.id, S = t.st, proj = src && src.speed;
+  if (id === 'phone' && attacker && attacker.pos && attacker.pos.distanceTo(t.pos) > 15) amt *= 0.8;
   if (id === 'terra' && t.grounded) amt *= 0.88;
   else if (id === 'paper' && !proj && Math.random() < 0.12) { burst(centerOf(t, tC), 10, 4, [0xfff4f0, 0xff8a8a], 0.3, 0.06); return 0; }
   else if (id === 'gravity' && proj && G.time > (t.debrisT || 0)) { t.debrisT = G.time + 6; burst(centerOf(t, tC), 14, 4, [0x8a6a4a, 0xa89aff], 0.4, 0.1); play('crumble', t.pos, 0.4); return 0; }
@@ -8328,6 +8451,49 @@ function passiveAfter3(A, t, dealt, src) {
   else if (id === 'gravity' && main) t.st.slow = Math.max(t.st.slow, 1);
   else if (id === 'nurse' && main) healActor(A, 2);
   else if (id === 'beast' && A.st.feral > 0 && main) healActor(A, dealt * 0.25);
+}
+/* --- Akubi Sumaho: the bored magical girl, whose phone is her wand --- */
+SK.flashPhoto = { verb: 'photobombed' };
+SK.like = { dmg: 9, speed: 30, size: 0.3, life: 3, homing: 3, vis: 'like', color: 0xff6a9a, verb: 'liked to death', fx: 'spark' };
+const BORED_LINES = ['Is this almost over?', 'Hold on, my stream is lagging.', 'Can we, like, take a break?', 'Ugh, no signal out here.', 'Brb. Actually, no, I\'m still here. Unfortunately.', 'Who even fights at a shrine anymore?', 'My battery\'s at 4%, can you all hurry up and lose?', 'This would be so much better with a filter.'];
+SKILL_FN.phone = {
+  off(a) { // snap a flash photo: everyone in front of her is dazzled and slowed
+    const f = dirFrom(a.yaw, 0, new THREE.Vector3()), eye = eyeOf(a, new THREE.Vector3());
+    for (const o of G.actors) {
+      if (!isEnemy(a, o) || o.tower) continue;
+      const d = tC.copy(o.pos).sub(a.pos).setY(0), l = d.length();
+      if (l > 18 || l < 0.01 || d.divideScalar(l).dot(f) < 0.6) continue;
+      damage(o, 22, a, SK.flashPhoto);
+      o.st.slow = Math.max(o.st.slow, 2.5);
+      if (o.isPlayer) { const fl = $('flash'); fl.style.transition = 'none'; fl.style.background = '#ffffff'; fl.style.opacity = 0.95; requestAnimationFrame(() => { fl.style.transition = 'opacity 0.9s'; fl.style.opacity = 0; }); }
+    }
+    flashLight(eye.addScaledVector(f, 1), 0xffffff, 600, 0.25);
+    burst(eyeOf(a, tC).addScaledVector(f, 1), 20, 6, [0xffffff, 0xfff4d0], 0.25, 0.1);
+    playAt('pop', a, 1.2); playAt('zap', a, 0.5);
+  },
+  def(a) { dnd(a, 1.6); playAt('deny', a, 0.8); },
+  ult(a) { a.st.viral = 6; a.viralT = 0; ring(a.pos, 0xff6a9a, 1, 25, 0.9); playAt('chirp', a, 1.5); },
+};
+function dnd(a, t) { // Do Not Disturb: nothing gets through for a moment
+  a.st.blinkInv = Math.max(a.st.blinkInv, t); a.st.speed = Math.max(a.st.speed, t + 1);
+  const moon = mesh(GEO.star, glow(0xb89aff, 2.2), 0, 0, 0); moon.scale.setScalar(0.25);
+  const id = G.matchId;
+  temp(moon, t, (m) => { if (G.matchId === id && a.alive) m.position.set(a.pos.x, a.pos.y + a.hh + 0.6, a.pos.z); m.rotation.y += 0.1; });
+  ring(a.pos, 0xb89aff, 0.4, 2.4, 0.5);
+}
+BOT_SKILL.phone = { off: (b, d) => d < 16, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b, d) => d < 25 };
+function phoneTick(a, dt) {
+  const S = a.st;
+  if (S.viral > 0 && (a.viralT -= dt) <= 0) {
+    a.viralT = 0.3;
+    const near = G.actors.filter((o) => isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 25);
+    if (near.length) { const o = pick(near), from = a.pos.clone().add(tv.set(rand(-3, 3), rand(4, 7), rand(-3, 3))); spawnProjAt(a, SK.like, from, centerOf(o, tC).sub(from).normalize().multiplyScalar(SK.like.speed)); }
+  }
+  if (a.health < maxHp(a) * 0.25 && !a.batterySaved) { a.batterySaved = true; dnd(a, 2); if (a.isPlayer) centerMsg('🔋 Battery Saver 🔋', 0.9); }
+  if (!a.isPlayer && G.time > (a.boredT ??= G.time + rand(12, 25))) { // she can't help complaining
+    a.boredT = G.time + rand(25, 45);
+    if (a.pos.distanceTo(G.player.pos) < 45) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(BORED_LINES)}"</i>`);
+  }
 }
 function leaderAscend(a) { // the coven's leader refuses to fall: her second phase
   a.leaderPhase = 2;
