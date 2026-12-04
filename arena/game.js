@@ -44,7 +44,7 @@ const CHARS = [
   {
     id: 'water', name: 'Marina Tide', title: 'Magical Girl of Water', icon: '💧', style: 'long',
     color: 0x4fb8ff, hair: 0x6fc8ff, outfit: 0x1f5fb0, accent: 0x9fe8ff, hp: 110, speed: 1.0,
-    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 8.5, speed: 60, size: 0.2, splash: 4, radius: 1.4, knock: 2.2,
+    main: { name: 'Tide Cannon', desc: 'rapid-fire water bolts', kind: 'proj', rate: 0.12, dmg: 7.5, speed: 60, size: 0.2, splash: 4, radius: 1.4, knock: 2.2,
       life: 2.5, vis: 'drop', color: 0x5fc8ff, sfx: 'water', pref: 12, verb: 'soaked', fx: 'drip' },
     off: { name: 'Riptide Wave', cd: 6, desc: 'a wide wave that blasts enemies away' },
     def: { name: 'Bubble Barrier', cd: 11, desc: 'take 75% less damage and heal 30 HP over 3.5s' },
@@ -60,7 +60,7 @@ const CHARS = [
   {
     id: 'lightning', name: 'Raiko Volt', title: 'Magical Girl of Lightning', icon: '⚡', style: 'spiky',
     color: 0xffd23f, hair: 0xffe14d, outfit: 0x2a2a3a, accent: 0xffe14d, hp: 90, speed: 1.1,
-    main: { name: 'Volt Rifle', desc: 'instant lightning bolts', kind: 'hitscan', rate: 0.2, dmg: 10, spread: 0.006, color: 0xffe14d, sfx: 'zap', pref: 20, verb: 'zapped', bolt: true },
+    main: { name: 'Volt Rifle', desc: 'instant lightning bolts', kind: 'hitscan', rate: 0.2, dmg: 9, spread: 0.006, color: 0xffe14d, sfx: 'zap', pref: 20, verb: 'zapped', bolt: true },
     off: { name: 'Chain Lightning', cd: 8, desc: 'a bolt that arcs between up to 3 enemies' },
     def: { name: 'Flash Step', cd: 6, desc: 'blink 10m in your movement direction' },
     passive: { name: 'Static Charge', desc: 'every 4th Volt Rifle hit discharges a bonus 20-damage arc' },
@@ -356,7 +356,7 @@ const CHARS = [
   {
     id: 'android', name: 'MIRAI-07', title: 'the Android Magical Girl', icon: '🤖', style: 'android',
     color: 0x5ab8ff, hair: 0xc8e0ff, outfit: 0x2a3a5a, accent: 0x3affff, hp: 130, speed: 0.95,
-    main: { name: 'Plasma Arm Cannon', desc: 'rapid plasma bolts', kind: 'proj', rate: 0.16, dmg: 11, speed: 72, size: 0.15, knock: 1.2, life: 1.6, vis: 'plasma', color: 0x5ad8ff, sfx: 'laser', pref: 16, verb: 'vaporized', fx: 'spark' },
+    main: { name: 'Plasma Arm Cannon', desc: 'rapid plasma bolts', kind: 'proj', rate: 0.15, dmg: 13, speed: 72, size: 0.15, knock: 1.2, life: 1.6, vis: 'plasma', color: 0x5ad8ff, sfx: 'laser', pref: 16, verb: 'vaporized', fx: 'spark' },
     off: { name: 'Rocket Punch', cd: 8, desc: 'launch your fist as a homing rocket that explodes for heavy damage' },
     def: { name: 'Barrier Protocol', cd: 13, desc: 'project a 70-point energy barrier and purge every slow and charm' },
     ult: { name: 'Missile Swarm', desc: 'unleash twelve homing micro-missiles' },
@@ -420,7 +420,7 @@ const CHARS = [
   {
     id: 'fairy', name: 'Fiora Glimmerwing', title: 'Magical Girl of Fairies', icon: '🧚', style: 'fairy',
     color: 0x7affa0, hair: 0xb8ffe0, outfit: 0xffe0f8, accent: 0x6ad8ff, hp: 95, speed: 1.05,
-    main: { name: 'Pixie Bolts', desc: 'twinkling homing pixie bolts', kind: 'proj', rate: 0.24, dmg: 9, speed: 42, size: 0.15, homing: 2, knock: 0.6, life: 2.4, vis: 'pixie', color: 0xb8ffe0, sfx: 'chirp', pref: 16, verb: 'pixie-dusted', fx: 'spark' },
+    main: { name: 'Pixie Bolts', desc: 'twinkling homing pixie bolts', kind: 'proj', rate: 0.24, dmg: 11, speed: 42, size: 0.15, homing: 2, knock: 0.6, life: 2.4, vis: 'pixie', color: 0xb8ffe0, sfx: 'chirp', pref: 16, verb: 'pixie-dusted', fx: 'spark' },
     off: { name: 'Fairy Ring', cd: 9, desc: 'a ring of toadstools bursts where you aim: enemies inside take 30 and are flung into the air' },
     def: { name: 'Pixie Dust', cd: 11, desc: 'sprinkle fairy dust: heal 25 HP, float, and run faster for 3s (nearby allies heal too)', descDM: 'sprinkle fairy dust: heal 25 HP, float, and run faster for 3s' },
     ult: { name: 'Fairy Court', desc: 'six more fairies join your court for 10s, and every fairy fires twice as fast' },
@@ -3092,7 +3092,9 @@ function impact(p, at, hitA) {
   if (cfg.vortex) makeVortex(at, owner);
   if (cfg.field) makeField(cfg.field, at, owner);
   if (cfg.blackhole) makeBlackHole(at, owner);
+  if (cfg.puddle) acidPuddle(at, owner);
   const fx = cfg.fx;
+  if (fx === 'acid') { burst(at, 20, 5, [0xb8ff3a, 0x5a8a1a, 0xffffff], 0.5, 0.1, 0.4); play('water', at, 0.6); return; }
   if (fx === 'none') return;
   if (fx === 'darkPop') { burst(at, 8, 3, [0x9a3aff, 0x1a0028], 0.4, 0.08); return; }
   if (fx === 'stardust') { burst(at, 8, 3, [0xd8ccff, 0xffffff, 0x8a9aff], 0.4, 0.07); play('pop', at, 0.5); return; }
@@ -3201,6 +3203,11 @@ function damage(t, amt, attacker, src, push, env) {
     }
     amt = passiveIn(t, attacker, amt, src);
     if (amt <= 0) return 0;
+    if (t.mob && t.mob.shield && attacker.pos && t.st.frozen <= 0) { // the Shadow Knight's shield blocks hits from the front
+      const fx = -Math.sin(t.yaw), fz = -Math.cos(t.yaw), dx = attacker.pos.x - t.pos.x, dz = attacker.pos.z - t.pos.z, l = Math.hypot(dx, dz) || 1;
+      if ((fx * dx + fz * dz) / l > 0.35) { amt *= 0.3; if (Math.random() < 0.4) { burst(centerOf(t, tC), 5, 3, [0xc8c8d8, 0xffffff], 0.2, 0.05); play('clang', t.pos, 0.3); } }
+    }
+    if (t.mob && t.mob.stalker) t.revealT = G.time + 2;
     if (attacker.st.form > 0) amt *= 1.5;
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
@@ -3255,7 +3262,7 @@ function damage(t, amt, attacker, src, push, env) {
 
 /* ---------------- passives ---------------- */
 // how much knockback moves someone: the Queen and totems are immovable, brutes and elites are hard to shove
-const knockMul = (a) => a.rival ? 0.4 : a.char && a.char.id === 'android' ? 0.5 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
+const knockMul = (a) => a.mob && a.mob.construct ? 0 : a.rival ? 0.4 : a.char && a.char.id === 'android' ? 0.5 : !a.mob ? 1 : (a.mob.boss || a.mob.totem || a.mob.mini ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
 const maxHp = (a) => a.char.hp + (a.st.form > 0 ? 150 : 0);
 function healActor(a, n) {
   if (!a.alive || n <= 0) return;
@@ -3413,6 +3420,7 @@ const GRIEF_LINES = ['{v}! No...! I\'ll fight for both of us!', 'Rest now, {v}..
 
 function mobDeath(v, killer) {
   if (!killer && v.lastAttacker && G.time - v.lastAttackT < 4) killer = v.lastAttacker;
+  if (v.mob.construct) constructDeath(v, killer);
   const boss = v.mob.boss, mini = v.mob.mini;
   if (G.def) earn(v.mob.totem ? 12 : mini ? 25 : boss ? 0 : v.char.id === 'gloom' ? 1 : 2 + (v.elite ? 3 : 0), centerOf(v, new THREE.Vector3()));
   if (killer && !killer.mob) {
@@ -3809,7 +3817,7 @@ function root(o, dur) {
   o.st.sticky = Math.max(o.st.sticky, o.rival || (o.mob && (o.mob.boss || o.mob.mini)) ? dur * 0.5 : dur);
 }
 function sleep(o, dur) {
-  if (!o.alive || o.tower || (o.mob && (o.mob.boss || o.mob.totem)) || o.st.transforming > 0) return;
+  if (!o.alive || o.tower || (o.mob && (o.mob.boss || o.mob.totem || o.mob.construct)) || o.st.transforming > 0) return;
   if (o.rival || (o.mob && o.mob.mini) || (o.char && o.char.id === 'sword')) dur *= 0.5;
   if (o.st.sleep <= 0) { burst(centerOf(o, tC), 14, 3, [0xe8e0ff, 0x8a9aff], 0.6, 0.1); playAt('bubble', o, 0.5); }
   o.st.sleep = Math.max(o.st.sleep, dur);
@@ -3902,7 +3910,7 @@ SK.lockOn = { verb: 'locked on to' };
 SK.shadowStep = { verb: 'backstabbed' };
 SK.cuts = { verb: 'cut down' };
 SK.fairyRing = { verb: 'fairy-flung' };
-SK.fairyBolt = { dmg: 6, speed: 40, size: 0.1, life: 1.8, homing: 2.5, vis: 'pixie', color: 0xffb6f0, verb: 'fairy-zapped', fx: 'spark' };
+SK.fairyBolt = { dmg: 8, speed: 40, size: 0.1, life: 1.8, homing: 2.5, vis: 'pixie', color: 0xffb6f0, verb: 'fairy-zapped', fx: 'spark' };
 const fwdOf = (a) => dirFrom(a.yaw, 0, new THREE.Vector3());
 const faceYaw = (dx, dz) => Math.atan2(-dx, -dz);
 function aimedFoe(a, range = 25, cone = 0.85) { // whoever is under the crosshair, else the nearest enemy roughly in front
@@ -5115,12 +5123,13 @@ function planPath(b) {
     goal = girls.length ? (Math.random() < 0.75 ? girls[0] : pick(girls)).pos : G.def.crystal.pos.clone().add(tv.set(rand(-8, 8), 0, rand(-8, 8)));
   }
   else if (b.hunter && G.def && G.actors.some((o) => o.rival && o.alive)) goal = G.actors.filter((o) => o.rival && o.alive).sort((x, y) => x.pos.distanceTo(b.pos) - y.pos.distanceTo(b.pos))[0].pos;
+  else if (b.raid && G.def) goal = b.raid.state === 'gather' ? b.raid.rally.clone().add(tv.set(rand(-2, 2), 0, rand(-2, 2))) : b.raid.target.pos.clone().add(tv.set(rand(-2.5, 2.5), 0, rand(-2.5, 2.5))); // the strike team
   else if (b.commander && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-7, 7), 0, rand(-7, 7))); // she holds the line at the shrine
   else if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r * 0.7) goal = W.nodes[W.centerNode];
   else if (G.prism && G.prism.active && b.health > 35 && Math.random() < 0.8) goal = prismPos();
   else if (G.def && ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-3, 3), 0, rand(-3, 3)));
   else if (G.def) { // defend: intercept nightmares, prioritising the ones closest to the crystal
-    const mobs = G.actors.filter((o) => isFoe(o) && o.alive);
+    const mobs = G.actors.filter((o) => isFoe(o) && o.alive && !isConstruct(o)); // constructs are only hunted by a proper strike team
     const C = G.def.crystal.pos, ruin = G.def.towers.find((T) => !T.alive);
     const rival = G.actors.find((o) => o.rival && o.alive);
     const calm = !mobs.some((o) => o.mob && flatDist(o.pos, C) < 12);
@@ -5175,6 +5184,8 @@ function perceive(b) {
     if (o.st.form > 0) s *= 1.4; // a little wary of transformed girls
     if (G.def && o.rival && !isFoe(b)) s *= 0.25; // the girls know the rival is the real threat
     if (G.def && b.rival && o.isPlayer) s *= 0.5; // ...and she wants the shrine's chosen one most of all
+    if (o.mob && o.mob.construct && !b.raid && !b.isPlayer && d > 26) continue; // nobody wanders out alone for a construct
+    if (b.raid && o === b.raid.target) s *= b.raid.state === 'strike' ? 0.1 : 0.5;
     if (b.hunter && o.rival) s *= 0.05; // the hunter hunters only have eyes for their prey
     else if (b.huntPerk && o.rival) s *= 0.3;
     if (o.qAir && b.char.main.kind !== 'melee') s *= 0.6; // shoot the Queen down while she's in the sky
@@ -5449,6 +5460,255 @@ SK.slam = { verb: 'crushed' };
 SK.charge = { verb: 'trampled' };
 SK.bomb = { verb: 'blew up' };
 SK.meteorDark = { verb: 'obliterated' };
+/* --- dark constructs: the darkness builds siege engines out past the light --- */
+Object.assign(MOBS, {
+  c_mortar: { name: 'Shadow Mortar', hp: 900, speed: 0, dmg: 28, rate: 1, hr: 1.3, hh: 3.2, scale: 1, color: 0x3a1a5a, eye: 0xff5a2a, construct: 'mortar' },
+  c_beacon: { name: 'Gloom Beacon', hp: 750, speed: 0, dmg: 0, rate: 1, hr: 1.1, hh: 4.2, scale: 1, color: 0x2a0a4a, eye: 0xff2a9a, construct: 'beacon' },
+  c_forge: { name: 'Nightmare Forge', hp: 1000, speed: 0, dmg: 0, rate: 1, hr: 1.5, hh: 3, scale: 1, color: 0x2a1a2a, eye: 0xb04aff, construct: 'forge' },
+  c_obelisk: { name: 'Eclipse Obelisk', hp: 800, speed: 0, dmg: 0, rate: 1, hr: 1, hh: 5, scale: 1, color: 0x120a1a, eye: 0xffa83a, construct: 'obelisk' },
+  // five new nightmares
+  stalker: { name: 'Shade Stalker', hp: 95, speed: 1.15, dmg: 18, rate: 0.9, reach: 1.3, hr: 0.45, hh: 1.3, scale: 0.85, color: 0x1a1a2a, eye: 0x7affff, stalker: true, pounce: true },
+  knight: { name: 'Shadow Knight', hp: 380, speed: 0.6, dmg: 26, rate: 1.3, reach: 1.7, hr: 0.7, hh: 1.9, scale: 1.3, color: 0x2a2a3a, eye: 0xff3a3a, shield: true },
+  weaver: { name: 'Hex Weaver', hp: 140, speed: 0.6, dmg: 7, rate: 1.6, range: 20, hr: 0.5, hh: 1.8, scale: 1.0, color: 0x4a1a4a, eye: 0x9aff6a, ranged: true, robe: true, mend: true },
+  spitter: { name: 'Void Spitter', hp: 160, speed: 0.55, dmg: 14, rate: 2.4, range: 30, hr: 0.6, hh: 1.2, scale: 1.1, color: 0x2a3a1a, eye: 0xb8ff3a, ranged: true, spit: true },
+  bat: { name: 'Night Bat', hp: 35, speed: 1.4, dmg: 5, rate: 0.6, range: 14, hr: 0.35, hh: 0.6, scale: 0.55, color: 0x1a0a2a, eye: 0xff5a8a, ranged: true, fly: true, batty: true },
+});
+const CONSTRUCT_TYPES = ['mortar', 'beacon', 'forge', 'obelisk'];
+const CONSTRUCT_DESC = {
+  mortar: 'It shells girls and towers in the light from afar!',
+  beacon: 'Every nightmare near the shrine fights harder while it stands!',
+  forge: 'It forges a fresh nightmare every few seconds!',
+  obelisk: 'It drinks the shrine\'s light: the darkness creeps closer!',
+};
+const NEW_MOB_INTRO = {
+  stalker: 'Shade Stalkers are invisible until they pounce. Watch for the shimmer!',
+  knight: 'Shadow Knights block attacks from the front with their shields. Flank them!',
+  weaver: 'Hex Weavers mend the nightmares around them. Take them out first!',
+  spitter: 'Void Spitters lob acid from far away that leaves slowing puddles!',
+  bat: 'Night Bats swarm in flocks of three. Fragile, but fast!',
+};
+SK.mortar = { verb: 'shelled' };
+SK.acid = { dmg: 14, splash: 10, radius: 2.4, knock: 1, speed: 20, size: 0.35, life: 4, grav: 1, lift: 0.45, vis: 'orb', color: 0xb8ff3a, verb: 'dissolved', fx: 'acid', puddle: true };
+SK.batBolt = { dmg: 5, speed: 34, size: 0.12, life: 1.5, vis: 'dark', color: 0xff5a8a, verb: 'nibbled', fx: 'darkPop' };
+SK.weaveBolt = { dmg: 7, speed: 24, size: 0.22, life: 3, vis: 'dark', color: 0x9aff6a, verb: 'hexed', fx: 'darkPop' };
+function acidPuddle(at, owner) {
+  const y = groundAt(at.x, at.z, at.y + 1) ?? at.y, c = new THREE.Vector3(at.x, y, at.z), id = G.matchId;
+  const pd = mesh(new THREE.CircleGeometry(2.4, 24), basic(0x8acc2a, { opacity: 0.5, side: THREE.DoubleSide }), c.x, c.y + 0.06, c.z); pd.rotation.x = -Math.PI / 2;
+  let next = 0;
+  temp(pd, 5, (m, f) => {
+    m.material.opacity = 0.5 * (1 - f * f);
+    if (G.matchId !== id || G.time < next) return;
+    next = G.time + 0.5;
+    if (Math.random() < 0.6) spawnPart(tC.set(c.x + rand(-2, 2), c.y + 0.1, c.z + rand(-2, 2)), bv.set(0, 1, 0), 0.5, 0.08, 0xb8ff3a);
+    for (const o of G.actors) if (o.alive && !isFoe(o) && !o.tower && flatDist(o.pos, c) < 2.4 && Math.abs(o.pos.y - c.y) < 1.5) { o.st.slow = Math.max(o.st.slow, 0.6); damage(o, 3, owner.alive ? owner : null, SK.acid); }
+  });
+}
+function makeConstructMesh(d) {
+  const g = new THREE.Group(), body = new THREE.Group();
+  const skin = std(d.color, { r: 0.5, m: 0.4, e: d.color, ei: 0.3 }), dark = std(0x0a0610, { r: 0.7, m: 0.3 }), eyeM = basic(d.eye);
+  body.add(mesh(new THREE.CylinderGeometry(1.5, 1.8, 0.5, 6), dark, 0, 0.25, 0));
+  for (let k = 0; k < 6; k++) { const sp = mesh(new THREE.ConeGeometry(0.12, 0.9, 4), skin, Math.cos(k * 1.047) * 1.5, 0.7, Math.sin(k * 1.047) * 1.5); sp.rotation.z = -Math.cos(k * 1.047) * 0.4; sp.rotation.x = Math.sin(k * 1.047) * 0.4; body.add(sp); }
+  const T = d.construct;
+  if (T === 'mortar') {
+    body.add(mesh(new THREE.SphereGeometry(0.9, 14, 10), skin, 0, 1.2, 0));
+    const barrel = mesh(new THREE.CylinderGeometry(0.45, 0.6, 2.2, 12), dark, 0, 2.2, -0.4); barrel.rotation.x = -0.5; body.add(barrel);
+    const mouth = mesh(new THREE.CircleGeometry(0.42, 16), eyeM, 0, 3.15, -0.95); mouth.rotation.x = -Math.PI / 2 - 0.5; body.add(mouth);
+    body.userData.mouth = mouth;
+  } else if (T === 'beacon') {
+    body.add(mesh(new THREE.CylinderGeometry(0.3, 0.7, 3.2, 6), skin, 0, 2.0, 0));
+    const eye = mesh(new THREE.SphereGeometry(0.55, 16, 12), eyeM, 0, 4.2, 0); body.add(eye);
+    body.add(mesh(new THREE.SphereGeometry(0.25, 10, 8), basic(0x05000a), 0, 4.2, -0.4));
+    const halo = mesh(new THREE.TorusGeometry(0.9, 0.05, 6, 32), basic(d.eye, { opacity: 0.8, add: true }), 0, 4.2, 0); halo.rotation.x = Math.PI / 2; body.add(halo);
+    body.userData.halo = halo;
+  } else if (T === 'forge') {
+    const pot = mesh(new THREE.CylinderGeometry(1.2, 0.9, 1.4, 14, 1, true), dark, 0, 1.2, 0); pot.material.side = THREE.DoubleSide; body.add(pot);
+    const brew = mesh(new THREE.CircleGeometry(1.15, 20), eyeM, 0, 1.75, 0); brew.rotation.x = -Math.PI / 2; body.add(brew);
+    body.add(mesh(new THREE.CylinderGeometry(0.25, 0.3, 2.2, 8), skin, 0.9, 2.4, 0.6));
+    body.userData.brew = brew;
+  } else {
+    const ob = mesh(new THREE.CylinderGeometry(0.15, 0.8, 5, 4), skin, 0, 3, 0); body.add(ob);
+    for (let k = 0; k < 4; k++) { const r = mesh(new THREE.BoxGeometry(0.08, 0.5, 0.02), eyeM, Math.cos(k * 1.57 + 0.78) * 0.45, 2 + k * 0.6, Math.sin(k * 1.57 + 0.78) * 0.45); r.lookAt(0, r.position.y, 0); body.add(r); }
+    const sun = mesh(new THREE.TorusGeometry(0.6, 0.08, 8, 32), basic(d.eye, { opacity: 0.9, add: true }), 0, 5.9, 0); body.add(sun);
+    body.add(mesh(new THREE.CircleGeometry(0.55, 24), new THREE.MeshBasicMaterial({ color: 0x000000, side: THREE.DoubleSide }), 0, 5.9, 0));
+    body.userData.sun = sun;
+  }
+  const marker = mesh(new THREE.CylinderGeometry(0.25, 0.25, 40, 8, 1, true), basic(d.eye, { opacity: 0.35, add: true, side: THREE.DoubleSide }), 0, 20, 0); // visible through the gloom
+  g.add(marker);
+  g.userData.marker = marker;
+  const ward = mesh(new THREE.SphereGeometry(2, 16, 12), basic(0xb070ff, { opacity: 0.22, add: true }), 0, 1.5, 0); ward.visible = false;
+  const ice = mesh(new THREE.IcosahedronGeometry(2, 0), new THREE.MeshStandardMaterial({ color: 0xcff4ff, transparent: true, opacity: 0.5, flatShading: true }), 0, 1.5, 0); ice.visible = false;
+  g.add(body, ward, ice);
+  g.traverse((o) => { if (o.isMesh && o !== ward && o !== ice && o !== marker) o.castShadow = true; });
+  return { group: g, body, ward, ice, flashMats: [skin] };
+}
+const isConstruct = (a) => !!(a.mob && a.mob.construct);
+const livingConstructs = () => G.actors.filter((a) => a.alive && isConstruct(a));
+function constructSpot() { // somewhere out in the darkness, on walkable ground
+  const D = G.def, R = D.dark.R, C = D.crystal.pos;
+  const others = livingConstructs();
+  let spots = W.nodes.filter((n) => { const d = lightDist(n); return d > R + 5 && d < R + 16 && !others.some((o) => flatDist(o.pos, n) < 10) && Math.abs(n.y - C.y) < 8; });
+  if (!spots.length) spots = W.nodes.filter((n) => { const d = lightDist(n); return d > R + 1.5 && !others.some((o) => flatDist(o.pos, n) < 8); });
+  return spots.length ? new THREE.Vector3().copy(pick(spots)) : null;
+}
+function buildConstruct(type) {
+  const D = G.def, at = constructSpot();
+  if (!at) return null;
+  const m = spawnMobAt('c_' + type, at);
+  m.construct = type;
+  m.buildT = m.buildMax = 6;
+  m.spawnT = 0;
+  const d = m.mob;
+  centerMsg(`⚠ ${d.name} ⚠`, 3, `The darkness is building one out past the light! ${CONSTRUCT_DESC[type]}`);
+  feed(`<b style="color:#c070ff">☾ The darkness is building ${/^[AEIOU]/.test(d.name) ? 'an' : 'a'} ${d.name}!</b>`);
+  play('crumble', at, 1); play('roar', null, 0.4);
+  return m;
+}
+function constructUpdate(m, dt) {
+  const D = G.def, d = m.mob, T = d.construct;
+  m.vel.set(0, 0, 0); m.grounded = true; m.st.charm = 0;
+  const M = m.mesh;
+  M.group.userData.marker.material.opacity = 0.25 + Math.sin(G.time * 3) * 0.1;
+  if (m.buildT > 0) { // still being built: scaffolding rises out of the gloom
+    m.buildT -= dt;
+    const f = 1 - m.buildT / m.buildMax;
+    M.body.scale.set(1, Math.max(0.05, f), 1);
+    if (Math.random() < dt * 20) spawnPart(tC.set(m.pos.x + rand(-1.5, 1.5), m.pos.y + rand(0, 3 * f), m.pos.z + rand(-1.5, 1.5)), bv.set(0, 1.5, 0), 0.6, 0.1, pick([0x2a0a3a, d.eye, 0x5a1a7a]));
+    if (m.buildT <= 0) { M.body.scale.set(1, 1, 1); ring(m.pos, d.eye, 0.5, 5, 0.6); play('build', m.pos, 0.8); feed(`<b style="color:#ff6a9a">The ${d.name} is complete!</b>`); }
+    return;
+  }
+  if (m.st.frozen > 0 || m.st.sleep > 0) return;
+  const mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
+  if (T === 'mortar') {
+    M.body.userData.mouth.material.color.setHSL(0.05, 1, 0.4 + Math.sin(G.time * 6) * 0.15);
+    if ((m.cdA -= dt) <= 0) {
+      m.cdA = rand(6, 8);
+      const tg = G.actors.filter((o) => o.alive && !isFoe(o) && !o.ally && !(o.tower && o.invulnWard)).sort(() => Math.random() - 0.5).slice(0, 2);
+      for (const o of tg) {
+        telegraph(o.pos.clone().addScaledVector(o.vel || tv.set(0, 0, 0), 0.6), 3.2, 1.8, 28 * mul, m, { color: 0xff5a2a, meteor: true, src: SK.mortar });
+        const from = m.pos.clone().setY(m.pos.y + 3.2);
+        burst(from, 20, 5, [0xff5a2a, 0x2a0a3a, 0xffffff], 0.5, 0.14);
+      }
+      play('boom', m.pos, 0.6);
+    }
+  } else if (T === 'beacon') {
+    M.body.userData.halo.rotation.z = G.time * 2;
+    for (const o of G.actors) if (o.alive && isFoe(o) && o !== m && !isConstruct(o)) o.st.empower = Math.max(o.st.empower, 0.4);
+    if ((m.cdA -= dt) <= 0) { m.cdA = 2; ring(m.pos, d.eye, 0.5, 8, 0.6); }
+  } else if (T === 'forge') {
+    M.body.userData.brew.rotation.z = G.time;
+    if (D.state === 'fight' && (m.cdA -= dt) <= 0) {
+      m.cdA = rand(8, 10);
+      if (m.forgeWave !== D.wave) { m.forgeWave = D.wave; m.forgeN = 0; }
+      const fueled = D.queue.length || G.actors.some((a) => isFoe(a) && a.alive && !isConstruct(a) && !a.forged); // it only feeds a wave that's still going
+      if (fueled && m.forgeN < 4 + Math.floor(D.wave / 4) && G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length < MAX_MOBS) {
+        m.forgeN++;
+        const type = pick(D.wave >= 8 ? ['gloom', 'gloom', 'bomber', 'stalker', 'knight'] : ['gloom', 'gloom', 'bomber']);
+        const s = spawnMobAt(type, m.pos.clone().add(tv.set(rand(-2.5, 2.5), 0.3, rand(-2.5, 2.5))));
+        s.spawnT = 0.5; s.forged = true;
+        beam(tC.copy(m.pos).setY(m.pos.y + 1.8), centerOf(s, tD), d.eye, 0.1, 0.5);
+      }
+    }
+  } else if (T === 'obelisk') {
+    M.body.userData.sun.rotation.z = G.time;
+    if (Math.random() < dt * 8) { const C = D.crystal.pos; spawnPart(tC.copy(m.pos).setY(m.pos.y + 5.9), bv.set(0, 0.4, 0), 1, 0.12, pick([0xffa83a, 0x12001e])); }
+  }
+}
+function constructDeath(v, killer) {
+  const D = G.def;
+  earn(25, centerOf(v, new THREE.Vector3()));
+  D.crystal.hp = Math.min(D.crystal.max, D.crystal.hp + 150);
+  const c = centerOf(v, new THREE.Vector3());
+  burst(c, 100, 12, [v.mob.eye, 0x2a0a3a, 0xffffff, 0xffd76a], 1.2, 0.2, 0.4);
+  boom(c, 4, v.mob.eye, 0.5);
+  play('bigBoom', v.pos, 0.7);
+  centerMsg(`✦ ${v.mob.name} destroyed! ✦`, 2.5, 'Its dark magic unravels · the crystal recovers a little.');
+  feed(`${killer && !killer.mob ? nameTag(killer) : 'The girls'} destroyed the <b style="color:#ff6a9a">${v.mob.name}</b>!`);
+}
+function updateConstructs(dt) {
+  const D = G.def;
+  if (D.wave < 3 || D.state !== 'fight') return;
+  if (D.conT === undefined) D.conT = 25;
+  if ((D.conT -= dt) > 0) return;
+  D.conT = Math.max(35, rand(55, 70) - D.wave * 1.5);
+  const cap = 1 + Math.floor(D.wave / 7);
+  if (livingConstructs().length >= cap) return;
+  const have = new Set(livingConstructs().map((a) => a.construct));
+  const pool = CONSTRUCT_TYPES.filter((t) => !have.has(t) && (t !== 'obelisk' || D.wave >= 6) && (t !== 'forge' || D.wave >= 5));
+  if (pool.length) buildConstruct(pick(pool));
+}
+/* --- raids: when the shrine is quiet, the girls plan a trip into the dark to smash a construct --- */
+const RAID_LINES = {
+  plan: ['That {c} out in the dark is going to wreck us. {n}, with me! We go together!', 'It\'s quiet for now... {n}, let\'s go smash that {c} before the next wave!', 'Nobody goes out there alone. {n}, form up on me, we\'re taking out the {c}!'],
+  go: ['Everyone here? Stay close... into the dark!', 'Together, on three! One, two... GO!', 'Stick together and don\'t look back!'],
+  win: ['{c} down! Everyone back to the light, now!', 'We did it! Back to the shrine, quickly!', 'Smashed it! Let\'s get out of this gloom!'],
+  abort: ['Nightmares at the shrine! Fall back, fall back!', 'This is too much, back to the light!', 'Retreat! We\'ll come back for it later!'],
+  refuse: ['That {c} is way too deep in the dark... we\'d never make it back. Hold the line here.', 'Going out there now would be suicide. We wait for a better moment.', 'Not like this. We\'re too hurt to venture out that far.'],
+};
+function raidSay(a, kind, c) { if (a && a.alive) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(RAID_LINES[kind]).replace('{c}', c || 'construct').replace('{n}', (D_raidNames || 'everyone'))}"</i>`); }
+let D_raidNames = '';
+function raidPool() {
+  return G.actors.filter((a) => a.alive && !isFoe(a) && a.ai && !a.isPlayer && !a.guard && !a.commander && !a.ally && !a.benched && !a.tower && !a.hunter && a.char.hp < 500);
+}
+function rallyPoint(target) { // the last safe spot inside the light on the way to the construct
+  const C = G.def.crystal.pos, R = G.def.dark.R;
+  let best = C.clone();
+  for (let k = 1; k <= 20; k++) {
+    const p = C.clone().lerp(target.pos, k / 20);
+    if (lightDist(p) > R - 2) break;
+    best = p;
+  }
+  const n = nearestNode(best);
+  return n !== undefined && W.nodes[n] ? new THREE.Vector3().copy(W.nodes[n]) : best;
+}
+function endRaid(kind) {
+  const D = G.def, R = D.raid;
+  if (!R) return;
+  const live = R.members.filter((m) => m.alive);
+  if (kind) raidSay(live[0], kind, R.target.mob.name);
+  for (const m of R.members) { m.raid = null; if (m.ai) { m.ai.path = null; m.ai.repathT = 0; } }
+  D.raid = null;
+  D.raidCheckT = kind === 'win' ? 8 : 20;
+}
+function updateRaid(dt) {
+  const D = G.def, R = D.raid;
+  const busy = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a)) || (D.state === 'fight' && D.queue.length > 0 && D.spawnT < 3);
+  if (!R) {
+    if ((D.raidCheckT = (D.raidCheckT ?? 6) - dt) > 0) return;
+    D.raidCheckT = 3;
+    const cons = livingConstructs().filter((c) => !(c.buildT > 0));
+    if (!cons.length || busy || D.crystal.hp < D.crystal.max * 0.2) return;
+    const pool = raidPool().filter((a) => a.health > maxHp(a) * 0.6);
+    const C = D.crystal.pos;
+    const target = cons.sort((x, y) => flatDist(x.pos, C) - flatDist(y.pos, C))[0];
+    const depth = Math.max(0, lightDist(target.pos) - D.dark.R);
+    const avgHp = pool.length ? pool.reduce((s, a) => s + a.health / maxHp(a), 0) / pool.length : 0;
+    const danger = depth / 9 + target.health / 1800 + D.dark.lvl * 0.8 + (avgHp < 0.8 ? 0.6 : 0) - Math.min(4, pool.length) * 0.3;
+    if (pool.length < 3 || danger > 1.9) {
+      if (!target.raidRefused && raidPool().length) { target.raidRefused = true; D_raidNames = ''; raidSay(pick(raidPool()), 'refuse', target.mob.name); }
+      return;
+    }
+    pool.sort((x, y) => (y.health / maxHp(y) - x.health / maxHp(x)) || x.pos.distanceTo(target.pos) - y.pos.distanceTo(target.pos));
+    const members = pool.slice(0, Math.min(4, Math.max(3, Math.ceil(pool.length / 2))));
+    D.raid = { target, members, rally: rallyPoint(target), state: 'gather', t: 0 };
+    for (const m of members) { m.raid = D.raid; m.ai.path = null; m.ai.repathT = 0; m.ai.retreat = false; }
+    D_raidNames = members.slice(1).map((m) => m.name.split(' ')[0]).join(', ').replace(/, ([^,]*)$/, ' and $1');
+    raidSay(members[0], 'plan', target.mob.name);
+    cmdSay('raid', `A strike team is heading out for the ${target.mob.name}. Everyone else, cover the shrine!`);
+    feed(`<b style="color:#ffd76a">⚔ ${members.map(nameTag).join(', ')} set out to destroy the ${target.mob.name}!</b>`);
+    return;
+  }
+  R.t += dt;
+  for (const m of R.members) if (m.raid && m.alive && m.health < maxHp(m) * 0.3) { m.raid = null; m.ai.path = null; m.ai.retreat = true; } // too hurt: she heads home
+  const live = R.members.filter((m) => m.alive && m.raid);
+  if (!R.target.alive) { endRaid('win'); return; }
+  const threat = G.actors.some((a) => a.alive && isFoe(a) && !isConstruct(a) && (a.rival || flatDist(a.pos, D.crystal.pos) < 20));
+  if (threat || live.length < 2 || R.t > 70) { endRaid('abort'); return; }
+  if (R.state === 'gather' && (R.t > 10 || live.every((m) => flatDist(m.pos, R.rally) < 7))) {
+    R.state = 'strike';
+    for (const m of live) { m.ai.path = null; m.ai.repathT = 0; }
+    raidSay(live[0], 'go');
+  }
+}
 const WAVE_LINES = ['Here they come! Everyone, stay sharp!', 'Protect the crystal, girls!', 'Nightmares, you won\'t get past us!', 'Stay together, everyone!', 'Ready? Let\'s sparkle!', 'They just keep coming...!', 'Watch the towers, they\'re going for them!'];
 const prismPos = () => (G.prismPos || W.def.prism);
 const MOB_FLASH = new THREE.Color(0xffffff), MOB_CHARM = new THREE.Color(0xff5fa8);
@@ -5511,6 +5771,7 @@ function makeQueenMesh(d) { // a towering sorceress-queen, built ~2.4 units tall
 }
 function makeMobMesh(d, elite) {
   if (d.queen) return makeQueenMesh(d);
+  if (d.construct) return makeConstructMesh(d);
   const g = new THREE.Group(), body = new THREE.Group();
   const skin = std(d.color, { r: 0.6, m: 0.1, e: d.color, ei: 0.3 }), eyeM = basic(d.eye), dark = std(0x120818, { r: 0.8 });
   if (d.robe) {
@@ -5527,6 +5788,7 @@ function makeMobMesh(d, elite) {
     for (const sx of [-1, 1]) body.add(mesh(new THREE.SphereGeometry(0.08, 8, 6), eyeM, sx * 0.15, 0.58, -0.36));
     const mouth = mesh(new THREE.SphereGeometry(0.07, 8, 6), basic(0x05000a), 0, 0.4, -0.38); mouth.scale.y = 1.6; body.add(mouth);
     g.userData.flyMat = blob.material;
+    if (d.batty) for (const sx of [-1, 1]) { const w = mesh(GEO.heart, std(0x1a0a2a, { e: 0x3a0a2a, ei: 0.3 }), sx * 0.55, 0.55, 0); w.material.side = THREE.DoubleSide; w.scale.set(0.5, 0.32, 0.05); w.rotation.set(-Math.PI / 2, 0, sx * 1.9); body.add(w); (body.userData.wings ||= []).push(w); }
   } else if (d.totem) {
     const pillar = mesh(new THREE.CylinderGeometry(0.45, 0.8, 3.2, 5), skin, 0, 1.6, 0); body.add(pillar);
     for (let k = 0; k < 5; k++) {
@@ -5553,6 +5815,14 @@ function makeMobMesh(d, elite) {
       body.userData.spark = spark;
       for (let k = 0; k < 4; k++) body.add(mesh(new THREE.TorusGeometry(0.56, 0.03, 4, 20), basic(0xffd23f), 0, 0.3 + k * 0.18, 0).rotateX(Math.PI / 2));
     }
+    if (d.stalker) for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) { const cl = mesh(new THREE.ConeGeometry(0.03, 0.45, 4), glow(d.eye, 1.6), sx * (0.45 + k * 0.05), 0.35, -0.35 - k * 0.06); cl.rotation.x = -1.2; body.add(cl); }
+    if (d.shield) {
+      const sh = mesh(new THREE.BoxGeometry(1.0, 1.1, 0.12), std(0x3a3a4a, { m: 0.8, r: 0.3, e: 0x2a0a1a, ei: 0.3 }), 0.15, 0.6, -0.72); body.add(sh);
+      const em = mesh(GEO.star, glow(d.eye, 1.6), 0.15, 0.62, -0.8); em.scale.setScalar(0.16); body.add(em);
+      const helm = mesh(new THREE.SphereGeometry(0.5, 12, 8, 0, Math.PI * 2, 0, Math.PI / 2), std(0x3a3a4a, { m: 0.8, r: 0.3 }), 0, 0.75, 0); body.add(helm);
+      const plume = mesh(new THREE.ConeGeometry(0.08, 0.5, 6), glow(d.eye, 1.4), 0, 1.35, 0.1); plume.rotation.x = 0.4; body.add(plume);
+    }
+    if (d.spit) { const sac = mesh(new THREE.SphereGeometry(0.4, 12, 10), std(0x8acc2a, { e: 0x5a8a1a, ei: 0.5 }), 0, 0.85, 0.35); body.add(sac); const gape = mesh(new THREE.SphereGeometry(0.2, 10, 8), basic(0xb8ff3a), 0, 0.5, -0.5); gape.scale.set(1.2, 0.8, 0.5); body.add(gape); }
     if (d.spikes) for (let k = 0; k < 5; k++) { const sp = mesh(new THREE.ConeGeometry(0.08, 0.3, 6), dark, (k - 2) * 0.15, 0.95 - Math.abs(k - 2) * 0.08, 0.35); sp.rotation.x = 0.9; body.add(sp); }
     if (d.boss) {
       const crown = new THREE.Group();
@@ -5617,6 +5887,7 @@ function spawnMobAt(type, pos, elite = false) {
   m.mesh.group.visible = true;
   G.actors.push(m);
   burst(centerOf(m, tA), 16, 4, [0x5a2a8a, 0x111111, m.mob.eye], 0.6, 0.12);
+  if (NEW_MOB_INTRO[type] && !(D.seen ||= {})[type]) { D.seen[type] = true; centerMsg(`New nightmare: ${m.mob.name}`, 3, NEW_MOB_INTRO[type]); }
   return m;
 }
 function spawnMob(entry) {
@@ -5992,7 +6263,7 @@ function waveList(n) {
   if (n === MAX_WAVE) {
     add('gloom', 8);
     const rest = [];
-    for (let i = 0; i < Math.round(22 * crowd); i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp']));
+    for (let i = 0; i < Math.round(22 * crowd); i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp', 'stalker', 'knight', 'weaver', 'spitter', 'bat']));
     rest.sort(() => Math.random() - 0.5);
     return [...L, 'boss', ...rest.slice(0, 8), 'rival', ...rest.slice(8)];
   }
@@ -6001,6 +6272,11 @@ function waveList(n) {
   add('brute', n >= 3 ? Math.min(5, Math.floor(n / 3)) : 0);
   add('bomber', n >= 2 ? Math.min(6, 1 + Math.floor(n / 3)) : 0);
   add('wisp', n >= 4 ? Math.min(6, Math.floor(n / 3)) : 0);
+  add('stalker', n >= 5 ? Math.min(5, Math.floor((n - 3) / 3)) : 0);
+  add('knight', n >= 7 ? Math.min(4, Math.floor((n - 4) / 4)) : 0);
+  add('weaver', n >= 6 ? Math.min(3, Math.floor((n - 3) / 5)) : 0);
+  add('spitter', n >= 8 ? Math.min(4, Math.floor((n - 5) / 4)) : 0);
+  if (n >= 4) for (let k = 0, f = Math.min(3, Math.floor(n / 5)); k < f; k++) add('bat', 3);
   L.sort(() => Math.random() - 0.5);
   if (GATE_WAVES.includes(n)) L.splice(Math.floor(L.length / 3), 0, 'brute*');
   (MINI_WAVES[n] || []).forEach((t, k) => L.splice(Math.floor(L.length * (0.2 + 0.35 * k)), 0, 'mini:' + t));
@@ -6094,12 +6370,14 @@ function updateDefense(dt) {
   }
   if (D.shopT > 0 && (D.shopT -= dt) <= 0) openIntermission();
   updateStructs(dt);
+  updateConstructs(dt);
+  updateRaid(dt);
   if (D.state === 'break') {
     D.breakT -= dt;
     if (D.breakT <= 0) startWave();
     return;
   }
-  const alive = G.actors.filter((a) => isFoe(a) && a.alive).length;
+  const alive = G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length; // constructs don't hold up the wave
   D.spawnT -= dt;
   if (D.queue.length && D.spawnT <= 0 && alive < MAX_MOBS) {
     D.spawnT = D.wave === MAX_WAVE ? 0.4 : Math.max(0.3, 0.6 - D.wave * 0.025);
@@ -6634,6 +6912,7 @@ function updateDarkness(dt) {
   if (D.event && D.event.id === 'eclipse') target *= 0.65;
   target += (D.mods && D.mods.lightAdd) || 0;
   dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
+  target -= 6 * G.actors.filter((a) => a.alive && a.mob && a.mob.construct === 'obelisk' && !(a.buildT > 0)).length; // obelisks drink the light
   target += dk.boost - (dk.queenDim && G.actors.some((a) => a.mob && a.mob.boss && a.alive) ? dk.queenDim : 0);
   if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
   dk.R += (target - dk.R) * Math.min(1, dt * 0.7);
@@ -7256,8 +7535,8 @@ const RIVAL_DEFS = [
   },
   {
     id: 'eclipse', leader: true, name: 'Morgana Eclipse', title: 'Leader of the Rival Coven', icon: '🌑', style: 'eclipse',
-    color: 0x6a2a9a, hair: 0x0e0a14, outfit: 0x120a1a, accent: 0xffa83a, hp: 130, speed: 1.0,
-    main: { name: 'Eclipse Orbs', kind: 'proj', rate: 0.55, dmg: 16, speed: 38, size: 0.32, homing: 1.2, splash: 10, radius: 2, knock: 2, life: 2.6, vis: 'eclipse', color: 0xffa83a, sfx: 'starShot', pref: 18, verb: 'eclipsed', fx: 'darkPop' },
+    color: 0x6a2a9a, hair: 0x0e0a14, outfit: 0x120a1a, accent: 0xffa83a, hp: 140, speed: 1.0,
+    main: { name: 'Eclipse Orbs', kind: 'proj', rate: 0.5, dmg: 19, speed: 38, size: 0.32, homing: 1.2, splash: 10, radius: 2, knock: 2, life: 2.6, vis: 'eclipse', color: 0xffa83a, sfx: 'starShot', pref: 18, verb: 'eclipsed', fx: 'darkPop' },
     off: { name: 'Corona Brand', cd: 9 }, def: { name: 'Penumbra', cd: 12 }, ult: { name: 'Total Eclipse' },
     passive: { name: 'Coven Leader', desc: '+10% damage; as a boss she rallies every rival and nightmare near her' },
     quotes: {
@@ -7582,7 +7861,7 @@ function spawnRival(opts = {}) {
 function rivalTick(a, dt) {
   const D = G.def;
   // if she's the last foe standing for too long, she retreats so the wave can't stall forever
-  a.loneT = !D.queue.length && !G.actors.some((o) => o.mob && o.alive) ? (a.loneT || 0) + dt : 0;
+  a.loneT = !D.queue.length && !G.actors.some((o) => o.mob && o.alive && !o.mob.construct) ? (a.loneT || 0) + dt : 0;
   if (a.loneT > 45 && a.st.transforming <= 0) {
     burst(centerOf(a, tC), 60, 8, [a.color, a.char.accent, 0x111111], 0.8, 0.14);
     ring(a.pos, a.char.accent, 0.5, 6, 0.6);
@@ -7834,6 +8113,7 @@ function mobUpdate(m, dt) {
     giveWard(m, Math.round(m.char.hp * 0.2), 5);
     ring(m.pos, 0xffd76a, 0.5, 2.5, 0.5);
   }
+  if (d.construct) { constructUpdate(m, dt); return; }
   if (d.totem) { totemUpdate(m, dt); return; }
   if (m.st.frozen > 0 || m.st.sleep > 0) { // frozen solid or fast asleep: no thinking, no moving
     if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
@@ -7902,10 +8182,17 @@ function mobUpdate(m, dt) {
   const shootAt = (p) => {
     if (ai.shotT > 0) return;
     ai.shotT = d.rate * rand(0.8, 1.2) * (m.enraged ? 0.7 : 1);
-    const base = d.boss ? SK.queenOrb : d.fly ? SK.wispBolt : SK.darkOrb;
+    const base = d.boss ? SK.queenOrb : d.batty ? SK.batBolt : d.fly ? SK.wispBolt : d.spit ? SK.acid : d.mend ? SK.weaveBolt : SK.darkOrb;
     const cfg = { ...base, dmg: base.dmg * mul };
     const from = d.fly ? centerOf(m, new THREE.Vector3()) : eye.clone();
     const dir = tB.copy(p).sub(from).normalize();
+    if (d.spit) { // a lobbed arc of acid
+      const fl = Math.hypot(p.x - from.x, p.z - from.z), tt = fl / cfg.speed;
+      const v = new THREE.Vector3((p.x - from.x) / tt, (p.y - from.y) / tt + 0.5 * GRAVITY * cfg.grav * tt, (p.z - from.z) / tt);
+      spawnProjAt(m, { ...cfg, lift: 0 }, from.clone().add(tv.set(0, 0.3, 0)), v);
+      play('bubble', m.pos, 0.6);
+      return;
+    }
     const spread = d.robe ? [-0.13, 0, 0.13] : [0];
     for (const s of spread) {
       const v = tC.copy(dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, s);
@@ -7917,6 +8204,12 @@ function mobUpdate(m, dt) {
     }
     play('pop', m.pos, 0.6);
   };
+  if (d.stalker) m.st.invis = (!tgt || flatDist(tgt.pos, m.pos) > 4.5) && G.time > (m.revealT || 0) ? 0.5 : 0; // unseen until it pounces
+  if (d.mend && m.cdB <= 0) { // the weaver stitches her allies back together
+    m.cdB = 4;
+    for (const o of G.actors) if (o.alive && o.mob && o !== m && !o.mob.boss && !isConstruct(o) && o.pos.distanceTo(m.pos) < 11 && o.health < o.char.hp) { o.health = Math.min(o.char.hp, o.health + o.char.hp * 0.12); beam(centerOf(m, tA), centerOf(o, tD), 0x9aff6a, 0.04, 0.4); }
+    ring(m.pos, 0x9aff6a, 0.5, 11, 0.5);
+  }
   if (d.fly) { flyUpdate(m, tgt, dt, shootAt); return; }
   const melee = (hitCrystal) => {
     if (m.cd > 0) return;
@@ -8063,6 +8356,13 @@ function updateMobMesh(m, dt) {
   const M = m.mesh;
   if (!m.alive) return;
   M.group.position.copy(m.pos);
+  if (m.mob.construct) {
+    M.ice.visible = m.st.frozen > 0; M.ward.visible = m.st.shield > 0;
+    m.flash = Math.max(0, m.flash - dt * 6);
+    M.flashMats[0].emissive.set(m.st.burn > 0 ? 0xff5a1a : m.mob.color).lerp(MOB_FLASH, Math.min(1, m.flash));
+    return;
+  }
+  if (m.mob.stalker) M.group.visible = !(m.st.invis > 0) || Math.random() < 0.06;
   M.group.rotation.y = m.yaw;
   const sp = Math.hypot(m.vel.x, m.vel.z);
   m.animT += dt * (4 + sp * 2);
@@ -8433,7 +8733,7 @@ function updateHUD(dt) {
   $('crystalBar').classList.toggle('hidden', !G.def);
   if (G.def) {
     const D = G.def, C = D.crystal;
-    const left = D.queue.length + G.actors.filter((a) => isFoe(a) && a.alive).length;
+    const left = D.queue.length + G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length;
     $('scoreLine').innerHTML = `☠ ${p.frags} defeated · <b style="color:#ffd76a">🪙 ${D.coins}</b> · ⛩ ${G.actors.filter((a) => a.guard && a.alive).length} guards`;
     $('timeLine').textContent = '';
     $('waveLine').textContent = D.state === 'break'
