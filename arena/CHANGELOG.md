@@ -1,0 +1,185 @@
+# Gabbo Arena changelog
+
+Newest updates first. Each heading lists the commit(s) it covers.
+
+## The shrine hill (425101f)
+
+- **Starlight Corridor:** the shrine now sits on top of a hill.
+  - Two grand staircases and a landing lead up to a wide plateau. The plateau is wider than the hallway and has a pavilion, torii gates and stone lanterns.
+  - Nightmares have to climb all the way up.
+- **More defences on this map:** 12 Star Towers instead of 6. They are thickest around the shrine and thin out down the corridor toward the dark. Three shrine bells guard the top of the stairs and the landing.
+- **Far more nightmares:**
+  - Waves are about 1.7× bigger and spawn faster.
+  - Up to 34 can be out at once, and more on Hard and Nightmare.
+- **Enemy roles:**
+  - **Rushers** (Brutes, Shadow Knights, some Gloomlings) charge straight at the crystal.
+  - **Hunters** (Stalkers, Bats, some Gloomlings and Wisps) stalk magical girls, going for the hurt and lonely first.
+  - **Sappers** (Bombers, Spitters, some Gloomlings and Wisps) go for the towers.
+- **Commander:** she never leaves the shrine dais. She only fights nightmares that reach the shrine itself, and only weakly (a last resort).
+- **Fix:** Nightmare Totems now rise inside the light. One spawned far down the dark end of the corridor, and the wave never ended.
+
+## Harder Shrine Defense and Nightmare difficulty (e3f72f3)
+
+- **Difficulty now scales the nightmares themselves:** health, damage, numbers, elite rate, spawn speed and the cap on how many can be out at once. Before, it only changed bot aim, which also made your allies better.
+- **Normal is tougher than before**, and enemies get stronger faster from wave to wave.
+- **New Nightmare difficulty** above Hard. In deathmatch it also gives the sharpest bots.
+
+## Character select fix (6605c86)
+
+- **Fix:** the menu couldn't scroll to its top once it grew taller than the screen, so most of the girls couldn't be selected.
+- The menu is wider and fits 8 girls per row on a laptop.
+
+## Tsurugi, Nanami and the Commander's orders (943a648)
+
+- **Tsurugi Kagerou** (illusion blades):
+  - Phantom swords fly out of portals behind her. Every 4th shot fires two extra.
+  - Blade Volley.
+  - Mirage Veil (invisibility and a ward).
+  - Armoury of Illusions: a wall of portals rains endless swords.
+  - 15% of projectiles pass straight through her.
+- **Nanami Nijiiro** (rainbow):
+  - Seven-colour Spectrum Shot. Hit one enemy with all seven colours within 5s and they take a Full Spectrum burst.
+  - Rainbow Bridge leap with a shockwave landing.
+  - After the Rain: team heal that also clears slows.
+  - Double Rainbow ult.
+  - Silver Lining: an emergency ward when she drops low.
+- **Commander orders:**
+  - Girls focus the enemy she marks.
+  - She orders a fall-back when the crystal cracks.
+  - She sends a named girl to rebuild a fallen tower.
+  - She gives a battle cry against rivals and bosses.
+  - She throws a ward on a girl about to die.
+
+## The Black Paladin, events, boons, shop, raid supplies and kill squads (f626aa0)
+
+- **Dame Gloria Ironvow, the Black Paladin:** a leader-tier rival in full plate with a massive lance. She arrives on wave 14.
+  - Her kit: Lance Charge, Aegis of Night and the Judgement Spire ult.
+  - Break her armour and she becomes the **Oathbreaker**: faster, with Unholy Smite.
+- **New shrine events:** Meteor Shower, Silence, Frenzy, Dark Tide, Reinforcements and Life Drain. Events happen on more waves.
+- **Eight new blessings:** Lucky Stars (crits), Briar Ward (thorns), Bounty Board, Morning Dew (regen), Radiant Ward, Merciful End (execute), Vanguard's Oath and Commander's Banner.
+- **Five new shop items:** Shrine Supplies, Holy Mines, War Banner, Saboteur's Charm and Scroll of Haste.
+- **Raid supplies:** the Commander spends Shrine Supplies to equip strike teams with Blessed Armaments, Protective Ofuda, Swift Charms or Healing Draughts. Supplies also let her plan deeper raids.
+- **Kill squads:** when the defence is strong, the nightmares send a marked squad to hunt a tower, the Commander, a lone girl or you. The Commander sends interceptors, and wiping the squad pays coins.
+- **Fix:** safety guards so a stray NaN can't break movement or sound.
+
+## Seven new girls and Valka (ea6aa1d)
+
+- **New girls:**
+  - Fubuki: blizzard.
+  - Kohaku: gemstones.
+  - Iro: paint.
+  - Rika: magical science.
+  - Mitsuki: spear.
+  - Reina: duelist.
+  - Hoshimi: wishing stars.
+- **New rival Valka Blitzguard:** a lightning-fast knight whose shield blocks hits from the front.
+- **Balance:** water and lightning toned down. Beast, venom, nurse, dragon, science and spear buffed. Star nerfed.
+
+## Commander-led raids and Akubi (28bf22c)
+
+- **Commander-led raids:** the Commander plans construct raids.
+  - She weighs how safe the shrine is.
+  - She picks a team sized to the job and names who stays home to guard the crystal.
+  - She waits for a safe moment, then recalls or pushes the team as things change.
+- **New rival Akubi Sumaho:** a bored magical girl who fights with her phone (notification spam, flash photos, Do Not Disturb, Gone Viral).
+
+## Five new girls and three rivals (9b40d5a)
+
+- **New girls:**
+  - Iwa: earth.
+  - Shiori: origami.
+  - Ruri: gravity.
+  - Iyashi: medicine.
+  - Ryuko: dragon.
+- **New rivals:**
+  - Hebiko: poison witch.
+  - Narcissa: mirror witch.
+  - Ragna: werewolf.
+- **Fix:** Nightmare Forges only feed a wave that's still going.
+
+## Darkness constructs and raids (209fdea)
+
+- **Constructs:** the darkness builds siege engines out in the dark: Shadow Mortar, Gloom Beacon, Nightmare Forge and Void Obelisk.
+- **Raids:** idle allies form strike teams to destroy constructs when it's safe.
+- **Five new nightmares:** Shade Stalker, Shadow Knight, Hex Weaver, Void Spitter and Night Bat swarms.
+
+## Eight new girls, second passives and the coven leader (1eb171e)
+
+- **New girls:**
+  - Ageha: twilight butterfly.
+  - Kirara: lasers.
+  - Koharu: lucky cat.
+  - MIRAI-07: android.
+  - Riri: stage idol.
+  - Shion: sniper.
+  - Shinobu: assassin.
+  - Fiora: fairies.
+- **Every girl gets a second passive.**
+- **Rival darkness auras:** rivals carry a darkness aura that hurts and weakens nearby girls.
+- **Morgana Eclipse:** the leader of the rival coven, with a second phase.
+
+## Three-phase Queen and the beam struggle (2b435f5)
+
+- **The Shadow Queen has three phases** and an abyssal beam at the crystal.
+- **Hikari vs the Queen:** Hikari and the Queen clash beams.
+- **Hunter hunters stay:** Akane and Noir stay on as defenders after the rival fight.
+
+## Starlight Corridor, the Commander and more (49965dc, 4661f78)
+
+- **New map, Starlight Corridor:** a space hallway where the darkness advances from the far end, with portals riding its edge.
+- **Flying Queen:** the Nightmare Queen soars overhead and dives to slam.
+- **Shrine sentinels:** star sentinels orbit and guard the crystal.
+- **Commander Reiko:** aura, rallies and focus marks.
+- **Hunter hunters:** Akane and Noir hunt rival magical girls.
+- **New girl Rin Starfist:** a brawler.
+- **Playable rivals:** rivals can be played and join Deathmatch and Royale.
+- **Secret code:** HIKARI unlocks a playable Hikari Dawnstar.
+
+## Giant Queen and Hikari's visits (7dadd7b)
+
+- **A towering Nightmare Queen:** she rises from the abyss.
+- **Hikari's sky visits:** Hikari swoops in to cast big spells from the sky.
+
+## Permadeath, guards, blessings and the coin shop (1b630e9)
+
+- **Permadeath:** fallen girls stay down. The player is revived at a cost to the crystal.
+- **Shrine guards:** weak shrine folk (miko, temple guards, archers) help defend.
+- **Between waves:** choose a blessing and spend coins in the shop.
+
+## Rival villains (a194722, 463fa1e)
+
+- **Five original rival villains**, each with her own kit:
+  - Noctia: thorns.
+  - Lilith: vampire.
+  - Marionette: puppeteer.
+  - Seraphine: fallen angel.
+  - Kurumi: clockwork.
+- **Five new girls:**
+  - Hana: flowers.
+  - Usagi: moon bunny.
+  - Kokoro: tarot.
+  - Mimi: cat.
+  - Yume: dreams.
+
+## The final stand (c48ada3, a560393, 78cbe7b)
+
+- **A final stand:** you start alone and the other girls join over time.
+- **The shrinking light:** a circle of light shrinks each wave.
+- **Evil events** happen every other wave.
+- **Hikari helps from afar** through the run.
+- **20 waves**, with minibosses (Colossus, Matriarch, Wyrm) and rival magical girls.
+- **The final wave:** a tougher Nightmare Queen, and Hikari Dawnstar as a legendary ally.
+
+## Early updates (4a9b853 to 84b6f52)
+
+- **Launch:** the arena shooter, with Deathmatch and Royale.
+- **Themed magical girls:** each girl has her own skills and an Ultimate Form.
+- **Shrine Defense** becomes a mode.
+- **Passives for every girl.**
+- **Star Towers** in Shrine Defense.
+- **Five more girls:**
+  - Homura: fire.
+  - Yuki: ice.
+  - Kanon: song.
+  - Mochi: sweets.
+  - Sora: wind.
