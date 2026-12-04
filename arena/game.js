@@ -1377,6 +1377,15 @@ function buildHandProp(id) {
   } else if (id === 'dream') {
     g.add(yStick(0.016, 0.45, std(0xe8e0ff), -0.75));
     for (let q = 0; q < 5; q++) g.add(mesh(new THREE.SphereGeometry(0.05, 8, 6), std(0xffffff, { r: 0.9, e: 0xc8d0ff, ei: 0.3 }), (q - 2) * 0.035, -1.02, 0));
+  } else if (id === 'miko') { // a gohei wand with paper streamers
+    g.add(yStick(0.014, 0.4, std(0xc89a5a), -0.72));
+    for (let k = 0; k < 3; k++) { const pz = mesh(GEO.cube, std(0xffffff), (k - 1) * 0.04, -0.98 - (k % 2) * 0.05, 0); pz.scale.set(0.035, 0.16, 0.01); pz.rotation.z = (k - 1) * 0.3; g.add(pz); }
+  } else if (id === 'guard') { // a naginata
+    g.add(yStick(0.02, 0.85, std(0x5a3a1a, { r: 0.8 }), -0.5));
+    const bl = mesh(new THREE.ConeGeometry(0.04, 0.45, 4), std(0xeeeef4, { m: 0.9, r: 0.2 }), 0, -1.6, 0); bl.rotation.x = Math.PI; bl.scale.z = 0.3; g.add(bl);
+  } else if (id === 'archer') { // a tall yumi bow
+    const bow = mesh(new THREE.TorusGeometry(0.55, 0.015, 6, 24, Math.PI * 0.8), std(0x5a2a10, { r: 0.6 }), 0, -0.75, 0); bow.rotation.set(0, Math.PI / 2, Math.PI * 0.6); g.add(bow);
+    g.add(mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.95, 4), basic(0xffffff), 0, -0.75, 0.15));
   } else if (id === 'thorn') { // a gnarled staff crowned in thorns
     g.add(yStick(0.025, 0.7, std(0x2a1a10, { r: 0.9 }), -0.85));
     for (let k = 0; k < 6; k++) g.add(mesh(new THREE.ConeGeometry(0.02, 0.14, 4), glow(0x9aff4a, 1.4), Math.cos(k) * 0.06, -1.2 - (k % 2) * 0.05, Math.sin(k) * 0.06).rotateZ(Math.cos(k) * 1.4));
@@ -1596,6 +1605,12 @@ function makeGirl(c) {
     cap.position.set(0, 0.2, 0.03);
     head.add(cap);
     const pillow = mesh(new THREE.BoxGeometry(0.34, 0.22, 0.12), std(0xe8e0ff, { r: 0.95 }), 0, -0.55, 0.3); pillow.rotation.x = 0.2; head.add(pillow); // pillow on her back
+  } else if (c.style === 'miko') { // long hair tied low with a paper ribbon
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.42, 0.16); back.scale.set(1.1, 2.6, 0.55); head.add(back);
+    const tie = mesh(GEO.cube, std(0xffffff), 0, -0.22, 0.27); tie.scale.set(0.16, 0.06, 0.04); head.add(tie);
+    for (const sx of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.07, 8, 6), hair, sx * 0.22, -0.2, -0.05); lock.scale.set(0.6, 2, 0.6); head.add(lock); }
+    const sash = mesh(new THREE.TorusGeometry(0.19, 0.04, 6, 20), accent, 0, 1.08, 0); sash.rotation.x = Math.PI / 2; g.add(sash);
+    for (const sx of [-1, 1]) { const sl = mesh(new THREE.BoxGeometry(0.22, 0.3, 0.16), white, sx * 0.33, 1.25, 0); g.add(sl); } // wide miko sleeves
   } else if (c.style === 'witch') { // a huge crooked witch hat wrapped in thorny vines
     const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.45, 0.16); back.scale.set(1.3, 2.6, 0.6); head.add(back);
     const hat = new THREE.Group();
@@ -2596,12 +2611,19 @@ function damage(t, amt, attacker, src, push, env) {
     if (attacker.st.form > 0) amt *= 1.5;
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
+    if (G.def && !isFoe(attacker)) amt *= attacker.tower ? modVal('towers') : modVal('power');
     if (t.char.id === 'thorn' && src && src.kind === 'melee' && attacker.alive) damage(attacker, amt * 0.2, t, SK.thorn); // Bramble Skin
     amt = passiveOut(attacker, t, amt, src);
     if (S.sleep > 0 && S.sleepGrace <= 0) S.sleep = 0; // a hit wakes you up
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
   if (S.form > 0) amt *= 0.75;
+  const girl = G.def && !isFoe(t) && !t.tower;
+  if (girl) {
+    amt *= modVal('guard') * (t.isPlayer || t.guard ? 1 : 0.7); // magical girls are tough
+    amt = Math.min(amt, maxHp(t) * (t.isPlayer ? 0.4 : 0.2)); // nothing one-shots a magical girl
+    if (t.health - amt < maxHp(t) * 0.25 && G.time - (t.instinctT ?? -99) > (t.guard ? 30 : 15)) lastStand(t);
+  }
   if (push) t.vel.addScaledVector(push, knockMul(t));
   const dealt = amt;
   if (S.shield > 0) { // wards soak damage before anything else
@@ -2615,7 +2637,8 @@ function damage(t, amt, attacker, src, push, env) {
   t.health -= amt - save;
   if (attacker && attacker !== t) {
     t.lastAttacker = attacker; t.lastAttackT = G.time;
-    attacker.ult = Math.min(100, attacker.ult + dealt * 0.3);
+    attacker.ult = Math.min(100, attacker.ult + dealt * 0.3 * (G.def && !isFoe(attacker) ? modVal('ult') : 1));
+    if (G.def && G.def.mods.steal && !isFoe(attacker) && !attacker.tower && attacker.alive) attacker.health = Math.min(maxHp(attacker), attacker.health + dealt * G.def.mods.steal);
     passiveAfter(attacker, t, dealt, src);
   }
   t.lastHurtT = G.time;
@@ -2640,6 +2663,19 @@ function healActor(a, n) {
   if (!a.alive || n <= 0) return;
   if (a.rival) n *= 0.3; // rivals barely heal: you can always grind them down
   a.health = Math.max(a.health, Math.min(maxHp(a), a.health + n));
+}
+function lastStand(t) { // self-preservation: a burst of magic that shoves everything away and buys a moment
+  t.instinctT = G.time;
+  giveWard(t, Math.round(maxHp(t) * 0.35), 3);
+  t.st.blinkInv = Math.max(t.st.blinkInv, 0.5);
+  for (const o of G.actors) {
+    if (!isEnemy(t, o) || o.pos.distanceTo(t.pos) > 5 || (o.mob && (o.mob.boss || o.mob.totem))) continue;
+    o.vel.add(tB.copy(o.pos).sub(t.pos).setY(0).normalize().multiplyScalar(12).setY(5)); o.grounded = false;
+  }
+  ring(t.pos, t.color, 0.4, 5, 0.5); burst(centerOf(t, tC), 40, 7, [t.color, 0xffffff, 0xffd76a], 0.6, 0.12);
+  playAt('parry', t, 0.6);
+  if (t.ai) { t.ai.retreat = true; t.ai.path = null; }
+  if (t.isPlayer) centerMsg('✦ Last Stand! ✦', 1.2, 'Your magic flares to protect you: get to safety!');
 }
 function giveWard(a, n, dur, cap = Infinity) {
   a.st.shield = Math.max(a.st.shield, Math.min(cap, a.st.shield + n));
@@ -2702,7 +2738,8 @@ function killActor(v, killer, verb, env) {
   if (v.mob) { mobDeath(v, killer); return; }
   if (v.rival) { rivalDeath(v, killer, env); return; }
   v.deaths++;
-  v.respawnT = v.isPlayer ? 3 : v.ally ? 8 : 2.5;
+  v.respawnT = v.isPlayer ? (G.def ? 6 : 3) : 2.5;
+  const fallen = G.def && !v.isPlayer; // in the final defence, a fallen girl is gone for good
   if ((!killer || killer === v) && env && v.lastAttacker && G.time - v.lastAttackT < 4 && v.lastAttacker !== v) {
     killer = v.lastAttacker;
     verb = env === 'void' ? 'knocked {v} into the void' : env === 'dark' ? 'dragged {v} into the darkness' : 'shoved {v} into the barrier';
@@ -2743,13 +2780,27 @@ function killActor(v, killer, verb, env) {
       feed(`${nameTag(v)} has been eliminated!`);
     }
   }
+  if (fallen) {
+    v.eliminated = true;
+    v.remove = !!(v.ally || v.guard);
+    if (v.ally) G.def.dawnFallen = true;
+    const msg = v.guard ? `${nameTag(v)} has fallen defending the shrine...` : `<b style="color:#ff9ad0">💔 ${nameTag(v)} has fallen... she won't be coming back.</b>`;
+    setTimeout(() => feed(msg), 600);
+    if (!v.guard) {
+      centerMsg(`💔 ${v.name} has fallen 💔`, 2.6, v.ally ? 'The First Magical Girl is gone... it\'s all up to you now!' : 'Protect the others: they can\'t come back!');
+      for (const o of G.actors) if (!isFoe(o) && o.alive && !o.guard && o !== v && Math.random() < 0.5) { setTimeout(() => { if (o.alive) chatLine(`<b style="color:${hex(o.color)}">${o.char.icon} ${o.name}:</b> <i>"${pick(GRIEF_LINES).replace('{v}', v.name.split(' ')[0])}"</i>`); }, 1500 + rand(0, 2500)); break; }
+    }
+    recountGirls();
+  }
   if (v.isPlayer) $('deathScreen').classList.remove('hidden');
   checkWin();
 }
+const GRIEF_LINES = ['{v}! No...! I\'ll fight for both of us!', 'Rest now, {v}... we\'ll hold the line.', 'Th-they got {v}! Everyone, stay close together!', 'I won\'t let your light go out for nothing, {v}!', '{v}... I\'m so sorry...'];
 
 function mobDeath(v, killer) {
   if (!killer && v.lastAttacker && G.time - v.lastAttackT < 4) killer = v.lastAttacker;
   const boss = v.mob.boss, mini = v.mob.mini;
+  if (G.def) earn(v.mob.totem ? 12 : mini ? 25 : boss ? 0 : v.char.id === 'gloom' ? 1 : 2 + (v.elite ? 3 : 0), centerOf(v, new THREE.Vector3()));
   if (killer && !killer.mob) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 3);
@@ -3237,7 +3288,7 @@ function useSkill(a, slot) {
   } else {
     const key = slot === 'off' ? 'cdOff' : 'cdDef';
     if (a[key] > 0) return false;
-    a[key] = c[slot].cd;
+    a[key] = c[slot].cd * (G.def && !isFoe(a) ? modVal('cdr') : 1);
   }
   if (slot !== 'def' || c.id !== 'guns') reveal(a);
   SKILL_FN[c.id][slot](a);
@@ -3788,7 +3839,7 @@ function updateStatus(a, dt) {
   const cdRate = S.form > 0 ? 3 : 1;
   a.cdOff = Math.max(0, a.cdOff - dt * cdRate);
   a.cdDef = Math.max(0, a.cdDef - dt * cdRate);
-  if (S.form <= 0) a.ult = Math.min(100, a.ult + (dt * 100) / ULT_IDLE_TIME);
+  if (S.form <= 0 && !a.guard) a.ult = Math.min(100, a.ult + (dt * 100 * (G.def && !isFoe(a) ? modVal('ult') : 1)) / ULT_IDLE_TIME);
   // little particle cues
   S.fxT -= dt;
   if (S.fxT <= 0) {
@@ -3852,7 +3903,7 @@ function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
     * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
-    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1);
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
   const v = a.vel, S = a.st;
@@ -3962,6 +4013,7 @@ function planPath(b) {
   }
   else if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r * 0.7) goal = W.nodes[W.centerNode];
   else if (G.prism && G.prism.active && b.health > 35 && Math.random() < 0.8) goal = prismPos();
+  else if (G.def && ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-3, 3), 0, rand(-3, 3)));
   else if (G.def) { // defend: intercept nightmares, prioritising the ones closest to the crystal
     const mobs = G.actors.filter((o) => isFoe(o) && o.alive);
     const C = G.def.crystal.pos, ruin = G.def.towers.find((T) => !T.alive);
@@ -4017,7 +4069,7 @@ function perceive(b) {
     if (o === b.lastAttacker && G.time - b.lastAttackT < 3) s *= 0.5;
     if (o.st.form > 0) s *= 1.4; // a little wary of transformed girls
     if (G.def && o.rival && !isFoe(b)) s *= 0.25; // the girls know the rival is the real threat
-    if (G.def && b.rival && o.isPlayer) s *= 0.7; // ...and she wants the shrine's chosen one most of all
+    if (G.def && b.rival && o.isPlayer) s *= 0.5; // ...and she wants the shrine's chosen one most of all
     if (s < bestScore) { bestScore = s; best = o; }
   }
   if (best) {
@@ -4100,6 +4152,15 @@ function safeDir(b, wx, wz) {
   }
   return [0, 0];
 }
+function pathWish(b) {
+  const ai = b.ai;
+  if (!ai.path || ai.pi >= ai.path.length || ai.repathT <= 0) planPath(b);
+  const node = ai.path && W.nodes[ai.path[ai.pi]];
+  if (!node) return [0, 0];
+  const dx = node.x - b.pos.x, dz = node.z - b.pos.z, d = Math.hypot(dx, dz);
+  if (d < 0.8 && Math.abs(node.y - b.pos.y) < 1.6) { ai.pi++; return [0, 0]; }
+  return [dx / d, dz / d];
+}
 function botUpdate(b, dt) {
   const ai = b.ai, D = ai.diff, S = b.st;
   ai.thinkT -= dt; ai.aimErrT -= dt; ai.strafeT -= dt; ai.repathT -= dt;
@@ -4109,6 +4170,13 @@ function botUpdate(b, dt) {
     return;
   }
   if (ai.thinkT <= 0) { ai.thinkT = rand(0.12, 0.22); perceive(b); }
+  if (G.def && !b.rival) { // self-preservation: fall back to the shrine when badly hurt
+    const hp = b.health / maxHp(b), C = G.def.crystal.pos;
+    if (!ai.retreat && hp < 0.5) { ai.retreat = true; ai.path = null; }
+    else if (ai.retreat && hp > 0.85) { ai.retreat = false; ai.path = null; }
+    if (ai.retreat) S.speed = Math.max(S.speed, 0.2); // adrenaline: run!
+    if (ai.retreat && !b.guard && hp < 0.5 && b.cdDef <= 0 && G.time - b.lastHurtT < 1 && canAct(b)) useSkill(b, 'def');
+  }
   let wx = 0, wz = 0, jump = false;
   const tgt = ai.visible && ai.target && ai.target.alive ? ai.target : null;
   const m = b.char.main;
@@ -4147,6 +4215,7 @@ function botUpdate(b, dt) {
     wz = tz * fwd + tx * ai.strafe * str;
     if (b.grounded && Math.random() < D.jump * dt) jump = true;
     if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r - 2) { wx -= b.pos.x * 0.1; wz -= b.pos.z * 0.1; }
+    if (ai.retreat) [wx, wz] = pathWish(b); // keep shooting, but run home
   } else {
     if (b.cdDef <= 0 && b.char.id === 'love' && b.health < b.char.hp * 0.6) useSkill(b, 'def');
     if (!ai.path || ai.pi >= ai.path.length || ai.repathT <= 0) planPath(b);
@@ -4405,10 +4474,20 @@ const towersUp = () => (G.def ? G.def.towers.filter((T) => T.alive && T.lit !== 
 function damageCrystal(amt) {
   const C = G.def && G.def.crystal;
   if (!C || G.over) return;
-  amt *= 1 - 0.1 * towersUp(); // every standing Star Tower shields the crystal a little
+  amt *= 1 - Math.min(0.6, 0.1 * towersUp()); // every standing Star Tower shields the crystal a little (up to 60%)
   C.hp -= amt;
   C.hurtT = 0.25;
   if (G.time - C.warnT > 6 && C.hp < C.max * 0.35) { C.warnT = G.time; centerMsg('The crystal is in danger!', 1.5); play('alarm'); }
+  if (C.hp <= 0 && G.def.mods.phoenix === 1) { // the Phoenix Feather burns to save the shrine
+    G.def.mods.phoenix = 2;
+    C.hp = C.max * 0.4;
+    burst(C.center, 160, 14, [0xff7a2a, 0xffd76a, 0xffffff], 1.4, 0.2, -0.3);
+    flashLight(C.center, 0xff9a3a, 600, 1);
+    centerMsg('🔥 PHOENIX FEATHER 🔥', 2.5, 'The crystal is reborn from its ashes!');
+    play('phoenix');
+    for (const a of G.actors) if (isFoe(a) && a.alive && flatDist(a.pos, C.pos) < 12) damage(a, 120, null, SK.judgment, tB.copy(a.pos).sub(C.pos).setY(0).normalize().multiplyScalar(16).setY(6));
+    return;
+  }
   if (C.hp <= 0) {
     C.hp = 0;
     burst(C.center, 160, 16, [0xff7ac3, 0xb99bff, 0x7fe7ff, 0xffffff], 1.6, 0.25, 0.4);
@@ -4626,6 +4705,7 @@ function startDefense() {
   // the final defence: you start alone, and the others arrive as the waves go on
   const bots = G.actors.filter((a) => !a.isPlayer);
   bots.forEach((a, k) => { a.benched = true; a.eliminated = true; a.joinWave = 2 + Math.floor((k * 14) / bots.length); });
+  G.def.mods = {}; G.def.coins = 0; G.def.shopN = {};
   recountGirls();
   buildDarkness();
   G.def.towers = W.def.towers.map((p) => makeTower(p));
@@ -4667,6 +4747,7 @@ function startWave() {
   D.wave++;
   const joined = G.actors.filter((a) => a.benched && a.joinWave <= D.wave);
   joined.forEach((a, k) => joinGirl(a, k));
+  if (GUARD_WAVES.includes(D.wave)) { for (let k = 0; k < 2; k++) spawnGuard(); feed('<b style="color:#ffd76a">More shrine folk have rallied to the defence!</b>'); }
   recountGirls();
   D.fightT = 0; D.aidDone = false;
   D.event = null;
@@ -4725,6 +4806,10 @@ function updateDefense(dt) {
     play('roar', null, 0.6);
   }
   if (D.state === 'fight') { D.fightT += dt; updateEvent(dt); hikariAidCheck(); holyPulse(dt); }
+  for (const a of G.actors) { // the shrine's sanctuary: girls who fall back to the crystal recover
+    if (!a.alive || isFoe(a) || flatDist(a.pos, C.pos) > 7 || Math.abs(a.pos.y - C.pos.y) > 4) continue;
+    if (a.health < maxHp(a)) { a.health = Math.min(maxHp(a), a.health + (D.state === 'fight' ? (a.isPlayer ? 8 : 14) : 25) * modVal('sanct') * dt); if (Math.random() < dt * 4) spawnPart(centerOf(a, tC), bv.set(0, 1.2, 0), 0.8, 0.07, 0xff9ad0); }
+  }
   if (D.allyT > 0 && (D.allyT -= dt) <= 0) spawnDawn();
   if (D.totem && !D.totem.alive) {
     D.totem = null;
@@ -4735,6 +4820,8 @@ function updateDefense(dt) {
     centerMsg('✦ Totem destroyed! ✦', 2.5, ruin ? 'The crystal recovers and a Star Tower is restored!' : 'The crystal recovers!');
     play('heal');
   }
+  if (D.shopT > 0 && (D.shopT -= dt) <= 0) openIntermission();
+  updateStructs(dt);
   if (D.state === 'break') {
     D.breakT -= dt;
     if (D.breakT <= 0) startWave();
@@ -4759,8 +4846,154 @@ function updateDefense(dt) {
     centerMsg(`Wave ${D.wave} cleared! ✦`, 2.5, auto ? `A Star Tower was restored${ruined ? ` · ${ruined} still in ruins, stand at them to rebuild!` : '!'}` : 'The crystal and towers recover a little...');
     play('heal');
     burst(C.center, 40, 6, 'rainbow', 1, 0.12);
+    earn(20 + D.wave * 3);
+    D.shopT = 1.6; // a moment to enjoy the win, then the intermission
   }
 }
+
+/* --- between waves: pick a blessing, spend coins at the shrine shop --- */
+const BOONS = [
+  { id: 'power', icon: '⚔', name: 'Blessing of Valor', desc: 'All defenders deal +12% damage', apply: (M) => { M.power = (M.power || 1) * 1.12; } },
+  { id: 'guard', icon: '🛡', name: 'Aegis of the Shrine', desc: 'All defenders take 10% less damage', apply: (M) => { M.guard = (M.guard || 1) * 0.9; } },
+  { id: 'cdr', icon: '⏳', name: 'Quickened Prayers', desc: 'Skill cooldowns are 12% shorter', apply: (M) => { M.cdr = (M.cdr || 1) * 0.88; } },
+  { id: 'light', icon: '☀', name: 'Steadfast Light', desc: 'The shrine\'s circle of light is 4m wider', apply: (M) => { M.lightAdd = (M.lightAdd || 0) + 4; } },
+  { id: 'crystal', icon: '💎', name: 'Crystal Heart', desc: 'The crystal gains +600 max light and is mended', apply: () => { const C = G.def.crystal; C.max += 600; C.hp = Math.min(C.max, C.hp + 600); } },
+  { id: 'towers', icon: '✦', name: 'Starfire Towers', desc: 'Star Towers deal +35% damage and are repaired', apply: (M) => { M.towers = (M.towers || 1) * 1.35; for (const T of G.def.towers) if (T.alive) T.health = TOWER_HP; } },
+  { id: 'steal', icon: '❤', name: 'Heart Siphon', desc: 'Defenders heal for 6% of the damage they deal', apply: (M) => { M.steal = (M.steal || 0) + 0.06; } },
+  { id: 'pulse', icon: '🔔', name: 'Holy Resonance', desc: 'The shrine\'s Holy Pulse hits 60% harder and fires more often', apply: (M) => { M.pulse = (M.pulse || 1) * 1.6; } },
+  { id: 'greed', icon: '🪙', name: 'Offering Box', desc: '+40% coins from now on, and 30 coins right away', apply: (M) => { M.greed = (M.greed || 1) * 1.4; G.def.coins += 30; } },
+  { id: 'phoenix', icon: '🔥', name: 'Phoenix Feather', desc: 'Once, when the crystal would shatter, it is reborn at 40%', once: true, apply: (M) => { M.phoenix = 1; } },
+  { id: 'ult', icon: '✧', name: 'Starlit Hearts', desc: 'Ultimates charge 30% faster', apply: (M) => { M.ult = (M.ult || 1) * 1.3; } },
+  { id: 'guards', icon: '⛩', name: 'Shrine Discipline', desc: 'Shrine guards get +50% health and a new recruit joins', apply: (M) => { M.guards = (M.guards || 1) * 1.5; for (const a of G.actors) if (a.guard && a.alive) { a.char = { ...a.char, hp: Math.round(a.char.hp * 1.5) }; a.health = a.char.hp; } after(0.1, () => spawnGuard()); } },
+  { id: 'speed', icon: '💨', name: 'Swift Feet', desc: 'All defenders move 10% faster', apply: (M) => { M.speed = (M.speed || 1) * 1.1; } },
+  { id: 'sanct', icon: '🌸', name: 'Sacred Grounds', desc: 'Resting by the crystal heals twice as fast', apply: (M) => { M.sanct = (M.sanct || 1) * 2; } },
+];
+const SHOP = [
+  { id: 'tower', icon: '✦', name: 'Build a Star Tower', desc: 'Raise a new tower where you are standing', cost: 70 },
+  { id: 'repair', icon: '🔧', name: 'Repair the Towers', desc: 'Fully restore every Star Tower, even ruined ones', cost: 40 },
+  { id: 'mend', icon: '💗', name: 'Crystal Mending', desc: '+800 light for the crystal', cost: 35 },
+  { id: 'lantern', icon: '🏮', name: 'Holy Lantern', desc: 'A lantern where you stand that holds back the darkness in an 8m circle', cost: 45 },
+  { id: 'bell', icon: '🔔', name: 'Purifying Bell', desc: 'A bell where you stand that rings out, hurting and slowing nightmares in 7m', cost: 55 },
+  { id: 'hire', icon: '⛩', name: 'Hire a Defender', desc: 'A shrine maiden, archer or guard joins you', cost: 25 },
+  { id: 'ofuda', icon: '📜', name: 'Ofuda Charm', desc: 'Passive: all defenders deal +8% damage', cost: 50 },
+  { id: 'omamori', icon: '🧧', name: 'Omamori Charm', desc: 'Passive: all defenders take 7% less damage', cost: 50 },
+  { id: 'elixir', icon: '🧪', name: 'Starlight Elixir', desc: 'Every girl is fully healed and her ultimate charged', cost: 30 },
+];
+const shopCost = (it) => Math.round(it.cost * Math.pow(1.4, G.def.shopN[it.id] || 0));
+function earn(n, at) {
+  const D = G.def;
+  if (!D || n <= 0) return;
+  n = Math.max(1, Math.round(n * modVal('greed')));
+  D.coins += n;
+  if (at && n >= 10) { burst(at, 16, 4, [0xffd76a, 0xfff4c0], 0.6, 0.08); }
+}
+function openIntermission() {
+  const D = G.def;
+  const owned = new Set(D.boonsTaken || []);
+  const pool = BOONS.filter((b) => !(b.once && owned.has(b.id))).sort(() => Math.random() - 0.5).slice(0, 3);
+  D.offer = pool; D.picked = null;
+  if (G.autopilot) { // debug runs pick for themselves
+    takeBoon(pick(pool));
+    for (let k = 0; k < 3; k++) { const it = pick(SHOP.filter((x) => shopCost(x) <= D.coins)); if (it) buy(it); }
+    return;
+  }
+  G.state = 'shop';
+  input.fire = false; input.keys = {};
+  if (document.pointerLockElement) document.exitPointerLock();
+  renderShop();
+  $('shop').classList.remove('hidden');
+}
+function renderShop() {
+  const D = G.def;
+  $('shopTitle').textContent = `Wave ${D.wave} cleared!`;
+  $('shopSub').innerHTML = `Next: wave ${D.wave + 1} of ${MAX_WAVE} · <b style="color:#ffd76a">🪙 ${D.coins} coins</b>`;
+  $('boonCards').innerHTML = D.offer.map((b, k) => `<button class="boon${D.picked === b.id ? ' on' : ''}${D.picked && D.picked !== b.id ? ' off' : ''}" data-k="${k}"><span class="bi">${b.icon}</span><b>${b.name}</b><small>${b.desc}</small><span class="key">${k + 1}</span></button>`).join('');
+  $('shopItems').innerHTML = SHOP.map((it) => { const c = shopCost(it); return `<button class="item${c > D.coins ? ' poor' : ''}" data-id="${it.id}"><span class="bi">${it.icon}</span><b>${it.name}</b><small>${it.desc}</small><span class="price">🪙 ${c}</span></button>`; }).join('');
+  $('shopNote').textContent = D.picked ? 'Blessing chosen! Spend your coins, then get ready.' : 'Choose one blessing for the whole team (keys 1-3).';
+}
+function takeBoon(b) {
+  const D = G.def;
+  if (D.picked) return;
+  D.picked = b.id;
+  (D.boonsTaken = D.boonsTaken || []).push(b.id);
+  b.apply(D.mods);
+  feed(`<b style="color:#ffd76a">${b.icon} Blessing: ${b.name}</b>`);
+  play('transform', null, 0.4);
+}
+function buy(it) {
+  const D = G.def, c = shopCost(it), p = G.player;
+  if (D.coins < c) { play('deny'); return false; }
+  const at = p.alive ? p.pos.clone() : D.crystal.pos.clone().add(tv.set(rand(-6, 6), 0, rand(-6, 6)));
+  if (flatDist(at, D.crystal.pos) < 3.5) at.add(tv.set(0, 0, 3.5));
+  if (it.id === 'tower') { const T = makeTower(at); D.towers.push(T); }
+  else if (it.id === 'repair') { for (const T of D.towers) { if (!T.alive) reviveTower(T, 1); T.health = TOWER_HP; } }
+  else if (it.id === 'mend') D.crystal.hp = Math.min(D.crystal.max, D.crystal.hp + 800);
+  else if (it.id === 'lantern' || it.id === 'bell') makeStructure(it.id, at);
+  else if (it.id === 'hire') after(0.05, () => spawnGuard());
+  else if (it.id === 'ofuda') D.mods.power = (D.mods.power || 1) * 1.08;
+  else if (it.id === 'omamori') D.mods.guard = (D.mods.guard || 1) * 0.93;
+  else if (it.id === 'elixir') for (const a of G.actors) if (!isFoe(a) && a.alive && !a.tower) { a.health = maxHp(a); if (!a.guard) a.ult = 100; }
+  D.coins -= c;
+  D.shopN[it.id] = (D.shopN[it.id] || 0) + 1;
+  feed(`<b style="color:#ffd76a">🪙 Bought: ${it.name}</b>`);
+  play('build', null, 0.6);
+  return true;
+}
+function closeIntermission() {
+  if (G.state !== 'shop') return;
+  $('shop').classList.add('hidden');
+  G.state = 'paused';
+  lockPointer();
+}
+function makeStructure(kind, at) {
+  const D = G.def, y = groundAt(at.x, at.z, at.y + 1) ?? at.y, pos = new THREE.Vector3(at.x, y, at.z);
+  const g = new THREE.Group();
+  if (kind === 'lantern') { // a tall stone lantern with a warm flame
+    g.add(mesh(new THREE.CylinderGeometry(0.35, 0.5, 0.4, 6), std(0xb8b0a8, { r: 0.9 }), 0, 0.2, 0));
+    g.add(mesh(new THREE.CylinderGeometry(0.12, 0.15, 1.2, 6), std(0xb8b0a8, { r: 0.9 }), 0, 1.0, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.6, 0.5, 0.6), std(0xb8b0a8, { r: 0.9 }), 0, 1.85, 0));
+    g.add(mesh(new THREE.SphereGeometry(0.2, 10, 8), glow(0xffd08a, 3), 0, 1.85, 0));
+    g.add(mesh(new THREE.ConeGeometry(0.55, 0.4, 6), std(0xa8a098, { r: 0.9 }), 0, 2.3, 0));
+    const zone = mesh(new THREE.CircleGeometry(8, 40), basic(0xffe08a, { opacity: 0.12, add: true, side: THREE.DoubleSide }), 0, 0.07, 0); zone.rotation.x = -Math.PI / 2; g.add(zone);
+    const rim = mesh(new THREE.TorusGeometry(8, 0.05, 6, 60), basic(0xffd76a, { opacity: 0.6, add: true }), 0, 0.1, 0); rim.rotation.x = Math.PI / 2; g.add(rim);
+  } else { // a shrine bell on a little frame
+    for (const sx of [-1, 1]) g.add(mesh(new THREE.CylinderGeometry(0.07, 0.07, 2.4, 6), std(0xa02a2a, { r: 0.7 }), sx * 0.7, 1.2, 0));
+    g.add(mesh(new THREE.BoxGeometry(1.8, 0.14, 0.2), std(0xa02a2a, { r: 0.7 }), 0, 2.4, 0));
+    const bell = mesh(new THREE.CylinderGeometry(0.25, 0.45, 0.7, 14), std(0xffd76a, { m: 0.9, r: 0.25 }), 0, 1.85, 0); g.add(bell);
+    g.userData.bell = bell;
+  }
+  g.position.copy(pos);
+  g.traverse((o) => { if (o.isMesh && o.material.type === 'MeshStandardMaterial') o.castShadow = true; });
+  scene.add(g); D.meshes.push(g);
+  (D.structs = D.structs || []).push({ kind, pos, g, t: 0 });
+  ring(pos, 0xffd76a, 0.5, kind === 'lantern' ? 8 : 7, 0.7);
+}
+const inLantern = (p) => !!(G.def && G.def.structs && G.def.structs.some((S) => S.kind === 'lantern' && flatDist(S.pos, p) < 8));
+function updateStructs(dt) {
+  const D = G.def;
+  for (const S of D.structs || []) {
+    S.t -= dt;
+    if (S.kind === 'lantern') { if (Math.random() < dt * 6) spawnPart(tC.set(S.pos.x + rand(-6, 6), S.pos.y + 0.3, S.pos.z + rand(-6, 6)), bv.set(0, 0.8, 0), 1.2, 0.07, 0xffe08a); continue; }
+    if (S.g.userData.bell) S.g.userData.bell.rotation.z = Math.sin(G.time * 6) * Math.max(0, S.t + 1) * 0.3;
+    if (S.t > 0 || D.state !== 'fight') continue;
+    const near = G.actors.filter((a) => isFoe(a) && a.alive && flatDist(a.pos, S.pos) < 7 && Math.abs(a.pos.y - S.pos.y) < 4);
+    if (!near.length) { S.t = 0.3; continue; }
+    S.t = 2.2;
+    ring(S.pos, 0xffd76a, 0.5, 7, 0.5, 1.8);
+    play('note', S.pos, 0.6);
+    for (const a of near) { damage(a, 18 + D.wave * 1.5, null, SK.judgment); addChill(a); a.st.empower = 0; }
+  }
+}
+function shopKey(e) {
+  if (G.state !== 'shop') return false;
+  const D = G.def;
+  if (/^Digit[1-3]$/.test(e.code)) { const b = D.offer[+e.code.slice(5) - 1]; if (b) { takeBoon(b); renderShop(); } }
+  if (e.code === 'Enter' || e.code === 'Space') { e.preventDefault(); closeIntermission(); }
+  return true;
+}
+$('boonCards').addEventListener('click', (e) => { const el = e.target.closest('[data-k]'); if (el && G.state === 'shop') { takeBoon(G.def.offer[+el.dataset.k]); renderShop(); } });
+$('shopItems').addEventListener('click', (e) => { const el = e.target.closest('[data-id]'); if (el && G.state === 'shop') { buy(SHOP.find((x) => x.id === el.dataset.id)); renderShop(); } });
+$('shopReady').addEventListener('click', () => closeIntermission());
 
 /* --- nightmare abilities --- */
 function mobBlink(m, from) {
@@ -4849,8 +5082,42 @@ const HIKARI_LINES = {
   17: 'I can see the shrine\'s light! It\'s so small now... just a little longer, everyone!',
 };
 const JOIN_LINES = ['Sorry I\'m late! I saw the shrine\'s light and came running!', 'I heard Hikari\'s call! Let\'s protect this place together!', 'You held out all by yourself? Leave some for me!', 'The darkness won\'t take this shrine while I\'m here!', 'Reporting in! Where do you need me?'];
+const REVIVE_COST = 300;
+const GUARD_WAVES = [4, 8, 12, 16];
+const modVal = (k) => (G.def && G.def.mods && G.def.mods[k]) || 1;
+const GUARD_NAMES = ['Sakura', 'Tsubaki', 'Kaede', 'Ayame', 'Hinata', 'Misaki', 'Natsu', 'Chiyo', 'Fuyu', 'Suzu', 'Momo', 'Yui', 'Kiku', 'Haru', 'Ren', 'Nao'];
+const GUARD_DEFS = {
+  miko: { id: 'miko', name: 'Shrine Maiden', title: 'Miko', icon: '⛩', style: 'miko', color: 0xff5a5a, hair: 0x1a1a22, outfit: 0xffffff, accent: 0xd8202a, hp: 70, speed: 0.95,
+    main: { name: 'Ofuda', kind: 'proj', rate: 0.75, dmg: 8, speed: 40, size: 0.18, knock: 0.5, life: 1.6, homing: 0.6, vis: 'card', color: 0xfff4e0, sfx: 'petal', pref: 15, verb: 'sealed', fx: 'spark' },
+    quotes: { kill: ['Begone, evil spirit!', 'Purified!'], death: ['Forgive me... great shrine...'] } },
+  guard: { id: 'guard', name: 'Temple Guard', title: 'Naginata', icon: '🛡', style: 'ponytail', color: 0x5a8aff, hair: 0x3a2a1a, outfit: 0x2a3a6a, accent: 0xb0c8ff, hp: 115, speed: 1.0,
+    main: { name: 'Naginata', kind: 'melee', rate: 0.75, dmg: 15, range: 3.3, arc: 0.4, knock: 4, color: 0xd0e0ff, sfx: 'slash', pref: 2, verb: 'struck down' },
+    quotes: { kill: ['Hah! For the shrine!', 'Stay back!'], death: ['I held... as long as I could...'] } },
+  archer: { id: 'archer', name: 'Shrine Archer', title: 'Kyudo', icon: '🏹', style: 'miko', color: 0x6ad08a, hair: 0x2a1a10, outfit: 0xffffff, accent: 0x2a8a4a, hp: 65, speed: 1.0,
+    main: { name: 'Yumi', kind: 'proj', rate: 1.0, dmg: 13, speed: 75, size: 0.14, knock: 1.5, life: 1.6, grav: 0.25, lift: 0.04, vis: 'needle', color: 0xfff0c0, sfx: 'chirp', pref: 24, verb: 'shot', fx: 'spark' },
+    quotes: { kill: ['Bullseye!', 'One arrow, one nightmare.'], death: ['My bowstring... snapped...'] } },
+};
+for (const id in GUARD_DEFS) { CHAR_BY_ID[id] = GUARD_DEFS[id]; SKILL_FN[id] = { off() {}, def() {}, ult() {} }; BOT_SKILL[id] = { off: () => false, def: () => false, ult: () => false }; }
+function spawnGuard(kind, quiet) {
+  const D = G.def, base = GUARD_DEFS[kind || pick(['miko', 'guard', 'guard', 'archer'])];
+  const used = new Set(G.actors.filter((a) => a.guard).map((a) => a.gname));
+  const gname = pick(GUARD_NAMES.filter((n) => !used.has(n))) || pick(GUARD_NAMES);
+  const c = { ...base, hp: Math.round(base.hp * modVal('guards')) };
+  const a = makeActor(c, false, '');
+  a.name = `${gname} (${base.title})`; a.gname = gname;
+  Object.assign(a, { team: 'light', guard: true, ult: 0 });
+  a.ai.diff = DIFFS.easy;
+  a.mesh.group.scale.setScalar(0.9);
+  G.actors.push(a);
+  spawnActor(a);
+  a.pos.copy(D.crystal.pos).add(tv.set(rand(-5, 5), 0.5, rand(3, 6)));
+  a.protect = 1.5;
+  ring(a.pos, a.color, 0.4, 3, 0.5);
+  if (!quiet) feed(`${nameTag(a)} <b style="color:#ffd76a">joins the shrine's defenders!</b>`);
+  return a;
+}
 function recountGirls() {
-  const D = G.def, n = G.actors.filter((a) => !isFoe(a) && !a.benched && !a.ally).length;
+  const D = G.def, n = G.actors.filter((a) => !isFoe(a) && !a.benched && !a.ally && !a.guard && !a.eliminated).length + G.actors.filter((a) => a.guard && !a.eliminated).length * 0.3;
   D.hpMul = 0.8 + n * 0.15;
   D.crowd = Math.min(1, 0.4 + 0.12 * n);
 }
@@ -4887,6 +5154,7 @@ function updateDarkness(dt) {
   const prog = clamp((D.wave - 1) / (MAX_WAVE - 1), 0, 1);
   let target = (LIGHT_R0 + (LIGHT_R1 - LIGHT_R0) * prog) * (0.75 + 0.25 * C.hp / C.max); // the shrine falters as the crystal cracks
   if (D.event && D.event.id === 'eclipse') target *= 0.65;
+  target += (D.mods && D.mods.lightAdd) || 0;
   dk.boost = Math.max(dk.floor, dk.boost - dt * 0.25);
   target += dk.boost;
   if (D.wave >= 15 && !dk.floor) target += Math.sin(G.time * 7.3) * 0.5 + Math.sin(G.time * 2.1) * 0.9; // the circle struggles and flickers
@@ -4912,10 +5180,10 @@ function updateDarkness(dt) {
     const a = rand(0, Math.PI * 2);
     spawnPart(tC.set(C.pos.x + Math.cos(a) * (R + 1), C.pos.y + rand(0.2, 4), C.pos.z + Math.sin(a) * (R + 1)), bv.set(-Math.cos(a) * 1.5, rand(0, 0.6), -Math.sin(a) * 1.5), 1.2, 0.12, pick([0x2a0a3a, 0x5a1a7a, 0x12001e]));
   }
-  for (const T of D.towers) T.lit = flatDist(T.pos, C.pos) < R;
+  for (const T of D.towers) T.lit = flatDist(T.pos, C.pos) < R || inLantern(T.pos);
   for (const a of G.actors) {
     if (!a.alive) continue;
-    const out = flatDist(a.pos, C.pos) > R;
+    const out = flatDist(a.pos, C.pos) > R && !inLantern(a.pos);
     if (isFoe(a)) { if (out || blood) a.st.empower = Math.max(a.st.empower, 0.25); continue; }
     if (a.ally) continue;
     a.inDark = out;
@@ -4983,12 +5251,12 @@ function holyPulse(dt) { // the shrine radiates light: nightmares crowding the c
   if (D.pulseT > 0) return;
   const near = G.actors.filter((a) => isFoe(a) && a.alive && flatDist(a.pos, C.pos) < 6 && Math.abs(a.pos.y - C.pos.y) < 4);
   if (!near.length) { D.pulseT = 0.3; return; }
-  D.pulseT = 3.5;
+  D.pulseT = D.mods.pulse ? 2.5 : 3.5;
   ring(C.pos, 0xffe08a, 0.5, 7, 0.5);
   burst(C.center, 40, 8, [0xffe08a, 0xffffff], 0.5, 0.12);
   play('wave', C.pos, 0.5);
   for (const a of near) {
-    damage(a, 20 + 2 * D.wave, null, SK.judgment, tB.copy(a.pos).sub(C.pos).setY(0).normalize().multiplyScalar(13).setY(5));
+    damage(a, (20 + 2 * D.wave) * modVal('pulse'), null, SK.judgment, tB.copy(a.pos).sub(C.pos).setY(0).normalize().multiplyScalar(13).setY(5));
     a.grounded = false;
   }
 }
@@ -5454,7 +5722,7 @@ function spawnRival(opts = {}) {
   const hp = Math.round(base.hp * 4.5 * pair * (0.5 + 0.5 * D.crowd) * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
   const c = { ...base, rival: true, hp, speed: base.speed * 1.05 };
   const a = makeActor(c, false);
-  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.3, 1.05 + 0.015 * D.wave), wardT: 8, darkForm: false });
+  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.1, 0.78 + 0.015 * D.wave), wardT: 8, darkForm: false });
   a.ai.diff = DIFFS.hard;
   // a dark aura ring at her feet so she reads as a villain at a glance
   const aura = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(R.accent, { opacity: 0.8, add: true }), 0, 0.06, 0); aura.rotation.x = Math.PI / 2;
@@ -5526,6 +5794,7 @@ function rivalDeath(v, killer, env) {
   feed(`${hero ? nameTag(hero) : 'The girls'} ${how} ${nameTag(v)}!`);
   const C = G.def.crystal, ruin = G.def.towers.find((T) => !T.alive);
   C.hp = Math.min(C.max, C.hp + 200);
+  earn(35, centerOf(v, new THREE.Vector3()));
   if (ruin) reviveTower(ruin, 0.6);
   centerMsg(`✦ ${v.name} defeated! ✦`, 2.5, ruin ? 'Her dark magic fades... the crystal recovers and a Star Tower is restored!' : 'Her dark magic fades... the crystal recovers.');
   say(v, 'death');
@@ -5555,7 +5824,7 @@ SK.judgment = { verb: 'judged' };
 SK.dawnBreak = { verb: 'purified' };
 function spawnDawn() {
   const D = G.def;
-  if (G.actors.some((a) => a.ally)) return;
+  if (G.actors.some((a) => a.ally) || G.def.dawnFallen) return;
   const a = makeActor(DAWN, false);
   Object.assign(a, { team: 'light', ally: true, sanctT: 4, judgeT: 3, breakT: 12, hover: 0 });
   G.actors.push(a);
@@ -5887,11 +6156,18 @@ function updatePlayer(dt) {
     p.respawnT -= dt;
     const killer = p.killer ? `Defeated by <b>${p.killer.name}</b>` : '<b>Oops!</b>';
     const lives = G.mode === 'royale' ? `<br>${p.lives} ${p.lives === 1 ? 'life' : 'lives'} left` : '';
-    $('deathScreen').innerHTML = `${killer}<br>Reviving in ${Math.max(0, p.respawnT).toFixed(1)}s${p.respawnT < 2 ? ' · click to revive now' : ''}${lives}`;
+    const cost = G.def ? `<br><small>The shrine will spend ${REVIVE_COST} of the crystal's light to bring you back</small>` : '';
+    $('deathScreen').innerHTML = `${killer}<br>Reviving in ${Math.max(0, p.respawnT).toFixed(1)}s${p.respawnT < 2 ? ' · click to revive now' : ''}${lives}${cost}`;
     if (p.respawnT <= 0 || (input.fire && p.respawnT < 2)) {
       input.fire = false;
       $('deathScreen').classList.add('hidden');
       spawnActor(p);
+      if (G.def) {
+        const C = G.def.crystal;
+        C.hp = Math.max(1, C.hp - REVIVE_COST); C.hurtT = 0.6;
+        beam(C.center, centerOf(p, tD), 0xff7ac3, 0.12, 0.7);
+        feed(`The shrine's crystal spent ${REVIVE_COST} light to revive ${nameTag(p)}`);
+      }
     }
     return;
   }
@@ -5979,6 +6255,7 @@ function startMatch() {
   G.actors.forEach((a, i) => { a.team = G.mode === 'defense' ? 'light' : i; });
   if (G.mode === 'defense') startDefense();
   for (const a of G.actors) if (!a.benched) spawnActor(a);
+  if (G.mode === 'defense') { spawnGuard('miko', true); spawnGuard('guard', true); recountGirls(); }
   HUD.hurt = 0;
   $('killfeed').innerHTML = '';
   $('chat').innerHTML = '';
@@ -5986,8 +6263,10 @@ function startMatch() {
   $('scoreboard').classList.add('hidden');
   $('menu').classList.add('hidden');
   $('end').classList.add('hidden');
+  $('shop').classList.add('hidden');
   $('hud').classList.remove('hidden');
   const intro = { dm: `First to ${FRAG_LIMIT} frags!`, royale: 'Last magical girl standing wins!', defense: 'The final defence of the shrine. Hold the light!' };
+  if (G.mode === 'defense') setTimeout(() => feed('<b style="color:#ffd76a">Two of the shrine\'s own stand beside you: a shrine maiden and a temple guard. Not magical girls, but brave!</b>'), 2500);
   centerMsg(intro[G.mode], 2.5, `${mine.name} · ${W.def.name}`);
   if (G.mode === 'defense') chatLine(`<b style="color:${hex(mine.color)}">${mine.icon} ${mine.name} (you):</b> <i>"I'm the only one left at the shrine... Fine. I'll hold the light myself until help comes!"</i>`);
   G.state = 'paused';
@@ -6118,7 +6397,7 @@ function feed(html) {
   setTimeout(() => el.remove(), 5600);
 }
 function scoreTable() {
-  const rows = G.actors.filter((a) => !isFoe(a) && !a.benched).sort((a, b) => (G.mode === 'royale' ? (b.eliminated ? 0 : 1) - (a.eliminated ? 0 : 1) || b.lives - a.lives || b.frags - a.frags : b.frags - a.frags));
+  const rows = G.actors.filter((a) => !isFoe(a) && !a.benched && !a.guard).sort((a, b) => (G.mode === 'royale' ? (b.eliminated ? 0 : 1) - (a.eliminated ? 0 : 1) || b.lives - a.lives || b.frags - a.frags : b.frags - a.frags));
   const head = G.mode === 'royale' ? '<th>Lives</th>' : '';
   return `<table><tr><th>Magical girl</th><th>${G.mode === 'defense' ? 'Kills' : 'Frags'}</th><th>Deaths</th>${head}</tr>${rows
     .map((a) => `<tr class="${a.isPlayer ? 'me' : ''} ${a.eliminated ? 'out' : ''}"><td><span class="dot" style="background:${hex(a.color)}"></span>${a.char.icon} ${a.name}${a.isPlayer ? ' (you)' : ''}</td><td>${a.frags}</td><td>${a.deaths}</td>${G.mode === 'royale' ? `<td>${'♥'.repeat(Math.max(0, a.lives))}</td>` : ''}</tr>`)
@@ -6188,7 +6467,7 @@ function updateHUD(dt) {
   if (G.def) {
     const D = G.def, C = D.crystal;
     const left = D.queue.length + G.actors.filter((a) => isFoe(a) && a.alive).length;
-    $('scoreLine').textContent = `☠ ${p.frags} defeated`;
+    $('scoreLine').innerHTML = `☠ ${p.frags} defeated · <b style="color:#ffd76a">🪙 ${D.coins}</b> · ⛩ ${G.actors.filter((a) => a.guard && a.alive).length} guards`;
     $('timeLine').textContent = '';
     $('waveLine').textContent = D.state === 'break'
       ? `${D.wave === 0 ? 'First wave' : `Wave ${D.wave + 1}`} in ${Math.ceil(D.breakT)}s`
@@ -6198,7 +6477,7 @@ function updateHUD(dt) {
     $('crystalBar').classList.toggle('hurt', C.hurtT > 0);
     const up = towersUp(), near = D.towers.find((T) => !T.alive && flatDist(T.pos, p.pos) < 3.2);
     const pips = D.towers.map((T) => T.alive ? `<span style="color:${T.health > TOWER_HP * 0.5 ? '#ffd76a' : '#ff7a5a'}">✦</span>` : '<span style="opacity:0.35">✧</span>').join('');
-    $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${up * 10}% · <span style="color:#fff0b0">☀ light ${Math.round(D.dark.R)}m</span>`
+    $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${Math.min(60, up * 10)}% · <span style="color:#fff0b0">☀ light ${Math.round(D.dark.R)}m</span>`
       + (D.event ? ` · <b style="color:#c070ff">☾ ${D.event.name}</b>` : '')
       + (D.objective ? ` · <b style="color:#ff5a8a">${D.objective}</b>` : '')
       + (near ? ` · <b style="color:#7fe7ff">Rebuilding ${Math.floor(near.rebuild * 100)}%</b>` : '');
@@ -6354,6 +6633,7 @@ document.addEventListener('mouseup', (e) => { if (e.button === 0) input.fire = f
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 document.addEventListener('keydown', (e) => {
   if (e.code === 'Tab') e.preventDefault();
+  if (shopKey(e)) return;
   if (G.state !== 'playing') return;
   if (e.code === 'Space') e.preventDefault();
   if (!e.repeat) {

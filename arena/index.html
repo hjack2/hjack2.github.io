@@ -208,6 +208,30 @@
     #bossWard { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(190, 140, 255, 0.55); transition: width 0.15s; }
     #crystalText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; color: #fff; }
     #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 15; transition: opacity 0.6s; }
+
+    /* ---------- intermission: blessings + shop ---------- */
+    #shop .panel { width: min(980px, 100%); padding: 22px 26px; }
+    #shopSub { margin-top: 4px; color: var(--pink2); }
+    #boonCards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 10px; }
+    #shopItems { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    #boonCards button, #shopItems button {
+      position: relative; font: inherit; color: #fff; cursor: pointer; text-align: left; border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.14); background: rgba(255, 255, 255, 0.06); transition: all 0.15s;
+    }
+    #boonCards button { padding: 14px 14px 12px; min-height: 120px; }
+    #boonCards button:hover { border-color: var(--gold); transform: translateY(-2px); box-shadow: 0 0 22px rgba(255, 215, 106, 0.35); }
+    #boonCards button.on { border-color: var(--gold); background: linear-gradient(135deg, rgba(255, 215, 106, 0.35), rgba(255, 122, 195, 0.25)); }
+    #boonCards button.off { opacity: 0.35; }
+    #shopItems button { padding: 8px 10px 8px 46px; min-height: 64px; }
+    #shopItems button:hover { border-color: var(--pink); }
+    #shopItems button.poor { opacity: 0.4; }
+    #shop .bi { font-size: 1.6rem; display: block; }
+    #shopItems .bi { position: absolute; left: 10px; top: 12px; }
+    #shop b { display: block; font-size: 1rem; }
+    #shop small { display: block; opacity: 0.75; font-size: 0.82rem; line-height: 1.2; }
+    #shop .key { position: absolute; top: 8px; right: 10px; font-size: 0.75rem; opacity: 0.6; border: 1px solid rgba(255,255,255,0.4); border-radius: 6px; padding: 0 6px; }
+    #shop .price { position: absolute; top: 6px; right: 10px; color: var(--gold); font-weight: 700; font-size: 0.9rem; }
+    #shopNote { margin-top: 10px; color: var(--gold); }
   </style>
   <script type="importmap">
     {
@@ -309,6 +333,17 @@
       <div class="tag" id="pauseTip">Click resume to jump back in.</div>
       <button id="resumeBtn" class="primary">RESUME</button><br />
       <button id="restartBtn" class="ghost">Restart</button><button id="quitBtn" class="ghost">Main menu</button>
+    </div>
+  </div>
+
+  <div id="shop" class="overlay hidden">
+    <div class="panel">
+      <div class="logo" style="font-size:2.4rem" id="shopTitle">Wave cleared!</div>
+      <div id="shopSub"></div>
+      <div class="section"><div class="sl">✦ Choose a blessing</div><div id="boonCards"></div></div>
+      <div class="section"><div class="sl">⛩ Shrine shop</div><div id="shopItems"></div></div>
+      <div id="shopNote"></div>
+      <button id="shopReady" class="primary">READY! (Enter)</button>
     </div>
   </div>
 
