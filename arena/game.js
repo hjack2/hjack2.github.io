@@ -513,6 +513,118 @@ const CHARS = [
       transform: 'Blood of the wyrm, awaken! ELDER DRAGON FORM!',
     },
   },
+  {
+    id: 'blizzard', name: 'Fubuki Shirayuki', title: 'Magical Girl of the Blizzard', icon: '🌨', style: 'blizzard',
+    color: 0xd8f0ff, hair: 0xf4faff, outfit: 0x5a8ac8, accent: 0x9ad8ff, hp: 105, speed: 1.0,
+    main: { name: 'Snow Squall', desc: 'a short-range gust of stinging snow that chills whatever it touches', kind: 'proj', rate: 0.1, dmg: 6, speed: 34, size: 0.3, knock: 0.8, spread: 0.07, life: 0.5, vis: 'snow', color: 0xf4faff, sfx: 'wind', pref: 8, verb: 'snowed under', fx: 'frost' },
+    off: { name: 'Whiteout', cd: 10, desc: 'a raging snowstorm swirls where you aim for 5s, battering and slowing everyone inside' },
+    def: { name: 'Snowdrift', cd: 12, desc: 'bury yourself in a snowdrift: a 45-point ward and 30 HP over 2s' },
+    ult: { name: 'Great Blizzard', desc: 'for 8s a blizzard rages 15m around you: enemies inside take steady damage and slow to a crawl, and you move faster' },
+    passive: { name: 'Windchill', desc: '+25% damage to slowed enemies, and your snow slows' },
+    passive2: { name: 'Snowbound', desc: 'immune to slows and chill' },
+    quotes: {
+      kill: ['Snowed in~', 'Another snow angel!', 'Buried in the drifts.', 'The storm takes you.', 'Shh... let it snow.'],
+      death: ['The storm... calms...', 'Just... a flurry...', 'Melting... away...', 'Spring... came too soon...'],
+      ult: 'Winds of the north, howl! GREAT BLIZZARD!',
+      transform: 'Whiteout, crown me! QUEEN OF THE TUNDRA FORM!',
+    },
+  },
+  {
+    id: 'gem', name: 'Kohaku Facet', title: 'Magical Girl of Gemstones', icon: '💎', style: 'gem',
+    color: 0xff5ac8, hair: 0xffd27a, outfit: 0x3a2a6a, accent: 0x5affe0, hp: 110, speed: 1.0,
+    main: { name: 'Gem Shards', desc: 'sparkling faceted gems that sometimes hit brilliantly', kind: 'proj', rate: 0.3, dmg: 14, speed: 66, size: 0.2, knock: 1, life: 1.4, vis: 'gem', color: 0xff5ac8, sfx: 'ice', pref: 17, verb: 'cut', fx: 'spark' },
+    off: { name: 'Crystal Prison', cd: 10, desc: 'encase the enemy you aim at in crystal: frozen solid for 1.6s and 25 damage when it shatters' },
+    def: { name: 'Diamond Skin', cd: 13, desc: 'harden into diamond: a 70-point ward for 4s' },
+    ult: { name: 'Crystal Garden', desc: 'raise five crystal spires around you that fire gem bolts at enemies for 8s' },
+    passive: { name: 'Brilliance', desc: '15% of your shots sparkle for double damage' },
+    passive2: { name: 'Hardness Ten', desc: 'takes 12% less damage from melee and explosions' },
+    quotes: {
+      kill: ['Cut, clarity, carat, done!', 'Flawless!', 'You just got polished off~', 'A diamond is forever. You aren\'t.', 'Shiny!'],
+      death: ['Cracked... and chipped...', 'Just... costume jewellery...', 'My sparkle... dims...', 'Shattered...'],
+      ult: 'Bloom, my precious garden! CRYSTAL GARDEN!',
+      transform: 'Facet by facet, shine! PRISMATIC EMPRESS FORM!',
+    },
+  },
+  {
+    id: 'paint', name: 'Iro Palette', title: 'Magical Girl of Art', icon: '🎨', style: 'painter',
+    color: 0xff7a3a, hair: 0x3a8aff, outfit: 0xfff4e0, accent: 0xff3a8a, hp: 100, speed: 1.05,
+    main: { name: 'Paint Splat', desc: 'blobs of magic paint that cycle red, blue and yellow', kind: 'proj', rate: 0.34, dmg: 15, speed: 46, size: 0.26, splash: 5, radius: 1.4, knock: 1.5, life: 1.6, vis: 'paint', color: 0xff3a3a, paintCycle: true, sfx: 'bubble', pref: 15, verb: 'painted over', fx: 'paint' },
+    off: { name: 'Splash Zone', cd: 9, desc: 'hurl a bucket of paint: 30 damage, and the puddle slows enemies (and speeds up allies) for 5s' },
+    def: { name: 'Brush Dash', cd: 8, desc: 'dash forward on a stroke of paint, leaving a slowing trail behind you' },
+    ult: { name: 'Masterpiece', desc: 'one enormous rainbow brushstroke along your aim: 60 damage to everything it covers' },
+    passive: { name: 'Colour Theory', desc: 'red paint burns, blue paint slows, yellow paint hits 30% harder' },
+    passive2: { name: 'Inspiration', desc: 'every 5th hit refreshes Brush Dash' },
+    quotes: {
+      kill: ['A work of art!', 'Painted out of the picture~', 'That\'s a wrap... in canvas!', 'Abstract! Very abstract!', 'Signed, sealed, splattered!'],
+      death: ['My palette... ran dry...', 'Unfinished... work...', 'Just... a smudge...', 'Wash me... out...'],
+      ult: 'The world is my canvas! MASTERPIECE!',
+      transform: 'Every colour at once! RAINBOW MUSE FORM!',
+    },
+  },
+  {
+    id: 'science', name: 'Rika Beakerwell', title: 'Magical Girl of Science', icon: '⚗', style: 'science',
+    color: 0x5aff8a, hair: 0x6a3a2a, outfit: 0xffffff, accent: 0x5ad8ff, hp: 100, speed: 1.0,
+    main: { name: 'Reaction Bolts', desc: 'catalyst bolts that make enemies unstable', kind: 'proj', rate: 0.22, dmg: 14, speed: 58, size: 0.18, knock: 0.8, life: 1.4, vis: 'atom', color: 0x5aff8a, sfx: 'zap', pref: 16, verb: 'catalysed', fx: 'spark' },
+    off: { name: 'Experiment', cd: 8, desc: 'lob a bubbling flask with a random result: explosive, cryogenic or gravitic' },
+    def: { name: 'Quantum Leap', cd: 10, desc: 'teleport 12m in the direction you\'re moving' },
+    ult: { name: 'Chain Reaction', desc: 'every catalysed enemy within 30m detonates, harder the more catalyst they carry' },
+    passive: { name: 'Catalyst', desc: 'your bolts stack catalyst on enemies (up to 5): each stack makes them take 5% more from you' },
+    passive2: { name: 'Lab Coat', desc: 'takes 15% less damage from explosions' },
+    quotes: {
+      kill: ['Hypothesis confirmed!', 'For science~!', 'Results: you lose.', 'That reaction was exothermic!', 'Peer reviewed and rejected!'],
+      death: ['The experiment... failed...', 'Back to... the drawing board...', 'Error... in my... calculations...', 'Not... reproducible...'],
+      ult: 'Stand back, it\'s about to get exothermic! CHAIN REACTION!',
+      transform: 'Theory, meet practice! GRAND ALCHEMIST FORM!',
+    },
+  },
+  {
+    id: 'spear', name: 'Mitsuki Yarizaki', title: 'Magical Girl of the Spear', icon: '🔱', style: 'lancer',
+    color: 0x3a8aff, hair: 0x1a2a4a, outfit: 0xe8eef8, accent: 0xffd76a, hp: 125, speed: 1.02,
+    main: { name: 'Starlance', desc: 'long-reaching spear thrusts', kind: 'melee', rate: 0.55, dmg: 28, range: 4.3, arc: 0.5, knock: 4, color: 0x9ad0ff, sfx: 'slash', pref: 3.4, verb: 'skewered' },
+    off: { name: 'Javelin', cd: 7, desc: 'hurl a spear of light that pierces everyone in a line for 45' },
+    def: { name: 'Pole Vault', cd: 9, desc: 'vault high into the air in your movement direction' },
+    ult: { name: 'Hundred Spears', desc: 'spears of light rain down in a wide cone in front of you' },
+    passive: { name: 'Reach', desc: '+25% damage to enemies at the tip of your spear (over 2.5m away)' },
+    passive2: { name: 'Phalanx', desc: 'takes 15% less damage from enemies in front of you' },
+    quotes: {
+      kill: ['Skewered!', 'Out of reach? Not for me.', 'Point made~', 'Long arms of justice!', 'Pinned!'],
+      death: ['My spear... snapped...', 'Too... close...', 'The line... breaks...', 'Hold... the... line...'],
+      ult: 'Heaven\'s armoury, open! HUNDRED SPEARS!',
+      transform: 'Lance of the morning star! VALKYRIE FORM!',
+    },
+  },
+  {
+    id: 'duelist', name: 'Reina Fleuret', title: 'Magical Girl of the Duel', icon: '🤺', style: 'duelist',
+    color: 0xff3a5a, hair: 0xffe8a0, outfit: 0x1a1a3a, accent: 0xffffff, hp: 105, speed: 1.1,
+    main: { name: 'Rapier', desc: 'quick, precise rapier thrusts', kind: 'melee', rate: 0.3, dmg: 14, range: 3.0, arc: 0.7, knock: 1.5, color: 0xffffff, sfx: 'slash', pref: 2.4, verb: 'run through' },
+    off: { name: 'Flèche', cd: 6, desc: 'lunge forward up to 9m and run the first enemy through for 35' },
+    def: { name: 'Riposte', cd: 9, desc: 'for 0.9s, block every hit and strike back at the attacker for 30' },
+    ult: { name: 'Duel to the End', desc: 'challenge the enemy you aim at: for 8s you deal them +50% damage and heal for every hit' },
+    passive: { name: 'Precision', desc: 'your first hit on an enemy every 3s is a critical: double damage' },
+    passive2: { name: 'Panache', desc: 'every takedown resets Flèche' },
+    quotes: {
+      kill: ['Touché!', 'En garde... oh, too late.', 'A gentlewoman always wins with style.', 'Point, set, match!', 'Adieu~'],
+      death: ['A worthy... opponent...', 'I yield...', 'My guard... slipped...', 'Pardon... me...'],
+      ult: 'I challenge you! DUEL TO THE END!',
+      transform: 'Steel and roses! CHAMPION OF THE ROSE FORM!',
+    },
+  },
+  {
+    id: 'star', name: 'Hoshimi Twinkle', title: 'Magical Girl of Wishing Stars', icon: '🌟', style: 'starry',
+    color: 0xffe05a, hair: 0xff9ad8, outfit: 0x2a2a7a, accent: 0xffe05a, hp: 100, speed: 1.04,
+    main: { name: 'Wishing Stars', desc: 'rapid twinkling stars that home in a little', kind: 'proj', rate: 0.2, dmg: 8, speed: 52, size: 0.22, knock: 0.5, homing: 0.8, life: 1.6, vis: 'twinkle', color: 0xffe05a, sfx: 'starShot', pref: 16, verb: 'starstruck', fx: 'stardust' },
+    off: { name: 'Shooting Star', cd: 8, desc: 'a falling star that ricochets between up to five enemies for 30 each' },
+    def: { name: 'Wish Upon a Star', cd: 12, desc: 'make a wish: heal 30 and gain a 20-point star ward' },
+    ult: { name: 'Starry Night', desc: 'for 6s, constellations draw themselves over every enemy within 25m' },
+    passive: { name: 'Constellation', desc: 'every hit adds a star to the target; at 4 stars the constellation bursts for 18' },
+    passive2: { name: 'Lucky Star', desc: 'hits have a 10% chance to shave 1s off your cooldowns' },
+    quotes: {
+      kill: ['Make a wish~!', 'Twinkle, twinkle, you\'re done!', 'Written in the stars!', 'Starstruck!', 'Shine on!'],
+      death: ['My wish... didn\'t... come true...', 'Falling... star...', 'The sky... goes dark...', 'Just... stardust...'],
+      ult: 'Every star in the sky, shine for me! STARRY NIGHT!',
+      transform: 'Wish upon me! MILKY WAY PRINCESS FORM!',
+    },
+  },
 ];
 const CHAR_BY_ID = Object.fromEntries(CHARS.map((c) => [c.id, c]));
 
@@ -1760,7 +1872,7 @@ function buildViewWeapon(id) {
     }
     g.userData.fists = fists;
     muzzles.push(new THREE.Vector3(0, 0, -0.4));
-  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
+  } else if (['thorn', 'vamp', 'puppet', 'fallen', 'clock', 'dawn', 'laser', 'neko', 'android', 'popstar', 'sniper', 'fairy', 'eclipse', 'terra', 'paper', 'gravity', 'nurse', 'dragon', 'venom', 'mirror', 'beast', 'phone', 'blizzard', 'gem', 'paint', 'science', 'spear', 'duelist', 'star', 'blitz'].includes(id)) { // the rivals' (and Hikari's) weapons, held out in front
     const pr = buildHandProp(id);
     pr.rotation.x = Math.PI / 2; pr.scale.setScalar(0.5); pr.position.set(0, -0.03, 0.18);
     g.add(pr);
@@ -1942,6 +2054,36 @@ function buildHandProp(id) {
     g.add(yStick(0.018, 0.3, std(0xc8c8d8, { m: 0.9 }), -0.68));
     g.add(mesh(new THREE.TorusGeometry(0.13, 0.02, 6, 24), std(0xff8ae8, { m: 0.8 }), 0, -0.98, 0));
     g.add(mesh(new THREE.CircleGeometry(0.12, 24), new THREE.MeshStandardMaterial({ color: 0xd8f4ff, metalness: 1, roughness: 0.05, emissive: 0x6a8aff, emissiveIntensity: 0.4, side: THREE.DoubleSide }), 0, -0.98, 0));
+  } else if (id === 'blizzard') { // a staff crowned with a big snowflake
+    g.add(yStick(0.02, 0.7, std(0xe8f4ff, { m: 0.6 }), -0.88));
+    for (let k = 0; k < 3; k++) { const b = mesh(new THREE.BoxGeometry(0.02, 0.3, 0.02), glow(0x9ad8ff, 2.2), 0, -1.3, 0); b.rotation.x = k * 1.047; g.add(b); }
+  } else if (id === 'gem') { // a wand topped with a big pink gem
+    g.add(yStick(0.018, 0.5, std(0xffd27a, { m: 0.9, r: 0.2 }), -0.78));
+    const gm = mesh(new THREE.OctahedronGeometry(0.1, 0), new THREE.MeshStandardMaterial({ color: 0xff5ac8, emissive: 0xff5ac8, emissiveIntensity: 0.8, metalness: 0.6, roughness: 0.1 }), 0, -1.12, 0); gm.scale.y = 1.4; g.add(gm);
+  } else if (id === 'paint') { // a giant paintbrush dripping colour
+    g.add(yStick(0.022, 0.7, std(0xc8823a, { r: 0.7 }), -0.88));
+    g.add(mesh(new THREE.CylinderGeometry(0.035, 0.03, 0.08, 8), std(0xc8c8d8, { m: 0.9 }), 0, -1.26, 0));
+    const tip = mesh(new THREE.ConeGeometry(0.06, 0.2, 8), std(0xff3a3a, { r: 0.8 }), 0, -1.4, 0); tip.rotation.x = Math.PI; g.add(tip);
+  } else if (id === 'science') { // a ray gun with a bubbling flask
+    g.add(mesh(new THREE.CylinderGeometry(0.05, 0.07, 0.35, 10), std(0xffffff, { m: 0.5 }), 0, -0.7, 0));
+    for (let k = 0; k < 3; k++) g.add(mesh(new THREE.TorusGeometry(0.06 - k * 0.008, 0.01, 6, 14), glow(0x5aff8a, 2), 0, -0.82 - k * 0.06, 0).rotateX(Math.PI / 2));
+    g.add(mesh(new THREE.SphereGeometry(0.06, 10, 8), basic(0x5aff8a, { opacity: 0.8 }), 0.07, -0.58, 0));
+  } else if (id === 'spear') { // a long spear of light
+    g.add(yStick(0.018, 1.6, std(0xe8eef8, { m: 0.6 }), -1.1));
+    const tip = mesh(new THREE.ConeGeometry(0.05, 0.3, 4), glow(0x9ad0ff, 2.4), 0, -2.05, 0); tip.rotation.x = Math.PI; g.add(tip);
+    g.add(mesh(new THREE.TorusGeometry(0.04, 0.012, 6, 12), std(0xffd76a, { m: 0.9 }), 0, -1.86, 0).rotateX(Math.PI / 2));
+  } else if (id === 'duelist') { // a slender rapier with a swept hilt
+    g.add(mesh(new THREE.TorusGeometry(0.06, 0.01, 6, 16, Math.PI), std(0xffd76a, { m: 0.9 }), 0, -0.6, 0));
+    g.add(yStick(0.012, 0.1, std(0x1a1a3a), -0.55));
+    g.add(mesh(new THREE.BoxGeometry(0.012, 0.95, 0.012), std(0xf0f0f8, { m: 0.95, r: 0.1 }), 0, -1.1, 0));
+  } else if (id === 'star') { // a wand with a big twinkling star
+    g.add(yStick(0.018, 0.55, std(0xff9ad8), -0.8));
+    const st = mesh(GEO.star, glow(0xffe05a, 2.6), 0, -1.15, 0); st.scale.setScalar(0.1); st.rotation.x = Math.PI / 2; g.add(st);
+  } else if (id === 'blitz') { // a short sword with a crackling edge
+    g.add(yStick(0.02, 0.15, std(0x2a2a3a), -0.58));
+    g.add(mesh(new THREE.BoxGeometry(0.16, 0.025, 0.04), std(0xffc83a, { m: 0.8 }), 0, -0.66, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.04, 0.7, 0.012), std(0xe8e8f0, { m: 0.95 }), 0, -1.02, 0));
+    g.add(mesh(new THREE.BoxGeometry(0.045, 0.7, 0.004), glow(0xffc83a, 1.6), 0, -1.02, 0.008));
   } else if (id === 'phone') { // a smartphone in a cute bunny case, screen glowing
     g.add(mesh(new THREE.BoxGeometry(0.17, 0.3, 0.025), std(0xff9ac8, { r: 0.5 }), 0, -0.72, 0));
     g.add(mesh(new THREE.PlaneGeometry(0.14, 0.26), basic(0xd8ccff), 0, -0.72, -0.014).rotateY(Math.PI));
@@ -2365,6 +2507,60 @@ function makeGirl(c) {
     for (const sx of [-1, 1]) { head.add(mesh(new THREE.ConeGeometry(0.08, 0.22, 4), hair, sx * 0.15, 0.28, 0.04).rotateZ(-sx * 0.3)); head.add(mesh(new THREE.ConeGeometry(0.04, 0.12, 4), std(0xff8a8a), sx * 0.15, 0.27, 0).rotateZ(-sx * 0.3)); }
     const tail = mesh(new THREE.SphereGeometry(0.14, 12, 10), hair, 0, 0.75, 0.42); tail.scale.set(0.9, 2.6, 0.9); tail.rotation.x = -0.9; g.add(tail);
     const tip = mesh(new THREE.SphereGeometry(0.08, 10, 8), std(0xe8e8f0), 0, 0.5, 0.75); g.add(tip);
+  } else if (c.style === 'blizzard') { // long white hair, a pom-pom snow hat and a scarf blowing in the wind
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.45, 0.15); back.scale.set(1.3, 2.4, 0.6); head.add(back);
+    const hat = mesh(new THREE.SphereGeometry(0.26, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2), std(0x5a8ac8, { r: 0.9 }), 0, 0.06, 0.02); head.add(hat);
+    head.add(mesh(new THREE.TorusGeometry(0.25, 0.04, 6, 24), std(0xffffff, { r: 0.9 }), 0, 0.06, 0.02).rotateX(Math.PI / 2));
+    head.add(mesh(new THREE.SphereGeometry(0.08, 10, 8), std(0xffffff, { r: 0.9 }), 0, 0.33, 0.02));
+    const sc = mesh(new THREE.TorusGeometry(0.17, 0.05, 6, 20), std(0x9ad8ff, { r: 0.9 }), 0, 1.33, 0); sc.rotation.x = Math.PI / 2; g.add(sc);
+    const tail = mesh(GEO.cube, std(0x9ad8ff, { r: 0.9 }), 0.1, 1.2, 0.35); tail.scale.set(0.1, 0.04, 0.5); tail.rotation.set(0.4, 0.3, 0); g.add(tail);
+  } else if (c.style === 'gem') { // golden curls and a jewelled tiara
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.25, 0.14); back.scale.set(1.3, 1.7, 0.7); head.add(back);
+    for (const sx of [-1, 1]) for (let k = 0; k < 3; k++) head.add(mesh(new THREE.TorusGeometry(0.05, 0.025, 6, 10), hair, sx * 0.25, -0.15 - k * 0.1, 0.02).rotateY(Math.PI / 2));
+    head.add(mesh(new THREE.TorusGeometry(0.2, 0.015, 6, 24, Math.PI), std(0xffd27a, { m: 0.9, r: 0.2 }), 0, 0.15, -0.02).rotateX(-0.3));
+    [0xff5ac8, 0x5affe0, 0x9a5aff].forEach((col, k) => { const gm = mesh(new THREE.OctahedronGeometry(0.04 + (k === 0 ? 0.02 : 0), 0), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.8, metalness: 0.6, roughness: 0.1 }), (k === 0 ? 0 : k === 1 ? -0.12 : 0.12), 0.3 - (k ? 0.04 : 0), -0.14); head.add(gm); });
+  } else if (c.style === 'painter') { // a floppy beret, paint-splashed hair and a brush tucked behind her ear
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.18, 0.14); back.scale.set(1.25, 1.4, 0.7); head.add(back);
+    const beret = mesh(new THREE.SphereGeometry(0.27, 16, 10), std(0xff3a8a, { r: 0.9 }), 0.04, 0.2, 0.02); beret.scale.set(1.1, 0.3, 1.1); beret.rotation.z = -0.3; head.add(beret);
+    head.add(mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.06, 4), std(0x1a1a1a), 0.04, 0.29, 0.02));
+    [0xff3a3a, 0xffd23a, 0x5aff8a].forEach((col, k) => { const sp = mesh(new THREE.SphereGeometry(0.035, 6, 6), std(col), -0.2 + k * 0.05, 0.05 - k * 0.07, -0.12); sp.scale.z = 0.4; head.add(sp); });
+    const br = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.3, 6), std(0xc8823a), 0.24, 0.05, 0.05); br.rotation.z = 0.5; head.add(br);
+    const smock = mesh(new THREE.CylinderGeometry(0.33, 0.45, 0.6, 14, 1, true), std(0xfff4e0, { r: 0.9, side: THREE.DoubleSide }), 0, 0.95, 0); g.add(smock);
+    [0xff3a3a, 0x3a8aff, 0xffd23a].forEach((col, k) => { const sp = mesh(new THREE.CircleGeometry(0.06, 8), std(col, { side: THREE.DoubleSide }), -0.1 + k * 0.12, 0.85 + (k % 2) * 0.12, -0.36 - k * 0.01); sp.rotation.y = Math.PI; g.add(sp); });
+  } else if (c.style === 'science') { // a messy ponytail, goggles pushed up and a lab coat
+    const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.15, 0.14); back.scale.set(1.25, 1.3, 0.7); head.add(back);
+    const pt = mesh(new THREE.SphereGeometry(0.1, 10, 8), hair, 0, 0.05, 0.3); pt.scale.set(0.8, 2, 0.8); pt.rotation.x = 1; head.add(pt);
+    head.add(mesh(new THREE.TorusGeometry(0.245, 0.02, 6, 24), std(0x3a3a3a), 0, 0.14, 0).rotateX(Math.PI / 2 - 0.2));
+    for (const sx of [-1, 1]) { head.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.05, 14), std(0xc8c8d8, { m: 0.8 }), sx * 0.08, 0.2, -0.2).rotateX(1.3)); head.add(mesh(new THREE.CircleGeometry(0.05, 14), basic(0x5aff8a, { opacity: 0.6 }), sx * 0.08, 0.23, -0.225).rotateX(-0.3)); }
+    const coat = mesh(new THREE.CylinderGeometry(0.34, 0.5, 0.9, 14, 1, true), std(0xffffff, { r: 0.8, side: THREE.DoubleSide }), 0, 0.8, 0); g.add(coat);
+  } else if (c.style === 'lancer') { // a high braided ponytail and a winged circlet
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.12, 0.14); back.scale.set(1.25, 1.25, 0.7); head.add(back);
+    for (let k = 0; k < 7; k++) head.add(mesh(new THREE.SphereGeometry(0.06 - k * 0.004, 8, 6), hair, 0, 0.18 - k * 0.11, 0.3 + k * 0.03));
+    head.add(mesh(new THREE.TorusGeometry(0.245, 0.02, 6, 24), std(0xffd76a, { m: 0.9, r: 0.2 }), 0, 0.1, 0).rotateX(Math.PI / 2 - 0.1));
+    for (const sx of [-1, 1]) { const w = mesh(GEO.heart, std(0xffffff, { r: 0.5, side: THREE.DoubleSide }), sx * 0.26, 0.16, 0); w.scale.set(0.09, 0.05, 0.01); w.rotation.set(0, sx * 1.4, sx * 0.6); head.add(w); }
+    for (const sx of [-1, 1]) { const pd = mesh(new THREE.SphereGeometry(0.14, 10, 8), std(0xe8eef8, { m: 0.7 }), sx * 0.3, 1.38, 0); pd.scale.set(1, 0.6, 1); g.add(pd); }
+  } else if (c.style === 'duelist') { // short golden waves, a red rose and a half-cape
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.08, 0.13); back.scale.set(1.3, 1.15, 0.75); head.add(back);
+    for (let k = 0; k < 4; k++) { const w = mesh(new THREE.TorusGeometry(0.06, 0.025, 6, 10, Math.PI), hair, -0.18 + k * 0.12, -0.18, 0.12); w.rotation.y = Math.PI / 2; head.add(w); }
+    head.add(mesh(new THREE.SphereGeometry(0.05, 10, 8), std(0xff3a5a, { r: 0.6 }), -0.2, 0.15, -0.1));
+    const cape = mesh(new THREE.PlaneGeometry(0.4, 0.9), std(0xff3a5a, { r: 0.7, side: THREE.DoubleSide }), -0.22, 0.95, 0.22); cape.rotation.set(0.15, 0.4, 0.05); g.add(cape);
+    const pd = mesh(new THREE.SphereGeometry(0.13, 10, 8), std(0xffffff, { m: 0.4 }), -0.3, 1.38, 0); pd.scale.set(1, 0.6, 1); g.add(pd);
+  } else if (c.style === 'starry') { // pink twin tails tied with stars and a starry halo
+    const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.15, 0.14); back.scale.set(1.25, 1.3, 0.7); head.add(back);
+    for (const sx of [-1, 1]) {
+      const tl = mesh(new THREE.SphereGeometry(0.12, 12, 10), hair, sx * 0.3, -0.25, 0.08); tl.scale.set(0.75, 2.4, 0.75); tl.rotation.z = sx * 0.3; head.add(tl);
+      const st = mesh(GEO.star, glow(0xffe05a, 2.4), sx * 0.25, 0.08, 0.06); st.scale.setScalar(0.06); head.add(st);
+    }
+    for (let k = 0; k < 6; k++) { const st = mesh(GEO.star, glow(0xffe05a, 2.2), Math.cos(k * 1.047) * 0.28, 0.38, Math.sin(k * 1.047) * 0.28); st.scale.setScalar(0.035); st.rotation.x = -Math.PI / 2; head.add(st); }
+  } else if (c.style === 'blitz') { // a sharp black bob, a visor and a kite shield on her arm
+    const bob = mesh(new THREE.SphereGeometry(0.26, 16, 12), hair, 0, 0.01, 0.05); bob.scale.set(1.03, 0.92, 1); head.add(bob);
+    const vis = mesh(new THREE.BoxGeometry(0.42, 0.06, 0.1), glow(0xffc83a, 1.8), 0, 0.03, -0.2); head.add(vis);
+    for (let k = 0; k < 3; k++) { const z = mesh(new THREE.BoxGeometry(0.03, 0.14, 0.02), glow(0xffc83a, 2), -0.22 + k * 0.03, 0.2 - k * 0.06, 0.15); z.rotation.z = k % 2 ? 0.6 : -0.6; head.add(z); }
+    const sh = new THREE.Group();
+    const face = mesh(new THREE.CylinderGeometry(0.32, 0.32, 0.05, 3), std(0x2a2a3a, { m: 0.8, r: 0.3 })); face.rotation.set(Math.PI / 2, Math.PI, 0); face.scale.set(1, 1, 1.5); sh.add(face);
+    const bolt = mesh(new THREE.BoxGeometry(0.06, 0.4, 0.02), glow(0xffc83a, 2.2), 0, 0, -0.04); bolt.rotation.z = 0.4; sh.add(bolt);
+    sh.position.set(-0.42, 0.95, -0.1); sh.rotation.y = 0.4; g.add(sh);
+    for (const sx of [-1, 1]) { const pd = mesh(new THREE.SphereGeometry(0.13, 10, 8), std(0x2a2a3a, { m: 0.8 }), sx * 0.3, 1.38, 0); pd.scale.set(1, 0.6, 1); g.add(pd); }
   } else if (c.style === 'phone') { // a messy bun, wireless earbuds, an oversized hoodie and a phone always in front of her face
     const back = mesh(new THREE.SphereGeometry(0.21, 14, 10), hair, 0, -0.12, 0.14); back.scale.set(1.25, 1.2, 0.7); head.add(back);
     const bun = mesh(new THREE.SphereGeometry(0.12, 10, 8), hair, 0.03, 0.27, 0.12); bun.scale.set(1.1, 0.9, 1); head.add(bun);
@@ -2666,7 +2862,7 @@ const newStatus = () => ({
   burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
   sleep: 0, sleepGrace: 0, pound: 0, pounce: 0, wheel: 0, frenzy: 0, comet: 0, iron: 0, limit: 0,
   slow: 0, nap: 0, scope: 0, swallow: 0, finale: 0, court: 0, charge: 0,
-  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0, viral: 0,
+  poison: 0, cranes: 0, clinic: 0, scales: 0, miasma: 0, reflect: 0, feral: 0, viral: 0, blizz: 0, riposte: 0, starry: 0, shieldWall: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -2721,7 +2917,7 @@ function spawnActor(a) {
   a.cd = 0.3; a.cdOff = Math.min(a.cdOff, 2); a.cdDef = Math.min(a.cdDef, 2);
   a.st = newStatus();
   a.hist = [];
-  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false; a.fans = 0; a.heat = 0; a.cloaked = false; a.hoard = 0; a.floatT = 0; a.batterySaved = false; a.st.poison = 0;
+  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null; a.powerN = 0; a.rewound = false; a.fans = 0; a.heat = 0; a.cloaked = false; a.hoard = 0; a.floatT = 0; a.batterySaved = false; a.duelFoe = null; a.spires = null; a.cata = 0; a.starN = 0; a.st.poison = 0;
   if (a.mesh) { a.mesh.group.visible = true; a.mesh.group.scale.setScalar(1); a.mesh.formParts.visible = false; }
   burst(new THREE.Vector3(a.pos.x, a.pos.y + 1, a.pos.z), 30, 5, 'rainbow', 0.8, 0.1);
   playAt('pickup', a, 0.6);
@@ -3152,6 +3348,33 @@ function projMesh(cfg) {
     m.add(mesh(GEO.sphere, new THREE.MeshBasicMaterial({ color: 0x000000 })));
     const r = mesh(new THREE.TorusGeometry(1.15, 0.18, 8, 28), basic(cfg.color, { opacity: 0.9, add: true })); m.add(r);
     const h = mesh(GEO.sphere, basic(0x6a1a8a, { opacity: 0.35, add: true })); h.scale.setScalar(1.7); m.add(h);
+  } else if (v === 'snow') {
+    m = mesh(GEO.sphere, basic(0xf4faff, { opacity: 0.8 }));
+  } else if (v === 'gem') {
+    m = mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: cfg.color, emissive: cfg.color, emissiveIntensity: 0.7, metalness: 0.6, roughness: 0.1 })); m.scale.set(0.7, 0.7, 1.5);
+    m.userData.face = true;
+  } else if (v === 'paint' || v === 'bucket') {
+    m = new THREE.Group();
+    if (v === 'bucket') { m.add(mesh(new THREE.CylinderGeometry(0.8, 0.6, 1.2, 10), std(0xc8c8d8, { m: 0.7 }))); m.add(mesh(new THREE.CircleGeometry(0.75, 10), basic(cfg.color), 0, 0.61, 0).rotateX(-Math.PI / 2)); }
+    else { const b = mesh(GEO.sphere, basic(cfg.color)); b.scale.set(1, 0.85, 1.3); m.add(b); for (let k = 0; k < 3; k++) { const d = mesh(GEO.sphere, basic(cfg.color), rand(-0.6, 0.6), rand(-0.6, 0.6), 1); d.scale.setScalar(0.3); m.add(d); } }
+  } else if (v === 'atom') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, basic(0xffffff)));
+    for (let k = 0; k < 3; k++) { const r = mesh(new THREE.TorusGeometry(1.6, 0.1, 4, 20), basic(cfg.color, { opacity: 0.8, add: true })); r.rotation.set(k * 1.05, k * 0.7, 0); m.add(r); }
+  } else if (v === 'flask') {
+    m = new THREE.Group();
+    m.add(mesh(new THREE.SphereGeometry(1, 10, 8), basic(cfg.color, { opacity: 0.8 })));
+    m.add(mesh(new THREE.CylinderGeometry(0.35, 0.35, 1, 8), basic(0xffffff, { opacity: 0.7 }), 0, 1.2, 0));
+  } else if (v === 'javelin') {
+    m = new THREE.Group();
+    const sh = mesh(new THREE.CylinderGeometry(0.1, 0.1, 6, 6), basic(0xffffff)); sh.rotation.x = Math.PI / 2; m.add(sh);
+    const tip = mesh(new THREE.ConeGeometry(0.3, 1.2, 4), basic(cfg.color)); tip.rotation.x = -Math.PI / 2; tip.position.z = -3.5; m.add(tip);
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.3, add: true })); h.scale.set(0.7, 0.7, 4); m.add(h);
+    m.userData.face = true;
+  } else if (v === 'twinkle') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.star, basic(cfg.color)));
+    const h = mesh(GEO.sphere, basic(0xff9ad8, { opacity: 0.35, add: true })); h.scale.setScalar(1.3); m.add(h);
   } else if (v === 'notif' || v === 'like') {
     m = new THREE.Group();
     if (v === 'notif') {
@@ -3206,6 +3429,7 @@ function projMesh(cfg) {
   return wrap;
 }
 function shoot(a, cfg) {
+  if (cfg.paintCycle) { cfg._v ||= PAINT_COLS.map((col, k) => ({ ...cfg, color: col, paintKind: k, paintCycle: false })); cfg = cfg._v[a.paintN = ((a.paintN || 0) + 1) % 3]; }
   const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
   const m = projMesh(cfg);
   const start = eye.clone().addScaledVector(fwd, 0.3);
@@ -3321,6 +3545,8 @@ function impact(p, at, hitA) {
   if (cfg.field) makeField(cfg.field, at, owner);
   if (cfg.blackhole) makeBlackHole(at, owner);
   if (cfg.puddle) acidPuddle(at, owner);
+  if (cfg.paintPool) paintPool(at, owner, cfg.paintPool);
+  if (cfg.experiment) experiment(at, owner);
   if (cfg.vial) { // Iyashi's remedy: poison for her enemies, medicine for her friends
     for (const o of G.actors) if (isEnemy(owner, o) && !o.tower && o.pos.distanceTo(at) < 4.5) poison(o, owner, 3, 3);
     healAllies(owner, at, 5, 30);
@@ -3329,6 +3555,7 @@ function impact(p, at, hitA) {
   }
   if (cfg.shatter) for (let k = 0; k < 8; k++) { const ang = k / 8 * Math.PI * 2; spawnProjAt(owner, SK.glassShard, at.clone().add(tv.set(Math.cos(ang) * 0.6, 0.3, Math.sin(ang) * 0.6)), new THREE.Vector3(Math.cos(ang), 0.05, Math.sin(ang)).multiplyScalar(SK.glassShard.speed)); }
   const fx = cfg.fx;
+  if (fx === 'paint') { burst(at, 18, 5, [cfg.color, cfg.color, 0xffffff], 0.5, 0.11, 0.5); return; }
   if (fx === 'dust') { burst(at, 14, 4, [0xb08a5a, 0x6a4a2a, 0xd8c8a8], 0.5, 0.1, 0.5); return; }
   if (fx === 'acid') { burst(at, 20, 5, [0xb8ff3a, 0x5a8a1a, 0xffffff], 0.5, 0.1, 0.4); play('water', at, 0.6); return; }
   if (fx === 'none') return;
@@ -4446,6 +4673,7 @@ function fairyMesh(col) {
 function newGirlTick(a, dt) { // per-frame upkeep for the newest girls (and everyone's second passive)
   const S = a.st, id = a.char.id, quiet = G.time - (a.lastHurtT ?? -99);
   newGirlTick2(a, dt);
+  newGirlTick3(a, dt);
   if (id === 'reaper' && S.swallow > 0) {
     for (let k = 0; k < 3; k++) { const ang = G.time * 3 + k * 2.1 + rand(-0.3, 0.3), r = rand(2, 7); spawnPart(tC.set(a.pos.x + Math.cos(ang) * r, a.pos.y + rand(0.3, 2.4), a.pos.z + Math.sin(ang) * r), bv.set(-Math.sin(ang) * 3, rand(-0.5, 0.5), Math.cos(ang) * 3), 0.5, 0.13, pick([0x9a7aff, 0x1e1630, 0x6ad8ff, 0x1e1630])); }
     if ((a.swallowT -= dt) <= 0) {
@@ -4504,6 +4732,7 @@ function newGirlTick(a, dt) { // per-frame upkeep for the newest girls (and ever
 // damage dealt: every girl's offensive passives in one place
 function passiveOut2(A, t, amt, src) {
   amt = passiveOut3(A, t, amt, src);
+  amt = passiveOut4(A, t, amt, src);
   const id = A.char.id, S = A.st, main = src === A.char.main, d = A.pos.distanceTo(t.pos);
   const air = !A.grounded && !A.padFlight;
   if (id === 'reaper' && main && t.health < maxHp(t) * 0.35) amt *= 1.5;
@@ -4538,6 +4767,8 @@ function passiveIn(t, attacker, amt, src) {
   const id = t.char.id, S = t.st, proj = src && src.speed;
   amt = passiveIn3(t, attacker, amt, src);
   if (amt <= 0) return 0;
+  amt = passiveIn4(t, attacker, amt, src);
+  if (amt <= 0) return 0;
   if (S.nap > 0) amt *= 0.3;
   if (id === 'android') amt *= 0.88;
   else if (id === 'brawler' && t.health < maxHp(t) * 0.3) amt *= 0.75;
@@ -4551,6 +4782,7 @@ function passiveIn(t, attacker, amt, src) {
 }
 function passiveAfter2(A, t, dealt, src) {
   passiveAfter3(A, t, dealt, src);
+  passiveAfter4(A, t, dealt, src);
   const id = A.char.id, main = src === A.char.main;
   A.hitTgt = t; A.hitTgtT = G.time;
   if (id === 'laser' && main) { A.heat = Math.min(10, (A.heat || 0) + 1); A.heatT = G.time; }
@@ -4564,6 +4796,7 @@ function onKill2(k, v) {
   else if (id === 'idol') k.cdDef = 0;
   else if (id === 'sweets' && k.alive) k.st.speed = Math.max(k.st.speed, 4);
   else if (id === 'dawn' && k.alive) healActor(k, 30);
+  else if (id === 'duelist') k.cdOff = 0;
   else if (id === 'dragon') { k.hoard = Math.min(5, (k.hoard || 0) + 1); if (k.isPlayer) centerMsg(`💰 Hoard +${k.hoard * 2}% 💰`, 0.9); }
 }
 function spawnProjAt(owner, cfg, pos, vel) {
@@ -5134,8 +5367,9 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral', 'viral']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane', 'sleep', 'sleepGrace', 'pound', 'pounce', 'wheel', 'frenzy', 'comet', 'iron', 'limit', 'slow', 'nap', 'scope', 'swallow', 'finale', 'court', 'charge', 'cranes', 'clinic', 'scales', 'miasma', 'reflect', 'feral', 'viral', 'blizz', 'riposte', 'starry', 'shieldWall']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
   if (S.poison > 0) { S.poison -= dt; poisonTick(a, dt); }
+  if (a.cata > 0 && G.time > (a.cataT || 0)) a.cata = 0;
   if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
   if (S.burn > 0) {
     S.burn -= dt; S.burnTick -= dt;
@@ -5256,7 +5490,7 @@ function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
     * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
-    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (S.feral > 0 ? 1.25 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1)
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 || S.sleep > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1) * (S.frenzy > 0 ? 1.4 : 1) * (1 + 0.02 * (a.powerN || 0)) * (S.limit > 0 ? 1.2 : 1) * (S.feral > 0 ? 1.25 : 1) * (S.blizz > 0 ? 1.2 : 1) * (G.def && !isFoe(a) ? modVal('speed') : 1)
     * (S.slow > 0 ? 0.85 : 1) * (S.scope > 0 ? 0.55 : 1) * (S.nap > 0 ? 0.3 : 1) * (1 + 0.03 * (a.fans || 0)) * (a.char.id === 'vamp' ? (a.health < maxHp(a) * 0.5 ? 1.2 : 1.1) : a.char.id === 'lightning' ? 1.08 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
@@ -7931,6 +8165,20 @@ const RIVAL_DEFS = [
       ult: 'Wait wait wait, this is gonna go viral. GONE VIRAL!', transform: 'Ugh, fine. Dark mode ON. DARK FORM: INFLUENCER OF THE ABYSS!',
     },
   },
+  {
+    id: 'blitz', name: 'Valka Blitzguard', title: 'the Lightning Knight', icon: '🛡', style: 'blitz',
+    color: 0xff8a1a, hair: 0x1a1a1a, outfit: 0x2a2a3a, accent: 0xffc83a, hp: 125, speed: 1.3,
+    main: { name: 'Blitz Blade', kind: 'melee', rate: 0.4, dmg: 17, range: 2.8, arc: 0.4, knock: 2, color: 0xffc83a, sfx: 'slash', pref: 2.2, verb: 'cut down' },
+    off: { name: 'Shield Charge', cd: 6 }, def: { name: 'Shield Wall', cd: 11 }, ult: { name: 'Sonic Blitz' },
+    passive: { name: 'Momentum', desc: '+25% damage while moving fast' },
+    passive2: { name: 'Bulwark', desc: 'her shield blocks 35% of damage from the front' },
+    quotes: {
+      intro: 'Blink and you\'ll miss me. Then again, you\'ll be dead either way.',
+      kill: ['Too slow!', 'Didn\'t even see me, did you?', 'Shield up, guard down~'],
+      death: ['Even I... can\'t outrun... this...', 'My shield... broke...'],
+      ult: 'Try to keep up! SONIC BLITZ!', transform: 'Faster than light itself! DARK FORM: THUNDER PALADIN!',
+    },
+  },
 ];
 const RIVAL_DESC = {
   thorn: ['a fan of three cursed thorns', 'brambles erupt under your target and root them', 'drain everyone nearby and wrap yourself in a withered ward', 'six bramble snares bloom around your prey'],
@@ -7941,6 +8189,7 @@ const RIVAL_DESC = {
   eclipse: ['homing orbs of black-sun fire', 'brand the ground under your target: it erupts in corona fire', 'slip away through the penumbra, wrapped in a dark ward', 'a black sun rises: corona fire strikes the five nearest enemies'],
   venom: ['homing globs of poison spit', 'a pool of acid bubbles up under your target, slowing and melting anyone inside', 'shed your skin: heal, shake off every slow and charm, and slither away fast', 'for 6s a cloud of miasma 9m around you chokes, slows and poisons every enemy'],
   mirror: ['a fan of three glass shards', 'hurl a prism that shatters into a ring of shards on impact', 'for 1.8s every projectile that hits you is reflected back at its shooter', 'trap up to three enemies in halls of mirrors that blast them for 55'],
+  blitz: ['lightning-fast sword strikes behind a shield that blocks hits from the front', 'charge shield-first, bowling over everyone in your path', 'brace your shield: for 2s it blocks 90% of damage from the front', 'blitz between up to six enemies, striking each one'],
   phone: ['a spam of homing notifications', 'snap a flash photo: everyone in front of you takes 22 and is dazzled and slowed', 'Do Not Disturb: nothing can touch you for 1.6s, and you wander off faster', 'for 6s, homing likes rain on every enemy within 25m'],
   beast: ['savage claw swipes', 'pounce on your prey and maul everyone where you land for 35', 'a feral howl: heal, speed up, and slow every enemy within 9m', 'for 7s: +30% damage, +25% speed, and claw hits heal you for a quarter of the damage'],
 };
@@ -8493,6 +8742,359 @@ function phoneTick(a, dt) {
   if (!a.isPlayer && G.time > (a.boredT ??= G.time + rand(12, 25))) { // she can't help complaining
     a.boredT = G.time + rand(25, 45);
     if (a.pos.distanceTo(G.player.pos) < 45) chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}:</b> <i>"${pick(BORED_LINES)}"</i>`);
+  }
+}
+/* ---------------- the sixth wave of girls: Fubuki, Kohaku, Iro, Rika, Mitsuki, Reina, Hoshimi; and the rival Valka ---------------- */
+SK.whiteout = { verb: 'lost in the whiteout' };
+SK.greatBlizzard = { verb: 'frozen stiff' };
+SK.prison = { verb: 'shattered' };
+SK.gemBolt = { dmg: 12, speed: 60, size: 0.18, life: 1.2, vis: 'gem', color: 0x5affe0, verb: 'cut', fx: 'spark' };
+SK.paintBucket = { dmg: 10, splash: 30, radius: 3.5, knock: 3, speed: 30, size: 0.4, grav: 0.6, lift: 0.18, life: 2.5, vis: 'bucket', color: 0x3a8aff, verb: 'drenched in paint', fx: 'paint', paintPool: 3.5 };
+SK.masterpiece = { verb: 'painted into a masterpiece' };
+SK.flask = { dmg: 10, speed: 32, size: 0.3, grav: 0.6, lift: 0.2, life: 2.5, vis: 'flask', color: 0x5aff8a, verb: 'experimented on', fx: 'none', experiment: true };
+SK.experiment = { verb: 'experimented on' };
+SK.chainReaction = { verb: 'blown to atoms' };
+SK.javelin = { dmg: 45, speed: 70, size: 0.4, pierce: true, knock: 5, life: 1.2, vis: 'javelin', color: 0x9ad0ff, verb: 'speared', fx: 'spark' };
+SK.spearRain = { verb: 'pinned by a hundred spears' };
+SK.fleche = { verb: 'lunged through' };
+SK.riposte = { verb: 'riposted' };
+SK.shootingStar = { verb: 'struck by a falling star' };
+SK.constellation = { verb: 'drawn into the stars' };
+SK.shieldCharge = { verb: 'run over' };
+SK.sonicBlitz = { verb: 'blitzed' };
+const PAINT_COLS = [0xff3a3a, 0x3a8aff, 0xffd23a];
+const inFront = (t, from, dot = 0.3) => { const f = fwdOf(t), dx = from.x - t.pos.x, dz = from.z - t.pos.z, l = Math.hypot(dx, dz) || 1; return (f.x * dx + f.z * dz) / l > dot; };
+function paintPool(at, owner, r = 3.5, life = 5) {
+  const y = groundAt(at.x, at.z, at.y + 1) ?? at.y, c = new THREE.Vector3(at.x, y, at.z), id = G.matchId, col = pick(PAINT_COLS);
+  const pd = mesh(new THREE.CircleGeometry(r, 20), basic(col, { opacity: 0.55, side: THREE.DoubleSide }), c.x, c.y + 0.07, c.z); pd.rotation.x = -Math.PI / 2;
+  let next = 0;
+  temp(pd, life, (m, f) => {
+    m.material.opacity = 0.55 * (1 - f * f);
+    if (G.matchId !== id || G.time < next) return;
+    next = G.time + 0.4;
+    for (const o of G.actors) {
+      if (!o.alive || o.tower || flatDist(o.pos, c) > r || Math.abs(o.pos.y - c.y) > 1.5) continue;
+      if (isEnemy(owner, o)) o.st.slow = Math.max(o.st.slow, 0.8);
+      else if (G.def || o === owner) o.st.speed = Math.max(o.st.speed, 0.6);
+    }
+  });
+}
+function experiment(at, owner) { // Rika's flask: you never quite know what you'll get
+  const kind = pick(['explosive', 'cryogenic', 'gravitic']);
+  if (kind === 'explosive') { explode(at, owner, 40, 4.5, 8, null, SK.experiment); boom(at, 4.5, 0xff8a3a, 0.4); burst(at, 40, 9, [0xff8a3a, 0xffe05a, 0x5aff8a], 0.6, 0.12); play('boom', at, 0.8); }
+  else if (kind === 'cryogenic') {
+    for (const o of G.actors) if (isEnemy(owner, o) && !o.tower && o.pos.distanceTo(at) < 4.5 + o.hr) { damage(o, 15, owner, SK.experiment); freeze(o, 1.2); }
+    boom(at, 4.5, 0x9ad8ff, 0.4); burst(at, 30, 6, [0x9ad8ff, 0xffffff], 0.6, 0.1); play('freeze', at, 0.8);
+  } else {
+    for (const o of G.actors) if (isEnemy(owner, o) && !o.tower && o.pos.distanceTo(at) < 7 + o.hr) { damage(o, 20, owner, SK.experiment, tB.copy(at).sub(o.pos).setY(0).normalize().multiplyScalar(9 * knockMul(o)).setY(3)); }
+    ring(at, 0xa89aff, 0.5, 7, 0.5); burst(at, 30, 6, [0xa89aff, 0x5aff8a], 0.6, 0.1); play('vortex', at, 0.8);
+  }
+  if (owner.isPlayer) centerMsg(`⚗ Result: ${kind.toUpperCase()}!`, 1);
+}
+function addStar(t, A) { // Hoshimi's constellations: three stars and they burst
+  if (!t.alive || t.tower) return;
+  if (t.starBy !== A) { t.starBy = A; t.starN = 0; t.starPts = []; }
+  t.starN++;
+  t.starPts.push(centerOf(t, new THREE.Vector3()).add(tv.set(rand(-0.8, 0.8), rand(0, 1), rand(-0.8, 0.8))));
+  const s = mesh(GEO.star, glow(0xffe05a, 2.6), 0, 0, 0); s.scale.setScalar(0.12); s.position.copy(t.starPts[t.starPts.length - 1]);
+  temp(s, 1.2, (m, f) => { m.rotation.z += 0.1; m.scale.setScalar(0.12 * (1 - f * 0.5)); });
+  if (t.starN < 4) return;
+  const P = t.starPts; t.starN = 0; t.starPts = [];
+  for (let k = 0; k < P.length; k++) beam(P[k], P[(k + 1) % P.length], 0xffe05a, 0.03, 0.5);
+  damage(t, 18, A, SK.constellation);
+  burst(centerOf(t, tC), 20, 5, [0xffe05a, 0xff9ad8, 0xffffff], 0.5, 0.09);
+  play('pop', t.pos, 0.6);
+}
+SKILL_FN.blizzard = {
+  off(a) {
+    const at = aimPoint(a, 35), id = G.matchId;
+    const storm = new THREE.Group();
+    for (let k = 0; k < 3; k++) { const r = mesh(new THREE.TorusGeometry(2 + k * 1.3, 0.1, 6, 32), basic(0xf4faff, { opacity: 0.5, add: true })); r.rotation.x = Math.PI / 2; r.position.y = 0.5 + k * 1.1; storm.add(r); }
+    storm.position.copy(at);
+    let next = 0;
+    temp(storm, 5, (m, f) => {
+      m.children.forEach((r, k) => { r.rotation.z += 0.05 * (k + 1); });
+      for (let k = 0; k < 3; k++) { const ang = rand(0, 6.3), r = rand(0.5, 5); spawnPart(tC.set(at.x + Math.cos(ang) * r, at.y + rand(0.2, 4), at.z + Math.sin(ang) * r), bv.set(-Math.sin(ang) * 6, -1, Math.cos(ang) * 6), 0.5, 0.1, 0xf4faff); }
+      if (G.matchId !== id || G.time < next) return;
+      next = G.time + 0.5;
+      for (const o of G.actors) if (isEnemy(a, o) && !o.tower && flatDist(o.pos, at) < 5 + o.hr && Math.abs(o.pos.y - at.y) < 4) { damage(o, 7, a, SK.whiteout); o.st.slow = Math.max(o.st.slow, 1); }
+    });
+    playAt('wind', a, 1.3);
+  },
+  def(a) { giveWard(a, 45, 4); a.st.heal = 2; a.st.healRate = 15; burst(centerOf(a, tC), 30, 3, [0xf4faff, 0x9ad8ff], 0.6, 0.12); ring(a.pos, 0xf4faff, 0.4, 2.4, 0.5); playAt('freeze', a, 0.8); },
+  ult(a) { a.st.blizz = 8; a.blizzT = 0; ring(a.pos, 0xf4faff, 1, 15, 0.9); playAt('wind', a, 1.6); },
+};
+SKILL_FN.gem = {
+  off(a) {
+    const t = a.isPlayer ? aimedFoe(a, 35) : fightTarget(a, 35);
+    if (!t) return;
+    freeze(t, 1.6);
+    const cr = new THREE.Group();
+    for (let k = 0; k < 6; k++) { const c = mesh(new THREE.OctahedronGeometry(0.5, 0), new THREE.MeshStandardMaterial({ color: 0xff5ac8, emissive: 0xff5ac8, emissiveIntensity: 0.4, transparent: true, opacity: 0.7, metalness: 0.6, roughness: 0.1 }), Math.cos(k) * 0.5, 0.4 + k * 0.25, Math.sin(k) * 0.5); c.scale.set(0.6, 1.6, 0.6); c.rotation.z = rand(-0.4, 0.4); cr.add(c); }
+    const id = G.matchId;
+    temp(cr, 1.6, (m) => { if (t.alive) m.position.copy(t.pos); });
+    after(1.6, () => { if (G.matchId !== id || !t.alive) return; damage(t, 25, a, SK.prison); burst(centerOf(t, tC), 30, 7, [0xff5ac8, 0x5affe0, 0xffffff], 0.5, 0.1); play('ice', t.pos, 0.9); });
+    beam(centerOf(a, tA), centerOf(t, tD), 0xff5ac8, 0.05, 0.3);
+    playAt('freeze', a, 0.8);
+  },
+  def(a) { giveWard(a, 70, 4); burst(centerOf(a, tC), 30, 4, [0x5affe0, 0xffffff, 0xff5ac8], 0.5, 0.1); for (let k = 0; k < 3; k++) ring(a.pos, k % 2 ? 0xff5ac8 : 0x5affe0, 0.3, 1.5 + k * 0.4, 0.5, k * 0.1); playAt('prism', a, 1.1); },
+  ult(a) {
+    a.spires = [];
+    for (let k = 0; k < 5; k++) {
+      const ang = k / 5 * Math.PI * 2, x = a.pos.x + Math.cos(ang) * 4, z = a.pos.z + Math.sin(ang) * 4, y = groundAt(x, z, a.pos.y + 2) ?? a.pos.y;
+      const col = [0xff5ac8, 0x5affe0, 0xffd27a, 0x9a5aff, 0x5aff8a][k];
+      const sp = mesh(new THREE.OctahedronGeometry(0.6, 0), new THREE.MeshStandardMaterial({ color: col, emissive: col, emissiveIntensity: 0.6, metalness: 0.5, roughness: 0.1 }), x, y + 1.4, z); sp.scale.set(0.7, 2.2, 0.7);
+      temp(sp, 8, (m, f) => { m.rotation.y += 0.03; m.position.y = y + 1.4 + Math.sin(f * 30) * 0.1; if (f > 0.95) m.scale.multiplyScalar(0.8); });
+      a.spires.push({ pos: new THREE.Vector3(x, y + 2.2, z), t: rand(0, 0.8), col, id: G.matchId });
+    }
+    a.spireT = G.time + 8;
+    playAt('prism', a, 1.5);
+  },
+};
+SKILL_FN.paint = {
+  off(a) { shoot(a, SK.paintBucket); playAt('bubble', a, 1.3); },
+  def(a) {
+    let dx = a.lastWish.x, dz = a.lastWish.z;
+    if (Math.hypot(dx, dz) < 0.1) { const f = fwdOf(a); dx = f.x; dz = f.z; }
+    const l = Math.hypot(dx, dz), from = a.pos.clone();
+    a.vel.set(dx / l * 20, 3, dz / l * 20); a.grounded = false; a.padFlight = false;
+    for (let k = 0; k < 4; k++) paintPool(from.clone().add(tv.set(dx / l * k * 2.2, 0, dz / l * k * 2.2)), a, 1.6, 3);
+    playAt('dash', a, 1.1);
+  },
+  ult(a) {
+    const f = fwdOf(a), from = a.pos.clone(), id = G.matchId;
+    const side = new THREE.Vector3(-f.z, 0, f.x);
+    ['#ff3a3a', '#ffa83a', '#ffd23a', '#5aff8a', '#3a8aff', '#8a3aff'].forEach((h, k) => {
+      const st = mesh(new THREE.PlaneGeometry(0.8, 24), basic(new THREE.Color(h).getHex(), { opacity: 0.8, side: THREE.DoubleSide }), 0, 0, 0);
+      st.rotation.x = -Math.PI / 2; st.rotation.z = -a.yaw;
+      const c = from.clone().addScaledVector(f, 13).addScaledVector(side, (k - 2.5) * 0.8);
+      st.position.set(c.x, (groundAt(c.x, c.z, from.y + 2) ?? from.y) + 0.1 + k * 0.01, c.z);
+      st.scale.y = 0.01;
+      temp(st, 2.2, (m, t) => { m.scale.y = Math.min(1, t * 6); m.material.opacity = 0.8 * (1 - Math.max(0, t - 0.6) * 2.5); });
+    });
+    after(0.35, () => {
+      if (G.matchId !== id) return;
+      for (const o of lineFoes(a, from, f, 25, 2.6)) { damage(o, 60, a, SK.masterpiece, tB.set(0, 6, 0)); burst(centerOf(o, tC), 20, 6, PAINT_COLS, 0.5, 0.12); }
+      play('boom', from.clone().addScaledVector(f, 12), 0.7);
+    });
+    playAt('wind', a, 1.2);
+  },
+};
+SKILL_FN.science = {
+  off(a) { shoot(a, SK.flask); playAt('bubble', a, 1.4); },
+  def(a) {
+    let dx = a.lastWish.x, dz = a.lastWish.z;
+    if (Math.hypot(dx, dz) < 0.1) { const f = fwdOf(a); dx = f.x; dz = f.z; }
+    const l = Math.hypot(dx, dz);
+    burst(centerOf(a, tC), 30, 5, [0x5aff8a, 0x5ad8ff, 0xffffff], 0.4, 0.1);
+    for (let d = 12; d >= 2; d -= 1) {
+      const x = a.pos.x + dx / l * d, z = a.pos.z + dz / l * d, g = groundAt(x, z, a.pos.y + 3);
+      if (g === null || Math.abs(g - a.pos.y) > 4 || blockedAt(x, z, g + 0.5)) continue;
+      a.pos.set(x, g, z); break;
+    }
+    a.vel.set(0, 0, 0); a.st.blinkInv = 0.3;
+    burst(centerOf(a, tC), 30, 5, [0x5aff8a, 0x5ad8ff, 0xffffff], 0.4, 0.1);
+    ring(a.pos, 0x5aff8a, 0.3, 2, 0.4);
+    playAt('blink', a);
+  },
+  ult(a) {
+    const tg = G.actors.filter((o) => isEnemy(a, o) && o.cataBy === a && o.cata > 0 && o.pos.distanceTo(a.pos) < 30).sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos));
+    const id = G.matchId;
+    tg.forEach((o, k) => after(0.1 + k * 0.12, () => {
+      if (G.matchId !== id || !o.alive) return;
+      const n = o.cata; o.cata = 0;
+      const at = centerOf(o, new THREE.Vector3());
+      explode(at, a, 20 + 14 * n, 3.5, 6, null, SK.chainReaction);
+      boom(at, 3, 0x5aff8a, 0.35); burst(at, 30, 7, [0x5aff8a, 0x5ad8ff, 0xffffff], 0.5, 0.1);
+      play('boom', at, 0.6);
+    }));
+    ring(a.pos, 0x5aff8a, 1, 30, 0.9);
+    if (!tg.length && a.isPlayer) centerMsg('No catalysed enemies nearby...', 1);
+    playAt('zap', a, 1.4);
+  },
+};
+SKILL_FN.spear = {
+  off(a) { shoot(a, SK.javelin); playAt('wind', a, 1.3); if (a.isPlayer) VM.swing = 1; },
+  def(a) {
+    let dx = a.lastWish.x, dz = a.lastWish.z;
+    if (Math.hypot(dx, dz) < 0.1) { const f = fwdOf(a); dx = f.x; dz = f.z; }
+    const l = Math.hypot(dx, dz);
+    a.vel.set(dx / l * 11, 13, dz / l * 11); a.grounded = false; a.padFlight = false;
+    ring(a.pos, 0x9ad0ff, 0.3, 2, 0.4); playAt('jump', a, 1.3);
+  },
+  ult(a) {
+    const f = fwdOf(a);
+    for (let k = 0; k < 14; k++) {
+      const ang = rand(-0.55, 0.55), d = rand(4, 24), dir = f.clone().applyAxisAngle(THREE.Object3D.DEFAULT_UP, ang);
+      const at = a.pos.clone().addScaledVector(dir, d);
+      const delay = 0.4 + k * 0.07;
+      telegraph(at, 2.2, delay, 40, a, { color: 0x9ad0ff, src: SK.spearRain });
+      const sp = mesh(new THREE.CylinderGeometry(0.05, 0.05, 3, 6), glow(0x9ad0ff, 2.4), 0, 0, 0);
+      temp(sp, delay, (m, t) => { m.position.set(at.x, at.y + 1.5 + 25 * (1 - t), at.z); });
+    }
+    playAt('wind', a, 1.6);
+  },
+};
+SKILL_FN.duelist = {
+  off(a) {
+    const f = a.isPlayer ? dirFrom(a.yaw, 0, new THREE.Vector3()) : fwdOf(a);
+    const t = a.isPlayer ? null : fightTarget(a, 10);
+    if (t) { a.yaw = faceYaw(t.pos.x - a.pos.x, t.pos.z - a.pos.z); f.copy(fwdOf(a)); }
+    const foes = lineFoes(a, a.pos, f, 9, 1.4).filter((o) => !o.tower).sort((x, y) => x.pos.distanceTo(a.pos) - y.pos.distanceTo(a.pos));
+    const from = centerOf(a, new THREE.Vector3());
+    if (foes.length) {
+      const o = foes[0], d = Math.max(0, flatDist(o.pos, a.pos) - 1.3), x = a.pos.x + f.x * d, z = a.pos.z + f.z * d, g = groundAt(x, z, a.pos.y + 2);
+      if (g !== null && !blockedAt(x, z, g + 0.5)) a.pos.set(x, g, z);
+      a.vel.set(0, 0, 0);
+      damage(o, 35, a, SK.fleche, tB.copy(f).multiplyScalar(5).setY(2));
+      burst(centerOf(o, tC), 16, 6, [0xffffff, 0xff3a5a], 0.4, 0.08);
+    } else { a.vel.set(f.x * 22, 2, f.z * 22); a.grounded = false; a.padFlight = false; }
+    beam(from, centerOf(a, tD), 0xffffff, 0.03, 0.2);
+    if (a.isPlayer) VM.swing = 1;
+    playAt('slash', a, 1.4); playAt('dash', a, 0.6);
+  },
+  def(a) { a.st.riposte = 0.9; a.ripN = 0; ring(a.pos, 0xffffff, 0.3, 1.6, 0.4); playAt('parry', a, 1); },
+  ult(a) {
+    const t = a.isPlayer ? aimedFoe(a, 30) : fightTarget(a, 30);
+    if (!t) return;
+    a.duelFoe = t; a.duelT = G.time + 8;
+    beam(centerOf(a, tA), centerOf(t, tD), 0xff3a5a, 0.06, 0.6);
+    ring(t.pos, 0xff3a5a, 0.6, 3, 0.7); ring(a.pos, 0xff3a5a, 0.6, 3, 0.7);
+    if (t.isPlayer) centerMsg(`🤺 ${a.name} challenges you to a duel!`, 1.4);
+    playAt('clang', a, 1.2);
+  },
+};
+SKILL_FN.star = {
+  off(a) {
+    let cur = a.isPlayer ? aimedFoe(a, 30) : fightTarget(a, 30);
+    if (!cur) return;
+    const hit = new Set(), id = G.matchId;
+    let prev = centerOf(a, new THREE.Vector3()).add(tv.set(0, 3, 0));
+    for (let k = 0; k < 5 && cur; k++) {
+      const o = cur, p = prev.clone();
+      hit.add(o);
+      after(k * 0.15, () => {
+        if (G.matchId !== id || !o.alive) return;
+        const c = centerOf(o, new THREE.Vector3());
+        beam(p, c, 0xffe05a, 0.08, 0.35); beam(p, c, 0xffffff, 0.03, 0.3);
+        damage(o, 30, a, SK.shootingStar);
+        burst(c, 16, 5, [0xffe05a, 0xffffff, 0xff9ad8], 0.4, 0.09);
+        play('starShot', c, 0.7);
+      });
+      prev = centerOf(o, new THREE.Vector3());
+      cur = G.actors.filter((n) => isEnemy(a, n) && !n.tower && !hit.has(n) && n.pos.distanceTo(o.pos) < 12).sort((x, y) => x.pos.distanceTo(o.pos) - y.pos.distanceTo(o.pos))[0];
+    }
+  },
+  def(a) { healActor(a, 30); giveWard(a, 20, 5); const s = mesh(GEO.star, glow(0xffe05a, 3), a.pos.x, a.pos.y + 3, a.pos.z); s.scale.setScalar(0.4); temp(s, 1, (m, f) => { m.position.y += 0.02; m.rotation.z += 0.1; m.scale.setScalar(0.4 * (1 - f)); }); playAt('heal', a, 1.1); },
+  ult(a) { a.st.starry = 6; a.starryT = 0; ring(a.pos, 0xffe05a, 1, 25, 0.9); playAt('starShot', a, 1.5); },
+};
+SKILL_FN.blitz = {
+  off(a) { // a shield-first charge through everyone in her way
+    const t = a.isPlayer ? null : rivalFoe(a, 20);
+    if (t) a.yaw = faceYaw(t.pos.x - a.pos.x, t.pos.z - a.pos.z);
+    const f = fwdOf(a), from = a.pos.clone();
+    a.vel.set(f.x * 26, 2, f.z * 26); a.grounded = false; a.padFlight = false; a.st.blinkInv = 0.25;
+    for (const o of lineFoes(a, from, f, 9, 1.7)) damage(o, 28, a, SK.shieldCharge, tB.set(f.x * 9, 5, f.z * 9));
+    for (let k = 0; k < 14; k++) spawnPart(tC.set(from.x + f.x * k * 0.6, from.y + rand(0.4, 1.8), from.z + f.z * k * 0.6), bv.set(0, 0.5, 0), 0.4, 0.12, pick([0xffc83a, 0xff8a1a, 0xffffff]));
+    playAt('dash', a, 1.3); playAt('clang', a, 0.7);
+  },
+  def(a) { a.st.shieldWall = 2; ring(a.pos, 0xffc83a, 0.4, 2, 0.5); playAt('clang', a, 1.2); },
+  ult(a) { // dart from girl to girl faster than the eye can follow
+    const tg = visibleFoes(a, 28).slice(0, 6), id = G.matchId;
+    tg.forEach((o, k) => after(k * 0.18, () => {
+      if (G.matchId !== id || !a.alive || !o.alive) return;
+      const from = centerOf(a, new THREE.Vector3());
+      blinkTo(a, o, a.pos);
+      bolt(from, centerOf(a, tD), 0xffc83a, 0.06, 0.12, 6, 0.3);
+      damage(o, 32, a, SK.sonicBlitz, tB.copy(o.pos).sub(a.pos).setY(0).normalize().multiplyScalar(6).setY(3));
+      burst(centerOf(o, tC), 16, 6, [0xffc83a, 0xffffff], 0.4, 0.08);
+      play('thunder', o.pos, 0.4);
+    }));
+    a.st.blinkInv = Math.max(a.st.blinkInv, tg.length * 0.18 + 0.2);
+    playAt('thunder', a, 1);
+  },
+};
+Object.assign(BOT_SKILL, {
+  blizzard: { off: (b, d) => d < 30, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.55, ult: (b, d) => d < 12 },
+  gem: { off: (b, d) => d < 30, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.6, ult: (b, d) => d < 22 },
+  paint: { off: (b, d) => d < 28, def: (b, d, hurt) => hurt && d < 8, ult: (b, d) => d < 22 },
+  science: { off: (b, d) => d < 28, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b) => G.actors.filter((o) => o.cataBy === b && o.cata >= 3 && o.alive && o.pos.distanceTo(b.pos) < 30).length >= 2 },
+  spear: { off: (b, d) => d > 4 && d < 35, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.5, ult: (b, d) => d < 20 },
+  duelist: { off: (b, d) => d > 3 && d < 9, def: (b, d, hurt) => hurt && d < 6, ult: (b, d) => d < 15 },
+  star: { off: (b, d) => d < 28, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.55, ult: (b, d) => d < 22 },
+  blitz: { off: (b, d) => d > 3 && d < 14, def: (b, d, hurt) => hurt && b.health < maxHp(b) * 0.7, ult: (b, d) => d < 20 },
+});
+function newGirlTick3(a, dt) {
+  const S = a.st, id = a.char.id;
+  if (!a.alive) return;
+  if (id === 'blizzard') {
+    S.slow = 0; S.chill = 0;
+    if (S.blizz > 0) {
+      for (let k = 0; k < 4; k++) { const ang = rand(0, 6.3), r = rand(1, 15); spawnPart(tC.set(a.pos.x + Math.cos(ang) * r, a.pos.y + rand(0.3, 5), a.pos.z + Math.sin(ang) * r), bv.set(-Math.sin(ang) * 8, -2, Math.cos(ang) * 8), 0.6, 0.12, 0xf4faff); }
+      if ((a.blizzT -= dt) <= 0) {
+        a.blizzT = 0.5;
+        for (const o of G.actors) if (isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 15 + o.hr) { damage(o, 6, a, SK.greatBlizzard); o.st.slow = Math.max(o.st.slow, 1); o.st.chill = Math.min(5, (o.st.chill || 0) + 1); o.st.chillT = 0.8; }
+      }
+    }
+  }
+  if (id === 'gem' && a.spires && a.spireT > G.time) {
+    for (const sp of a.spires) {
+      if (sp.id !== G.matchId || (sp.t -= dt) > 0) continue;
+      sp.t = 0.8;
+      const t = G.actors.filter((o) => isEnemy(a, o) && !o.tower && o.pos.distanceTo(sp.pos) < 25 && canSee(sp.pos, o)).sort((x, y) => x.pos.distanceTo(sp.pos) - y.pos.distanceTo(sp.pos))[0];
+      if (t) spawnProjAt(a, { ...SK.gemBolt, color: sp.col }, sp.pos.clone(), centerOf(t, tC).sub(sp.pos).normalize().multiplyScalar(SK.gemBolt.speed));
+    }
+  }
+  if (id === 'duelist' && a.duelFoe && a.duelT > G.time && a.duelFoe.alive && Math.random() < dt * 12) spawnPart(tC.set(a.duelFoe.pos.x + rand(-0.4, 0.4), a.duelFoe.pos.y + a.duelFoe.hh + 0.3, a.duelFoe.pos.z + rand(-0.4, 0.4)), bv.set(0, 1, 0), 0.5, 0.12, 0xff3a5a);
+  if (id === 'star' && S.starry > 0) {
+    if (Math.random() < dt * 20) spawnPart(tC.set(a.pos.x + rand(-20, 20), a.pos.y + rand(6, 12), a.pos.z + rand(-20, 20)), bv.set(0, 0, 0), 1, 0.15, pick([0xffe05a, 0xffffff, 0xff9ad8]));
+    if ((a.starryT -= dt) <= 0) { a.starryT = 0.5; for (const o of G.actors) if (isEnemy(a, o) && !o.tower && o.pos.distanceTo(a.pos) < 25) addStar(o, a); }
+  }
+  if (id === 'blitz' && S.shieldWall > 0 && Math.random() < dt * 15) spawnPart(centerOf(a, tC).addScaledVector(fwdOf(a), 0.8), bv.set(0, 0.5, 0), 0.3, 0.12, 0xffc83a);
+}
+function passiveOut4(A, t, amt, src) {
+  const id = A.char.id, S = A.st, main = src === A.char.main || (src && src.paintKind !== undefined);
+  if (t.cataBy === A && t.cata > 0) amt *= 1 + 0.05 * t.cata;
+  if (id === 'blizzard' && t.st.slow > 0) amt *= 1.25;
+  else if (id === 'gem' && (main || src === SK.gemBolt || (src && src.vis === 'gem')) && Math.random() < 0.15) { amt *= 2; burst(centerOf(t, tC), 12, 5, [0xffffff, 0x5affe0, 0xff5ac8], 0.4, 0.08); }
+  else if (id === 'paint' && src && src.paintKind === 2) amt *= 1.3;
+  else if (id === 'spear' && main && flatDist(A.pos, t.pos) > 2.5) amt *= 1.25;
+  else if (id === 'duelist') {
+    if (A.duelFoe === t && A.duelT > G.time) amt *= 1.5;
+    if (main) { const m = A.precMap ||= new Map(); if (G.time - (m.get(t) ?? -99) > 3) { m.set(t, G.time); amt *= 2; burst(centerOf(t, tC), 10, 5, [0xffffff, 0xff3a5a], 0.3, 0.07); } }
+  } else if (id === 'blitz' && Math.hypot(A.vel.x, A.vel.z) > 6) amt *= 1.25;
+  return amt;
+}
+function passiveIn4(t, attacker, amt, src) {
+  const id = t.char.id, S = t.st, proj = src && src.speed, boomy = src && (src.splash || src.radius);
+  if (id === 'gem' && (!proj || boomy)) amt *= 0.88;
+  else if (id === 'science' && boomy) amt *= 0.85;
+  else if (id === 'spear' && attacker && attacker.pos && inFront(t, attacker.pos)) amt *= 0.85;
+  else if (id === 'duelist' && S.riposte > 0) {
+    if (attacker && attacker.alive && !attacker.tower && attacker !== t && (t.ripN = (t.ripN || 0) + 1) <= 3) {
+      damage(attacker, 30, t, SK.riposte, tB.copy(attacker.pos).sub(t.pos).setY(0).normalize().multiplyScalar(4).setY(2));
+      beam(centerOf(t, tC), centerOf(attacker, tD), 0xffffff, 0.03, 0.15);
+    }
+    burst(centerOf(t, tC), 8, 4, [0xffffff, 0xffd76a], 0.3, 0.06); play('parry', t.pos, 0.5);
+    return 0;
+  } else if (id === 'blitz' && attacker && attacker.pos && inFront(t, attacker.pos, 0.2)) {
+    amt *= S.shieldWall > 0 ? 0.1 : 0.65;
+    if (Math.random() < 0.3) { burst(centerOf(t, tC).addScaledVector(fwdOf(t), 0.6), 6, 3, [0xffc83a, 0xffffff], 0.2, 0.05); play('clang', t.pos, 0.25); }
+  }
+  return amt;
+}
+function passiveAfter4(A, t, dealt, src) {
+  const id = A.char.id, main = src === A.char.main || (src && src.paintKind !== undefined);
+  if (id === 'blizzard' && main) t.st.slow = Math.max(t.st.slow, 0.8);
+  else if (id === 'paint' && main) {
+    if (src.paintKind === 0) applyBurn(t, A, 2);
+    else if (src.paintKind === 1) t.st.slow = Math.max(t.st.slow, 1.2);
+    if ((A.inspN = (A.inspN || 0) + 1) % 5 === 0) A.cdDef = 0;
+  } else if (id === 'science' && main) { t.cataBy = A; t.cata = Math.min(5, (t.cata || 0) + 1); t.cataT = G.time + 8; }
+  else if (id === 'duelist' && A.duelFoe === t && A.duelT > G.time) healActor(A, dealt * 0.3);
+  else if (id === 'star' && src !== SK.constellation) {
+    addStar(t, A);
+    if (Math.random() < 0.1) { A.cdOff = Math.max(0, A.cdOff - 1); A.cdDef = Math.max(0, A.cdDef - 1); }
   }
 }
 function leaderAscend(a) { // the coven's leader refuses to fall: her second phase
