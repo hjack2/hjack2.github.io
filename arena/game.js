@@ -1163,11 +1163,11 @@ function defStarHall() {
     glowPink: glowMat(0xff6fb8, 2.6),
     glowGold: glowMat(0xffd76a, 2.4),
   };
-  const X0 = -56, X1 = 56, Z = 11;
+  const X0 = -44, X1 = 56, Z = 11;
+  // the corridor floor
   L.add(X0, -1, -Z, X1, 0, Z, 'deck');
   L.add(X0, 0, -Z - 1, X1, 40, -Z + 0.4, 'barrier', { noNav: true }); // invisible force fields keep everyone aboard
   L.add(X0, 0, Z - 0.4, X1, 40, Z + 1, 'barrier', { noNav: true });
-  L.add(X0 - 1, 0, -Z, X0, 40, Z, 'barrier', { noNav: true });
   L.add(X1, 0, -Z, X1 + 1, 40, Z, 'barrier', { noNav: true });
   L.add(X0 - 1, 40, -Z - 1, X1 + 1, 41, Z + 1, 'ceiling', { noNav: true });
   for (const s of [-1, 1]) { // glass railings, so the cosmos is always in view
@@ -1177,20 +1177,46 @@ function defStarHall() {
   }
   L.deco(X1 - 0.3, 0, -Z, X1, 12, Z, 'glass');
   // structural ribs, the bones of the corridor
-  for (let x = -40; x <= 48; x += 16) {
+  for (let x = -24; x <= 48; x += 16) {
     for (const s of [-1, 1]) L.add(x - 0.8, 0, s * 10.2, x + 0.8, 10, s * 11.4, 'rib', { noNav: true });
     L.deco(x - 0.6, 10, -Z, x + 0.6, 10.8, Z, 'rib');
     L.deco(x - 0.7, 9.8, -Z + 1, x + 0.7, 10, Z - 1, 'glowCyan');
   }
-  // the shrine at the near end
-  L.add(-55, 0, -8, -38, 2, 8, 'shrine');
-  L.stairs('x', -3.5, 3.5, -38, 1, 0, 2, 0.8);
-  L.stairs('z', -50, -42, 8, 1, 0, 2, 0.8);
-  L.stairs('z', -50, -42, -8, -1, 0, 2, 0.8);
-  L.trim(-55, -8, -38, 8, 2, 'glowGold');
-  for (const sz of [-1, 1]) L.add(-34.6, 0, sz * 4.2 - 0.3, -34, 7, sz * 4.2 + 0.3, 'torii', { noNav: true });
-  L.deco(-34.7, 6, -5.4, -33.9, 6.4, 5.4, 'torii'); L.deco(-34.8, 6.8, -6, -33.8, 7.2, 6, 'torii');
-  for (const sz of [-1, 1]) L.add(-54, 2, sz * 6.5 - 0.5, -53, 7, sz * 6.5 + 0.5, 'torii', { noNav: true });
+  // the shrine hill: a grand staircase, a landing, a second flight and a broad plateau wider than the corridor
+  const LZ = 14, PZ = 28, PX = -100;
+  L.stairs('x', -Z, Z, -44, 1, 0, 4, 0.8, 'shrine');               // first flight: corridor (y0) up to the landing (y4)
+  L.add(-62, 0, -LZ, -44, 4, LZ, 'shrine');                         // the landing
+  L.stairs('x', -LZ, LZ, -58, 1, 4, 8, 0.8, 'shrine');              // second flight: landing up to the plateau (y8)
+  L.add(PX, 0, -PZ, -58, 8, PZ, 'shrine');                          // the plateau
+  L.add(-90, 8, -9, -72, 9, 9, 'shrine');                           // the shrine dais
+  L.stairs('x', -4, 4, -72, 1, 8, 9, 0.8, 'shrine');
+  L.trim(-90, -9, -72, 9, 9, 'glowGold');
+  L.trim(PX, -PZ, -58, PZ, 8, 'glowGold');
+  L.trim(-62, -LZ, -44, LZ, 4, 'glowGold');
+  // force fields round the landing and plateau
+  for (const s of [-1, 1]) {
+    L.add(-62, 4, s * LZ - (s > 0 ? 0 : 1), -44, 48, s * LZ + (s > 0 ? 1 : 0), 'barrier', { noNav: true });
+    L.add(-44.6, 0, s > 0 ? Z : -LZ, -44, 48, s > 0 ? LZ : -Z, 'barrier', { noNav: true });
+    L.add(-58.6, 8, s > 0 ? LZ : -PZ, -58, 48, s > 0 ? PZ : -LZ, 'barrier', { noNav: true }); // the plateau's front lip beside the stairs
+    L.add(PX, 8, s * PZ - (s > 0 ? 0 : 1), -58, 48, s * PZ + (s > 0 ? 1 : 0), 'barrier', { noNav: true });
+    L.deco(-58.5, 8, s > 0 ? LZ : -PZ, -58.1, 9.3, s > 0 ? PZ : -LZ, 'glass');
+    L.deco(-58.6, 9.3, s > 0 ? LZ : -PZ, -58, 9.45, s > 0 ? PZ : -LZ, 'glowCyan');
+    L.deco(PX, 8, s * (PZ - 0.3) - 0.05, -58, 9.3, s * (PZ - 0.3) + 0.05, 'glass');
+    L.deco(-62, 4, s * (LZ - 0.3) - 0.05, -44, 5.3, s * (LZ - 0.3) + 0.05, 'glass');
+  }
+  L.add(PX - 1, 0, -PZ - 1, PX, 48, PZ + 1, 'barrier', { noNav: true });
+  L.add(-44.6, 40, -LZ, -44, 48, LZ, 'barrier', { noNav: true });
+  L.add(PX - 1, 48, -PZ - 1, -44, 49, PZ + 1, 'ceiling', { noNav: true });
+  // torii gates: one at the foot of the hill, one at the top
+  for (const [x, y, w, h] of [[-46, 4, 9, 7], [-63, 8, 10, 8]]) {
+    for (const sz of [-1, 1]) L.add(x - 0.3, y, sz * w - 0.3, x + 0.3, y + h, sz * w + 0.3, 'torii', { noNav: true });
+    L.deco(x - 0.4, y + h - 1, -w - 1, x + 0.4, y + h - 0.6, w + 1, 'torii'); L.deco(x - 0.5, y + h - 0.2, -w - 1.6, x + 0.5, y + h + 0.2, w + 1.6, 'torii');
+  }
+  // the shrine pavilion's pillars and roof beams
+  for (const [x, z] of [[-88, -7.5], [-88, 7.5], [-74, -7.5], [-74, 7.5]]) L.add(x - 0.4, 9, z - 0.4, x + 0.4, 17, z + 0.4, 'torii', { noNav: true });
+  L.deco(-89, 17, -8.5, -73, 17.6, 8.5, 'torii'); L.deco(-89.5, 17.6, -9.2, -72.5, 18, 9.2, 'shrine');
+  // stone lanterns lining the plateau
+  for (const [x, z] of [[-66, -16], [-66, 16], [-82, -22], [-82, 22], [-96, -8], [-96, 8]]) { L.add(x - 0.5, 8, z - 0.5, x + 0.5, 10, z + 0.5, 'shrine', { noNav: true }); L.deco(x - 0.35, 10, z - 0.35, x + 0.35, 10.6, z + 0.35, 'glowGold'); }
   // side galleries
   L.add(-14, 0, 6.5, -4, 3, Z - 0.4, 'plate'); L.stairs('x', 7, 10.6, -14, -1, 0, 3, 0.75);
   L.add(4, 0, -Z + 0.4, 14, 3, -6.5, 'plate'); L.stairs('x', -10.6, -7, 14, 1, 0, 3, 0.75);
@@ -1206,20 +1232,24 @@ function defStarHall() {
   crate(40, -6, 2, 2, 1.4); crate(41, 6, 2, 2, 1.4); crate(46, 0, 1.6, 3, 1.4);
   for (const [x, z] of [[-4, 0], [4, -3]]) L.deco(x - 0.5, 0, z - 0.5, x + 0.5, 0.05, z + 0.5, 'glowCyan');
 
-  L.spawn(-36, 0, -7); L.spawn(-36, 0, 7); L.spawn(-30, 0, 0); L.spawn(-48, 2, 6); L.spawn(-48, 2, -6);
-  L.spawn(-20, 0, 6); L.spawn(-9, 3, 8.6); L.spawn(9, 3, -8.6); L.spawn(0, 0, -6); L.spawn(0, 0, 7);
+  L.spawn(-66, 8, -6); L.spawn(-66, 8, 6); L.spawn(-80, 8, -18); L.spawn(-80, 8, 18); L.spawn(-50, 4, -9); L.spawn(-50, 4, 9);
+  L.spawn(-30, 0, 0); L.spawn(-20, 0, 6); L.spawn(-9, 3, 8.6); L.spawn(9, 3, -8.6); L.spawn(0, 0, -6); L.spawn(0, 0, 7);
   L.spawn(14, 0, 0); L.spawn(25, 0, 0); L.spawn(28, 3, 8.6); L.spawn(32, 0, -8); L.spawn(45, 0, -6); L.spawn(50, 0, 5);
 
   L.prism = new THREE.Vector3(0, 0, 0);
   L.prismAlt = new THREE.Vector3(-22, 0, -6);
-  L.shrine = new THREE.Vector3(-45, 2, 0); // where the crystal stands in Shrine Defense
-  L.light = { axis: new THREE.Vector3(1, 0, 0), r0: 95, r1: 24, half: Z };
+  L.shrine = new THREE.Vector3(-81, 9, 0); // where the crystal stands in Shrine Defense: atop the hill
+  L.light = { axis: new THREE.Vector3(1, 0, 0), r0: 134, r1: 36, half: LZ };
   L.portals = [[52, 0, -6], [52, 0, 6], [53.5, 0, 0]].map((p) => new THREE.Vector3(...p));
-  L.towers = [[-33, 0, -9], [-33, 0, 9], [-24, 0, -1.5], [-9, 3, 9.6], [9, 3, -9.6], [-16, 0, -8]].map((p) => new THREE.Vector3(...p));
+  // defences are thickest round the shrine and thin out down the corridor towards the dark
+  L.towers = [[-66, 8, -10], [-66, 8, 10], [-76, 8, -20], [-76, 8, 20], [-93, 8, -14], [-93, 8, 14], // the plateau
+    [-50, 4, -11.5], [-50, 4, 11.5],                                                                 // the landing
+    [-34, 0, -8], [-34, 0, 8], [-16, 0, -8], [-9, 3, 9.6]].map((p) => new THREE.Vector3(...p));      // the corridor
+  L.bells = [[-61, 8, -4], [-61, 8, 4], [-47, 4, 0]].map((p) => new THREE.Vector3(...p));
   L.item('mega', 46, 0, 4);
   L.item('charge', -9, 3, 7.5); L.item('charge', 28, 3, 9);
   L.item('armor', 9, 3, -7.5); L.item('armor', 30, 0, -9);
-  L.item('health', -40, 0, -9); L.item('health', -40, 0, 9); L.item('health', -18, 0, 4); L.item('health', 0, 0, -9);
+  L.item('health', -70, 8, -24); L.item('health', -70, 8, 24); L.item('health', -52, 4, 0); L.item('health', -18, 0, 4); L.item('health', 0, 0, -9);
   L.item('health', 12, 0, 5); L.item('health', 22, 0, -4); L.item('health', 38, 0, 8);
   L.env = envStarHall;
   return L;
@@ -1233,8 +1263,8 @@ function envStarHall(L, group) {
   star.position.copy(sunDir).multiplyScalar(60).add(new THREE.Vector3(0, 20, 0));
   configShadow(star, 60);
   group.add(star, star.target);
-  for (let x = -48; x <= 48; x += 16) { const pl = new THREE.PointLight(x < -30 ? 0xffc0e0 : 0x80d8ff, 30, 26, 2); pl.position.set(x + 8, 8, 0); group.add(pl); }
-  const sh = new THREE.PointLight(0xffd6a0, 60, 30, 2); sh.position.set(-46, 7, 0); group.add(sh);
+  for (let x = -40; x <= 48; x += 16) { const pl = new THREE.PointLight(x < -30 ? 0xffc0e0 : 0x80d8ff, 30, 26, 2); pl.position.set(x + 8, 8, 0); group.add(pl); }
+  for (const [x, y, z, i, r] of [[-81, 20, 0, 90, 40], [-52, 14, 0, 40, 26], [-70, 16, -18, 30, 26], [-70, 16, 18, 30, 26]]) { const sh = new THREE.PointLight(0xffd6a0, i, r, 2); sh.position.set(x, y, z); group.add(sh); }
   // the cosmos: stars, nebulae, a ringed planet and a distant galaxy, all following the camera
   const sky = new THREE.Group();
   sky.userData.followCam = new THREE.Vector3();
@@ -3778,6 +3808,7 @@ function damage(t, amt, attacker, src, push, env) {
     if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     if (attacker.rival) amt *= attacker.dmgMul * (attacker.st.empower > 0 ? 1.2 : 1);
     if (G.def && !isFoe(attacker)) amt *= attacker.tower ? modVal('towers') : modVal('power') * cmdrBoost(attacker);
+    if (attacker.commander) amt *= 0.35; // she's a leader, not a fighter
     if (G.def) amt = defBonus(attacker, t, amt, src);
     if (t.cmdMarkT > G.time) amt *= 1.2; // marked by the Commander
     if (S.iron > 0) amt *= 0.45; // Iron Body
@@ -5717,7 +5748,7 @@ function planPath(b) {
   else if (G.def && b.buildOrder && !b.raid) { if (b.buildOrder.alive || G.time > b.buildOrderT) b.buildOrder = null; else goal = b.buildOrder.pos.clone().add(tv.set(rand(-1, 1), 0, rand(-1, 1))); } // ordered to raise a fallen tower
   if (goal) {}
   else if (b.homeGuard && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-9, 9), 0, rand(-9, 9))); // held back to guard the shrine while the strike team is out
-  else if (b.commander && G.def && !ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-7, 7), 0, rand(-7, 7))); // she holds the line at the shrine
+  else if (b.commander && G.def) goal = G.def.crystal.pos.clone().add(tv.set(rand(-4, 4), 0, rand(-4, 4))); // she holds the line at the shrine
   else if (G.zone && Math.hypot(b.pos.x, b.pos.z) > G.zone.r * 0.7) goal = W.nodes[W.centerNode];
   else if (G.prism && G.prism.active && b.health > 35 && Math.random() < 0.8) goal = prismPos();
   else if (G.def && ai.retreat) goal = G.def.crystal.pos.clone().add(tv.set(rand(-3, 3), 0, rand(-3, 3)));
@@ -5776,6 +5807,7 @@ function perceive(b) {
     if (o === b.lastAttacker && G.time - b.lastAttackT < 3) s *= 0.5;
     if (o.st.form > 0) s *= 1.4; // a little wary of transformed girls
     if (G.def && o.rival && !isFoe(b)) s *= 0.25; // the girls know the rival is the real threat
+    if (b.commander && G.def && flatDist(o.pos, G.def.crystal.pos) > 15) continue; // she only fights what reaches the shrine itself
     if (o.cmdMarkT > G.time && !isFoe(b) && d < 45) s *= 0.4; // the Commander called this one out: focus fire
     if (G.def && b.rival && o.isPlayer) s *= 0.5; // ...and she wants the shrine's chosen one most of all
     if (o.mob && o.mob.construct && !b.raid && !b.isPlayer && d > 26) continue; // nobody wanders out alone for a construct
@@ -5952,6 +5984,10 @@ function botUpdate(b, dt) {
       turnToward(b, Math.atan2(-dx, -dz), 0, D.turn * 0.6 * dt);
     }
   }
+  if (b.commander && G.def) { // she never leaves the shrine: hold the dais, step back if she drifts
+    const C = G.def.crystal.pos, cx = C.x - b.pos.x, cz = C.z - b.pos.z, cd = Math.hypot(cx, cz);
+    if (cd > 6) { wx = cx / cd; wz = cz / cd; } else if (tgt) { wx *= 0.25; wz *= 0.25; }
+  }
   if (b.padFlight) { wx = 0; wz = 0; }
   [wx, wz] = safeDir(b, wx, wz);
   const sp = Math.hypot(b.vel.x, b.vel.z);
@@ -6020,7 +6056,7 @@ function updateGirlMesh(b, dt) {
 }
 
 /* ---------------- Shrine Defense (co-op PvE) ---------------- */
-const MAX_WAVE = 20, MAX_MOBS = 20, TOTEM_WAVES = [3, 7, 11, 15, 19], TOWER_HP = 700;
+const MAX_WAVE = 20, MAX_MOBS = 34, TOTEM_WAVES = [3, 7, 11, 15, 19], TOWER_HP = 700;
 const GATE_WAVES = [5, 9, 13, 17]; // an elite brute Gatekeeper leads the charge
 const MINI_WAVES = { 4: ['colossus'], 8: ['matriarch'], 12: ['wyrm'], 16: ['colossus', 'matriarch'] };
 const RIVAL_WAVES = { 6: 1, 10: 1, 14: 1, 18: 1, 20: 1 };
@@ -6547,6 +6583,17 @@ function makeMobMesh(d, elite) {
   g.traverse((o) => { if (o.isMesh && o !== ward && o !== ice) o.castShadow = true; });
   return { group: g, body, ward, ice, flashMats: [skin] };
 }
+// what each nightmare goes after: rushers barrel up to the crystal, hunters stalk the magical girls,
+// sappers tear down towers, and the rest fight whatever is in front of them
+function mobRole(type, d) {
+  if (d.boss || d.mini || d.construct || d.totem) return 'any';
+  if (type === 'brute' || type === 'knight') return 'rush';
+  if (type === 'stalker' || type === 'bat') return 'hunt';
+  if (type === 'bomber' || type === 'spitter') return 'siege';
+  if (type === 'gloom') return pick(['rush', 'rush', 'hunt', 'hunt', 'siege', 'any']);
+  if (type === 'wisp') return pick(['hunt', 'siege']);
+  return 'any';
+}
 function makeMob(type, elite = false) {
   const d = MOBS[type], D = G.def;
   const wmul = d.boss ? 1 : 1 + 0.05 * Math.max(0, D.wave - 1);
@@ -6556,6 +6603,7 @@ function makeMob(type, elite = false) {
   Object.assign(a, { mob: d, team: 'dark', hr: d.hr * (elite ? 1.2 : 1), hh: d.hh * (elite ? 1.2 : 1), health: c.hp, spawnT: 0.5, elite, eliteT: 3,
     dmgMul: (1 + 0.035 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1) * DD().dmg, cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false,
     isBoss: !!(d.boss || d.mini), mA: rand(4, 6), mB: rand(6, 8), splits: 0 });
+  a.role = mobRole(type, d);
   a.mesh = makeMobMesh(d, elite);
   scene.add(a.mesh.group);
   a.ai = { diff: { speed: 1 }, thinkT: rand(0, 0.3), target: null, path: null, pi: 0, repathT: 0, stuck: 0, shotT: rand(0.5, 1.5) };
@@ -6916,6 +6964,7 @@ function startDefense() {
   buildDarkness();
   buildShrineGuns();
   G.def.towers = W.def.towers.map((p) => makeTower(p));
+  for (const p of W.def.bells || []) makeStructure('bell', p); // the shrine's own bells
   G.def.gates = [];
   for (const p of W.def.portals) { // swirling nightmare portals
     const pg = new THREE.Group();
@@ -6937,18 +6986,18 @@ function moveGates() { // in a corridor the portals ride the edge of the darknes
     const d0 = lightDist(g.home), want = Math.min(d0, D.dark.R + 6);
     let x = g.home.x - LC.axis.x * (d0 - want), z = g.home.z - LC.axis.z * (d0 - want);
     for (let k = 0; k < 8 && blockedAt(x, z, 0.1, 0.8); k++) { x += LC.axis.x * 1.5; z += LC.axis.z * 1.5; }
-    const y = groundAt(x, z, g.home.y + 4) ?? g.home.y;
+    const y = groundAt(x, z, g.home.y + 10) ?? g.home.y;
     g.pos.set(x, y, z);
     g.mesh.position.set(x, y + 1.5, z);
   }
 }
 function waveList(n) {
   const L = [], crowd = G.def.crowd;
-  const add = (type, k) => { for (let i = 0, m = Math.round(k * crowd); i < m; i++) L.push(type); }; // fewer nightmares while you're short-handed
+  const add = (type, k) => { for (let i = 0, m = Math.round(k * crowd * 1.7); i < m; i++) L.push(type); }; // fewer nightmares while you're short-handed
   if (n === MAX_WAVE) {
     add('gloom', 8);
     const rest = [];
-    for (let i = 0; i < Math.round(22 * crowd); i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp', 'stalker', 'knight', 'weaver', 'spitter', 'bat']));
+    for (let i = 0; i < Math.round(38 * crowd); i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp', 'stalker', 'knight', 'weaver', 'spitter', 'bat']));
     rest.sort(() => Math.random() - 0.5);
     return [...L, 'boss', ...rest.slice(0, 8), 'rival', ...rest.slice(8)];
   }
@@ -7003,7 +7052,8 @@ function startWave() {
   let sub = warn.length ? warn.join(' · ') : `${D.queue.length} nightmares incoming`;
   if (TOTEM_WAVES.includes(D.wave)) {
     const C = D.crystal.pos;
-    const spots = W.def.spawns.filter((p) => flatDist(p, C) > 14);
+    let spots = W.def.spawns.filter((p) => flatDist(p, C) > 14 && lightDist(p) < D.dark.R * 0.55); // inside the light, where the girls will actually go for it
+    if (!spots.length) spots = W.def.spawns.filter((p) => flatDist(p, C) > 14 && lightDist(p) < D.dark.R - 4);
     const T = spawnMobAt('totem', pick(spots.length ? spots : W.def.spawns).clone());
     T.yaw = 0;
     D.totem = T;
@@ -7068,7 +7118,7 @@ function updateDefense(dt) {
   const alive = G.actors.filter((a) => isFoe(a) && a.alive && !isConstruct(a)).length; // constructs don't hold up the wave
   D.spawnT -= dt;
   if (D.queue.length && D.spawnT <= 0 && alive < maxMobs()) {
-    D.spawnT = (D.wave === MAX_WAVE ? 0.4 : Math.max(0.3, 0.6 - D.wave * 0.025)) / Math.sqrt(DD().crowd);
+    D.spawnT = (D.wave === MAX_WAVE ? 0.3 : Math.max(0.2, 0.42 - D.wave * 0.015)) / Math.sqrt(DD().crowd);
     spawnMob(D.queue.shift());
   }
   if (!D.queue.length && alive === 0) {
@@ -10107,7 +10157,17 @@ function mobUpdate(m, dt) {
       const dd = o.pos.distanceTo(m.pos);
       if (dd < bd && canSee(eye, o)) { bd = dd; best = o; }
     }
-    if (d.bomb) best = nearestTower(m.pos, 80) || (best && bd < 6 ? best : null);
+    if (m.role === 'rush') best = best && bd < 3.2 + m.hr && !best.tower ? best : null; // only swats at whatever blocks the way
+    else if (m.role === 'hunt') { // magical girls are the prey: the hurt and the lonely first
+      let bs = Infinity; best = null;
+      for (const o of G.actors) {
+        if (isFoe(o) || !o.alive || o.tower || o.st.invis > 0) continue;
+        const dd = o.pos.distanceTo(m.pos);
+        if (dd > 55) continue;
+        const sc = dd * (0.45 + 0.55 * o.health / maxHp(o)) * (o.isPlayer ? 0.85 : 1) * (dd < 16 || canSee(eye, o) ? 1 : 1.6);
+        if (sc < bs) { bs = sc; best = o; }
+      }
+    } else if (d.bomb || m.role === 'siege') best = nearestTower(m.pos, 140) || (best && bd < 6 ? best : null);
     else {
       const T = nearestTower(m.pos, D.event && D.event.id === 'siege' ? 32 : d.siege ? 18 : d.fly ? 22 : 9);
       if (T && (!best || (d.siege && flatDist(T.pos, m.pos) < bd + 4))) best = T;
@@ -10203,7 +10263,7 @@ function mobUpdate(m, dt) {
     }
     if (d.ward && m.cdC <= 0) { m.cdC = rand(8, 11); hexWard(m); }
     if (d.blink && m.cdB <= 0 && !tgt.tower && dist < 5) { m.cdB = 6; if (mobBlink(m, tgt.pos)) return; }
-    const hunt = m.squad && tgt === m.squad.target && (!d.ranged || dist > d.range * 0.8);
+    const hunt = ((m.squad && tgt === m.squad.target) || m.role === 'hunt' || m.role === 'siege') && (!d.ranged || dist > d.range * 0.8);
     if ((tgt.tower && !d.ranged || hunt) && dist > 8) followPath(tgt.pos);
     else if (d.ranged && dist < d.range && !(d.boss && dist < reach)) {
       shootAt(centerOf(tgt, tD));
