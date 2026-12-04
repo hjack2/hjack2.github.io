@@ -93,7 +93,7 @@ const CHARS = [
     main: { name: 'Crimson Katana', desc: 'heavy melee slashes', kind: 'melee', rate: 0.45, dmg: 42, range: 3.3, arc: 0.45, knock: 5, color: 0xff3040, sfx: 'slash', pref: 1.6, verb: 'sliced' },
     off: { name: 'Crimson Dash', cd: 6, desc: 'dash forward, slicing through anyone in your path, and gain a 50-point Crimson Ward' },
     def: { name: 'Parry Stance', cd: 10, desc: 'block everything for 1.4s and reflect 60% back, then hold a 40-point Crimson Ward' },
-    passive: { name: 'Bloodthirst', desc: 'heal 25% of all damage you deal; katana hits build a Crimson Ward shield (+10 per hit, up to 70)' },
+    passive: { name: 'Bloodthirst', desc: 'heal 20% of all damage you deal; katana hits build a Crimson Ward shield (+10 per hit, up to 70)' },
     ult: { name: 'Blood Moon Slash', desc: 'a giant crimson crescent that cuts through everyone' },
     quotes: {
       kill: ['Your blade was too dull.', 'One cut. One victory.', 'Hmph. Unworthy.', 'The crimson blade claims another!', 'Return when you\'ve trained.'],
@@ -132,6 +132,85 @@ const CHARS = [
       death: ['Everyone... fly away... safely...', 'Who\'s going to feed them now...?', 'My little friends...!', 'Tweet... tweet...'],
       ult: 'Rise from the ashes! PHOENIX PARADE!',
       transform: 'All my friends, lend me your wings! SKY SANCTUARY FORM!',
+    },
+  },  {
+    id: 'fire', name: 'Homura Blaze', title: 'Magical Girl of Fire', icon: '🔥', style: 'flame',
+    color: 0xff6a2a, hair: 0xff4a1a, outfit: 0xc8202a, accent: 0xffb03a, hp: 105, speed: 1.0,
+    main: { name: 'Blaze Ribbon', desc: 'a short-range stream of fire', kind: 'proj', rate: 0.09, dmg: 6, speed: 30, size: 0.26, knock: 0.6, spread: 0.05,
+      life: 0.45, vis: 'fire', color: 0xff7a2a, sfx: 'flame', pref: 7, verb: 'roasted', fx: 'spark' },
+    off: { name: 'Fireball', cd: 8, desc: 'a big fireball that leaves a burning patch on the ground' },
+    def: { name: 'Blaze Jet', cd: 9, desc: 'rocket up and forward, blasting the ground you leave behind' },
+    passive: { name: 'Kindling', desc: 'all your attacks set enemies ablaze (8 damage/s for 3s); every burn tick you deal heals you 2 HP' },
+    ult: { name: 'Solar Flare', desc: 'erupt like the sun, blasting and igniting everyone within 14m and healing you 40' },
+    quotes: {
+      kill: ['Burn bright, burn out!', 'Too hot to handle?', 'Well done. Extra crispy~', 'Feel the heat!', 'You got roasted!'],
+      death: ['My flame... flickers...', 'Doused... how embarrassing...', 'Just... smoke now...', 'I\'ll rekindle... I promise...'],
+      ult: 'Shine on, little sun! SOLAR FLARE!',
+      transform: 'Heart of the volcano, burst forth! CRIMSON PHOENIX FORM!',
+    },
+  },
+  {
+    id: 'ice', name: 'Yuki Frostbell', title: 'Magical Girl of Ice', icon: '❄', style: 'bob',
+    color: 0x9fe0ff, hair: 0xe8f8ff, outfit: 0x3a7ad8, accent: 0xbff4ff, hp: 100, speed: 1.0,
+    main: { name: 'Frost Shard', desc: 'fast, piercing-cold ice shards', kind: 'proj', rate: 0.22, dmg: 14, speed: 70, size: 0.15, knock: 1,
+      life: 1.5, vis: 'shard', color: 0xbff4ff, sfx: 'ice', pref: 18, verb: 'shattered', fx: 'frost' },
+    off: { name: 'Glacier Wall', cd: 10, desc: 'raise a wall of ice where you aim (up to 12m away) for 6s' },
+    def: { name: 'Ice Skates', cd: 9, desc: '+45% speed and immunity to slows for 3.5s' },
+    passive: { name: 'Frostbite', desc: 'shard hits stack Chill (8% slow each); at 5 stacks the target freezes solid for 1.2s' },
+    ult: { name: 'Absolute Zero', desc: 'freeze every enemy within 18m solid for 2.5s and deal 40 damage' },
+    quotes: {
+      kill: ['Chill out~', 'Stay frozen, okay?', 'Ice to meet you. Bye!', 'Cold as ice, sweet as snow!', 'You\'re on thin ice. Were.'],
+      death: ['I\'m... melting...?!', 'Too... warm...', 'Snowflakes... fall...', 'Brr... not like this...'],
+      ult: 'Still, silent snow... ABSOLUTE ZERO!',
+      transform: 'Winter\'s crown, rest upon me! SNOW EMPRESS FORM!',
+    },
+  },
+  {
+    id: 'idol', name: 'Kanon Melody', title: 'Magical Girl of Song', icon: '♪', style: 'idol',
+    color: 0xff70e0, hair: 0x5ad0ff, outfit: 0xffffff, accent: 0xff3ac8, hp: 95, speed: 1.05,
+    main: { name: 'Sound Wave', desc: 'piercing musical notes', kind: 'proj', rate: 0.28, dmg: 17, speed: 40, size: 0.35, knock: 1.5, pierce: true,
+      life: 0.9, vis: 'note', color: 0xff8ae8, sfx: 'note', pref: 14, verb: 'serenaded', fx: 'spark' },
+    off: { name: 'Song Swap', cd: 1.5, desc: 'switch your song: Courage (you and allies within 12m deal +20% damage) or Healing (+6 HP/s)' },
+    def: { name: 'Bass Drop', cd: 9, desc: 'a booming shockwave that blasts away everyone within 7m' },
+    passive: { name: 'Crescendo', desc: 'hitting the same target again and again stacks +6% damage, up to +36%' },
+    ult: { name: 'Live Concert', desc: 'for 8s your song reaches 24m and is twice as strong, and every beat hurts enemies in range' },
+    quotes: {
+      kill: ['Thank you, thank you~!', 'That\'s a wrap!', 'Encore? Nope!', 'You just got upstaged!', 'Hit the high note!'],
+      death: ['My voice... is gone...', 'The show... must go on...', 'Off-key... ugh...', 'Curtain... call...'],
+      ult: 'Everybody, sing with me! LIVE CONCERT!',
+      transform: 'Spotlight, find me! SUPERSTAR DIVA FORM!',
+    },
+  },
+  {
+    id: 'sweets', name: 'Mochi Sugarpop', title: 'Magical Girl of Sweets', icon: '🍬', style: 'drills',
+    color: 0xf8a0ff, hair: 0xffd0e8, outfit: 0x8ad8ff, accent: 0xff5f9a, hp: 105, speed: 1.0,
+    main: { name: 'Gumball Popper', desc: 'bouncy gumballs that arc and ricochet twice', kind: 'proj', rate: 0.3, dmg: 18, speed: 36, size: 0.2, splash: 6, radius: 1.4, knock: 2,
+      grav: 0.55, lift: 0.06, bounces: 2, life: 2.6, vis: 'gumball', color: 0xff8ac0, sfx: 'gumball', pref: 13, verb: 'gumballed', fx: 'candyPop' },
+    off: { name: 'Caramel Trap', cd: 8, desc: 'lob a caramel glob that leaves a sticky puddle: enemies slowed 60% and can\'t jump' },
+    def: { name: 'Sugar Rush', cd: 11, desc: 'eat a candy: heal 35 over 2s and run 30% faster for 4s' },
+    passive: { name: 'Sweet Tooth', desc: 'enemies you defeat drop a candy; grabbing one heals 15 HP and gives a burst of speed' },
+    ult: { name: 'Cake Avalanche', desc: 'giant cakes crash down where you aim' },
+    quotes: {
+      kill: ['Sweet dreams~', 'That was a piece of cake!', 'Sugar-coated victory!', 'You\'re toast. With jam!', 'Nom nom, next!'],
+      death: ['My... dessert...', 'Not... sweet... at all...', 'Sugar... crash...', 'Save me a cupcake...'],
+      ult: 'Let them eat cake! CAKE AVALANCHE!',
+      transform: 'Sprinkles, frosting, everything nice! PÂTISSIÈRE QUEEN FORM!',
+    },
+  },
+  {
+    id: 'wind', name: 'Sora Galewind', title: 'Magical Girl of Wind', icon: '≋', style: 'wind',
+    color: 0xb8f060, hair: 0xd8ff9a, outfit: 0xffffff, accent: 0x60c040, hp: 95, speed: 1.1,
+    main: { name: 'Wind Blade', desc: 'piercing crescent blades of wind', kind: 'proj', rate: 0.28, dmg: 18, speed: 45, size: 0.55, knock: 3, pierce: true,
+      life: 0.5, vis: 'crescent', color: 0xd8ffb0, sfx: 'wind', pref: 10, verb: 'blown away', fx: 'spark' },
+    off: { name: 'Tornado', cd: 9, desc: 'send a tornado forward that lifts, spins and shreds anyone it catches' },
+    def: { name: 'Gust Dash', cd: 5, desc: 'a burst of wind flings you in your movement direction and refreshes your double jump' },
+    passive: { name: 'Tailwind', desc: 'double jump in midair, and hold jump to glide' },
+    ult: { name: 'Hurricane', desc: 'for 6s you can fly (hold jump to rise) inside a hurricane that lifts and shreds enemies within 8m' },
+    quotes: {
+      kill: ['Gone with the wind~', 'Blown away!', 'Breezy!', 'Whoosh! Bye-bye!', 'You\'re a feather in the wind!'],
+      death: ['The wind... stopped...', 'Grounded... ugh...', 'Just a... breeze...', 'Carry me... home...'],
+      ult: 'Skies, howl for me! HURRICANE!',
+      transform: 'Seven winds, lift me high! SKY SOVEREIGN FORM!',
     },
   },
 ];
@@ -268,6 +347,14 @@ const SFX = {
   alarm: (o) => { tone(o, { type: 'square', f0: 520, f1: 520, dur: 0.18, vol: 0.08 }); tone(o, { type: 'square', f0: 390, f1: 390, dur: 0.18, vol: 0.08, at: 0.22 }); },
   crumble: (o) => { noise(o, { dur: 1.1, vol: 0.6, f0: 900, f1: 80 }); tone(o, { f0: 90, f1: 30, dur: 0.9, vol: 0.4 }); },
   build: (o) => arp(o, [523, 784, 1046, 1568], 0.08, 0.1, 0.4),
+  flame: (o) => noise(o, { dur: 0.1, vol: 0.12, f0: 900, f1: 400, type: 'bandpass', q: 0.8 }),
+  ice: (o) => { chime(o, 2637, 0, 0.07, 0.15); tone(o, { type: 'triangle', f0: 3200, f1: 2400, dur: 0.06, vol: 0.05 }); },
+  freeze: (o) => { [3136, 2637, 2093, 3520].forEach((f, i) => chime(o, f, i * 0.04, 0.08, 0.4)); noise(o, { dur: 0.4, vol: 0.2, f0: 6000, f1: 3000, type: 'highpass' }); },
+  note: (o) => { const f = pick([784, 880, 988, 1046, 1175, 1318]); chime(o, f, 0, 0.09, 0.2); chime(o, f * 1.5, 0.05, 0.05, 0.2); },
+  bass: (o) => { tone(o, { f0: 120, f1: 35, dur: 0.6, vol: 0.6 }); noise(o, { dur: 0.3, vol: 0.3, f0: 300, f1: 80 }); },
+  concert: (o) => { arp(o, [523, 659, 784, 1046, 784, 1046, 1318, 1568], 0.1, 0.12, 0.4); tone(o, { f0: 65, f1: 65, dur: 1.2, vol: 0.3 }); },
+  gumball: (o) => { tone(o, { f0: 300, f1: 900, dur: 0.1, vol: 0.12 }); tone(o, { f0: 600, f1: 300, dur: 0.08, vol: 0.06, at: 0.08 }); },
+  wind: (o) => noise(o, { dur: 0.35, vol: 0.25, f0: 600, f1: 2400, type: 'bandpass', q: 1.2 }),
   roar: (o) => { tone(o, { type: 'sawtooth', f0: 90, f1: 55, dur: 1.2, vol: 0.3 }); noise(o, { dur: 1.2, vol: 0.4, f0: 500, f1: 150 }); },
 };
 function play(name, pos = null, vol = 1) {
@@ -1064,6 +1151,39 @@ function buildViewWeapon(id) {
     g.userData.orbit = [];
     for (let k = 0; k < 2; k++) { const o = mesh(GEO.heart, basic(k ? 0xffffff : 0x8ff0c0), 0, 0, -0.36); o.scale.setScalar(0.014); g.add(o); g.userData.orbit.push(o); }
     muzzles.push(new THREE.Vector3(0, 0, -0.4));
+  } else if (id === 'fire') { // a phoenix-feather fan-staff with a living flame
+    g.add(zStick(0.02, 0.4, std(0x7a1020, { r: 0.5 }), -0.05));
+    g.add(mesh(new THREE.TorusGeometry(0.05, 0.012, 6, 18), gold, 0, 0, -0.26));
+    const core = mesh(GEO.sphere, basic(0xfff0b0), 0, 0, -0.33); core.scale.setScalar(0.035); g.add(core);
+    g.userData.flames = [];
+    for (let k = 0; k < 5; k++) { const f = mesh(new THREE.ConeGeometry(0.03, 0.12, 6), basic(k % 2 ? 0xffb03a : 0xff5a1a, { opacity: 0.85, add: true }), Math.cos(k * 1.256) * 0.03, Math.sin(k * 1.256) * 0.03, -0.34); f.rotation.x = -Math.PI / 2; g.add(f); g.userData.flames.push(f); }
+    muzzles.push(new THREE.Vector3(0, 0, -0.42));
+  } else if (id === 'ice') { // a snowflake wand
+    g.add(zStick(0.016, 0.48, std(0xe8f8ff, { r: 0.1, m: 0.3 }), -0.08));
+    const flake = new THREE.Group();
+    for (let k = 0; k < 3; k++) { const b = mesh(new THREE.BoxGeometry(0.15, 0.012, 0.012), glow(0xbff4ff, 2), 0, 0, 0); b.rotation.z = k * Math.PI / 3; flake.add(b); }
+    const gem = mesh(GEO.octa, basic(0xffffff)); gem.scale.setScalar(0.025); flake.add(gem);
+    flake.position.z = -0.36;
+    g.add(flake);
+    g.userData.spin = [flake];
+    muzzles.push(new THREE.Vector3(0, 0, -0.42));
+  } else if (id === 'idol') { // a sparkly microphone
+    g.add(zStick(0.018, 0.3, std(0xffffff, { r: 0.3 }), -0.02));
+    g.add(mesh(new THREE.TorusGeometry(0.03, 0.008, 6, 16), glow(0xff3ac8, 1.6), 0, 0, -0.17));
+    const head = mesh(new THREE.SphereGeometry(0.05, 14, 10), std(0xd8d8e8, { r: 0.3, m: 0.8 }), 0, 0, -0.22); g.add(head);
+    g.userData.orbit = [];
+    for (let k = 0; k < 2; k++) { const o = mesh(GEO.star, basic(k ? 0x5ad0ff : 0xff70e0), 0, 0, -0.42); o.scale.setScalar(0.014); g.add(o); g.userData.orbit.push(o); }
+    muzzles.push(new THREE.Vector3(0, 0, -0.28));
+  } else if (id === 'sweets') { // a lollipop popper
+    g.add(zStick(0.014, 0.4, std(0xffffff, { r: 0.4 }), -0.05));
+    const pop = mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.03, 24), std(0xff5f9a, { r: 0.2, e: 0xff5f9a, ei: 0.25 }), 0, 0, -0.32); pop.rotation.z = Math.PI / 2; g.add(pop);
+    for (let k = 0; k < 2; k++) { const sw = mesh(new THREE.TorusGeometry(0.03 + k * 0.025, 0.007, 6, 20), std(0xffffff), 0.017, 0, -0.32); sw.rotation.y = Math.PI / 2; g.add(sw); }
+    g.userData.spin = [pop];
+    muzzles.push(new THREE.Vector3(0, 0, -0.4));
+  } else if (id === 'wind') { // a feathered fan
+    g.add(zStick(0.016, 0.3, std(0x60c040, { r: 0.5 }), 0));
+    for (let k = 0; k < 5; k++) { const f = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.4 }), (k - 2) * 0.035, 0.02, -0.22 - Math.abs(k - 2) * -0.01); f.scale.set(0.03, 0.08, 0.01); f.rotation.z = -(k - 2) * 0.35; f.rotation.x = -1.2; g.add(f); }
+    muzzles.push(new THREE.Vector3(0, 0.03, -0.32));
   } else {
     const k = new THREE.Group();
     k.add(mesh(new THREE.BoxGeometry(0.014, 0.055, 0.95), std(0xeeeef4, { r: 0.15, m: 0.95 }), 0, 0, -0.55));
@@ -1105,6 +1225,21 @@ function buildHandProp(id) {
       const pt = mesh(GEO.heart, glow(k % 2 ? 0x8ff0c0 : 0xffb6dd, 1.6), Math.cos(a) * 0.06, -1.0, Math.sin(a) * 0.06);
       pt.scale.setScalar(0.045); pt.rotation.x = Math.PI / 2; g.add(pt);
     }
+  } else if (id === 'fire') {
+    g.add(yStick(0.02, 0.45, std(0x7a1020), -0.75));
+    g.add(mesh(new THREE.ConeGeometry(0.06, 0.2, 6), basic(0xff7a2a, { opacity: 0.85, add: true }), 0, -1.05, 0).rotateX(Math.PI));
+  } else if (id === 'ice') {
+    g.add(yStick(0.016, 0.5, std(0xe8f8ff, { m: 0.3 }), -0.78));
+    const s = mesh(GEO.star, glow(0xbff4ff, 2.2), 0, -1.06, 0); s.scale.setScalar(0.08); s.rotation.x = Math.PI / 2; g.add(s);
+  } else if (id === 'idol') {
+    g.add(yStick(0.02, 0.28, std(0xffffff), -0.68));
+    g.add(mesh(new THREE.SphereGeometry(0.055, 10, 8), std(0xd8d8e8, { m: 0.8 }), 0, -0.86, 0));
+  } else if (id === 'sweets') {
+    g.add(yStick(0.014, 0.45, std(0xffffff), -0.75));
+    g.add(mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.03, 20), std(0xff5f9a, { e: 0xff5f9a, ei: 0.3 }), 0, -1.06, 0).rotateX(Math.PI / 2));
+  } else if (id === 'wind') {
+    g.add(yStick(0.016, 0.3, std(0x60c040), -0.65));
+    for (let k = 0; k < 5; k++) { const f = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.4 }), (k - 2) * 0.04, -0.88, 0); f.scale.set(0.035, 0.09, 0.01); f.rotation.z = Math.PI - (k - 2) * 0.35; g.add(f); }
   } else {
     g.add(yStick(0.025, 0.22, std(0x7a1020), -0.6));
     g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), std(0xffd76a, { m: 0.8 }), 0, -0.72, 0));
@@ -1198,6 +1333,47 @@ function makeGirl(c) {
     for (let k = 0; k < 7; k++) { // twinkling stars caught in her hair
       const s = mesh(GEO.star, basic(0xffffff), rand(-0.25, 0.25), rand(-0.7, 0.2), rand(0.1, 0.3)); s.scale.setScalar(rand(0.015, 0.03)); head.add(s);
     }
+  } else if (c.style === 'flame') {
+    for (let k = 0; k < 7; k++) { // hair that flickers upward like flames
+      const f = mesh(new THREE.ConeGeometry(0.09, 0.42, 6), k % 2 ? hair : std(0xffb03a, { e: 0xff6a1a, ei: 0.6 }), (k - 3) * 0.07, 0.3 + Math.cos((k - 3) * 0.5) * 0.08, 0.1 + Math.abs(k - 3) * 0.02);
+      f.rotation.z = -(k - 3) * 0.22; f.rotation.x = -0.35; head.add(f);
+    }
+    const tail = mesh(new THREE.ConeGeometry(0.12, 0.6, 8), hair, 0, -0.15, 0.3); tail.rotation.x = 2.4; head.add(tail);
+    const clip = mesh(GEO.star, glow(0xffb03a, 2), 0.22, 0.12, -0.05); clip.scale.setScalar(0.05); head.add(clip);
+  } else if (c.style === 'bob') {
+    const bob = mesh(new THREE.SphereGeometry(0.27, 16, 12), hair, 0, -0.02, 0.05); bob.scale.set(1.05, 0.95, 1); head.add(bob);
+    const flake = mesh(GEO.star, glow(0xbff4ff, 2), 0.2, 0.16, -0.08); flake.scale.setScalar(0.06); head.add(flake);
+    const earmuff = mesh(new THREE.TorusGeometry(0.25, 0.03, 6, 20, Math.PI), std(0x3a7ad8), 0, 0.02, 0.02); head.add(earmuff);
+    for (const sx of [-1, 1]) head.add(mesh(new THREE.SphereGeometry(0.075, 10, 8), std(0xffffff, { r: 0.9 }), sx * 0.25, 0, 0.02));
+  } else if (c.style === 'idol') {
+    for (const sx of [-1, 1]) { // long idol twintails
+      const tail = mesh(new THREE.SphereGeometry(0.13, 12, 10), hair, sx * 0.3, -0.3, 0.1); tail.scale.set(0.55, 2.6, 0.55); tail.rotation.z = sx * 0.12; head.add(tail);
+      const scrunchie = mesh(new THREE.TorusGeometry(0.06, 0.025, 6, 12), accent, sx * 0.27, 0.08, 0.07); scrunchie.rotation.y = Math.PI / 2; head.add(scrunchie);
+    }
+    const mic = new THREE.Group(); // headset mic
+    mic.add(mesh(new THREE.TorusGeometry(0.245, 0.015, 6, 24, Math.PI), std(0x2a2a3a), 0, 0.03, 0.0));
+    const arm = mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.2, 6), std(0x2a2a3a), 0.2, -0.12, -0.12); arm.rotation.x = 1.1; mic.add(arm);
+    mic.add(mesh(new THREE.SphereGeometry(0.025, 8, 6), glow(0xff3ac8, 2), 0.17, -0.18, -0.21));
+    head.add(mic);
+    const star = mesh(GEO.star, glow(0xff70e0, 2), -0.2, 0.18, -0.08); star.scale.setScalar(0.05); head.add(star);
+  } else if (c.style === 'drills') {
+    for (const sx of [-1, 1]) { // twin ringlet curls, like candy swirls
+      for (let k = 0; k < 4; k++) head.add(mesh(new THREE.TorusGeometry(0.075 - k * 0.008, 0.035, 6, 14), hair, sx * 0.3, -0.05 - k * 0.12, 0.06).rotateX(Math.PI / 2));
+      const bow = mesh(GEO.heart, accent, sx * 0.24, 0.17, 0.02); bow.scale.setScalar(0.055); head.add(bow);
+    }
+    const lolli = new THREE.Group(); // a lollipop hairpin
+    lolli.add(mesh(new THREE.CylinderGeometry(0.008, 0.008, 0.18, 6), std(0xffffff), 0, -0.09, 0));
+    lolli.add(mesh(new THREE.TorusGeometry(0.045, 0.02, 6, 16), std(0xff5f9a, { e: 0xff5f9a, ei: 0.3 }), 0, 0.02, 0));
+    lolli.position.set(0.18, 0.24, -0.04); lolli.rotation.z = -0.5;
+    head.add(lolli);
+  } else if (c.style === 'wind') {
+    for (let k = 0; k < 5; k++) { // short windswept hair, flicking back
+      const f = mesh(new THREE.ConeGeometry(0.07, 0.36, 6), hair, (k - 2) * 0.09, 0.08 + Math.cos(k) * 0.04, 0.24); f.rotation.x = 1.9; head.add(f);
+    }
+    for (const sx of [-1, 1]) { // ribbons streaming behind
+      const rib = mesh(new THREE.BoxGeometry(0.05, 0.02, 0.5), accent, sx * 0.12, 0.12, 0.42); rib.rotation.set(0.3, sx * 0.25, 0); head.add(rib);
+    }
+    const feather = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.5 }), -0.2, 0.2, -0.05); feather.scale.set(0.035, 0.08, 0.02); feather.rotation.z = 0.6; head.add(feather);
   } else if (c.style === 'buns') {
     for (const sx of [-1, 1]) {
       head.add(mesh(new THREE.SphereGeometry(0.11, 12, 10), hair, sx * 0.17, 0.2, 0.06));
@@ -1237,9 +1413,11 @@ function makeGirl(c) {
   parry.rotation.x = Math.PI / 2; parry.visible = false;
   const ward = mesh(new THREE.SphereGeometry(1.05, 18, 12), basic(c.id === 'sword' ? 0xff3a4a : 0xffd76a, { opacity: 0.18, add: true }), 0, 0.95, 0);
   ward.scale.y = 1.1; ward.visible = false;
-  g.add(bubble, parry, ward);
-  g.traverse((o) => { if (o.isMesh && o !== bubble && o !== parry && o !== ward) o.castShadow = true; });
-  return { group: g, legs, arms, head, flashMats, formParts, bubble, parry, ward, wings: formParts.children.slice(0, 2) };
+  const ice = mesh(new THREE.BoxGeometry(1.1, 2.1, 1.1), new THREE.MeshStandardMaterial({ color: 0xcff4ff, emissive: 0x5ab8ff, emissiveIntensity: 0.3, roughness: 0.05, transparent: true, opacity: 0.55 }), 0, 1.0, 0);
+  ice.visible = false;
+  g.add(bubble, parry, ward, ice);
+  g.traverse((o) => { if (o.isMesh && o !== bubble && o !== parry && o !== ward && o !== ice) o.castShadow = true; });
+  return { group: g, legs, arms, head, flashMats, formParts, bubble, parry, ward, ice, wings: formParts.children.slice(0, 2) };
 }
 
 /* ---------------- effects ---------------- */
@@ -1437,6 +1615,7 @@ function updateVM(dt, p) {
     VM.root.position.z = -0.5;
     VM.root.rotation.x = 0;
   }
+  if (w.group.userData.flames) w.group.userData.flames.forEach((f, k) => { f.scale.setScalar(0.8 + Math.random() * 0.5 + (VM.flashT > 0 ? 0.6 : 0)); });
   if (w.group.userData.spin) w.group.userData.spin.forEach((r, k) => { r.rotation.x = t * (2 + k); r.rotation.y = t * (1.5 + k); });
   if (w.group.userData.orbit) w.group.userData.orbit.forEach((o, k) => {
     const a = t * 3 + (k * Math.PI) / 2;
@@ -1467,7 +1646,7 @@ function updateVM(dt, p) {
 }
 
 /* ---------------- game state ---------------- */
-const G = { matchId: 0, state: 'menu', actors: [], player: null, projectiles: [], pickups: [], vortices: [], meteors: [], familiars: [], telegraphs: [], time: 0, matchTime: 0, over: false, mode: 'dm', zone: null, zoneMesh: null, menuT: 0, prism: null };
+const G = { matchId: 0, state: 'menu', actors: [], player: null, projectiles: [], pickups: [], vortices: [], meteors: [], familiars: [], telegraphs: [], fields: [], walls: [], candies: [], time: 0, matchTime: 0, over: false, mode: 'dm', zone: null, zoneMesh: null, menuT: 0, prism: null };
 const input = { keys: {}, fire: false };
 const HUD = { hurt: 0, hit: 0, centerT: 0, pickupT: 0, sbT: 0, targetT: 0 };
 
@@ -1475,6 +1654,7 @@ const newStatus = () => ({
   charm: 0, charmBy: null, heal: 0, healRate: 0, bubble: 0, invis: 0, speed: 0, parry: 0,
   thunder: 0, thunderTick: 0, deadeye: 0, dash: 0, dashDir: new THREE.Vector3(), dashHit: new Set(),
   blinkInv: 0, form: 0, transforming: 0, fxT: 0, shield: 0, shieldT: 0, soak: 0, guard: 0, empower: 0,
+  burn: 0, burnTick: 0, burnBy: null, chill: 0, chillT: 0, frozen: 0, frostImm: 0, sticky: 0, skate: 0, valor: 0, valorMul: 1, concert: 0, hurricane: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -1484,7 +1664,7 @@ function makeActor(c, isPlayer, suffix = '') {
     alive: false, frags: 0, deaths: 0, lives: ROYALE_LIVES, eliminated: false, placement: 0,
     grounded: false, padFlight: false, padCd: 0, protect: 0, respawnT: 0,
     lastAttacker: null, lastAttackT: -99, lastHurtT: -99, zoneT: 0, decayT: 0, flash: 0, animT: 0, killer: null,
-    staticN: 0, famT: 2, focus: null, focusT: 0,
+    staticN: 0, famT: 2, focus: null, focusT: 0, song: 'valor', crescT: null, crescN: 0, crescLast: -99, airJumps: 1, jumpPrev: false,
   };
   if (!isPlayer && !c.mob) {
     a.mesh = makeGirl(c);
@@ -1743,7 +1923,7 @@ function finishTransform(a) {
 /* ---------------- combat ---------------- */
 const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tC = new THREE.Vector3(), tD = new THREE.Vector3();
 const nameTag = (a) => `<span style="color:${hex(a.color)}">${a.isPlayer ? 'You' : a.name}</span>`;
-const canAct = (a) => a.alive && a.st.charm <= 0 && a.st.transforming <= 0 && a.st.dash <= 0 && a.st.deadeye <= 0;
+const canAct = (a) => a.alive && a.st.charm <= 0 && a.st.transforming <= 0 && a.st.dash <= 0 && a.st.deadeye <= 0 && a.st.frozen <= 0;
 function reveal(a) { if (a.st.invis > 0) { a.st.invis = 0; burst(centerOf(a, tA), 12, 3, [0x444444, 0xff5f9a], 0.4, 0.1); } a.protect = 0; }
 
 function attack(a) {
@@ -1839,6 +2019,21 @@ function projMesh(cfg) {
     const h = mesh(GEO.sphere, basic(0x8a6aff, { opacity: 0.5, add: true })); h.scale.setScalar(1.8); m.add(h);
   } else if (v === 'crescent') {
     m = mesh(GEO.crescent, basic(cfg.color, { opacity: 0.85, add: true, side: THREE.DoubleSide }));
+  } else if (v === 'shard') {
+    m = mesh(GEO.octa, basic(cfg.color));
+    m.scale.set(0.6, 0.6, 2.4);
+    m.userData.face = true;
+  } else if (v === 'note') {
+    m = new THREE.Group();
+    const head = mesh(GEO.sphere, basic(cfg.color), 0, -0.4, 0); head.scale.set(0.45, 0.35, 0.35); m.add(head);
+    m.add(mesh(new THREE.BoxGeometry(0.08, 0.9, 0.08), basic(cfg.color), 0.38, 0.05, 0));
+    const flag = mesh(new THREE.BoxGeometry(0.35, 0.12, 0.06), basic(cfg.color), 0.52, 0.45, 0); flag.rotation.z = -0.5; m.add(flag);
+    const h = mesh(GEO.sphere, basic(0x5ad0ff, { opacity: 0.3, add: true })); h.scale.setScalar(1.1); m.add(h);
+  } else if (v === 'gumball') {
+    m = mesh(GEO.sphere, std(pick([0xff8ac0, 0x8ad8ff, 0xffd76a, 0xb8f060, 0xf8a0ff]), { r: 0.15, m: 0.1, e: 0x331122, ei: 0.4 }));
+  } else if (v === 'caramel') {
+    m = mesh(GEO.sphere, std(0xd8883a, { r: 0.1, e: 0x5a2a0a, ei: 0.4 }));
+    m.scale.set(1, 0.8, 1);
   } else if (v === 'petal') {
     m = mesh(GEO.heart, basic(cfg.color));
     m.scale.set(0.8, 1.2, 0.5);
@@ -1847,7 +2042,7 @@ function projMesh(cfg) {
     m.add(mesh(GEO.sphere, basic(0xfff0b0)));
     const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.6, add: true })); h.scale.setScalar(1.8); m.add(h);
   } else m = mesh(GEO.star, basic(cfg.color));
-  if (v === 'wave' || v === 'crescent') m.userData.face = true;
+  if (v === 'wave' || v === 'crescent' || v === 'shard') m.userData.face = true;
   const wrap = new THREE.Group();
   m.scale.multiplyScalar(s);
   wrap.add(m);
@@ -1859,7 +2054,8 @@ function shoot(a, cfg) {
   const m = projMesh(cfg);
   const start = eye.clone().addScaledVector(fwd, 0.3);
   if (cfg.flat) { fwd.y = Math.max(fwd.y, -0.05) * 0.3; fwd.normalize(); start.y -= 0.6; }
-  if (cfg.grav) { fwd.y += 0.25; fwd.normalize(); }
+  if (cfg.grav) { fwd.y += cfg.lift ?? 0.25; fwd.normalize(); }
+  if (cfg.spread) spreadDir(fwd.clone(), a.yaw, cfg.spread, fwd);
   m.position.copy(start);
   scene.add(m);
   G.projectiles.push({ owner: a, cfg, pos: start, vel: fwd.clone().multiplyScalar(cfg.speed), life: cfg.life, m, trailT: 0, hit: new Set() });
@@ -1918,6 +2114,22 @@ function updateProjectiles(dt) {
       } else if (t < hitT) { hitT = t; hitA = a; }
     }
     p.life -= dt;
+    if (hitT < len && !hitA && cfg.bounces && (p.bounced || 0) < cfg.bounces && p.life > 0) { // ricochet off walls & floors
+      p.bounced = (p.bounced || 0) + 1;
+      p.pos.addScaledVector(dir, Math.max(hitT - 0.05, 0));
+      let flipped = false;
+      for (let k = 0; k < 3; k++) {
+        const comp = p.vel.getComponent(k);
+        if (Math.abs(comp) < 0.01) continue;
+        tC.set(0, 0, 0).setComponent(k, Math.sign(comp));
+        if (rayWorld(p.pos, tC, 0.35) < 0.35) { p.vel.setComponent(k, -comp * 0.8); flipped = true; }
+      }
+      if (!flipped) p.vel.negate().multiplyScalar(0.7);
+      p.m.position.copy(p.pos);
+      burst(p.pos, 5, 2, [cfg.color, 0xffffff], 0.3, 0.06);
+      play('gumball', p.pos, 0.35);
+      continue;
+    }
     if (hitT < len || p.life <= 0) {
       const at = p.pos.clone().addScaledVector(dir, Math.max(hitT - 0.05, 0));
       impact(p, at, hitA);
@@ -1950,6 +2162,7 @@ function impact(p, at, hitA) {
   // a direct hit is excluded from the splash only when it already took direct damage
   if (cfg.splash) explode(at, owner, cfg.splash, cfg.radius, cfg.knock, cfg.dmg ? hitA : null, cfg);
   if (cfg.vortex) makeVortex(at, owner);
+  if (cfg.field) makeField(cfg.field, at, owner);
   if (cfg.blackhole) makeBlackHole(at, owner);
   const fx = cfg.fx;
   if (fx === 'none') return;
@@ -1980,6 +2193,11 @@ function impact(p, at, hitA) {
     play('water', at);
   } else if (fx === 'drip') {
     burst(at, 4, 3, [0x5fc8ff, 0xffffff], 0.3, 0.06, 0.6);
+  } else if (fx === 'frost') {
+    burst(at, 6, 3, [0xbff4ff, 0xffffff], 0.35, 0.06, 0.5);
+  } else if (fx === 'candyPop') {
+    burst(at, 12, 4, [0xff8ac0, 0x8ad8ff, 0xffd76a, 0xffffff], 0.4, 0.08, 0.4);
+    play('pop', at, 0.4);
   } else if (fx === 'spark') {
     burst(at, 4, 3, [cfg.color, 0xffffff], 0.3, 0.06);
   } else if (fx === 'fireBoom') {
@@ -2036,6 +2254,7 @@ function damage(t, amt, attacker, src, push, env) {
       return 0;
     }
     if (attacker.st.form > 0) amt *= 1.5;
+    if (attacker.st.valor > 0) amt *= attacker.st.valorMul; // Kanon's Song of Courage
     amt = passiveOut(attacker, t, amt, src);
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
@@ -2086,12 +2305,13 @@ function passiveOut(A, t, amt, src) {
   const id = A.char.id;
   if (id === 'love' && t.st.charm > 0) return amt * 1.4;
   if (id === 'guns' && t.health < t.char.hp * 0.35) return amt * 1.35;
+  if (id === 'idol' && t === A.crescT && G.time - A.crescLast < 2.5) return amt * (1 + 0.06 * A.crescN);
   return amt;
 }
 function passiveAfter(A, t, dealt, src) {
   const id = A.char.id, main = src === A.char.main;
   if (id === 'sword') {
-    healActor(A, dealt * 0.25);
+    healActor(A, dealt * 0.2);
     if (main) giveWard(A, 10, 4, 70);
   } else if (id === 'water' && main) t.st.soak = 1.5;
   else if (id === 'lightning' && main && ++A.staticN % 4 === 0 && t.alive) {
@@ -2100,8 +2320,15 @@ function passiveAfter(A, t, dealt, src) {
     burst(c, 10, 4, [0xffe14d, 0xffffff], 0.3, 0.07);
     damage(t, 20, A, SK.static);
   } else if (id === 'summon' && main) { A.focus = t; A.focusT = G.time + 4; }
+  else if (id === 'fire' && src !== SK.burn) applyBurn(t, A, 3);
+  else if (id === 'ice' && main) addChill(t);
+  else if (id === 'idol' && main) {
+    A.crescN = t === A.crescT && G.time - A.crescLast < 2.5 ? Math.min(6, A.crescN + 1) : 0;
+    A.crescT = t; A.crescLast = G.time;
+  }
 }
-function onKill(killer) {
+function onKill(killer, victim) {
+  if (killer && killer.char && killer.char.id === 'sweets' && victim) dropCandy(victim.pos, killer);
   if (killer && killer.char && killer.char.id === 'love' && killer.alive) {
     healActor(killer, 25);
     burst(centerOf(killer, tC), 12, 3, [0xff7ac3, 0xffffff], 0.5, 0.08);
@@ -2122,7 +2349,7 @@ function killActor(v, killer, verb, env) {
   if (killer && killer !== v) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 15);
-    onKill(killer);
+    onKill(killer, v);
     const vb = (verb || 'defeated').includes('{v}') ? verb : `${verb || 'defeated'} {v}`;
     feed(`${nameTag(killer)} ${vb.replace('{v}', nameTag(v))}`);
     if (killer.isPlayer) {
@@ -2165,7 +2392,7 @@ function mobDeath(v, killer) {
   if (killer && !killer.mob) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 3);
-    onKill(killer);
+    onKill(killer, v);
   }
   const c = centerOf(v, new THREE.Vector3());
   burst(c, boss ? 160 : 22, boss ? 14 : 5, [v.mob.color, 0x111111, v.mob.eye, 0xffffff], boss ? 1.5 : 0.6, boss ? 0.25 : 0.12, 0.5);
@@ -2213,6 +2440,18 @@ const SK = {
   blackHole: { dmg: 0, speed: 24, size: 0.45, life: 3, vis: 'hole', color: 0x8a6aff, blackhole: true, verb: 'Big Banged', fx: 'none' },
   supernova: { verb: 'Big Banged' },
   static: { verb: 'static-shocked' },
+  burn: { verb: 'burned' },
+  fireball: { dmg: 30, splash: 40, radius: 4, knock: 6, speed: 32, size: 0.55, life: 3, vis: 'fire', color: 0xff5a1a, field: 'fire', verb: 'fireballed', fx: 'fireBoom' },
+  blazeJet: { verb: 'scorched' },
+  solar: { verb: 'solar-flared' },
+  zero: { verb: 'froze' },
+  bass: { verb: 'bass-dropped' },
+  beat: { verb: 'rocked' },
+  caramelGlob: { dmg: 10, speed: 26, size: 0.35, life: 3, grav: 1, lift: 0.2, vis: 'caramel', color: 0xd8883a, field: 'caramel', verb: 'caramelized', fx: 'candyPop' },
+  caramel: { verb: 'caramelized' },
+  cake: { verb: 'flattened' },
+  tornado: { verb: 'swept up' },
+  hurricane: { verb: 'shredded' },
   famShot: { dmg: 5, speed: 42, size: 0.13, life: 1.4, vis: 'petal', color: 0xb8ffd8, homing: 0.7, verb: 'pecked', fx: 'spark' },
   phoenixFire: { dmg: 20, splash: 22, radius: 2.8, knock: 3, speed: 34, size: 0.32, life: 2.2, vis: 'fire', color: 0xff8a2a, verb: 'scorched', fx: 'fireBoom' },
 };
@@ -2277,6 +2516,96 @@ const SKILL_FN = {
       for (let k = familiarsOf(a).length; k < FAM_MAX; k++) summonFamiliar(a);
       playAt('phoenix', a);
     },
+  },
+  fire: {
+    off(a) { shoot(a, SK.fireball); playAt('flame', a, 1.4); },
+    def(a) {
+      const at = a.pos.clone().setY(a.pos.y + 0.4);
+      explode(at, a, 25, 3.5, 7, a, SK.blazeJet);
+      boom(at, 3.5, 0xff7a2a, 0.35);
+      burst(at, 40, 7, [0xff5a1a, 0xffb03a, 0xffffff], 0.6, 0.12);
+      const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+      a.vel.set(fx * 10, 13, fz * 10);
+      a.grounded = false; a.padFlight = false;
+      a.st.blinkInv = 0.25;
+      playAt('boom', a, 0.7);
+    },
+    ult(a) {
+      const c = centerOf(a, new THREE.Vector3());
+      explode(c, a, 70, 14, 12, a, SK.solar);
+      boom(c, 14, 0xffb03a, 0.7); boom(c, 8, 0xffffff, 0.4);
+      burst(c, 140, 16, [0xff5a1a, 0xffb03a, 0xffe060, 0xffffff], 1.2, 0.2, 0.1);
+      ring(a.pos, 0xff7a2a, 1, 15, 0.8);
+      flashLight(c, 0xff8a2a, 500, 0.7);
+      healActor(a, 40);
+      playAt('bigBoom', a);
+    },
+  },
+  ice: {
+    off(a) { raiseIceWall(a); },
+    def(a) { a.st.skate = 3.5; a.st.chill = 0; a.st.sticky = 0; playAt('ice', a, 1.3); ring(a.pos, 0xbff4ff, 0.3, 2.5, 0.5); },
+    ult(a) {
+      let n = 0;
+      for (const o of G.actors) {
+        if (!isEnemy(a, o) || o.pos.distanceTo(a.pos) > 18) continue;
+        damage(o, 40, a, SK.zero);
+        freeze(o, 2.5);
+        n++;
+      }
+      ring(a.pos, 0xbff4ff, 1, 18, 1);
+      ring(a.pos, 0xffffff, 0.5, 14, 0.8, 1);
+      burst(centerOf(a, tC), 120, 14, [0xbff4ff, 0xffffff, 0x7fd8ff], 1.2, 0.16, 0.1);
+      flashLight(centerOf(a, tC), 0x9fe0ff, 400, 0.6);
+      playAt('freeze', a, 1.5);
+    },
+  },
+  idol: {
+    off(a) {
+      a.song = a.song === 'heal' ? 'valor' : 'heal';
+      a.beatT = 0;
+      if (a.isPlayer) centerMsg(a.song === 'heal' ? '♪ Song of Healing ♪' : '♪ Song of Courage ♪', 1);
+      playAt('note', a, 1.2);
+    },
+    def(a) {
+      const c = centerOf(a, new THREE.Vector3());
+      explode(c, a, 35, 7, 16, a, SK.bass);
+      ring(a.pos, 0xff70e0, 0.5, 8, 0.5); ring(a.pos, 0x5ad0ff, 0.5, 6, 0.4, 1);
+      burst(c, 50, 9, [0xff70e0, 0x5ad0ff, 0xffffff], 0.6, 0.12);
+      playAt('bass', a);
+    },
+    ult(a) { a.st.concert = 8; a.beatT = 0; playAt('concert', a); },
+  },
+  sweets: {
+    off(a) { shoot(a, SK.caramelGlob); playAt('gumball', a, 1.3); },
+    def(a) { a.st.heal = 2; a.st.healRate = 17.5; a.st.speed = 4; burst(centerOf(a, tC), 20, 3, [0xff5f9a, 0x8ad8ff, 0xffd76a], 0.5, 0.08); playAt('pickup', a); },
+    ult(a) {
+      const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+      const at = eye.addScaledVector(fwd, Math.min(trace(eye.clone(), fwd, 60, a, false).t, 60));
+      telegraph(at, 5, 1.1, 95, a, { color: 0xff8ac0, cake: true, src: SK.cake });
+      for (let k = 0; k < 4; k++) {
+        const ang = k * 1.57 + rand(-0.4, 0.4);
+        telegraph(at.clone().add(tv.set(Math.cos(ang) * 6, 0, Math.sin(ang) * 6)), 3.2, 1.3 + k * 0.2, 55, a, { color: 0xffd0e8, cake: true, src: SK.cake });
+      }
+      playAt('ult', a);
+    },
+  },
+  wind: {
+    off(a) {
+      const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+      makeField('tornado', a.pos.clone().add(tv.set(fx * 2, 0, fz * 2)), a, new THREE.Vector3(fx * 10, 0, fz * 10));
+      playAt('wind', a, 1.6);
+    },
+    def(a) {
+      let dx = a.lastWish.x, dz = a.lastWish.z;
+      if (Math.hypot(dx, dz) < 0.1) { dx = -Math.sin(a.yaw); dz = -Math.cos(a.yaw); }
+      const l = Math.hypot(dx, dz); dx /= l; dz /= l;
+      a.vel.x = dx * 22; a.vel.z = dz * 22; a.vel.y = Math.max(a.vel.y, 4);
+      a.grounded = false; a.padFlight = false;
+      a.airJumps = 1;
+      burst(centerOf(a, tC), 24, 5, [0xffffff, 0xd8ffb0], 0.4, 0.08);
+      playAt('wind', a);
+    },
+    ult(a) { a.st.hurricane = 6; a.airJumps = 1; playAt('wind', a, 2); },
   },
 };
 function spawnProjAt(owner, cfg, pos, vel) {
@@ -2518,6 +2847,215 @@ function updateBlackHole(v, dt, i) {
 }
 
 /* per-frame status handling */
+/* ---------------- elemental effects: burn, chill & freeze ---------------- */
+function applyBurn(t, by, dur = 3) {
+  if (!t.alive || t.char.id === 'fire' || t.tower) return;
+  if (t.st.burn <= 0) t.st.burnTick = 0.5;
+  t.st.burn = Math.max(t.st.burn, dur);
+  t.st.burnBy = by;
+}
+function freeze(t, dur) {
+  if (!t.alive || t.tower || (t.mob && t.mob.totem)) return;
+  if (t.mob && t.mob.boss) dur *= 0.5;
+  if (t.st.frozen <= 0) { burst(centerOf(t, tC), 24, 4, [0xbff4ff, 0xffffff, 0x7fd8ff], 0.6, 0.1); play('freeze', t.isPlayer ? null : t.pos, 0.7); }
+  t.st.frozen = Math.max(t.st.frozen, dur);
+  t.st.chill = 0;
+  t.st.charm = 0; t.st.dash = 0;
+  if (t.ai) t.windT = t.rushT = 0;
+}
+function addChill(t) {
+  const S = t.st;
+  if (!t.alive || S.frozen > 0 || S.frostImm > 0 || t.tower) return;
+  S.chill = Math.min(5, S.chill + 1);
+  S.chillT = 3;
+  if (S.chill >= 5) { freeze(t, 1.2); S.frostImm = 4; }
+}
+
+/* ---------------- ground fields: fire patches, caramel, tornadoes ---------------- */
+function makeField(kind, at, owner, vel = null) {
+  const y = kind === 'tornado' ? at.y : (groundAt(at.x, at.z, at.y + 1) ?? at.y);
+  const pos = new THREE.Vector3(at.x, y, at.z);
+  const g = new THREE.Group();
+  let r = 3.5, t = 4;
+  if (kind === 'fire') {
+    const d = mesh(new THREE.CircleGeometry(1, 28), basic(0xff5a1a, { opacity: 0.4, add: true, side: THREE.DoubleSide })); d.rotation.x = -Math.PI / 2; d.position.y = 0.06; g.add(d);
+  } else if (kind === 'caramel') {
+    r = 4; t = 5;
+    const d = mesh(new THREE.CircleGeometry(1, 28), std(0xc8782a, { r: 0.15, m: 0.1, e: 0x5a2a0a, ei: 0.3 })); d.rotation.x = -Math.PI / 2; d.position.y = 0.05; g.add(d);
+    for (let k = 0; k < 6; k++) { const b = mesh(new THREE.SphereGeometry(0.12, 8, 6), std(0xe8a050, { r: 0.1 }), rand(-0.7, 0.7), 0.05, rand(-0.7, 0.7)); b.scale.y = 0.4; g.add(b); }
+  } else if (kind === 'tornado') {
+    r = 2.8; t = 3.5;
+    for (let k = 0; k < 3; k++) {
+      const c = mesh(new THREE.CylinderGeometry(1.1 - k * 0.25, 0.25, 4.2, 16, 1, true), basic(k ? 0xffffff : 0xd8ffb0, { opacity: 0.28 - k * 0.06, add: true, side: THREE.DoubleSide }), 0, 2.1, 0);
+      c.scale.setScalar(1 + k * 0.15); g.add(c);
+    }
+  }
+  if (kind !== 'tornado') g.children.forEach((c) => { if (!c.geometry.type.startsWith('Sphere')) c.scale.setScalar(r); else c.position.multiplyScalar(r); });
+  g.position.copy(pos);
+  scene.add(g);
+  G.fields.push({ kind, pos, r, t, max: t, owner, g, tick: 0, vel: vel ? vel.clone() : null, hit: new Map() });
+}
+function updateFields(dt) {
+  for (let i = G.fields.length - 1; i >= 0; i--) {
+    const F = G.fields[i];
+    F.t -= dt; F.tick -= dt;
+    const doTick = F.tick <= 0;
+    if (doTick) F.tick = F.kind === 'tornado' ? 0.35 : 0.5;
+    if (F.vel) {
+      F.pos.addScaledVector(F.vel, dt);
+      const g = groundAt(F.pos.x, F.pos.z, F.pos.y + 2);
+      if (g !== null && g > F.pos.y - 3) F.pos.y += (g - F.pos.y) * Math.min(1, dt * 8);
+      F.g.position.copy(F.pos);
+      F.g.children.forEach((c, k) => { c.rotation.y += dt * (8 + k * 3); });
+    }
+    if (F.kind === 'fire' && Math.random() < dt * 30) spawnPart(tC.set(F.pos.x + rand(-1, 1) * F.r * 0.7, F.pos.y + 0.2, F.pos.z + rand(-1, 1) * F.r * 0.7), bv.set(0, rand(1.5, 3), 0), 0.6, 0.1, pick([0xff5a1a, 0xffb03a, 0xffe060]));
+    if (F.kind === 'tornado' && Math.random() < dt * 40) { const a = rand(0, 6.28); spawnPart(tC.set(F.pos.x + Math.cos(a) * 1.2, F.pos.y + rand(0, 4), F.pos.z + Math.sin(a) * 1.2), bv.set(-Math.sin(a) * 6, 1, Math.cos(a) * 6), 0.4, 0.06, pick([0xffffff, 0xd8ffb0])); }
+    for (const a of G.actors) {
+      if (!isEnemy(F.owner, a)) continue;
+      const d = flatDist(a.pos, F.pos);
+      if (d > F.r + a.hr || a.pos.y - F.pos.y > (F.kind === 'tornado' ? 6 : 1.5) || a.pos.y < F.pos.y - 1.5) continue;
+      if (F.kind === 'fire') { if (doTick) applyBurn(a, F.owner, 2); }
+      else if (F.kind === 'caramel') { a.st.sticky = 0.3; if (doTick) damage(a, 3, F.owner, SK.caramel); }
+      else if (F.kind === 'tornado') {
+        const km = knockMul(a);
+        if (km > 0) {
+          a.vel.x += ((F.pos.x - a.pos.x) * 6 + F.vel.x * 2) * dt * km;
+          a.vel.z += ((F.pos.z - a.pos.z) * 6 + F.vel.z * 2) * dt * km;
+          if (a.pos.y < F.pos.y + 3.5) a.vel.y = Math.max(a.vel.y, 7 * km);
+          a.grounded = false; a.padFlight = false;
+        }
+        if (doTick) damage(a, 9, F.owner, SK.tornado);
+      }
+    }
+    const f = F.t / F.max;
+    if (F.kind !== 'tornado') F.g.children[0].material.opacity = (F.kind === 'fire' ? 0.4 : 1) * Math.min(1, f * 3);
+    if (F.kind === 'caramel') F.g.children[0].material.transparent = true;
+    if (F.t <= 0) { scene.remove(F.g); G.fields.splice(i, 1); }
+  }
+}
+
+/* ---------------- Yuki's ice walls (real, temporary collision boxes) ---------------- */
+function raiseIceWall(a) {
+  const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+  const tr = trace(eye, fwd, 14, a, false);
+  const fx = -Math.sin(a.yaw), fz = -Math.cos(a.yaw);
+  const dist = clamp(tr.t - 1.5, 3, 12);
+  const cx = a.pos.x + fx * dist, cz = a.pos.z + fz * dist;
+  const y = groundAt(cx, cz, a.pos.y + 2.5) ?? a.pos.y;
+  const along = Math.abs(fx) > Math.abs(fz) ? 'z' : 'x', half = 3.5, th = 0.5, h = 3.2;
+  const box = along === 'x'
+    ? { minX: cx - half, maxX: cx + half, minZ: cz - th, maxZ: cz + th, minY: y, maxY: y + h, mat: 'ice', temp: true }
+    : { minX: cx - th, maxX: cx + th, minZ: cz - half, maxZ: cz + half, minY: y, maxY: y + h, mat: 'ice', temp: true };
+  W.boxes.push(box);
+  const m = mesh(new THREE.BoxGeometry(box.maxX - box.minX, h, box.maxZ - box.minZ), new THREE.MeshStandardMaterial({ color: 0xcff4ff, emissive: 0x5ab8ff, emissiveIntensity: 0.35, roughness: 0.05, metalness: 0.1, transparent: true, opacity: 0.75 }), cx, y + h / 2, cz);
+  m.castShadow = true;
+  m.scale.y = 0.05;
+  scene.add(m);
+  G.walls.push({ box, m, t: 6 });
+  burst(new THREE.Vector3(cx, y + 1, cz), 40, 6, [0xbff4ff, 0xffffff], 0.8, 0.12, 0.4);
+  play('freeze', a.isPlayer ? null : new THREE.Vector3(cx, y, cz));
+}
+function updateWalls(dt) {
+  for (let i = G.walls.length - 1; i >= 0; i--) {
+    const w = G.walls[i];
+    w.t -= dt;
+    w.m.scale.y = Math.min(1, w.m.scale.y + dt * 6);
+    if (w.t < 0.6) w.m.material.opacity = 0.75 * (w.t / 0.6);
+    if (w.t <= 0) {
+      const k = W.boxes.indexOf(w.box);
+      if (k >= 0) W.boxes.splice(k, 1);
+      burst(w.m.position, 30, 5, [0xbff4ff, 0xffffff], 0.6, 0.1, 0.8);
+      scene.remove(w.m);
+      G.walls.splice(i, 1);
+    }
+  }
+}
+
+/* ---------------- Mochi's candies ---------------- */
+function dropCandy(pos, owner) {
+  const g = new THREE.Group();
+  const col = pick([0xff5f9a, 0x8ad8ff, 0xffd76a, 0xb8f060, 0xf8a0ff]);
+  g.add(mesh(new THREE.SphereGeometry(0.22, 12, 10), std(col, { r: 0.2, e: col, ei: 0.4 })));
+  for (const sx of [-1, 1]) { const w = mesh(new THREE.ConeGeometry(0.14, 0.22, 8), std(col, { r: 0.2 }), sx * 0.3, 0, 0); w.rotation.z = sx * Math.PI / 2; g.add(w); }
+  const y = groundAt(pos.x, pos.z, pos.y + 1) ?? pos.y;
+  g.position.set(pos.x, y + 0.6, pos.z);
+  scene.add(g);
+  G.candies.push({ pos: g.position, g, t: 12, owner });
+}
+function updateCandies(dt) {
+  for (let i = G.candies.length - 1; i >= 0; i--) {
+    const c = G.candies[i];
+    c.t -= dt;
+    c.g.rotation.y += dt * 3;
+    c.g.position.y += Math.sin(G.time * 4 + i) * dt * 0.3;
+    c.g.visible = c.t > 2 || Math.floor(c.t * 8) % 2 === 0;
+    let got = null;
+    for (const a of G.actors) {
+      if (!a.alive || a.mob || (a !== c.owner && !(G.def && a.team === c.owner.team))) continue;
+      if (a.pos.distanceTo(tC.copy(c.pos).setY(c.pos.y - 0.6)) < 1.4) { got = a; break; }
+    }
+    if (got) {
+      healActor(got, 15);
+      got.st.speed = Math.max(got.st.speed, 1.5);
+      burst(c.pos, 16, 3, [0xff5f9a, 0xffffff, 0x8ad8ff], 0.5, 0.08);
+      playAt('pickup', got, 0.6);
+    }
+    if (got || c.t <= 0) { scene.remove(c.g); G.candies.splice(i, 1); }
+  }
+}
+
+/* ---------------- Kanon's songs ---------------- */
+function songTick(a, dt) {
+  const S = a.st;
+  a.songT = (a.songT || 0) - dt;
+  if (a.songT > 0) return;
+  a.songT = 0.25;
+  const live = S.concert > 0, r = live ? 24 : 12, mul = live ? 2 : 1;
+  for (const o of G.actors) {
+    if (!o.alive || o.mob || o.team !== a.team || o.pos.distanceTo(a.pos) > r) continue;
+    if (a.song === 'heal') healActor(o, 6 * 0.25 * mul);
+    else { o.st.valor = 0.4; o.st.valorMul = live ? 1.4 : 1.2; }
+  }
+  a.beatT = (a.beatT || 0) - 0.25;
+  if (a.beatT <= 0) {
+    a.beatT = 1;
+    ring(a.pos, a.song === 'heal' ? 0x9effa0 : 0xff70e0, r * 0.3, r, 0.7);
+    if (live) { // the beat drops on every enemy in the crowd
+      for (const o of G.actors) {
+        if (!isEnemy(a, o) || o.pos.distanceTo(a.pos) > r) continue;
+        damage(o, 10, a, SK.beat);
+        burst(centerOf(o, tC), 6, 3, [0xff70e0, 0x5ad0ff], 0.4, 0.07);
+      }
+      playAt('note', a, 0.8);
+    }
+  }
+  if (Math.random() < 0.6) spawnPart(tC.set(a.pos.x + rand(-1.5, 1.5), a.pos.y + rand(1, 2.4), a.pos.z + rand(-1.5, 1.5)), bv.set(0, 1.2, 0), 0.9, 0.08, a.song === 'heal' ? 0x9effa0 : pick([0xff70e0, 0x5ad0ff]));
+}
+
+/* ---------------- Sora's hurricane ---------------- */
+function hurricaneTick(a, dt) {
+  a.hurT = (a.hurT || 0) - dt;
+  const doTick = a.hurT <= 0;
+  if (doTick) a.hurT = 0.3;
+  for (const o of G.actors) {
+    if (!isEnemy(a, o)) continue;
+    const dx = a.pos.x - o.pos.x, dz = a.pos.z - o.pos.z, d = Math.hypot(dx, dz);
+    if (d > 8 || Math.abs(o.pos.y - a.pos.y) > 7) continue;
+    const km = knockMul(o);
+    if (km > 0) {
+      o.vel.x += (dx / (d || 1) * 10 - dz / (d || 1) * 14) * dt * km;
+      o.vel.z += (dz / (d || 1) * 10 + dx / (d || 1) * 14) * dt * km;
+      if (o.pos.y < a.pos.y + 2) o.vel.y = Math.max(o.vel.y, 5 * km);
+      o.grounded = false;
+    }
+    if (doTick) damage(o, 11, a, SK.hurricane);
+  }
+  for (let k = 0; k < 4; k++) {
+    const ang = rand(0, 6.28), r = rand(1.5, 8);
+    spawnPart(tC.set(a.pos.x + Math.cos(ang) * r, a.pos.y + rand(-1, 4), a.pos.z + Math.sin(ang) * r), bv.set(-Math.sin(ang) * 9, 2, Math.cos(ang) * 9), 0.5, 0.08, pick([0xffffff, 0xd8ffb0, 0xb8f060]));
+  }
+}
+
 /* ---------------- Momo's familiars ---------------- */
 const FAM_MAX = 3, FAM_CAP = 6, FAM_LIFE = 22, FAM_COLORS = [0x8ff0c0, 0xffb6dd, 0xb99bff, 0x7fe7ff, 0xffd76a, 0xffffff];
 const familiarsOf = (a) => G.familiars.filter((f) => f.owner === a && !f.big);
@@ -2623,7 +3161,19 @@ function updateFamiliars(dt) {
 
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower', 'frozen', 'frostImm', 'sticky', 'skate', 'valor', 'concert', 'hurricane']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  if (S.chill > 0 && (S.chillT -= dt) <= 0) { S.chill--; S.chillT = 0.8; }
+  if (S.burn > 0) {
+    S.burn -= dt; S.burnTick -= dt;
+    if (S.burnTick <= 0) {
+      S.burnTick = 0.5;
+      const by = S.burnBy;
+      damage(a, 4, by && by !== a ? by : null, SK.burn);
+      if (by && by.alive && by.char.id === 'fire') healActor(by, 2);
+    }
+  }
+  if (a.char.id === 'idol' && !a.mob) songTick(a, dt);
+  if (S.hurricane > 0) hurricaneTick(a, dt);
   if (S.shieldT > 0) { S.shieldT -= dt; if (S.shieldT <= 0) S.shield = 0; }
   if (a.char.id === 'cosmic' && G.time - a.lastHurtT > 3 && a.health < a.char.hp) a.health = Math.min(a.char.hp, a.health + 6 * dt);
   if (a.char.id === 'summon') {
@@ -2673,6 +3223,8 @@ function updateStatus(a, dt) {
     S.fxT = 0.12;
     const c = centerOf(a, tC);
     if (S.charm > 0) spawnPart(tD.set(c.x + rand(-0.3, 0.3), c.y + 1.1, c.z + rand(-0.3, 0.3)), bv.set(0, 1, 0), 0.6, 0.1, 0xff5fa8);
+    if (S.burn > 0) spawnPart(tD.set(c.x + rand(-0.4, 0.4), c.y + rand(-0.6, 0.6), c.z + rand(-0.4, 0.4)), bv.set(0, 2.5, 0), 0.5, 0.1, pick([0xff5a1a, 0xffb03a]));
+    if (S.chill > 0 || S.frozen > 0) spawnPart(tD.set(c.x + rand(-0.5, 0.5), c.y + rand(-0.6, 0.8), c.z + rand(-0.5, 0.5)), bv.set(0, -0.5, 0), 0.6, 0.06, 0xbff4ff);
     if (S.soak > 0) spawnPart(tD.set(c.x + rand(-0.4, 0.4), c.y + rand(-0.5, 0.6), c.z + rand(-0.4, 0.4)), bv.set(0, -2, 0), 0.4, 0.06, 0x5fc8ff);
     if (S.heal > 0) spawnPart(tD.set(c.x + rand(-0.6, 0.6), c.y - 0.8, c.z + rand(-0.6, 0.6)), bv.set(0, 2, 0), 0.8, 0.08, pick([0xff7ac3, 0x9effa0]));
     if (S.thunder > 0) spawnPart(tD.copy(c).add(bv.set(rand(-0.6, 0.6), rand(-0.8, 0.8), rand(-0.6, 0.6))), bv.set(0, 0, 0), 0.2, 0.08, 0xffe14d);
@@ -2727,7 +3279,8 @@ function accelerate(v, wx, wz, speed, accel, dt) {
 function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
-    * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1);
+    * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1)
+    * (S.skate > 0 ? 1.45 : (1 - 0.08 * S.chill) * (S.sticky > 0 ? 0.4 : 1)) * (S.frozen > 0 ? 0 : 1) * (S.hurricane > 0 ? 1.2 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
   const v = a.vel, S = a.st;
@@ -2756,10 +3309,21 @@ function stepActor(a, wx, wz, jump, dt) {
     return;
   }
   const speed = moveSpeed(a);
+  if (S.frozen > 0 || S.sticky > 0) jump = false;
+  const pressed = jump && !a.jumpPrev;
+  a.jumpPrev = jump;
+  const windy = a.char.id === 'wind';
+  if (a.grounded) a.airJumps = 1;
   if (jump && a.grounded && S.charm <= 0) {
     v.y = JUMP_VEL;
     a.grounded = false;
     if (a.isPlayer) play('jump', null, 0.6);
+  } else if (windy && pressed && !a.grounded && a.airJumps > 0 && S.charm <= 0 && S.hurricane <= 0) { // Tailwind: a double jump
+    a.airJumps--;
+    v.y = JUMP_VEL * 0.95;
+    a.padFlight = false;
+    burst(tC.set(a.pos.x, a.pos.y + 0.2, a.pos.z), 14, 3, [0xffffff, 0xd8ffb0], 0.4, 0.07);
+    playAt('wind', a, 0.5);
   }
   if (a.grounded) {
     const sp = Math.hypot(v.x, v.z);
@@ -2773,6 +3337,10 @@ function stepActor(a, wx, wz, jump, dt) {
     accelerate(v, wx, wz, speed, ACCEL_AIR, dt);
   }
   v.y -= GRAVITY * dt;
+  if (windy && !a.grounded) {
+    if (S.hurricane > 0) v.y = jump ? Math.min(v.y + 30 * dt, 6) : Math.max(v.y, -1.5); // fly!
+    else if (jump && v.y < -2.5) v.y = -2.5; // glide
+  }
   const sp = Math.hypot(v.x, v.y, v.z);
   const n = clamp(Math.ceil((sp * dt) / 0.2), 1, 10);
   for (let i = 0; i < n; i++) moveActor(a, dt / n);
@@ -2898,15 +3466,20 @@ const BOT_SKILL = {
   lightning: { off: (b, d) => d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.5, ult: () => true },
   guns: { off: (b, d) => d > 5 && d < 22, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.45, ult: (b, d) => d < 40 },
   sword: { off: (b, d) => d > 4 && d < 13, def: (b, d, hurt) => hurt && d < 9, ult: (b, d) => d < 25 },
+  fire: { off: (b, d) => d > 4 && d < 28, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.55, ult: (b, d) => d < 11 },
+  ice: { off: (b, d) => b.health < b.char.hp * 0.5 && d > 8, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6, ult: (b, d) => d < 16 },
+  idol: { off: (b) => (b.song === 'valor') === (b.health < b.char.hp * 0.45), def: (b, d) => d < 6, ult: (b, d) => d < 20 },
+  sweets: { off: (b, d) => d > 5 && d < 20, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6, ult: (b, d) => d < 35 },
+  wind: { off: (b, d) => d < 22, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6, ult: (b, d) => d < 8 },
   summon: { off: (b) => familiarsOf(b).length < 4, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6 && familiarsOf(b).length > 0, ult: (b, d) => d < 40 },
   cosmic: { off: (b, d) => d > 6 && d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.4 && b.hist.length > 20 && b.hist[0].hp > b.health + 20, ult: (b, d) => d < 35 },
 };
 function botSkills(b, dist, aimed, dt) {
   const R = BOT_SKILL[b.char.id], k = b.ai.diff.skill, hurt = G.time - b.lastHurtT < 1.2;
   if (b.ult >= 100 && aimed && R.ult(b, dist) && Math.random() < dt * 1.2 * k) return useSkill(b, 'ult');
-  if (b.cdOff <= 0 && aimed && R.off(b, dist) && Math.random() < dt * 1.5 * k) return useSkill(b, 'off');
+  if (b.cdOff <= 0 && (aimed || b.char.id === 'idol') && R.off(b, dist) && Math.random() < dt * 1.5 * k) return useSkill(b, 'off');
   if (b.cdDef <= 0 && R.def(b, dist, hurt) && Math.random() < dt * 3 * k) {
-    if (b.char.id === 'lightning') { // blink sideways, to safe ground
+    if (b.char.id === 'lightning' || b.char.id === 'wind') { // blink / gust sideways, to safe ground
       const t = b.ai.target;
       const tx = t ? t.pos.x - b.pos.x : 1, tz = t ? t.pos.z - b.pos.z : 0, l = Math.hypot(tx, tz) || 1;
       const side = Math.random() < 0.5 ? 1 : -1;
@@ -2944,7 +3517,7 @@ function safeDir(b, wx, wz) {
 function botUpdate(b, dt) {
   const ai = b.ai, D = ai.diff, S = b.st;
   ai.thinkT -= dt; ai.aimErrT -= dt; ai.strafeT -= dt; ai.repathT -= dt;
-  if (S.charm > 0 || S.transforming > 0) {
+  if (S.charm > 0 || S.transforming > 0 || S.frozen > 0) {
     const [wx, wz] = S.charm > 0 ? charmWish(b) : [0, 0];
     stepActor(b, wx, wz, false, dt);
     return;
@@ -2960,6 +3533,7 @@ function botUpdate(b, dt) {
       const tt = dist / m.speed;
       aim.x += tgt.vel.x * tt * D.lead;
       aim.z += tgt.vel.z * tt * D.lead;
+      if (m.grav) aim.y += 0.5 * GRAVITY * m.grav * tt * tt - (m.lift || 0) * dist; // arc the shot
     }
     if (ai.aimErrT <= 0) {
       ai.aimErrT = rand(0.25, 0.5);
@@ -3053,6 +3627,8 @@ function updateGirlMesh(b, dt) {
   m.group.scale.setScalar(m.group.scale.x + (targetScale - m.group.scale.x) * Math.min(1, dt * 4));
   m.bubble.visible = S.bubble > 0;
   if (m.bubble.visible) m.bubble.material.opacity = 0.22 + Math.sin(G.time * 8) * 0.06;
+  m.ice.visible = S.frozen > 0;
+  if (S.burn > 0) for (const mat of m.flashMats) mat.emissive.lerp(tC.set(0xff5a1a), 0.35);
   m.ward.visible = S.shield > 0;
   if (m.ward.visible) m.ward.material.opacity = 0.1 + Math.min(0.15, S.shield / 600) + Math.sin(G.time * 6) * 0.03;
   m.parry.visible = S.parry > 0;
@@ -3148,10 +3724,12 @@ function makeMobMesh(d, elite) {
   }
   const ward = mesh(new THREE.SphereGeometry(d.robe ? 1.1 : 0.9, 16, 12), basic(0xb070ff, { opacity: 0.22, add: true }), 0, d.robe ? 1.0 : 0.6, 0);
   ward.visible = false;
-  g.add(body, ward);
+  const ice = mesh(new THREE.IcosahedronGeometry(d.robe ? 1.2 : 0.95, 0), new THREE.MeshStandardMaterial({ color: 0xcff4ff, emissive: 0x5ab8ff, emissiveIntensity: 0.3, roughness: 0.05, transparent: true, opacity: 0.55, flatShading: true }), 0, d.robe ? 1.0 : 0.6, 0);
+  ice.visible = false;
+  g.add(body, ward, ice);
   g.scale.setScalar(d.scale * (elite ? 1.25 : 1));
-  g.traverse((o) => { if (o.isMesh && o !== ward) o.castShadow = true; });
-  return { group: g, body, ward, flashMats: [skin] };
+  g.traverse((o) => { if (o.isMesh && o !== ward && o !== ice) o.castShadow = true; });
+  return { group: g, body, ward, ice, flashMats: [skin] };
 }
 function makeMob(type, elite = false) {
   const d = MOBS[type], D = G.def;
@@ -3361,8 +3939,20 @@ function telegraph(pos, r, delay, dmg, owner, opts = {}) {
   g.add(edge, fill);
   edge.scale.setScalar(r);
   g.position.set(pos.x, y + 0.08, pos.z);
+  let cake = null;
+  if (opts.cake) { // a giant layered cake, falling from the sky
+    cake = new THREE.Group();
+    const s = r * 0.55;
+    cake.add(mesh(new THREE.CylinderGeometry(s, s, s * 0.6, 24), std(0xffe8f0, { r: 0.6 }), 0, s * 0.3, 0));
+    cake.add(mesh(new THREE.CylinderGeometry(s * 1.02, s * 1.02, s * 0.12, 24), std(0xff8ac0, { r: 0.4 }), 0, s * 0.5, 0));
+    cake.add(mesh(new THREE.CylinderGeometry(s * 0.65, s * 0.65, s * 0.45, 24), std(0xfff4e0, { r: 0.6 }), 0, s * 0.82, 0));
+    cake.add(mesh(new THREE.SphereGeometry(s * 0.16, 12, 10), std(0xff2a4a, { r: 0.2, e: 0xff2a4a, ei: 0.3 }), 0, s * 1.15, 0));
+    for (let k = 0; k < 8; k++) cake.add(mesh(new THREE.SphereGeometry(s * 0.09, 8, 6), std(0xffffff, { r: 0.5 }), Math.cos(k * 0.785) * s, s * 0.62, Math.sin(k * 0.785) * s));
+    cake.position.y = 22;
+    g.add(cake);
+  }
   scene.add(g);
-  G.telegraphs.push({ pos: new THREE.Vector3(pos.x, y, pos.z), r, t: delay, max: delay, dmg, owner, m: g, fill, opts });
+  G.telegraphs.push({ pos: new THREE.Vector3(pos.x, y, pos.z), r, t: delay, max: delay, dmg, owner, m: g, fill, opts, cake });
 }
 function updateTelegraphs(dt) {
   for (let i = G.telegraphs.length - 1; i >= 0; i--) {
@@ -3370,6 +3960,7 @@ function updateTelegraphs(dt) {
     T.t -= dt;
     const f = 1 - Math.max(0, T.t) / T.max;
     T.fill.scale.setScalar(T.r * f);
+    if (T.cake) { T.cake.position.y = 22 * (1 - f) * (1 - f); T.cake.rotation.y += dt * 2; }
     if (T.opts.meteor) spawnPart(tC.set(T.pos.x + rand(-0.4, 0.4), T.pos.y + 14 * (1 - f) + 0.5, T.pos.z + rand(-0.4, 0.4)), bv.set(0, -6, 0), 0.4, 0.2, pick([0xff2a6a, 0x2a0a3a]));
     if (T.t > 0) continue;
     scene.remove(T.m);
@@ -3620,6 +4211,10 @@ function mobUpdate(m, dt) {
     ring(m.pos, 0xffd76a, 0.5, 2.5, 0.5);
   }
   if (d.totem) { totemUpdate(m, dt); return; }
+  if (m.st.frozen > 0) { // frozen solid: no thinking, no moving
+    if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
+    return;
+  }
   if (d.boss) bossAbilities(m, dt);
   const mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
   if (m.fuseT > 0) {
@@ -3797,13 +4392,14 @@ function updateMobMesh(m, dt) {
     M.group.userData.aura.rotation.z = G.time;
   }
   if (M.group.userData.halo) M.group.userData.halo.rotation.z = G.time * 2;
+  M.ice.visible = m.st.frozen > 0;
   M.ward.visible = m.st.shield > 0;
   if (M.ward.visible) M.ward.material.opacity = 0.15 + Math.sin(G.time * 6) * 0.05;
   const s = m.mob.scale * (m.elite ? 1.25 : 1) * (m.spawnT > 0 ? 1 - m.spawnT / 0.5 : 1);
   M.group.scale.setScalar(Math.max(0.05, s));
   m.flash = Math.max(0, m.flash - dt * 6);
   const fr = Math.min(1, m.flash + (m.st.charm > 0 ? 0.4 : 0));
-  const base = m.st.empower > 0 ? 0xff2a6a : m.mob.color;
+  const base = m.st.burn > 0 ? 0xff5a1a : m.st.empower > 0 ? 0xff2a6a : m.mob.color;
   M.flashMats[0].emissive.set(base).lerp(m.st.charm > 0 ? MOB_CHARM : MOB_FLASH, fr);
   if (M.group.userData.flyMat) M.group.userData.flyMat.emissive.set(base).lerp(MOB_FLASH, fr);
   if (m.st.soak > 0 && Math.random() < dt * 8) spawnPart(centerOf(m, tC), bv.set(0, -2, 0), 0.4, 0.06, 0x5fc8ff);
@@ -3854,6 +4450,10 @@ function clearActors() {
   for (const v of G.vortices) scene.remove(v.g);
   for (const f of G.familiars) scene.remove(f.m.group);
   for (const T of G.telegraphs) scene.remove(T.m);
+  for (const F of G.fields) scene.remove(F.g);
+  for (const w of G.walls) scene.remove(w.m);
+  for (const c of G.candies) scene.remove(c.g);
+  W.boxes = W.boxes.filter((b) => !b.temp);
   for (const T of FX.temps) scene.remove(T.m);
   FX.temps = [];
   if (G.def) G.def.meshes.forEach((m) => scene.remove(m));
@@ -3864,6 +4464,9 @@ function clearActors() {
   G.meteors = [];
   G.familiars = [];
   G.telegraphs = [];
+  G.fields = [];
+  G.walls = [];
+  G.candies = [];
 }
 function startMatch() {
   G.matchId++;
@@ -4002,6 +4605,9 @@ function update(dt) {
   updateVortices(dt);
   updateFamiliars(dt);
   updateTelegraphs(dt);
+  updateFields(dt);
+  updateWalls(dt);
+  updateCandies(dt);
   updatePickups(dt, t);
   updatePrism(dt, t);
   if (G.def && !G.over) updateDefense(dt);
@@ -4056,7 +4662,13 @@ const STATUS_LOOK = [
   ['invis', 'INVISIBLE', '#c8a8e8', 'radial-gradient(ellipse at center, transparent 30%, rgba(20,10,30,0.75))'],
   ['deadeye', 'DEADEYE — LOCKING ON', '#ff5f9a', 'radial-gradient(ellipse at center, transparent 30%, rgba(120,0,40,0.6))'],
   ['thunder', 'THUNDER GOD', '#ffe14d', 'radial-gradient(ellipse at center, transparent 45%, rgba(255,225,77,0.45))'],
-  ['heal', 'LOVELY AURA', '#ff9ad0', 'radial-gradient(ellipse at center, transparent 50%, rgba(255,150,200,0.4))'],
+  ['frozen', 'FROZEN ❄', '#bff4ff', 'radial-gradient(ellipse at center, rgba(200,240,255,0.15) 30%, rgba(150,220,255,0.8))'],
+  ['burn', 'BURNING', '#ff7a2a', 'radial-gradient(ellipse at center, transparent 50%, rgba(255,90,20,0.45))'],
+  ['sticky', 'STUCK IN CARAMEL', '#e8a050', 'radial-gradient(ellipse at center, transparent 50%, rgba(200,120,40,0.45))'],
+  ['concert', 'LIVE CONCERT ♪', '#ff70e0', 'radial-gradient(ellipse at center, transparent 55%, rgba(255,112,224,0.35))'],
+  ['hurricane', 'HURRICANE', '#d8ffb0', 'radial-gradient(ellipse at center, transparent 50%, rgba(200,255,170,0.35))'],
+  ['skate', 'ICE SKATES', '#bff4ff', 'radial-gradient(ellipse at center, transparent 60%, rgba(190,240,255,0.3))'],
+  ['heal', 'HEALING', '#ff9ad0', 'radial-gradient(ellipse at center, transparent 50%, rgba(255,150,200,0.4))'],
 ];
 function updateHUD(dt) {
   const p = G.player, c = p.char, S = p.st;
@@ -4085,6 +4697,10 @@ function updateHUD(dt) {
   if (S.shield > 0) chips.push(`<span style="color:${c.id === 'sword' ? '#ff5a6a' : '#ffd76a'};margin:0 8px">${c.id === 'sword' ? 'CRIMSON WARD' : 'WARD'} ${Math.ceil(S.shield)}</span>`);
   if (S.soak > 0) chips.push(`<span style="color:#5fc8ff;margin:0 8px">SOAKED</span>`);
   if (c.id === 'summon') chips.push(`<span style="color:#8ff0c0;margin:0 8px">❀ FAMILIARS ${familiarsOf(p).length}</span>`);
+  if (S.chill > 0 && S.frozen <= 0) chips.push(`<span style="color:#bff4ff;margin:0 8px">CHILL ${'❄'.repeat(S.chill)}</span>`);
+  if (S.valor > 0) chips.push(`<span style="color:#ff70e0;margin:0 8px">♪ COURAGE</span>`);
+  if (c.id === 'idol') chips.push(`<span style="color:${p.song === 'heal' ? '#9effa0' : '#ff70e0'};margin:0 8px">♪ ${p.song === 'heal' ? 'HEALING' : 'COURAGE'} SONG${G.time - p.crescLast < 2.5 && p.crescN ? ` · CRESCENDO +${p.crescN * 6}%` : ''}</span>`);
+  if (c.id === 'wind' && !p.grounded) chips.push(`<span style="color:#d8ffb0;margin:0 8px">≋ ${p.airJumps ? 'DOUBLE JUMP READY' : 'HOLD JUMP TO GLIDE'}</span>`);
   if (c.id === 'lightning') chips.push(`<span style="color:#ffe14d;margin:0 8px">⚡ ${'●'.repeat(p.staticN % 4)}${'○'.repeat(3 - (p.staticN % 4))}</span>`);
   $('status').innerHTML = chips.join('');
   if (active.length) { $('fxVignette').style.background = active[0][3]; $('fxVignette').style.opacity = 1; }
