@@ -159,7 +159,7 @@
     #endSub { color: var(--pink2); }
 
     /* character select */
-    #charChoices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    #charChoices { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     #charChoices button {
       font: inherit; color: #fff; cursor: pointer; padding: 10px 8px 8px; border-radius: 16px; text-align: center;
       border: 2px solid rgba(255, 255, 255, 0.12); background: rgba(255, 255, 255, 0.05); transition: all 0.15s;
@@ -198,6 +198,7 @@
     #waveLine { font-size: 1.1rem; font-weight: 800; margin-bottom: 4px; }
     #crystalBar .bar { position: relative; height: 20px; border-radius: 999px; overflow: hidden; background: rgba(42, 18, 56, 0.75); border: 2px solid rgba(255, 255, 255, 0.4); }
     #crystalFill { position: absolute; left: 0; top: 0; bottom: 0; background: linear-gradient(90deg, #ff7ac3, #b99bff, #7fe7ff); transition: width 0.2s; }
+    #towerLine { margin-top: 5px; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.04em; text-shadow: 0 1px 3px rgba(0,0,0,0.6); }
     #crystalBar.hurt .bar { border-color: #ff4a6a; box-shadow: 0 0 16px #ff4a6a; }
     #crystalText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; color: #fff; }
     #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 15; transition: opacity 0.6s; }
@@ -225,6 +226,7 @@
     <div id="crystalBar" class="hidden">
       <div id="waveLine"></div>
       <div class="bar"><div id="crystalFill"></div><span id="crystalText"></span></div>
+      <div id="towerLine"></div>
     </div>
     <div id="killfeed"></div>
     <div id="centerMsg"></div>
@@ -272,7 +274,7 @@
         <div class="choices" id="modeChoices" style="grid-template-columns: repeat(3, 1fr)">
           <button data-mode="dm"><b>Deathmatch</b><small>First magical girl to 15 frags wins.</small></button>
           <button data-mode="royale"><b>Royale</b><small>3 lives each. Shrinking star barrier. Last one standing.</small></button>
-          <button data-mode="defense"><b>Shrine Defense</b><small>Co-op! Team up and protect the Shrine Crystal from 10 waves of nightmares.</small></button>
+          <button data-mode="defense"><b>Shrine Defense</b><small>Co-op! Guard the Shrine Crystal and its Star Towers through 10 waves of nightmares.</small></button>
         </div>
       </div>
       <div class="row">

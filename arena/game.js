@@ -33,6 +33,7 @@ const CHARS = [
     off: { name: 'Heartbreaker', cd: 8, desc: 'lob a heart bomb that charms anyone caught in it' },
     def: { name: 'Lovely Aura', cd: 14, desc: 'heal 60 HP over 2.5s' },
     ult: { name: 'Total Infatuation', desc: 'a giant heart that charms everyone it engulfs for 3s' },
+    passive: { name: 'Heartthrob', desc: '+40% damage to charmed enemies; every kill heals you 25 HP' },
     quotes: {
       kill: ['Love conquers all~ ♥', 'Sorry, my heart belongs to victory!', 'That\'s what a broken heart feels like!', 'Smooch! Back to respawn with you~', 'Aww, did I break your heart?'],
       death: ['My heart... it\'s shattering...', 'Nooo, not my beautiful face!', 'This isn\'t how our love story ends!', 'I\'ll forgive you... NOT!'],
@@ -47,6 +48,7 @@ const CHARS = [
       life: 2.5, vis: 'drop', color: 0x5fc8ff, sfx: 'water', pref: 12, verb: 'soaked', fx: 'drip' },
     off: { name: 'Riptide Wave', cd: 6, desc: 'a wide wave that blasts enemies away' },
     def: { name: 'Bubble Barrier', cd: 11, desc: 'take 75% less damage and heal 30 HP over 3.5s' },
+    passive: { name: 'Tidal Flow', desc: 'Tide Cannon hits soak enemies, slowing them 25% for 1.5s' },
     ult: { name: 'Maelstrom', desc: 'a whirlpool that drags enemies in, drowns them, then crashes down as a tidal wave' },
     quotes: {
       kill: ['Washed away~', 'Go with the flow!', 'The tide always wins.', 'You\'re all wet!', 'Splash! Next!'],
@@ -61,6 +63,7 @@ const CHARS = [
     main: { name: 'Volt Rifle', desc: 'instant lightning bolts', kind: 'hitscan', rate: 0.2, dmg: 12, spread: 0.006, color: 0xffe14d, sfx: 'zap', pref: 20, verb: 'zapped', bolt: true },
     off: { name: 'Chain Lightning', cd: 8, desc: 'a bolt that arcs between up to 3 enemies' },
     def: { name: 'Flash Step', cd: 6, desc: 'blink 10m in your movement direction' },
+    passive: { name: 'Static Charge', desc: 'every 4th Volt Rifle hit discharges a bonus 20-damage arc' },
     ult: { name: 'Thunder God', desc: 'for 6s, lightning strikes every enemy in sight' },
     quotes: {
       kill: ['Too slow! Way too slow!', 'Shocking, right?', 'Zap! Hahaha!', 'Charged and in charge!', 'Lightning never strikes twice. I do.'],
@@ -75,6 +78,7 @@ const CHARS = [
     main: { name: 'Twin Revolvers', desc: 'rapid dual pistols', kind: 'hitscan', rate: 0.13, dmg: 9, spread: 0.022, color: 0xffc0e0, sfx: 'gun', pref: 12, verb: 'gunned down', twin: true },
     off: { name: 'Black Rose Grenade', cd: 7, desc: 'an arcing grenade with a big blast' },
     def: { name: 'Smoke & Mirrors', cd: 14, desc: 'turn invisible and fast for 4s (attacking reveals you)' },
+    passive: { name: 'Coup de Grâce', desc: '+35% damage to enemies below 35% health' },
     ult: { name: 'Deadeye', desc: 'lock on, then shoot every enemy in front of you for 125' },
     quotes: {
       kill: ['Bang. You\'re dead.', 'Nothing personal, darling.', 'Elegance and lead.', 'Another one for my collection.', 'Should\'ve stayed in the shadows.'],
@@ -87,8 +91,9 @@ const CHARS = [
     id: 'sword', name: 'Akane Blade', title: 'Magical Girl of the Sword', icon: '⚔', style: 'ponytail',
     color: 0xff3a3a, hair: 0xd8202f, outfit: 0xffffff, accent: 0xff2a3a, hp: 125, speed: 1.15,
     main: { name: 'Crimson Katana', desc: 'heavy melee slashes', kind: 'melee', rate: 0.45, dmg: 42, range: 3.3, arc: 0.45, knock: 5, color: 0xff3040, sfx: 'slash', pref: 1.6, verb: 'sliced' },
-    off: { name: 'Crimson Dash', cd: 6, desc: 'dash forward, slicing through anyone in your path' },
-    def: { name: 'Parry Stance', cd: 10, desc: 'block everything for 1.4s and reflect 60% back' },
+    off: { name: 'Crimson Dash', cd: 6, desc: 'dash forward, slicing through anyone in your path, and gain a 50-point Crimson Ward' },
+    def: { name: 'Parry Stance', cd: 10, desc: 'block everything for 1.4s and reflect 60% back, then hold a 40-point Crimson Ward' },
+    passive: { name: 'Bloodthirst', desc: 'heal 25% of all damage you deal; katana hits build a Crimson Ward shield (+10 per hit, up to 70)' },
     ult: { name: 'Blood Moon Slash', desc: 'a giant crimson crescent that cuts through everyone' },
     quotes: {
       kill: ['Your blade was too dull.', 'One cut. One victory.', 'Hmph. Unworthy.', 'The crimson blade claims another!', 'Return when you\'ve trained.'],
@@ -104,12 +109,29 @@ const CHARS = [
       life: 3, vis: 'star', color: 0xd8ccff, sfx: 'starShot', pref: 16, verb: 'stargazed', fx: 'stardust' },
     off: { name: 'Meteor Shower', cd: 9, desc: 'meteors rain down wherever you aim' },
     def: { name: 'Astral Rewind', cd: 12, desc: 'snap back to where you were 3s ago, health and all' },
+    passive: { name: 'Celestial Grace', desc: 'after 3s without taking damage, regenerate 6 HP per second' },
     ult: { name: 'Big Bang', desc: 'a black hole that drags everyone in, then goes supernova' },
     quotes: {
       kill: ['Return to stardust~', 'It was written in the stars.', 'You\'ve been eclipsed!', 'The cosmos has spoken.', 'Twinkle, twinkle... you\'re done.'],
       death: ['My light... fades...', 'Even stars... burn out...', 'Swallowed by the dark...', 'I\'ll be reborn... in a nebula...'],
       ult: 'Collapse, little star... BIG BANG!',
       transform: 'Galaxies, bow before me! CELESTIAL EMPRESS FORM!',
+    },
+  },
+  {
+    id: 'summon', name: 'Momo Flutter', title: 'Magical Girl of Familiars', icon: '❀', style: 'buns',
+    color: 0x5fe0a0, hair: 0xa8f0c8, outfit: 0xfff4e4, accent: 0x2fc080, hp: 95, speed: 1.05,
+    main: { name: 'Petal Baton', desc: 'homing petal shots; your familiars swarm whatever you hit', kind: 'proj', rate: 0.28, dmg: 11, speed: 46, size: 0.17, knock: 1.2,
+      homing: 1.6, life: 2.5, vis: 'petal', color: 0x8ff0c0, sfx: 'petal', pref: 16, verb: 'petal-pelted', fx: 'spark' },
+    off: { name: 'Call the Flock', cd: 9, desc: 'summon 2 extra familiars at once (up to 6)' },
+    def: { name: 'Feather Guard', cd: 12, desc: 'your familiars huddle around you: a 20-point ward plus 20 per familiar, for 4s' },
+    passive: { name: 'Flock Call', desc: 'a flying familiar joins you every 5s (up to 3) and fights by your side' },
+    ult: { name: 'Phoenix Parade', desc: 'summon a giant Phoenix that rains fire for 12s, and refill your flock' },
+    quotes: {
+      kill: ['Good job, everyone! Treats later~', 'Never mess with my friends!', 'Peck peck peck!', 'Teamwork makes the dream work!', 'Shoo, shoo!'],
+      death: ['Everyone... fly away... safely...', 'Who\'s going to feed them now...?', 'My little friends...!', 'Tweet... tweet...'],
+      ult: 'Rise from the ashes! PHOENIX PARADE!',
+      transform: 'All my friends, lend me your wings! SKY SANCTUARY FORM!',
     },
   },
 ];
@@ -239,6 +261,14 @@ const SFX = {
   death: (o) => arp(o, [880, 698, 587, 440], 0.08, 0.1, 0.3),
   deny: (o) => tone(o, { type: 'square', f0: 180, dur: 0.12, vol: 0.1 }),
   zone: (o) => { tone(o, { type: 'sine', f0: 140, f1: 120, dur: 0.6, vol: 0.2 }); },
+  petal: (o) => { chime(o, 1568, 0, 0.07, 0.12); tone(o, { type: 'triangle', f0: 900, f1: 1300, dur: 0.08, vol: 0.06 }); },
+  chirp: (o) => { tone(o, { f0: 2400, f1: 3400, dur: 0.06, vol: 0.05 }); tone(o, { f0: 2600, f1: 3800, dur: 0.06, vol: 0.05, at: 0.08 }); },
+  flock: (o) => { [2200, 2600, 3000, 2400, 3300].forEach((f, i) => tone(o, { f0: f, f1: f * 1.3, dur: 0.07, vol: 0.06, at: i * 0.05 })); },
+  phoenix: (o) => { tone(o, { type: 'sawtooth', f0: 300, f1: 1400, dur: 0.8, vol: 0.12 }); noise(o, { dur: 1, vol: 0.35, f0: 600, f1: 3000, type: 'bandpass' }); arp(o, [784, 988, 1318, 1568], 0.08, 0.08, 0.5, 0.3); },
+  alarm: (o) => { tone(o, { type: 'square', f0: 520, f1: 520, dur: 0.18, vol: 0.08 }); tone(o, { type: 'square', f0: 390, f1: 390, dur: 0.18, vol: 0.08, at: 0.22 }); },
+  crumble: (o) => { noise(o, { dur: 1.1, vol: 0.6, f0: 900, f1: 80 }); tone(o, { f0: 90, f1: 30, dur: 0.9, vol: 0.4 }); },
+  build: (o) => arp(o, [523, 784, 1046, 1568], 0.08, 0.1, 0.4),
+  roar: (o) => { tone(o, { type: 'sawtooth', f0: 90, f1: 55, dur: 1.2, vol: 0.3 }); noise(o, { dur: 1.2, vol: 0.4, f0: 500, f1: 150 }); },
 };
 function play(name, pos = null, vol = 1) {
   if (!actx || !SFX[name]) return;
@@ -491,6 +521,7 @@ function defShrine() {
   L.prism = new THREE.Vector3(0, 3, 0);
   L.prismAlt = new THREE.Vector3(0, 0, -16); // where the Prism appears in Shrine Defense (the crystal takes the centre)
   L.portals = [[-28, 0, -28], [28, 0, -28], [-28, 0, 28], [28, 0, 29], [0, 0, -29], [0, 0, 29]].map((p) => new THREE.Vector3(...p));
+  L.towers = [[11, 0, 7], [-11, 0, 7], [11, 0, -7], [-11, 0, -7], [29, 5, 6], [-29, 5, -6]].map((p) => new THREE.Vector3(...p));
   L.item('mega', 0, 0, -27);
   L.item('charge', -28.5, 5, 10); L.item('charge', 28.5, 5, -10);
   L.item('armor', 28.5, 5, 12); L.item('armor', -28.5, 5, -12);
@@ -549,6 +580,7 @@ function defSkyPalace() {
   L.prism = new THREE.Vector3(0, 4, 0);
   L.prismAlt = new THREE.Vector3(0, 0, -26);
   L.portals = [[0, 0, -31], [0, 0, 31], [31, 3, -3], [-31, 3, 3]].map((p) => new THREE.Vector3(...p));
+  L.towers = [[7.5, 0, -2], [-7.5, 0, 2], [2.5, 0, -7.5], [-2.5, 0, 7.5], [0, 0, -24], [0, 0, 24]].map((p) => new THREE.Vector3(...p));
   L.item('mega', 0, 0, 8.8);
   L.item('charge', 22, 6, -22); L.item('charge', -22, 6, 22);
   L.item('armor', 22, 6, 22); L.item('armor', -22, 6, -22);
@@ -1020,6 +1052,18 @@ function buildViewWeapon(id) {
     g.userData.orbit = [];
     for (let k = 0; k < 4; k++) { const o = mesh(GEO.star, basic(k % 2 ? 0xffffff : 0xb59bff), 0, 0, -0.42); o.scale.setScalar(0.014); g.add(o); g.userData.orbit.push(o); }
     muzzles.push(new THREE.Vector3(0, 0, -0.46));
+  } else if (id === 'summon') {
+    g.add(zStick(0.016, 0.46, std(0xfff4e4), -0.08));
+    g.add(mesh(new THREE.SphereGeometry(0.03, 10, 8), glow(0xffd76a, 2), 0, 0, -0.36));
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const pt = mesh(GEO.heart, glow(k % 2 ? 0x8ff0c0 : 0xffb6dd, 1.6), Math.cos(a) * 0.045, Math.sin(a) * 0.045, -0.36);
+      pt.scale.setScalar(0.035); pt.rotation.z = a - Math.PI / 2; g.add(pt);
+    }
+    const leaf = mesh(GEO.heart, std(0x2fc080), 0.03, 0, -0.22); leaf.scale.set(0.03, 0.05, 0.02); leaf.rotation.z = -0.8; g.add(leaf);
+    g.userData.orbit = [];
+    for (let k = 0; k < 2; k++) { const o = mesh(GEO.heart, basic(k ? 0xffffff : 0x8ff0c0), 0, 0, -0.36); o.scale.setScalar(0.014); g.add(o); g.userData.orbit.push(o); }
+    muzzles.push(new THREE.Vector3(0, 0, -0.4));
   } else {
     const k = new THREE.Group();
     k.add(mesh(new THREE.BoxGeometry(0.014, 0.055, 0.95), std(0xeeeef4, { r: 0.15, m: 0.95 }), 0, 0, -0.55));
@@ -1054,6 +1098,13 @@ function buildHandProp(id) {
   } else if (id === 'cosmic') {
     g.add(yStick(0.018, 0.5, new THREE.MeshStandardMaterial({ map: TEX.night, emissiveMap: TEX.night, emissive: 0xffffff, emissiveIntensity: 0.5 }), -0.78));
     const s = mesh(GEO.star, glow(c.main.color, 2.4), 0, -1.08, 0); s.scale.setScalar(0.1); s.rotation.x = Math.PI / 2; g.add(s);
+  } else if (id === 'summon') {
+    g.add(yStick(0.016, 0.45, white, -0.75));
+    for (let k = 0; k < 5; k++) {
+      const a = (k / 5) * Math.PI * 2;
+      const pt = mesh(GEO.heart, glow(k % 2 ? 0x8ff0c0 : 0xffb6dd, 1.6), Math.cos(a) * 0.06, -1.0, Math.sin(a) * 0.06);
+      pt.scale.setScalar(0.045); pt.rotation.x = Math.PI / 2; g.add(pt);
+    }
   } else {
     g.add(yStick(0.025, 0.22, std(0x7a1020), -0.6));
     g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), std(0xffd76a, { m: 0.8 }), 0, -0.72, 0));
@@ -1147,6 +1198,13 @@ function makeGirl(c) {
     for (let k = 0; k < 7; k++) { // twinkling stars caught in her hair
       const s = mesh(GEO.star, basic(0xffffff), rand(-0.25, 0.25), rand(-0.7, 0.2), rand(0.1, 0.3)); s.scale.setScalar(rand(0.015, 0.03)); head.add(s);
     }
+  } else if (c.style === 'buns') {
+    for (const sx of [-1, 1]) {
+      head.add(mesh(new THREE.SphereGeometry(0.11, 12, 10), hair, sx * 0.17, 0.2, 0.06));
+      const rib = mesh(GEO.heart, accent, sx * 0.24, 0.26, 0.06); rib.scale.setScalar(0.05); rib.rotation.z = sx * 0.6; head.add(rib);
+      const lock = mesh(new THREE.SphereGeometry(0.08, 10, 8), hair, sx * 0.21, -0.2, 0.0); lock.scale.set(0.5, 1.6, 0.5); head.add(lock);
+    }
+    const feather = mesh(GEO.heart, std(0xffffff, { e: 0x8ff0c0, ei: 0.5 }), 0.12, 0.28, -0.1); feather.scale.set(0.04, 0.08, 0.02); feather.rotation.z = -0.5; head.add(feather);
   } else if (c.style === 'ponytail') {
     const tail = mesh(new THREE.SphereGeometry(0.14, 12, 10), hair, 0, 0.0, 0.3); tail.scale.set(0.6, 1.9, 0.6); tail.rotation.x = 0.5; head.add(tail);
     head.add(mesh(new THREE.TorusGeometry(0.235, 0.025, 6, 24), accent, 0, 0.1, 0.0).rotateX(Math.PI / 2 - 0.15));
@@ -1177,9 +1235,11 @@ function makeGirl(c) {
   bubble.scale.y = 1.05; bubble.visible = false;
   const parry = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(0xff3a3a, { opacity: 0.8, add: true }), 0, 1.0, 0);
   parry.rotation.x = Math.PI / 2; parry.visible = false;
-  g.add(bubble, parry);
-  g.traverse((o) => { if (o.isMesh && o !== bubble && o !== parry) o.castShadow = true; });
-  return { group: g, legs, arms, head, flashMats, formParts, bubble, parry, wings: formParts.children.slice(0, 2) };
+  const ward = mesh(new THREE.SphereGeometry(1.05, 18, 12), basic(c.id === 'sword' ? 0xff3a4a : 0xffd76a, { opacity: 0.18, add: true }), 0, 0.95, 0);
+  ward.scale.y = 1.1; ward.visible = false;
+  g.add(bubble, parry, ward);
+  g.traverse((o) => { if (o.isMesh && o !== bubble && o !== parry && o !== ward) o.castShadow = true; });
+  return { group: g, legs, arms, head, flashMats, formParts, bubble, parry, ward, wings: formParts.children.slice(0, 2) };
 }
 
 /* ---------------- effects ---------------- */
@@ -1407,14 +1467,14 @@ function updateVM(dt, p) {
 }
 
 /* ---------------- game state ---------------- */
-const G = { matchId: 0, state: 'menu', actors: [], player: null, projectiles: [], pickups: [], vortices: [], meteors: [], time: 0, matchTime: 0, over: false, mode: 'dm', zone: null, zoneMesh: null, menuT: 0, prism: null };
+const G = { matchId: 0, state: 'menu', actors: [], player: null, projectiles: [], pickups: [], vortices: [], meteors: [], familiars: [], telegraphs: [], time: 0, matchTime: 0, over: false, mode: 'dm', zone: null, zoneMesh: null, menuT: 0, prism: null };
 const input = { keys: {}, fire: false };
 const HUD = { hurt: 0, hit: 0, centerT: 0, pickupT: 0, sbT: 0, targetT: 0 };
 
 const newStatus = () => ({
   charm: 0, charmBy: null, heal: 0, healRate: 0, bubble: 0, invis: 0, speed: 0, parry: 0,
   thunder: 0, thunderTick: 0, deadeye: 0, dash: 0, dashDir: new THREE.Vector3(), dashHit: new Set(),
-  blinkInv: 0, form: 0, transforming: 0, fxT: 0,
+  blinkInv: 0, form: 0, transforming: 0, fxT: 0, shield: 0, shieldT: 0, soak: 0, guard: 0, empower: 0,
 });
 function makeActor(c, isPlayer, suffix = '') {
   const a = {
@@ -1424,6 +1484,7 @@ function makeActor(c, isPlayer, suffix = '') {
     alive: false, frags: 0, deaths: 0, lives: ROYALE_LIVES, eliminated: false, placement: 0,
     grounded: false, padFlight: false, padCd: 0, protect: 0, respawnT: 0,
     lastAttacker: null, lastAttackT: -99, lastHurtT: -99, zoneT: 0, decayT: 0, flash: 0, animT: 0, killer: null,
+    staticN: 0, famT: 2, focus: null, focusT: 0,
   };
   if (!isPlayer && !c.mob) {
     a.mesh = makeGirl(c);
@@ -1466,7 +1527,7 @@ function spawnActor(a) {
   a.cd = 0.3; a.cdOff = Math.min(a.cdOff, 2); a.cdDef = Math.min(a.cdDef, 2);
   a.st = newStatus();
   a.hist = [];
-  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null;
+  a.alive = true; a.protect = 1.2; a.padFlight = false; a.lastAttacker = null; a.killer = null; a.famT = 1.5; a.focus = null;
   if (a.mesh) { a.mesh.group.visible = true; a.mesh.group.scale.setScalar(1); a.mesh.formParts.visible = false; }
   burst(new THREE.Vector3(a.pos.x, a.pos.y + 1, a.pos.z), 30, 5, 'rainbow', 0.8, 0.1);
   playAt('pickup', a, 0.6);
@@ -1778,6 +1839,13 @@ function projMesh(cfg) {
     const h = mesh(GEO.sphere, basic(0x8a6aff, { opacity: 0.5, add: true })); h.scale.setScalar(1.8); m.add(h);
   } else if (v === 'crescent') {
     m = mesh(GEO.crescent, basic(cfg.color, { opacity: 0.85, add: true, side: THREE.DoubleSide }));
+  } else if (v === 'petal') {
+    m = mesh(GEO.heart, basic(cfg.color));
+    m.scale.set(0.8, 1.2, 0.5);
+  } else if (v === 'fire') {
+    m = new THREE.Group();
+    m.add(mesh(GEO.sphere, basic(0xfff0b0)));
+    const h = mesh(GEO.sphere, basic(cfg.color, { opacity: 0.6, add: true })); h.scale.setScalar(1.8); m.add(h);
   } else m = mesh(GEO.star, basic(cfg.color));
   if (v === 'wave' || v === 'crescent') m.userData.face = true;
   const wrap = new THREE.Group();
@@ -1826,6 +1894,16 @@ function updateProjectiles(dt) {
       G.projectiles.splice(i, 1);
       continue;
     }
+    if (p.owner.mob && G.def) { // ...and batter the Star Towers
+      const T = towerAt(p.pos, cfg.size + 0.25);
+      if (T) {
+        damage(T, cfg.dmg, p.owner, cfg);
+        burst(p.pos, 8, 3, [cfg.color, 0x222222], 0.4, 0.08);
+        scene.remove(p.m);
+        G.projectiles.splice(i, 1);
+        continue;
+      }
+    }
     for (const a of G.actors) {
       if (!isEnemy(p.owner, a) || p.hit.has(a)) continue;
       const t = rayActor(p.pos, dir, a, cfg.pierce ? len : hitT, cfg.size);
@@ -1866,7 +1944,7 @@ function updateProjectiles(dt) {
 function impact(p, at, hitA) {
   const cfg = p.cfg, owner = p.owner;
   if (hitA && cfg.dmg) {
-    damage(hitA, cfg.dmg, owner, cfg, tB.copy(p.vel).normalize().multiplyScalar(cfg.knock * 0.4));
+    damage(hitA, cfg.dmg, owner, cfg, tB.copy(p.vel).normalize().multiplyScalar((cfg.knock || 0) * 0.4));
     if (cfg.charm) charm(hitA, cfg.charm, owner);
   }
   // a direct hit is excluded from the splash only when it already took direct damage
@@ -1902,6 +1980,12 @@ function impact(p, at, hitA) {
     play('water', at);
   } else if (fx === 'drip') {
     burst(at, 4, 3, [0x5fc8ff, 0xffffff], 0.3, 0.06, 0.6);
+  } else if (fx === 'spark') {
+    burst(at, 4, 3, [cfg.color, 0xffffff], 0.3, 0.06);
+  } else if (fx === 'fireBoom') {
+    boom(at, cfg.radius, 0xff8a2a, 0.35);
+    burst(at, 18, 6, [0xff8a2a, 0xffd23f, 0xffffff], 0.5, 0.11, 0.3);
+    play('pop', at, 0.5);
   } else if (fx === 'slashBoom') {
     burst(at, 20, 6, [0xff2a3a, 0xffffff], 0.5, 0.12);
   } else {
@@ -1921,9 +2005,9 @@ function explode(at, owner, dmg, radius, knock, exclude, cfg) {
     d.divideScalar(dl);
     if (rayWorld(at, d, dl) < dl - 0.3) continue;
     const f = 1 - dist / radius, self = a === owner;
-    if (knock) {
-      a.vel.addScaledVector(d, knock * f * (self ? 1.15 : 0.8));
-      a.vel.y += knock * f * 0.25;
+    if (knock && knockMul(a) > 0) {
+      a.vel.addScaledVector(d, knock * f * (self ? 1.15 : 0.8) * knockMul(a));
+      a.vel.y += knock * f * 0.25 * knockMul(a);
       if (knock > 5) { a.grounded = false; a.padFlight = false; }
     }
     damage(a, dmg * f * (self ? 0.5 : 1), owner, cfg);
@@ -1952,16 +2036,25 @@ function damage(t, amt, attacker, src, push, env) {
       return 0;
     }
     if (attacker.st.form > 0) amt *= 1.5;
+    amt = passiveOut(attacker, t, amt, src);
   }
   if (S.bubble > 0) { amt *= 0.25; if (push) push.multiplyScalar(0.3); }
   if (S.form > 0) amt *= 0.75;
-  if (push) t.vel.add(push);
+  if (push) t.vel.addScaledVector(push, knockMul(t));
+  const dealt = amt;
+  if (S.shield > 0) { // wards soak damage before anything else
+    const ab = Math.min(S.shield, amt);
+    S.shield -= ab;
+    amt -= ab;
+    if (Math.random() < 0.5) burst(centerOf(t, tC), 5, 3, [t.mob ? 0xb070ff : 0xffd76a, 0xffffff], 0.3, 0.06);
+  }
   const save = Math.min(t.armor, Math.ceil(amt * 0.66));
   t.armor -= save;
   t.health -= amt - save;
   if (attacker && attacker !== t) {
     t.lastAttacker = attacker; t.lastAttackT = G.time;
-    attacker.ult = Math.min(100, attacker.ult + amt * 0.3);
+    attacker.ult = Math.min(100, attacker.ult + dealt * 0.3);
+    passiveAfter(attacker, t, dealt, src);
   }
   t.lastHurtT = G.time;
   t.ult = Math.min(100, t.ult + amt * 0.15);
@@ -1970,15 +2063,54 @@ function damage(t, amt, attacker, src, push, env) {
     play('hurt', null, 0.8);
   } else {
     t.flash = 1;
-    if (attacker && attacker !== t) botOnHurt(t, attacker);
+    if (attacker && attacker !== t && t.ai) botOnHurt(t, attacker);
   }
   if (attacker && attacker.isPlayer && t !== attacker) { HUD.hit = 0.15; play('hit'); }
   if (t.health <= 0) killActor(t, attacker, src ? src.verb : null, env);
+  return dealt;
+}
+
+/* ---------------- passives ---------------- */
+// how much knockback moves someone: the Queen and totems are immovable, brutes and elites are hard to shove
+const knockMul = (a) => !a.mob ? 1 : (a.mob.boss || a.mob.totem ? 0 : a.mob.charge ? 0.4 : 1) * (a.elite ? 0.6 : 1);
+const maxHp = (a) => a.char.hp + (a.st.form > 0 ? 150 : 0);
+function healActor(a, n) {
+  if (!a.alive || n <= 0) return;
+  a.health = Math.max(a.health, Math.min(maxHp(a), a.health + n));
+}
+function giveWard(a, n, dur, cap = Infinity) {
+  a.st.shield = Math.max(a.st.shield, Math.min(cap, a.st.shield + n));
+  a.st.shieldT = Math.max(a.st.shieldT, dur);
+}
+function passiveOut(A, t, amt, src) {
+  const id = A.char.id;
+  if (id === 'love' && t.st.charm > 0) return amt * 1.4;
+  if (id === 'guns' && t.health < t.char.hp * 0.35) return amt * 1.35;
   return amt;
+}
+function passiveAfter(A, t, dealt, src) {
+  const id = A.char.id, main = src === A.char.main;
+  if (id === 'sword') {
+    healActor(A, dealt * 0.25);
+    if (main) giveWard(A, 10, 4, 70);
+  } else if (id === 'water' && main) t.st.soak = 1.5;
+  else if (id === 'lightning' && main && ++A.staticN % 4 === 0 && t.alive) {
+    const c = centerOf(t, new THREE.Vector3());
+    bolt(tC.copy(c).add(bv.set(rand(-1, 1), 3, rand(-1, 1))), c, 0xffe14d, 0.08, 0.25, 6, 0.4);
+    burst(c, 10, 4, [0xffe14d, 0xffffff], 0.3, 0.07);
+    damage(t, 20, A, SK.static);
+  } else if (id === 'summon' && main) { A.focus = t; A.focusT = G.time + 4; }
+}
+function onKill(killer) {
+  if (killer && killer.char && killer.char.id === 'love' && killer.alive) {
+    healActor(killer, 25);
+    burst(centerOf(killer, tC), 12, 3, [0xff7ac3, 0xffffff], 0.5, 0.08);
+  }
 }
 
 function killActor(v, killer, verb, env) {
   if (!v.alive || G.over) return;
+  if (v.tower) { towerDown(v); return; }
   v.alive = false;
   if (v.mob) { mobDeath(v, killer); return; }
   v.deaths++;
@@ -1990,6 +2122,7 @@ function killActor(v, killer, verb, env) {
   if (killer && killer !== v) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 15);
+    onKill(killer);
     const vb = (verb || 'defeated').includes('{v}') ? verb : `${verb || 'defeated'} {v}`;
     feed(`${nameTag(killer)} ${vb.replace('{v}', nameTag(v))}`);
     if (killer.isPlayer) {
@@ -2032,6 +2165,7 @@ function mobDeath(v, killer) {
   if (killer && !killer.mob) {
     killer.frags++;
     killer.ult = Math.min(100, killer.ult + 3);
+    onKill(killer);
   }
   const c = centerOf(v, new THREE.Vector3());
   burst(c, boss ? 160 : 22, boss ? 14 : 5, [v.mob.color, 0x111111, v.mob.eye, 0xffffff], boss ? 1.5 : 0.6, boss ? 0.25 : 0.12, 0.5);
@@ -2078,6 +2212,9 @@ const SK = {
   meteor: { dmg: 15, splash: 32, radius: 3.2, knock: 6, speed: 40, size: 0.45, life: 3, vis: 'meteor', color: 0xd8ccff, verb: 'meteor-struck', fx: 'meteorBoom' },
   blackHole: { dmg: 0, speed: 24, size: 0.45, life: 3, vis: 'hole', color: 0x8a6aff, blackhole: true, verb: 'Big Banged', fx: 'none' },
   supernova: { verb: 'Big Banged' },
+  static: { verb: 'static-shocked' },
+  famShot: { dmg: 5, speed: 42, size: 0.13, life: 1.4, vis: 'petal', color: 0xb8ffd8, homing: 0.7, verb: 'pecked', fx: 'spark' },
+  phoenixFire: { dmg: 20, splash: 22, radius: 2.8, knock: 3, speed: 34, size: 0.32, life: 2.2, vis: 'fire', color: 0xff8a2a, verb: 'scorched', fx: 'fireBoom' },
 };
 const SKILL_FN = {
   love: {
@@ -2110,15 +2247,36 @@ const SKILL_FN = {
       a.st.dash = 0.22;
       a.st.dashDir.set(-Math.sin(a.yaw), 0, -Math.cos(a.yaw));
       a.st.dashHit = new Set();
+      giveWard(a, 50, 4, 120);
       playAt('dash', a);
     },
-    def(a) { a.st.parry = 1.4; playAt('parry', a); },
+    def(a) { a.st.parry = 1.4; giveWard(a, 40, 5.4, 120); playAt('parry', a); },
     ult(a) { shoot(a, SK.bloodMoon); playAt('moon', a); },
   },
   cosmic: {
     off(a) { meteorShower(a); },
     def(a) { astralRewind(a); },
     ult(a) { shoot(a, SK.blackHole); playAt('vortex', a, 0.6); },
+  },
+  summon: {
+    off(a) {
+      const n = familiarsOf(a).length;
+      for (let k = 0; k < Math.min(2, FAM_CAP - n); k++) summonFamiliar(a);
+      for (const f of familiarsOf(a)) f.life = Math.max(f.life, FAM_LIFE);
+      playAt('flock', a);
+    },
+    def(a) {
+      const fams = familiarsOf(a);
+      giveWard(a, 20 + 20 * fams.length, 4);
+      a.st.guard = 4;
+      ring(a.pos, 0x5fe0a0, 0.3, 2.5, 0.6);
+      playAt('bubble', a);
+    },
+    ult(a) {
+      summonFamiliar(a, true);
+      for (let k = familiarsOf(a).length; k < FAM_MAX; k++) summonFamiliar(a);
+      playAt('phoenix', a);
+    },
   },
 };
 function spawnProjAt(owner, cfg, pos, vel) {
@@ -2313,8 +2471,8 @@ function updateVortices(dt) {
       const dx = v.pos.x - a.pos.x, dz = v.pos.z - a.pos.z, d = Math.hypot(dx, dz);
       if (d > v.r || Math.abs(a.pos.y - v.pos.y) > 5) continue;
       const pull = (S) => S.bubble > 0 ? 0.4 : 1;
-      a.vel.x += (dx / (d || 1)) * 42 * dt * pull(a.st);
-      a.vel.z += (dz / (d || 1)) * 42 * dt * pull(a.st);
+      a.vel.x += (dx / (d || 1)) * 42 * dt * pull(a.st) * knockMul(a);
+      a.vel.z += (dz / (d || 1)) * 42 * dt * pull(a.st) * knockMul(a);
       if (doTick) damage(a, 12, v.owner, SK.vortex);
     }
     if (v.t <= 0) { // the whirlpool collapses into a crashing tidal wave
@@ -2342,7 +2500,8 @@ function updateBlackHole(v, dt, i) {
     const d = centerOf(a, tC).sub(v.pos), dist = d.length();
     if (dist > v.r) continue;
     const pull = 34 * (a.st.bubble > 0 ? 0.4 : 1) * (0.5 + 0.5 * (1 - dist / v.r));
-    a.vel.addScaledVector(d.normalize(), -pull * dt);
+    if (!knockMul(a)) continue;
+    a.vel.addScaledVector(d.normalize(), -pull * dt * knockMul(a));
     a.vel.y += dt * 8;
     a.grounded = false;
   }
@@ -2359,9 +2518,118 @@ function updateBlackHole(v, dt, i) {
 }
 
 /* per-frame status handling */
+/* ---------------- Momo's familiars ---------------- */
+const FAM_MAX = 3, FAM_CAP = 6, FAM_LIFE = 22, FAM_COLORS = [0x8ff0c0, 0xffb6dd, 0xb99bff, 0x7fe7ff, 0xffd76a, 0xffffff];
+const familiarsOf = (a) => G.familiars.filter((f) => f.owner === a && !f.big);
+function familiarMesh(color, big) {
+  const g = new THREE.Group();
+  const body = mesh(GEO.sphere, std(color, { r: 0.4, e: color, ei: 0.6 }), 0, 0, 0); body.scale.set(0.16, 0.15, 0.2);
+  const head = mesh(GEO.sphere, std(color, { r: 0.4, e: color, ei: 0.6 }), 0, 0.08, -0.14); head.scale.setScalar(0.1);
+  const beak = mesh(new THREE.ConeGeometry(0.035, 0.08, 6), basic(0xffb04a), 0, 0.07, -0.25); beak.rotation.x = -Math.PI / 2;
+  g.add(body, head, beak);
+  for (const sx of [-1, 1]) g.add(mesh(new THREE.SphereGeometry(0.018, 6, 6), basic(0x2a1238), sx * 0.05, 0.11, -0.22));
+  const wingMat = basic(big ? 0xffd23f : 0xffffff, { opacity: 0.85, side: THREE.DoubleSide });
+  const wings = [];
+  for (const sx of [-1, 1]) {
+    const pivot = new THREE.Group();
+    pivot.position.set(sx * 0.1, 0.04, 0);
+    const w = mesh(GEO.heart, wingMat, sx * 0.17, 0, 0.02); w.scale.set(0.16, 0.1, 0.02); w.rotation.set(Math.PI / 2, 0, sx * 1.2);
+    pivot.add(w);
+    g.add(pivot);
+    wings.push(pivot);
+  }
+  const halo = mesh(GEO.sphere, basic(color, { opacity: 0.25, add: true }), 0, 0, 0); halo.scale.setScalar(0.32);
+  g.add(halo);
+  if (big) { // phoenix tail plumes
+    for (let k = -2; k <= 2; k++) {
+      const t = mesh(new THREE.ConeGeometry(0.05, 0.5, 6), basic(k % 2 ? 0xffd23f : 0xff5a2a, { opacity: 0.85, add: true }), k * 0.05, -0.02, 0.4);
+      t.rotation.x = Math.PI / 2 + 0.3; t.rotation.z = k * 0.25; g.add(t);
+    }
+    g.scale.setScalar(4);
+  }
+  return { group: g, wings };
+}
+function summonFamiliar(owner, big = false) {
+  const color = big ? 0xff8a2a : FAM_COLORS[G.familiars.length % FAM_COLORS.length];
+  const m = familiarMesh(color, big);
+  const pos = centerOf(owner, new THREE.Vector3()).add(tv.set(rand(-0.5, 0.5), big ? 3 : 0.8, rand(-0.5, 0.5)));
+  m.group.position.copy(pos);
+  scene.add(m.group);
+  G.familiars.push({ owner, big, color, pos, vel: new THREE.Vector3(), life: big ? 12 : FAM_LIFE, shotT: rand(0.3, 0.8), thinkT: 0, ang: rand(0, Math.PI * 2), target: null, m, flap: rand(0, 6) });
+  burst(pos, big ? 60 : 14, big ? 8 : 3, big ? [0xff8a2a, 0xffd23f, 0xffffff] : [color, 0xffffff], 0.6, big ? 0.16 : 0.07);
+  if (big) { ring(owner.pos, 0xff8a2a, 0.5, 9, 0.8); flashLight(pos, 0xff8a2a, 300, 0.5); }
+  else playAt('chirp', owner, 0.7);
+}
+function famTarget(f) {
+  const o = f.owner, range = f.big ? 40 : 26;
+  if (o.focus && o.focus.alive && G.time < o.focusT && o.focus.pos.distanceTo(f.pos) < range + 6 && canSee(f.pos, o.focus)) return o.focus;
+  let best = null, bd = range;
+  for (const a of G.actors) {
+    if (!isEnemy(o, a) || a.st.invis > 0) continue;
+    const d = a.pos.distanceTo(o.pos);
+    if (d < bd && canSee(f.pos, a)) { bd = d; best = a; }
+  }
+  return best;
+}
+function updateFamiliars(dt) {
+  const goal = new THREE.Vector3(), dir = new THREE.Vector3();
+  for (let i = G.familiars.length - 1; i >= 0; i--) {
+    const f = G.familiars[i], o = f.owner;
+    f.life -= dt;
+    if (!o.alive || f.life <= 0 || !G.actors.includes(o)) {
+      burst(f.pos, f.big ? 50 : 10, f.big ? 7 : 3, [f.color, 0xffffff], 0.5, f.big ? 0.14 : 0.06);
+      scene.remove(f.m.group);
+      G.familiars.splice(i, 1);
+      continue;
+    }
+    f.thinkT -= dt; f.shotT -= dt;
+    if (f.thinkT <= 0) { f.thinkT = rand(0.25, 0.4); f.target = famTarget(f); }
+    const tgt = f.target && f.target.alive ? f.target : null;
+    f.ang += dt * (f.big ? 0.9 : 1.8);
+    const idx = G.familiars.indexOf(f);
+    if (o.st.guard > 0 && !f.big) goal.set(o.pos.x + Math.cos(f.ang * 2 + idx) * 1.1, o.pos.y + 1.2 + Math.sin(f.ang * 3) * 0.3, o.pos.z + Math.sin(f.ang * 2 + idx) * 1.1);
+    else if (tgt) {
+      const r = f.big ? 8 : 3.5 + (idx % 3);
+      goal.set(tgt.pos.x + Math.cos(f.ang + idx * 2.1) * r, tgt.pos.y + (f.big ? 8 : 2.6) + Math.sin(f.ang * 2) * 0.5, tgt.pos.z + Math.sin(f.ang + idx * 2.1) * r);
+    } else {
+      const r = f.big ? 5 : 1.4;
+      goal.set(o.pos.x + Math.cos(f.ang + idx * 2.1) * r, o.pos.y + (f.big ? 6 : 2.3) + Math.sin(f.ang * 2 + idx) * 0.25, o.pos.z + Math.sin(f.ang + idx * 2.1) * r);
+    }
+    dir.copy(goal).sub(f.pos);
+    const want = dir.multiplyScalar(4);
+    if (want.length() > 22) want.setLength(22);
+    f.vel.lerp(want, Math.min(1, dt * 5));
+    f.pos.addScaledVector(f.vel, dt);
+    if (tgt && f.shotT <= 0 && f.pos.distanceTo(tgt.pos) < (f.big ? 45 : 28)) {
+      const cfg = f.big ? SK.phoenixFire : SK.famShot;
+      f.shotT = (f.big ? 0.45 : 0.85) * (o.st.form > 0 ? 0.6 : 1) * rand(0.85, 1.15);
+      const aim = centerOf(tgt, new THREE.Vector3()).addScaledVector(tgt.vel, f.pos.distanceTo(tgt.pos) / cfg.speed * 0.6);
+      dir.copy(aim).sub(f.pos).normalize();
+      spawnProjAt(o, cfg, f.pos, dir.multiplyScalar(cfg.speed));
+      if (f.big) play('pop', f.pos, 0.4);
+    }
+    // visuals
+    const G2 = f.m.group;
+    G2.position.copy(f.pos);
+    const look = tgt ? centerOf(tgt, tC) : tC.copy(f.pos).add(f.vel);
+    if (look.distanceToSquared(f.pos) > 0.01) G2.rotation.y = Math.atan2(-(look.x - f.pos.x), -(look.z - f.pos.z));
+    f.flap += dt * (f.big ? 9 : 22);
+    f.m.wings[0].rotation.z = Math.sin(f.flap) * 0.7;
+    f.m.wings[1].rotation.z = -Math.sin(f.flap) * 0.7;
+    if (f.life < 3) G2.visible = Math.floor(f.life * 8) % 2 === 0;
+    if (Math.random() < dt * (f.big ? 40 : 6)) spawnPart(f.pos, bv.set(rand(-0.3, 0.3), rand(-0.6, -0.1), rand(-0.3, 0.3)), f.big ? 0.8 : 0.4, f.big ? 0.14 : 0.04, f.big ? pick([0xff8a2a, 0xffd23f]) : f.color);
+  }
+}
+
 function updateStatus(a, dt) {
   const S = a.st;
-  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  for (const k of ['charm', 'bubble', 'invis', 'speed', 'parry', 'blinkInv', 'soak', 'guard', 'empower']) if (S[k] > 0) S[k] = Math.max(0, S[k] - dt);
+  if (S.shieldT > 0) { S.shieldT -= dt; if (S.shieldT <= 0) S.shield = 0; }
+  if (a.char.id === 'cosmic' && G.time - a.lastHurtT > 3 && a.health < a.char.hp) a.health = Math.min(a.char.hp, a.health + 6 * dt);
+  if (a.char.id === 'summon') {
+    a.famT -= dt * (S.form > 0 ? 2 : 1);
+    if (a.famT <= 0) { a.famT = 5; if (familiarsOf(a).length < FAM_MAX) summonFamiliar(a); }
+  }
   a.histT -= dt;
   if (a.histT <= 0 && a.grounded) { // breadcrumbs for Astral Rewind (only safe, grounded spots)
     a.histT = 0.1;
@@ -2405,6 +2673,7 @@ function updateStatus(a, dt) {
     S.fxT = 0.12;
     const c = centerOf(a, tC);
     if (S.charm > 0) spawnPart(tD.set(c.x + rand(-0.3, 0.3), c.y + 1.1, c.z + rand(-0.3, 0.3)), bv.set(0, 1, 0), 0.6, 0.1, 0xff5fa8);
+    if (S.soak > 0) spawnPart(tD.set(c.x + rand(-0.4, 0.4), c.y + rand(-0.5, 0.6), c.z + rand(-0.4, 0.4)), bv.set(0, -2, 0), 0.4, 0.06, 0x5fc8ff);
     if (S.heal > 0) spawnPart(tD.set(c.x + rand(-0.6, 0.6), c.y - 0.8, c.z + rand(-0.6, 0.6)), bv.set(0, 2, 0), 0.8, 0.08, pick([0xff7ac3, 0x9effa0]));
     if (S.thunder > 0) spawnPart(tD.copy(c).add(bv.set(rand(-0.6, 0.6), rand(-0.8, 0.8), rand(-0.6, 0.6))), bv.set(0, 0, 0), 0.2, 0.08, 0xffe14d);
     if (S.deadeye > 0) spawnPart(tD.copy(c).add(bv.set(rand(-0.5, 0.5), rand(-0.5, 0.5), rand(-0.5, 0.5))), bv.set(0, 0, 0), 0.3, 0.06, 0xff5f9a);
@@ -2458,7 +2727,7 @@ function accelerate(v, wx, wz, speed, accel, dt) {
 function moveSpeed(a) {
   const S = a.st;
   return RUN_SPEED * a.char.speed * (a.ai ? a.ai.diff.speed : 1) * (S.speed > 0 ? 1.3 : 1) * (S.form > 0 ? 1.25 : 1)
-    * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1);
+    * (S.parry > 0 ? 0.5 : 1) * (S.deadeye > 0 ? 0.35 : 1) * (S.charm > 0 ? 0.35 : 1) * (S.soak > 0 ? 0.75 : 1) * (S.empower > 0 ? 1.25 : 1);
 }
 function stepActor(a, wx, wz, jump, dt) {
   const v = a.vel, S = a.st;
@@ -2551,8 +2820,10 @@ function planPath(b) {
   else if (G.prism && G.prism.active && b.health > 35 && Math.random() < 0.8) goal = prismPos();
   else if (G.def) { // defend: intercept nightmares, prioritising the ones closest to the crystal
     const mobs = G.actors.filter((o) => o.mob && o.alive);
-    const C = G.def.crystal.pos;
-    if (mobs.length) {
+    const C = G.def.crystal.pos, ruin = G.def.towers.find((T) => !T.alive);
+    if (G.def.totem && G.def.totem.alive && Math.random() < 0.45) goal = G.def.totem.pos;
+    else if (ruin && (G.def.state === 'break' || Math.random() < 0.15)) goal = ruin.pos.clone().add(tv.set(rand(-1, 1), 0, rand(-1, 1)));
+    else if (mobs.length) {
       mobs.sort((x, y) => x.pos.distanceTo(Math.random() < 0.6 ? C : b.pos) - y.pos.distanceTo(C));
       goal = mobs[0].pos;
     } else goal = C.clone().add(tv.set(rand(-6, 6), 0, rand(-6, 6)));
@@ -2627,6 +2898,7 @@ const BOT_SKILL = {
   lightning: { off: (b, d) => d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.5, ult: () => true },
   guns: { off: (b, d) => d > 5 && d < 22, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.45, ult: (b, d) => d < 40 },
   sword: { off: (b, d) => d > 4 && d < 13, def: (b, d, hurt) => hurt && d < 9, ult: (b, d) => d < 25 },
+  summon: { off: (b) => familiarsOf(b).length < 4, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.6 && familiarsOf(b).length > 0, ult: (b, d) => d < 40 },
   cosmic: { off: (b, d) => d > 6 && d < 45, def: (b, d, hurt) => hurt && b.health < b.char.hp * 0.4 && b.hist.length > 20 && b.hist[0].hp > b.health + 20, ult: (b, d) => d < 35 },
 };
 function botSkills(b, dist, aimed, dt) {
@@ -2733,6 +3005,21 @@ function botUpdate(b, dt) {
   if ((wx || wz) && b.grounded && sp < 1.2) ai.stuck += dt; else ai.stuck = Math.max(0, ai.stuck - dt * 2);
   if (ai.stuck > 0.5) jump = true;
   if (ai.stuck > 1.6) { ai.stuck = 0; ai.path = null; ai.forceRandom = true; }
+  if (jump && b.grounded) { // never hop toward a drop: check where the jump would land
+    const vx = b.vel.x + wx * 3, vz = b.vel.z + wz * 3, sp = Math.hypot(vx, vz) || 1;
+    for (const k of [0.35, 0.7]) {
+      const g = groundAt(b.pos.x + vx * k, b.pos.z + vz * k, b.pos.y + 1.2);
+      if (g === null || g < b.pos.y - 2) { jump = false; break; }
+    }
+    if (!jump && sp > 0) { wx = -vx / sp * 0.3; wz = -vz / sp * 0.3; }
+  }
+  if (!b.grounded && !b.padFlight && b.st.dash <= 0) { // airborne over a drop: steer back toward solid ground
+    const ahead = groundAt(b.pos.x + b.vel.x * 0.25, b.pos.z + b.vel.z * 0.25, b.pos.y + 0.5);
+    if (ahead === null || ahead < b.pos.y - 3) {
+      const sp = Math.hypot(b.vel.x, b.vel.z) || 1;
+      wx = -b.vel.x / sp; wz = -b.vel.z / sp;
+    }
+  }
   stepActor(b, wx, wz, jump, dt);
 }
 function updateGirlMesh(b, dt) {
@@ -2766,6 +3053,8 @@ function updateGirlMesh(b, dt) {
   m.group.scale.setScalar(m.group.scale.x + (targetScale - m.group.scale.x) * Math.min(1, dt * 4));
   m.bubble.visible = S.bubble > 0;
   if (m.bubble.visible) m.bubble.material.opacity = 0.22 + Math.sin(G.time * 8) * 0.06;
+  m.ward.visible = S.shield > 0;
+  if (m.ward.visible) m.ward.material.opacity = 0.1 + Math.min(0.15, S.shield / 600) + Math.sin(G.time * 6) * 0.03;
   m.parry.visible = S.parry > 0;
   if (m.parry.visible) m.parry.rotation.z = G.time * 10;
   const blink = b.protect > 0 && Math.floor(G.time * 12) % 2;
@@ -2773,21 +3062,31 @@ function updateGirlMesh(b, dt) {
 }
 
 /* ---------------- Shrine Defense (co-op PvE) ---------------- */
-const MAX_WAVE = 10, MAX_MOBS = 24;
+const MAX_WAVE = 10, MAX_MOBS = 26, TOTEM_WAVES = [3, 6, 9], TOWER_HP = 700;
 const MOBS = {
-  gloom: { name: 'Gloomling', hp: 45, speed: 0.78, dmg: 9, rate: 0.8, reach: 1.2, hr: 0.5, hh: 1.0, scale: 0.75, color: 0x5a2a8a, eye: 0xff3a5a },
-  brute: { name: 'Nightmare Brute', hp: 240, speed: 0.5, dmg: 28, rate: 1.4, reach: 1.6, hr: 0.8, hh: 1.8, scale: 1.5, color: 0x3a1a5a, eye: 0xff8a2a, spikes: true },
-  hexer: { name: 'Hexer', hp: 70, speed: 0.62, dmg: 12, rate: 1.6, range: 16, hr: 0.5, hh: 1.8, scale: 1.0, color: 0x2a2a6a, eye: 0x6affd0, ranged: true, robe: true },
-  boss: { name: 'The Nightmare Queen', hp: 3200, speed: 0.45, dmg: 40, rate: 2.2, reach: 3.2, range: 30, hr: 1.5, hh: 3.2, scale: 2.8, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, spikes: true },
+  gloom: { name: 'Gloomling', hp: 70, speed: 0.85, dmg: 12, rate: 0.85, reach: 1.2, hr: 0.5, hh: 1.0, scale: 0.75, color: 0x5a2a8a, eye: 0xff3a5a, pounce: true },
+  brute: { name: 'Nightmare Brute', hp: 420, speed: 0.55, dmg: 30, rate: 1.4, reach: 1.6, hr: 0.8, hh: 1.8, scale: 1.5, color: 0x3a1a5a, eye: 0xff8a2a, spikes: true, charge: true, siege: true },
+  hexer: { name: 'Hexer', hp: 110, speed: 0.62, dmg: 14, rate: 1.7, range: 18, hr: 0.5, hh: 1.8, scale: 1.0, color: 0x2a2a6a, eye: 0x6affd0, ranged: true, robe: true, ward: true, blink: true },
+  bomber: { name: 'Gloom Bomber', hp: 65, speed: 1.12, dmg: 0, rate: 1, reach: 1.3, hr: 0.5, hh: 1.0, scale: 0.8, color: 0x7a1a2a, eye: 0xffd23f, bomb: true, siege: true },
+  wisp: { name: 'Shade Wisp', hp: 80, speed: 0.75, dmg: 10, rate: 1.1, range: 22, hr: 0.45, hh: 0.9, scale: 0.9, color: 0x3a3a8a, eye: 0x9ad8ff, ranged: true, fly: true },
+  totem: { name: 'Nightmare Totem', hp: 1300, speed: 0, dmg: 0, rate: 1, hr: 0.9, hh: 3.6, scale: 1, color: 0x2a0a3a, eye: 0xff2a6a, totem: true },
+  boss: { name: 'The Nightmare Queen', hp: 5200, speed: 0.5, dmg: 45, rate: 2.0, reach: 3.2, range: 32, hr: 1.5, hh: 3.2, scale: 2.8, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, spikes: true },
 };
-SK.darkOrb = { dmg: 12, speed: 20, size: 0.3, life: 3.5, vis: 'dark', color: 0x9a3aff, verb: 'hexed', fx: 'darkPop' };
+SK.darkOrb = { dmg: 14, speed: 22, size: 0.3, life: 3.5, vis: 'dark', color: 0x9a3aff, verb: 'hexed', fx: 'darkPop' };
+SK.wispBolt = { dmg: 10, speed: 30, size: 0.2, life: 2.5, vis: 'dark', color: 0x9ad8ff, verb: 'haunted', fx: 'darkPop' };
+SK.queenOrb = { dmg: 16, speed: 20, size: 0.38, life: 4, vis: 'dark', color: 0xff2a6a, verb: 'hexed', fx: 'darkPop' };
+SK.towerBolt = { dmg: 16, speed: 55, size: 0.2, life: 1.2, vis: 'star', color: 0xffd76a, verb: 'starshot', fx: 'spark' };
 SK.bite = { verb: 'mauled' };
 SK.slam = { verb: 'crushed' };
-const WAVE_LINES = ['Here they come! Everyone, stay sharp!', 'Protect the crystal, girls!', 'Nightmares, you won\'t get past us!', 'Stay together, everyone!', 'Ready? Let\'s sparkle!', 'They just keep coming...!'];
+SK.charge = { verb: 'trampled' };
+SK.bomb = { verb: 'blew up' };
+SK.meteorDark = { verb: 'obliterated' };
+const WAVE_LINES = ['Here they come! Everyone, stay sharp!', 'Protect the crystal, girls!', 'Nightmares, you won\'t get past us!', 'Stay together, everyone!', 'Ready? Let\'s sparkle!', 'They just keep coming...!', 'Watch the towers, they\'re going for them!'];
 const prismPos = () => (G.prismPos || W.def.prism);
 const MOB_FLASH = new THREE.Color(0xffffff), MOB_CHARM = new THREE.Color(0xff5fa8);
+const flatDist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
-function makeMobMesh(d) {
+function makeMobMesh(d, elite) {
   const g = new THREE.Group(), body = new THREE.Group();
   const skin = std(d.color, { r: 0.6, m: 0.1, e: d.color, ei: 0.3 }), eyeM = basic(d.eye), dark = std(0x120818, { r: 0.8 });
   if (d.robe) {
@@ -2797,15 +3096,39 @@ function makeMobMesh(d) {
     for (const sx of [-1, 1]) body.add(mesh(new THREE.SphereGeometry(0.06, 8, 6), eyeM, sx * 0.11, 1.55, -0.28));
     const orb = mesh(new THREE.SphereGeometry(0.16, 12, 10), basic(0x9a3aff), 0.45, 1.2, -0.35); body.add(orb);
     body.userData.orb = orb;
+  } else if (d.fly) {
+    const blob = mesh(new THREE.SphereGeometry(0.42, 14, 10), new THREE.MeshStandardMaterial({ color: d.color, emissive: d.color, emissiveIntensity: 0.6, transparent: true, opacity: 0.8 }), 0, 0.5, 0);
+    body.add(blob);
+    const tail = mesh(new THREE.ConeGeometry(0.32, 0.9, 10), basic(d.color, { opacity: 0.5, add: true }), 0, -0.1, 0.1); tail.rotation.x = Math.PI + 0.3; body.add(tail);
+    for (const sx of [-1, 1]) body.add(mesh(new THREE.SphereGeometry(0.08, 8, 6), eyeM, sx * 0.15, 0.58, -0.36));
+    const mouth = mesh(new THREE.SphereGeometry(0.07, 8, 6), basic(0x05000a), 0, 0.4, -0.38); mouth.scale.y = 1.6; body.add(mouth);
+    g.userData.flyMat = blob.material;
+  } else if (d.totem) {
+    const pillar = mesh(new THREE.CylinderGeometry(0.45, 0.8, 3.2, 5), skin, 0, 1.6, 0); body.add(pillar);
+    for (let k = 0; k < 5; k++) {
+      const sp = mesh(new THREE.ConeGeometry(0.12, 0.7, 5), dark, Math.cos(k * 1.256) * 0.7, 0.9 + (k % 2) * 0.9, Math.sin(k * 1.256) * 0.7);
+      sp.lookAt(sp.position.clone().multiplyScalar(3).setY(sp.position.y + 0.5)); sp.rotateX(Math.PI / 2); body.add(sp);
+    }
+    const eye = mesh(new THREE.SphereGeometry(0.35, 14, 10), eyeM, 0, 3.7, 0); body.add(eye);
+    const iris = mesh(new THREE.SphereGeometry(0.16, 10, 8), basic(0x05000a), 0, 3.7, -0.26); body.add(iris);
+    const aura = mesh(new THREE.TorusGeometry(1, 0.05, 6, 48), basic(0xff2a6a, { opacity: 0.6, add: true }), 0, 0.08, 0); aura.rotation.x = Math.PI / 2; aura.scale.setScalar(18);
+    g.add(aura);
+    body.userData.eye = eye; body.userData.iris = iris; g.userData.aura = aura;
   } else {
     const blob = mesh(new THREE.SphereGeometry(0.55, 16, 12), skin, 0, 0.58, 0); blob.scale.set(1, 0.92, 1); body.add(blob);
     for (const sx of [-1, 1]) {
       body.add(mesh(new THREE.SphereGeometry(0.1, 8, 6), eyeM, sx * 0.19, 0.68, -0.47));
-      const horn = mesh(new THREE.ConeGeometry(0.09, 0.32, 6), dark, sx * 0.28, 1.05, 0); horn.rotation.z = -sx * 0.35; body.add(horn);
+      if (!d.bomb) { const horn = mesh(new THREE.ConeGeometry(0.09, 0.32, 6), dark, sx * 0.28, 1.05, 0); horn.rotation.z = -sx * 0.35; body.add(horn); }
       body.add(mesh(new THREE.SphereGeometry(0.14, 8, 6), dark, sx * 0.24, 0.1, -0.05));
     }
     const mouth = mesh(new THREE.BoxGeometry(0.3, 0.04, 0.04), basic(0xffffff), 0, 0.45, -0.52); body.add(mouth);
     for (let k = -1; k <= 1; k++) body.add(mesh(new THREE.BoxGeometry(0.02, 0.09, 0.05), basic(0xffffff), k * 0.1, 0.45, -0.52)); // stitched grin
+    if (d.bomb) { // a lit fuse on top
+      body.add(mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.3, 6), dark, 0, 1.2, 0));
+      const spark = mesh(GEO.star, basic(0xffd23f), 0, 1.4, 0); spark.scale.setScalar(0.1); body.add(spark);
+      body.userData.spark = spark;
+      for (let k = 0; k < 4; k++) body.add(mesh(new THREE.TorusGeometry(0.56, 0.03, 4, 20), basic(0xffd23f), 0, 0.3 + k * 0.18, 0).rotateX(Math.PI / 2));
+    }
     if (d.spikes) for (let k = 0; k < 5; k++) { const sp = mesh(new THREE.ConeGeometry(0.08, 0.3, 6), dark, (k - 2) * 0.15, 0.95 - Math.abs(k - 2) * 0.08, 0.35); sp.rotation.x = 0.9; body.add(sp); }
     if (d.boss) {
       const crown = new THREE.Group();
@@ -2814,44 +3137,68 @@ function makeMobMesh(d) {
       const cape = mesh(new THREE.ConeGeometry(0.6, 0.9, 12, 1, true), std(0x7a0a2a, { r: 0.7 }), 0, 0.45, 0.1); cape.material.side = THREE.DoubleSide; body.add(cape);
     }
   }
-  g.add(body);
-  g.scale.setScalar(d.scale);
-  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
-  return { group: g, body, flashMats: [skin] };
+  if (elite) { // golden crown + halo ring marks an elite
+    const crownG = new THREE.Group();
+    for (let k = 0; k < 4; k++) crownG.add(mesh(new THREE.ConeGeometry(0.05, 0.18, 4), glow(0xffd76a, 2.2), Math.cos(k * 1.57) * 0.14, 0, Math.sin(k * 1.57) * 0.14));
+    crownG.position.y = d.robe ? 2.1 : 1.22;
+    body.add(crownG);
+    const halo = mesh(new THREE.TorusGeometry(0.75, 0.04, 6, 32), basic(0xffd76a, { opacity: 0.7, add: true }), 0, 0.05, 0); halo.rotation.x = Math.PI / 2;
+    g.add(halo);
+    g.userData.halo = halo;
+  }
+  const ward = mesh(new THREE.SphereGeometry(d.robe ? 1.1 : 0.9, 16, 12), basic(0xb070ff, { opacity: 0.22, add: true }), 0, d.robe ? 1.0 : 0.6, 0);
+  ward.visible = false;
+  g.add(body, ward);
+  g.scale.setScalar(d.scale * (elite ? 1.25 : 1));
+  g.traverse((o) => { if (o.isMesh && o !== ward) o.castShadow = true; });
+  return { group: g, body, ward, flashMats: [skin] };
 }
-function makeMob(type) {
+function makeMob(type, elite = false) {
   const d = MOBS[type], D = G.def;
-  const c = { id: 'mob', mob: true, name: d.name, icon: '☠', color: d.eye, accent: d.color, hp: Math.round(d.hp * D.hpMul), speed: d.speed, main: { kind: 'mob', rate: d.rate } };
+  const wmul = d.boss ? 1 : 1 + 0.07 * Math.max(0, D.wave - 1);
+  const hp = Math.round(d.hp * D.hpMul * wmul * (elite ? 2.2 : 1));
+  const c = { id: 'mob', mob: true, name: (elite ? '★ Elite ' : '') + d.name, icon: '☠', color: elite ? 0xffd76a : d.eye, accent: d.color, hp, speed: d.speed * (elite ? 1.1 : 1), main: { kind: 'mob', rate: d.rate } };
   const a = makeActor(c, false);
-  Object.assign(a, { mob: d, team: 'dark', hr: d.hr, hh: d.hh, health: c.hp, spawnT: 0.5 });
-  a.mesh = makeMobMesh(d);
+  Object.assign(a, { mob: d, team: 'dark', hr: d.hr * (elite ? 1.2 : 1), hh: d.hh * (elite ? 1.2 : 1), health: c.hp, spawnT: 0.5, elite, eliteT: 3,
+    dmgMul: (1 + 0.05 * Math.max(0, D.wave - 1)) * (elite ? 1.4 : 1), cdA: rand(1, 3), cdB: rand(1, 3), cdC: rand(4, 7), windT: 0, rushT: 0, fuseT: 0, enraged: false });
+  a.mesh = makeMobMesh(d, elite);
   scene.add(a.mesh.group);
   a.ai = { diff: { speed: 1 }, thinkT: rand(0, 0.3), target: null, path: null, pi: 0, repathT: 0, stuck: 0, shotT: rand(0.5, 1.5) };
   return a;
 }
-function spawnMob(type) {
+function spawnMobAt(type, pos, elite = false) {
   const D = G.def;
-  const portal = pick(W.def.portals);
-  const m = makeMob(type);
-  m.pos.copy(portal).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
+  const m = makeMob(type, elite);
+  m.pos.copy(pos);
+  if (m.mob.fly) m.pos.y += 3;
   m.yaw = Math.atan2(m.pos.x - D.crystal.pos.x, m.pos.z - D.crystal.pos.z);
   m.alive = true;
   m.mesh.group.visible = true;
   G.actors.push(m);
-  burst(centerOf(m, tA), 16, 4, [0x5a2a8a, 0x111111, d2c(m)], 0.6, 0.12);
+  burst(centerOf(m, tA), 16, 4, [0x5a2a8a, 0x111111, m.mob.eye], 0.6, 0.12);
+  return m;
+}
+function spawnMob(entry) {
+  const forced = entry.endsWith('*'), type = forced ? entry.slice(0, -1) : entry, D = G.def;
+  const eliteChance = D.wave >= 3 && !['bomber', 'totem', 'boss'].includes(type) ? 0.04 + D.wave * 0.025 : 0;
+  const m = spawnMobAt(type, pick(W.def.portals).clone().add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5))), forced || Math.random() < eliteChance);
+  if (forced) { feed(`<b style="color:#ffd76a">${m.name}</b> has entered the battlefield!`); play('roar', m.pos, 0.8); }
   if (type === 'boss') {
     ring(m.pos, 0xff2a6a, 1, 12, 1.2);
     play('bigBoom', m.pos);
+    play('roar');
   }
 }
-const d2c = (m) => m.mob.eye;
 
+/* --- the crystal --- */
+const towersUp = () => (G.def ? G.def.towers.filter((T) => T.alive).length : 0);
 function damageCrystal(amt) {
   const C = G.def && G.def.crystal;
   if (!C || G.over) return;
+  amt *= 1 - 0.1 * towersUp(); // every standing Star Tower shields the crystal a little
   C.hp -= amt;
   C.hurtT = 0.25;
-  if (G.time - C.warnT > 6 && C.hp < C.max * 0.35) { C.warnT = G.time; centerMsg('The crystal is in danger!', 1.5); play('zone'); }
+  if (G.time - C.warnT > 6 && C.hp < C.max * 0.35) { C.warnT = G.time; centerMsg('The crystal is in danger!', 1.5); play('alarm'); }
   if (C.hp <= 0) {
     C.hp = 0;
     burst(C.center, 160, 16, [0xff7ac3, 0xb99bff, 0x7fe7ff, 0xffffff], 1.6, 0.25, 0.4);
@@ -2876,13 +3223,182 @@ function buildCrystal(pos) {
   scene.add(g);
   return { group: g, gem, mat, orbit };
 }
+
+/* --- Star Towers: they shoot nightmares, nightmares tear them down --- */
+function makeTower(p) {
+  const y = groundAt(p.x, p.z, p.y + 1) ?? p.y;
+  const pos = new THREE.Vector3(p.x, y, p.z);
+  const g = new THREE.Group(), body = new THREE.Group();
+  const white = std(0xfff4f8, { r: 0.35 }), pink = std(0xff9ad0, { r: 0.4, e: 0xff7ac3, ei: 0.2 }), gold = std(0xffd76a, { r: 0.25, m: 0.8 });
+  body.add(mesh(new THREE.CylinderGeometry(0.6, 0.85, 0.8, 8), white, 0, 0.4, 0));
+  body.add(mesh(new THREE.CylinderGeometry(0.28, 0.38, 2.4, 8), pink, 0, 2.0, 0));
+  body.add(mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 20), gold, 0, 3.2, 0).rotateX(Math.PI / 2));
+  for (let k = 0; k < 4; k++) body.add(mesh(new THREE.ConeGeometry(0.08, 0.35, 5), gold, Math.cos(k * 1.57) * 0.42, 3.4, Math.sin(k * 1.57) * 0.42));
+  const starMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0xffd76a, emissiveIntensity: 2.4 });
+  const star = mesh(GEO.star, starMat, 0, 3.9, 0); star.scale.setScalar(0.32);
+  body.add(star);
+  const rubble = new THREE.Group();
+  for (let k = 0; k < 6; k++) { const r = mesh(GEO.cube, k % 2 ? white : pink, rand(-0.8, 0.8), 0.15, rand(-0.8, 0.8)); r.scale.set(rand(0.3, 0.6), rand(0.2, 0.4), rand(0.3, 0.6)); r.rotation.set(rand(0, 1), rand(0, 3), rand(0, 1)); rubble.add(r); }
+  rubble.add(mesh(new THREE.CylinderGeometry(0.6, 0.85, 0.4, 8), std(0x8a8090, { r: 0.9 }), 0, 0.2, 0));
+  rubble.visible = false;
+  const rebuildRing = mesh(new THREE.TorusGeometry(3, 0.06, 6, 48), basic(0xffd76a, { opacity: 0.6, add: true }), 0, 0.1, 0); rebuildRing.rotation.x = Math.PI / 2; rebuildRing.visible = false;
+  // a little billboard health bar
+  const bar = new THREE.Group();
+  bar.add(mesh(new THREE.PlaneGeometry(1.6, 0.16), basic(0x2a1238, { opacity: 0.8 })));
+  const fill = mesh(new THREE.PlaneGeometry(1.5, 0.1), basic(0xffd76a), 0, 0, 0.01);
+  bar.add(fill);
+  bar.position.y = 4.7;
+  g.add(body, rubble, rebuildRing, bar);
+  g.position.copy(pos);
+  g.traverse((o) => { if (o.isMesh) o.castShadow = true; });
+  scene.add(g);
+  G.def.meshes.push(g);
+  return {
+    tower: true, name: 'Star Tower', char: { id: 'tower', hp: TOWER_HP, icon: '✦' }, color: 0xffd76a, team: 'light', isPlayer: false,
+    pos, vel: new THREE.Vector3(), hr: 0.7, hh: 4.2, st: newStatus(), alive: true, health: TOWER_HP, armor: 0, ult: 0, protect: 0, frags: 0,
+    flash: 0, lastHurtT: -99, lastAttacker: null, shotT: rand(0, 0.5), thinkT: 0, target: null, rebuild: 0,
+    g, body, rubble, rebuildRing, bar, fill, star, starMat, top: pos.clone().add(new THREE.Vector3(0, 3.9, 0)),
+  };
+}
+function towerDown(T) {
+  T.alive = false;
+  T.health = 0;
+  T.st = newStatus();
+  T.body.visible = false;
+  T.rubble.visible = true;
+  burst(T.top, 60, 8, [0xff9ad0, 0xffd76a, 0xffffff, 0x8a8090], 1, 0.15, 0.6);
+  boom(T.top, 3, 0xffd76a, 0.4);
+  play('crumble', T.pos);
+  centerMsg('A Star Tower has fallen!', 2, `The crystal's ward weakens · ${towersUp()} tower${towersUp() === 1 ? '' : 's'} left · stand at the ruins to rebuild`);
+  feed('<b style="color:#ff5a6a">A Star Tower was destroyed!</b>');
+}
+function reviveTower(T, hpFrac = 0.6) {
+  T.alive = true;
+  T.health = TOWER_HP * hpFrac;
+  T.rebuild = 0;
+  T.body.visible = true;
+  T.rubble.visible = false;
+  T.rebuildRing.visible = false;
+  burst(T.top, 50, 6, 'rainbow', 0.9, 0.12);
+  ring(T.pos, 0xffd76a, 0.5, 4, 0.6);
+  play('build', T.pos);
+  feed('<b style="color:#ffd76a">✦ A Star Tower has been rebuilt!</b>');
+}
+function nearestTower(p, maxD) {
+  let best = null, bd = maxD;
+  if (!G.def) return null;
+  for (const T of G.def.towers) {
+    if (!T.alive) continue;
+    const d = flatDist(T.pos, p);
+    if (d < bd) { bd = d; best = T; }
+  }
+  return best;
+}
+function towerAt(p, pad = 0.3) {
+  if (!G.def) return null;
+  for (const T of G.def.towers) if (T.alive && flatDist(T.pos, p) < T.hr + pad && p.y > T.pos.y - 0.2 && p.y < T.pos.y + T.hh) return T;
+  return null;
+}
+function updateTowers(dt) {
+  const D = G.def;
+  for (const T of D.towers) {
+    T.bar.quaternion.copy(camera.quaternion);
+    if (!T.alive) {
+      const builders = G.actors.filter((a) => !a.mob && a.alive && flatDist(a.pos, T.pos) < 3.2 && Math.abs(a.pos.y - T.pos.y) < 2.5).length;
+      T.rebuildRing.visible = true;
+      T.rebuildRing.rotation.z = G.time;
+      T.rebuildRing.material.opacity = 0.3 + Math.sin(G.time * 4) * 0.2;
+      if (builders) {
+        T.rebuild += dt * (D.state === 'break' ? 0.34 : 0.17) * (1 + (builders - 1) * 0.5);
+        if (Math.random() < dt * 20) spawnPart(tC.set(T.pos.x + rand(-1, 1), T.pos.y + rand(0, 3) * T.rebuild, T.pos.z + rand(-1, 1)), bv.set(0, 2, 0), 0.6, 0.07, pick(PASTELS));
+        if (T.rebuild >= 1) reviveTower(T);
+      } else T.rebuild = Math.max(0, T.rebuild - dt * 0.05);
+      T.fill.scale.x = Math.max(0.001, T.rebuild);
+      T.fill.position.x = -0.75 * (1 - T.rebuild);
+      T.fill.material.color.set(0x7fe7ff);
+      T.bar.visible = T.rebuild > 0;
+      continue;
+    }
+    T.bar.visible = true;
+    const f = clamp(T.health / TOWER_HP, 0, 1);
+    T.fill.scale.x = Math.max(0.001, f);
+    T.fill.position.x = -0.75 * (1 - f);
+    T.fill.material.color.set(f > 0.5 ? 0xffd76a : f > 0.25 ? 0xff9a3a : 0xff3a4a);
+    T.star.rotation.y = G.time * 2;
+    T.star.position.y = 3.9 + Math.sin(G.time * 2 + T.pos.x) * 0.1;
+    T.flash = Math.max(0, T.flash - dt * 5);
+    T.starMat.emissive.set(T.flash > 0 ? 0xff3a4a : 0xffd76a);
+    T.thinkT -= dt; T.shotT -= dt;
+    if (T.thinkT <= 0) {
+      T.thinkT = 0.3;
+      let best = null, bd = 26;
+      for (const a of G.actors) {
+        if (!a.mob || !a.alive || a.spawnT > 0) continue;
+        const dd = a.pos.distanceTo(T.pos);
+        if (dd < bd && canSee(T.top, a)) { bd = dd; best = a; }
+      }
+      T.target = best;
+    }
+    const tg = T.target;
+    if (tg && tg.alive && T.shotT <= 0) {
+      T.shotT = 0.5;
+      const aim = centerOf(tg, new THREE.Vector3()).addScaledVector(tg.vel, T.top.distanceTo(tg.pos) / SK.towerBolt.speed * 0.8);
+      const dir = aim.sub(T.top).normalize();
+      spawnProjAt(T, SK.towerBolt, T.top.clone().addScaledVector(dir, 0.5), dir.multiplyScalar(SK.towerBolt.speed));
+      play('starShot', T.top, 0.22);
+    }
+  }
+}
+
+/* --- telegraphed ground blasts (warning circle, then boom) --- */
+function telegraph(pos, r, delay, dmg, owner, opts = {}) {
+  const y = groundAt(pos.x, pos.z, pos.y + 1.5) ?? pos.y;
+  const g = new THREE.Group();
+  const edge = mesh(new THREE.TorusGeometry(1, 0.05, 6, 40), basic(opts.color || 0xff2a6a, { opacity: 0.9, add: true }));
+  edge.rotation.x = Math.PI / 2;
+  const fill = mesh(new THREE.CircleGeometry(1, 32), basic(opts.color || 0xff2a6a, { opacity: 0.25, add: true, side: THREE.DoubleSide }));
+  fill.rotation.x = -Math.PI / 2;
+  g.add(edge, fill);
+  edge.scale.setScalar(r);
+  g.position.set(pos.x, y + 0.08, pos.z);
+  scene.add(g);
+  G.telegraphs.push({ pos: new THREE.Vector3(pos.x, y, pos.z), r, t: delay, max: delay, dmg, owner, m: g, fill, opts });
+}
+function updateTelegraphs(dt) {
+  for (let i = G.telegraphs.length - 1; i >= 0; i--) {
+    const T = G.telegraphs[i];
+    T.t -= dt;
+    const f = 1 - Math.max(0, T.t) / T.max;
+    T.fill.scale.setScalar(T.r * f);
+    if (T.opts.meteor) spawnPart(tC.set(T.pos.x + rand(-0.4, 0.4), T.pos.y + 14 * (1 - f) + 0.5, T.pos.z + rand(-0.4, 0.4)), bv.set(0, -6, 0), 0.4, 0.2, pick([0xff2a6a, 0x2a0a3a]));
+    if (T.t > 0) continue;
+    scene.remove(T.m);
+    G.telegraphs.splice(i, 1);
+    if (G.over) continue;
+    const c = T.pos.clone().setY(T.pos.y + 0.6);
+    boom(c, T.r, T.opts.color || 0xff2a6a, 0.45);
+    burst(c, 40, 9, [T.opts.color || 0xff2a6a, 0x2a0a3a, 0xffffff], 0.8, 0.14, 0.4);
+    play('boom', c, 0.8);
+    for (const a of G.actors) {
+      if (!isEnemy(T.owner, a) || flatDist(a.pos, T.pos) > T.r + a.hr || Math.abs(a.pos.y - T.pos.y) > 3) continue;
+      damage(a, T.dmg, T.owner, T.opts.src || SK.meteorDark, tB.copy(a.pos).sub(T.pos).setY(0).normalize().multiplyScalar(7).setY(6));
+      a.grounded = false;
+    }
+    if (T.owner.mob && G.def) {
+      for (const Tw of G.def.towers) if (Tw.alive && flatDist(Tw.pos, T.pos) < T.r + 0.7) damage(Tw, T.dmg * 1.5, T.owner, SK.meteorDark);
+      if (flatDist(G.def.crystal.pos, T.pos) < T.r + 1.2) damageCrystal(T.dmg);
+    }
+  }
+}
+
 function startDefense() {
   const girls = 1 + settings.bots;
-  const C = { max: 2000, hp: 2000, hurtT: 0, warnT: -99, pos: W.def.prism.clone() };
+  const C = { max: 2500, hp: 2500, hurtT: 0, warnT: -99, pos: W.def.prism.clone() };
   C.center = C.pos.clone().add(new THREE.Vector3(0, 2, 0));
   const vis = buildCrystal(C.pos);
   C.vis = vis.group; C.parts = vis;
-  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 6, crystal: C, hpMul: 0.55 + girls * 0.1, result: null, meshes: [vis.group] };
+  G.def = { wave: 0, queue: [], spawnT: 0, state: 'break', breakT: 10, crystal: C, hpMul: 0.8 + girls * 0.15, result: null, meshes: [vis.group], towers: [], totem: null, objective: '' };
+  G.def.towers = W.def.towers.map((p) => makeTower(p));
   for (const p of W.def.portals) { // swirling nightmare portals
     const pg = new THREE.Group();
     const r1 = mesh(new THREE.TorusGeometry(1.4, 0.12, 8, 32), basic(0x9a3aff, { opacity: 0.8, add: true }));
@@ -2897,16 +3413,21 @@ function startDefense() {
 }
 function waveList(n) {
   const L = [];
+  const add = (type, k) => { for (let i = 0; i < k; i++) L.push(type); };
   if (n === MAX_WAVE) {
-    for (let i = 0; i < 8; i++) L.push('gloom');
-    L.push('boss');
-    for (let i = 0; i < 10; i++) L.push(i % 3 ? 'gloom' : i % 2 ? 'hexer' : 'brute');
-    return L;
+    add('gloom', 8);
+    const rest = [];
+    for (let i = 0; i < 16; i++) rest.push(pick(['gloom', 'gloom', 'hexer', 'brute', 'bomber', 'wisp']));
+    return [...L, 'boss', ...rest.sort(() => Math.random() - 0.5)];
   }
-  for (let i = 0; i < 6 + n * 3; i++) L.push('gloom');
-  for (let i = 0; i < (n >= 2 ? 1 + Math.floor(n / 2) : 0); i++) L.push('hexer');
-  for (let i = 0; i < (n >= 3 ? Math.floor((n - 1) / 2) : 0); i++) L.push('brute');
-  return L.sort(() => Math.random() - 0.5);
+  add('gloom', 6 + n * 3);
+  add('hexer', n >= 2 ? 1 + Math.floor(n / 2) : 0);
+  add('brute', n >= 3 ? Math.floor((n - 1) / 2) : 0);
+  add('bomber', n >= 2 ? 1 + Math.floor(n / 2) : 0);
+  add('wisp', n >= 4 ? Math.floor(n / 2) : 0);
+  L.sort(() => Math.random() - 0.5);
+  if (n === 5 || n === 8) L.splice(Math.floor(L.length / 3), 0, 'brute*'); // an elite Gatekeeper leads the charge
+  return L;
 }
 function startWave() {
   const D = G.def;
@@ -2914,11 +3435,24 @@ function startWave() {
   D.queue = waveList(D.wave);
   D.state = 'fight';
   D.spawnT = 0;
+  D.objective = '';
+  let sub = `${D.queue.length} nightmares incoming`;
+  if (TOTEM_WAVES.includes(D.wave)) {
+    const C = D.crystal.pos;
+    const spots = W.def.spawns.filter((p) => flatDist(p, C) > 14);
+    const T = spawnMobAt('totem', pick(spots.length ? spots : W.def.spawns).clone());
+    T.yaw = 0;
+    D.totem = T;
+    D.objective = '☠ Destroy the Nightmare Totem!';
+    sub = 'A Nightmare Totem has risen! It empowers nightmares near it. Destroy it!';
+    ring(T.pos, 0xff2a6a, 1, 18, 1.2);
+    play('roar');
+  }
   if (D.wave === MAX_WAVE) centerMsg(`✦ FINAL WAVE ✦`, 3, 'The Nightmare Queen approaches!');
-  else centerMsg(`Wave ${D.wave}`, 2.2, `${D.queue.length} nightmares incoming`);
+  else centerMsg(`Wave ${D.wave}`, 2.6, sub);
   play('zone');
   const girls = G.actors.filter((a) => !a.mob && a.alive && !a.isPlayer);
-  if (girls.length) chatLine(`<b style="color:${hex(girls[0].color)}">${girls[0].char.icon} ${girls[0].name}:</b> <i>"${pick(WAVE_LINES)}"</i>`);
+  if (girls.length) chatLine(`<b style="color:${hex(girls[0].color)}">${girls[0].char.icon} ${girls[0].name}:</b> <i>"${D.totem && D.totem.alive ? 'A totem! Someone go smash it!' : pick(WAVE_LINES)}"</i>`);
 }
 function updateDefense(dt) {
   const D = G.def, C = D.crystal, t = G.time;
@@ -2929,6 +3463,16 @@ function updateDefense(dt) {
   C.hurtT -= dt;
   C.parts.mat.emissive.set(C.hurtT > 0 ? 0xff2a4a : 0xff7ac3);
   for (const m of D.meshes) if (m.userData.ring) m.userData.ring.rotation.z = t * 3;
+  updateTowers(dt);
+  if (D.totem && !D.totem.alive) {
+    D.totem = null;
+    D.objective = '';
+    C.hp = Math.min(C.max, C.hp + 300);
+    const ruin = D.towers.find((T) => !T.alive);
+    if (ruin) reviveTower(ruin, 1);
+    centerMsg('✦ Totem destroyed! ✦', 2.5, ruin ? 'The crystal recovers and a Star Tower is restored!' : 'The crystal recovers!');
+    play('heal');
+  }
   if (D.state === 'break') {
     D.breakT -= dt;
     if (D.breakT <= 0) startWave();
@@ -2937,94 +3481,286 @@ function updateDefense(dt) {
   const alive = G.actors.filter((a) => a.mob && a.alive).length;
   D.spawnT -= dt;
   if (D.queue.length && D.spawnT <= 0 && alive < MAX_MOBS) {
-    D.spawnT = D.wave === MAX_WAVE ? 0.4 : 0.55;
+    D.spawnT = D.wave === MAX_WAVE ? 0.4 : Math.max(0.3, 0.6 - D.wave * 0.025);
     spawnMob(D.queue.shift());
   }
   if (!D.queue.length && alive === 0) {
     if (D.wave >= MAX_WAVE) { D.result = 'win'; endMatch(G.player); return; }
     D.state = 'break';
-    D.breakT = 8;
-    C.hp = Math.min(C.max, C.hp + 250);
-    centerMsg(`Wave ${D.wave} cleared! ✦`, 2.5, 'The crystal recovers a little...');
+    D.breakT = 12;
+    C.hp = Math.min(C.max, C.hp + 200);
+    for (const T of D.towers) if (T.alive) T.health = Math.min(TOWER_HP, T.health + TOWER_HP * 0.35);
+    const ruined = D.towers.filter((T) => !T.alive).length;
+    centerMsg(`Wave ${D.wave} cleared! ✦`, 2.5, ruined ? `Towers repaired · ${ruined} in ruins, stand at them to rebuild!` : 'The crystal and towers recover a little...');
     play('heal');
     burst(C.center, 40, 6, 'rainbow', 1, 0.12);
   }
 }
+
+/* --- nightmare abilities --- */
+function mobBlink(m, from) {
+  const away = Math.atan2(m.pos.x - from.x, m.pos.z - from.z);
+  for (const da of [rand(-0.8, 0.8), 1.4, -1.4, Math.PI]) {
+    const a = away + da, nx = m.pos.x + Math.sin(a) * 9, nz = m.pos.z + Math.cos(a) * 9;
+    const g = groundAt(nx, nz, m.pos.y + 3);
+    if (g === null || Math.abs(g - m.pos.y) > 3 || anyOverlap(nx, g + 0.01, nz)) continue;
+    burst(centerOf(m, tC), 20, 4, [0x6affd0, 0x2a2a6a, 0x111111], 0.5, 0.1);
+    m.pos.set(nx, g + 0.01, nz);
+    m.vel.set(0, 0, 0);
+    burst(centerOf(m, tC), 20, 4, [0x6affd0, 0x2a2a6a, 0x111111], 0.5, 0.1);
+    play('blink', m.pos, 0.6);
+    return true;
+  }
+  return false;
+}
+function hexWard(m) {
+  let n = 0;
+  for (const o of G.actors) {
+    if (!o.mob || !o.alive || o.mob.totem || n >= 4 || o.pos.distanceTo(m.pos) > 13) continue;
+    giveWard(o, Math.round(40 * G.def.hpMul * m.dmgMul), 6);
+    beam(centerOf(m, tC).setY(m.pos.y + 1.4), centerOf(o, tD), 0xb070ff, 0.06, 0.4);
+    n++;
+  }
+  burst(centerOf(m, tC), 20, 4, [0xb070ff, 0xffffff], 0.5, 0.08);
+  play('bubble', m.pos, 0.7);
+}
+function bomberBlast(m) {
+  const c = centerOf(m, new THREE.Vector3());
+  boom(c, 5, 0xffd23f, 0.45);
+  boom(c, 3, 0xff3a2a, 0.3);
+  burst(c, 50, 10, [0xffd23f, 0xff3a2a, 0x2a0a3a, 0xffffff], 0.8, 0.15, 0.3);
+  flashLight(c, 0xff8a2a, 300, 0.4);
+  play('boom', c);
+  for (const a of G.actors) {
+    if (a.mob || !a.alive) continue;
+    const d = a.pos.distanceTo(m.pos);
+    if (d > 5) continue;
+    damage(a, 55 * m.dmgMul * (1 - d / 8), m, SK.bomb, tB.copy(a.pos).sub(m.pos).setY(0).normalize().multiplyScalar(9).setY(5));
+    a.grounded = false;
+  }
+  for (const T of G.def.towers) if (T.alive && flatDist(T.pos, m.pos) < 5) damage(T, 230 * m.dmgMul, m, SK.bomb);
+  if (flatDist(G.def.crystal.pos, m.pos) < 5.5) damageCrystal(120 * m.dmgMul);
+  m.alive = false;
+  m.mesh.group.visible = false;
+  m.remove = true;
+}
+function totemUpdate(m, dt) {
+  m.vel.x = 0; m.vel.z = 0;
+  stepActor(m, 0, 0, false, dt);
+  m.st.charm = 0;
+  m.cdA -= dt;
+  for (const o of G.actors) if (o.mob && o.alive && o !== m && o.pos.distanceTo(m.pos) < 18) o.st.empower = 0.6;
+  if (m.cdA <= 0) { // spits out a fresh gloomling now and then
+    m.cdA = 7;
+    if (G.actors.filter((a) => a.mob && a.alive).length < MAX_MOBS) {
+      const g = spawnMobAt('gloom', m.pos.clone().add(tv.set(rand(-2, 2), 0.2, rand(-2, 2))));
+      g.spawnT = 0.4;
+      beam(tC.copy(m.pos).setY(m.pos.y + 3.7), centerOf(g, tD), 0xff2a6a, 0.08, 0.4);
+    }
+  }
+  if (Math.random() < dt * 25) {
+    const a = rand(0, Math.PI * 2), r = rand(2, 18);
+    spawnPart(tC.set(m.pos.x + Math.cos(a) * r, m.pos.y + 0.2, m.pos.z + Math.sin(a) * r), bv.set(0, 1.5, 0), 0.8, 0.07, pick([0xff2a6a, 0x9a3aff]));
+  }
+}
+function bossAbilities(m, dt) {
+  const D = G.def;
+  if (!m.enraged && m.health < m.char.hp * 0.5) {
+    m.enraged = true;
+    m.char.speed *= 1.35;
+    giveWard(m, Math.round(m.char.hp * 0.12), 8);
+    centerMsg('The Nightmare Queen is ENRAGED!', 2.5, 'She shields herself and calls her court!');
+    play('roar');
+    for (let k = 0; k < 4; k++) spawnMobAt(k % 2 ? 'hexer' : 'brute', m.pos.clone().add(tv.set(Math.cos(k * 1.57) * 4, 0.2, Math.sin(k * 1.57) * 4)), k === 0);
+  }
+  m.cdA -= dt; m.cdB -= dt;
+  if (m.cdA <= 0) { // summon her court
+    m.cdA = m.enraged ? 10 : 14;
+    if (G.actors.filter((a) => a.mob && a.alive).length < MAX_MOBS) {
+      for (let k = 0; k < 4; k++) spawnMobAt(k === 3 ? 'bomber' : 'gloom', m.pos.clone().add(tv.set(Math.cos(k * 1.57 + 0.7) * 3.5, 0.2, Math.sin(k * 1.57 + 0.7) * 3.5)));
+      ring(m.pos, 0x9a3aff, 1, 7, 0.7);
+      play('roar', m.pos, 0.6);
+    }
+  }
+  if (m.cdB <= 0) { // nightmare meteors on every girl in sight
+    m.cdB = m.enraged ? 6 : 9;
+    for (const o of G.actors) if (!o.mob && o.alive && o.pos.distanceTo(m.pos) < 45) telegraph(o.pos.clone().addScaledVector(o.vel, 0.5), 3.5, 1.4, 40, m, { meteor: true });
+    const T = nearestTower(m.pos, 40);
+    if (T) telegraph(T.pos, 3, 1.4, 40, m, { meteor: true });
+    play('meteor', m.pos, 0.8);
+  }
+}
+function flyUpdate(m, tgt, dt, shootAt) {
+  const d = m.mob, C = G.def.crystal;
+  m.ai.orbit = (m.ai.orbit ?? rand(0, 6)) + dt * 0.6;
+  const anchor = tgt ? tgt.pos : C.pos;
+  const r = tgt ? 7 : 10, h = tgt ? 4 : 6;
+  const goal = tC.set(anchor.x + Math.cos(m.ai.orbit) * r, anchor.y + h + Math.sin(G.time * 2 + m.ai.orbit) * 0.6, anchor.z + Math.sin(m.ai.orbit) * r);
+  const sp = RUN_SPEED * m.char.speed * (m.st.soak > 0 ? 0.75 : 1) * (m.st.empower > 0 ? 1.25 : 1) * (m.st.charm > 0 ? 0.3 : 1);
+  const want = goal.sub(m.pos);
+  if (want.length() > sp) want.setLength(sp);
+  m.vel.lerp(want, Math.min(1, dt * 2.5));
+  m.pos.addScaledVector(m.vel, dt);
+  m.grounded = false;
+  const aimP = tgt ? centerOf(tgt, tD) : C.center;
+  m.yaw = Math.atan2(-(aimP.x - m.pos.x), -(aimP.z - m.pos.z));
+  if (m.pos.distanceTo(aimP) < d.range && m.st.charm <= 0) {
+    const eye = centerOf(m, tA);
+    const dir = tB.copy(aimP).sub(eye), len = dir.length();
+    if (rayWorld(eye, dir.divideScalar(len), len) >= len - 1.5) shootAt(aimP.clone());
+  }
+}
 function mobUpdate(m, dt) {
   const ai = m.ai, d = m.mob, D = G.def, C = D.crystal;
-  if (m.spawnT > 0) { m.spawnT -= dt; stepActor(m, 0, 0, false, dt); return; }
-  ai.thinkT -= dt; ai.repathT -= dt; ai.shotT -= dt;
-  if (m.st.charm > 0) { const [wx, wz] = charmWish(m); stepActor(m, wx, wz, false, dt); return; }
+  if (m.spawnT > 0) { m.spawnT -= dt; if (!d.fly) stepActor(m, 0, 0, false, dt); return; }
+  ai.thinkT -= dt; ai.repathT -= dt; ai.shotT -= dt; m.cdA -= dt; m.cdB -= dt; m.cdC -= dt;
+  if (m.elite && (m.eliteT -= dt) <= 0) { // elites periodically re-ward themselves
+    m.eliteT = 10;
+    giveWard(m, Math.round(m.char.hp * 0.2), 5);
+    ring(m.pos, 0xffd76a, 0.5, 2.5, 0.5);
+  }
+  if (d.totem) { totemUpdate(m, dt); return; }
+  if (d.boss) bossAbilities(m, dt);
+  const mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
+  if (m.fuseT > 0) {
+    m.fuseT -= dt;
+    m.flash = Math.floor(m.fuseT * 16) % 2;
+    m.vel.x *= 0.8; m.vel.z *= 0.8;
+    stepActor(m, 0, 0, false, dt);
+    if (m.fuseT <= 0) bomberBlast(m);
+    return;
+  }
+  if (m.windT > 0) { // brute winding up a charge
+    m.windT -= dt;
+    m.flash = 0.6;
+    if (Math.random() < dt * 30) spawnPart(tC.set(m.pos.x + rand(-1, 1), m.pos.y + 0.1, m.pos.z + rand(-1, 1)), bv.set(0, 2, 0), 0.4, 0.1, 0xff8a2a);
+    stepActor(m, 0, 0, false, dt);
+    if (m.windT <= 0) { m.rushT = 0.8; m.rushHit = new Set(); play('dash', m.pos, 0.8); }
+    return;
+  }
+  if (m.rushT > 0) {
+    m.rushT -= dt;
+    m.vel.x = m.rushDir.x * 21; m.vel.z = m.rushDir.z * 21;
+    m.vel.y -= GRAVITY * dt;
+    for (let k = 0; k < 6; k++) moveActor(m, dt / 6);
+    spawnPart(centerOf(m, tC), bv.set(0, 0.5, 0), 0.5, 0.18, pick([0xff8a2a, 0x3a1a5a]));
+    for (const o of G.actors) {
+      if (o.mob || !o.alive || m.rushHit.has(o) || o.pos.distanceTo(m.pos) > 2.2) continue;
+      m.rushHit.add(o);
+      damage(o, 30 * mul, m, SK.charge, tB.copy(m.rushDir).multiplyScalar(14).setY(7));
+      o.grounded = false;
+    }
+    const T = nearestTower(m.pos, 2.4);
+    if (T && !m.rushHit.has(T)) { m.rushHit.add(T); damage(T, 90 * mul, m, SK.charge); m.rushT = 0; }
+    if (Math.hypot(m.vel.x, m.vel.z) < 5) m.rushT = 0; // hit a wall
+    return;
+  }
+  if (m.st.charm > 0 && !d.fly) { const [wx, wz] = charmWish(m); stepActor(m, wx, wz, false, dt); return; }
   const eye = eyeOf(m, tA);
   eye.y = m.pos.y + m.hh * 0.8;
   if (ai.thinkT <= 0) {
     ai.thinkT = rand(0.25, 0.4);
-    let best = null, bd = d.boss ? 7 : d.ranged ? 14 : 10;
+    let best = null, bd = d.boss ? 9 : d.fly ? 16 : d.ranged ? 16 : 10;
     for (const o of G.actors) {
       if (o.mob || !o.alive || o.st.invis > 0) continue;
       const dd = o.pos.distanceTo(m.pos);
       if (dd < bd && canSee(eye, o)) { bd = dd; best = o; }
     }
+    if (d.bomb) best = nearestTower(m.pos, 80) || (best && bd < 6 ? best : null);
+    else {
+      const T = nearestTower(m.pos, d.siege ? 18 : d.fly ? 22 : 9);
+      if (T && (!best || (d.siege && flatDist(T.pos, m.pos) < bd + 4))) best = T;
+    }
     ai.target = best;
   }
   const tgt = ai.target && ai.target.alive && ai.target.st.invis <= 0 ? ai.target : null;
-  const reach = (d.reach || 1.2) + m.hr;
+  const reach = (d.reach || 1.2) + m.hr + (tgt && tgt.tower ? 0.5 : 0);
   let wx = 0, wz = 0, jump = false;
   const face = (x, z) => { m.yaw = Math.atan2(-(x - m.pos.x), -(z - m.pos.z)); };
   const shootAt = (p) => {
     if (ai.shotT > 0) return;
-    ai.shotT = d.rate * rand(0.8, 1.2);
-    const dir = tB.copy(p).sub(eye).normalize();
-    spawnProjAt(m, SK.darkOrb, eye.clone().addScaledVector(dir, m.hr + 0.3), dir.multiplyScalar(SK.darkOrb.speed));
-    if (d.boss) for (let k = 0; k < 10; k++) { // radial burst
-      const a = (k / 10) * Math.PI * 2;
-      spawnProjAt(m, SK.darkOrb, eye.clone(), tC.set(Math.cos(a), -0.05, Math.sin(a)).multiplyScalar(SK.darkOrb.speed * 0.8));
+    ai.shotT = d.rate * rand(0.8, 1.2) * (m.enraged ? 0.7 : 1);
+    const base = d.boss ? SK.queenOrb : d.fly ? SK.wispBolt : SK.darkOrb;
+    const cfg = { ...base, dmg: base.dmg * mul };
+    const from = d.fly ? centerOf(m, new THREE.Vector3()) : eye.clone();
+    const dir = tB.copy(p).sub(from).normalize();
+    const spread = d.robe ? [-0.13, 0, 0.13] : [0];
+    for (const s of spread) {
+      const v = tC.copy(dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, s);
+      spawnProjAt(m, cfg, from.clone().addScaledVector(v, m.hr + 0.3), v.multiplyScalar(cfg.speed));
+    }
+    if (d.boss) for (let k = 0, n = m.enraged ? 16 : 10; k < n; k++) { // radial burst
+      const a = (k / n) * Math.PI * 2;
+      spawnProjAt(m, cfg, from.clone(), tC.set(Math.cos(a), -0.05, Math.sin(a)).multiplyScalar(cfg.speed * 0.8));
     }
     play('pop', m.pos, 0.6);
   };
+  if (d.fly) { flyUpdate(m, tgt, dt, shootAt); return; }
   const melee = (hitCrystal) => {
     if (m.cd > 0) return;
-    m.cd = d.rate;
+    m.cd = d.rate * (m.enraged ? 0.75 : 1);
+    if (d.bomb) { m.fuseT = 0.55; play('alarm', m.pos, 0.7); return; }
     if (d.boss) { // ground slam
       ring(m.pos, 0xff2a6a, 0.5, 6, 0.5);
       burst(m.pos.clone().setY(m.pos.y + 0.3), 30, 7, [0x2a0a3a, 0xff2a6a], 0.6, 0.15, 0.4);
       play('boom', m.pos, 0.8);
       for (const o of G.actors) {
         if (o.mob || !o.alive || o.pos.distanceTo(m.pos) > 6) continue;
-        damage(o, d.dmg, m, SK.slam, tB.copy(o.pos).sub(m.pos).setY(0).normalize().multiplyScalar(10).setY(6));
+        damage(o, d.dmg * mul, m, SK.slam, tB.copy(o.pos).sub(m.pos).setY(0).normalize().multiplyScalar(10).setY(6));
         o.grounded = false;
       }
-      if (hitCrystal) damageCrystal(d.dmg);
+      for (const T of D.towers) if (T.alive && flatDist(T.pos, m.pos) < 6.5) damage(T, d.dmg * mul * 2, m, SK.slam);
+      if (hitCrystal) damageCrystal(d.dmg * mul);
       return;
     }
-    if (hitCrystal) { damageCrystal(d.dmg); burst(C.center.clone().lerp(m.pos, 0.5), 6, 3, [0xff7ac3, 0x5a2a8a], 0.3, 0.08); }
-    else if (tgt) damage(tgt, d.dmg, m, SK.bite, tB.copy(tgt.pos).sub(m.pos).setY(0.3).normalize().multiplyScalar(3));
+    if (hitCrystal) { damageCrystal(d.dmg * mul); burst(C.center.clone().lerp(m.pos, 0.5), 6, 3, [0xff7ac3, 0x5a2a8a], 0.3, 0.08); }
+    else if (tgt) damage(tgt, d.dmg * mul * (tgt.tower ? 1.5 : 1), m, SK.bite, tgt.tower ? null : tB.copy(tgt.pos).sub(m.pos).setY(0.3).normalize().multiplyScalar(3));
     m.mesh.body.position.z = -0.25; // lunge
   };
+  const followPath = (goal) => {
+    if (!ai.path || ai.pi >= ai.path.length || ai.repathT <= 0 || ai.goal !== goal) { ai.path = findPath(m.pos, goal); ai.pi = 0; ai.repathT = rand(3, 5); ai.goal = goal; }
+    const node = W.nodes[ai.path[ai.pi]];
+    if (node && !m.padFlight) {
+      const dx = node.x - m.pos.x, dz = node.z - m.pos.z, dd = Math.hypot(dx, dz);
+      if (dd < 0.9 && Math.abs(node.y - m.pos.y) < 1.6) ai.pi++;
+      else { wx = dx / dd; wz = dz / dd; face(node.x, node.z); }
+      if (ai.pi >= ai.path.length) { const ex = goal.x - m.pos.x, ez = goal.z - m.pos.z, el = Math.hypot(ex, ez) || 1; wx = ex / el; wz = ez / el; face(goal.x, goal.z); }
+    }
+  };
   if (tgt) {
-    const dx = tgt.pos.x - m.pos.x, dz = tgt.pos.z - m.pos.z, dist = Math.hypot(dx, dz);
+    const dx = tgt.pos.x - m.pos.x, dz = tgt.pos.z - m.pos.z, dist = Math.hypot(dx, dz) || 0.001;
     face(tgt.pos.x, tgt.pos.z);
-    if (d.ranged && dist < d.range && !(d.boss && dist < reach)) {
+    // abilities
+    if (d.pounce && !tgt.tower && dist > 2.2 && dist < 7 && m.grounded && m.cdA <= 0) {
+      m.cdA = rand(3, 5);
+      m.vel.set((dx / dist) * 11, 6.5, (dz / dist) * 11);
+      m.grounded = false;
+      play('jump', m.pos, 0.5);
+    }
+    if (d.charge && dist > 5 && dist < 20 && m.grounded && m.cdA <= 0) {
+      m.cdA = rand(7, 10);
+      m.windT = 0.75;
+      m.rushDir = new THREE.Vector3(dx / dist, 0, dz / dist);
+      telegraphLine(m);
+      play('roar', m.pos, 0.5);
+      return;
+    }
+    if (d.ward && m.cdC <= 0) { m.cdC = rand(8, 11); hexWard(m); }
+    if (d.blink && m.cdB <= 0 && !tgt.tower && dist < 5) { m.cdB = 6; if (mobBlink(m, tgt.pos)) return; }
+    if (tgt.tower && dist > 8 && !d.ranged) followPath(tgt.pos);
+    else if (d.ranged && dist < d.range && !(d.boss && dist < reach)) {
       shootAt(centerOf(tgt, tD));
       if (dist < 6 && !d.boss) { wx = -dx / dist; wz = -dz / dist; }
     } else if (dist > reach) { wx = dx / dist; wz = dz / dist; }
     else melee(false);
-    if (d.boss && dist < reach) melee(Math.hypot(C.pos.x - m.pos.x, C.pos.z - m.pos.z) < reach + 1.5);
+    if (d.boss && dist < reach) melee(flatDist(C.pos, m.pos) < reach + 1.5);
   } else {
-    const dcx = C.pos.x - m.pos.x, dcz = C.pos.z - m.pos.z, dc = Math.hypot(dcx, dcz), dy = Math.abs(C.pos.y - m.pos.y);
+    if (d.ward && m.cdC <= 0 && G.actors.some((o) => o.mob && o !== m && o.alive && o.pos.distanceTo(m.pos) < 12)) { m.cdC = rand(8, 11); hexWard(m); }
+    const dc = flatDist(C.pos, m.pos), dy = Math.abs(C.pos.y - m.pos.y);
     const lineOfSight = canSee(eye, { pos: C.center.clone().setY(C.center.y - 1.1) });
     if (d.ranged && dc < d.range && lineOfSight) { face(C.pos.x, C.pos.z); shootAt(C.center); if (d.boss && dc < reach + 1.5) melee(true); }
     else if (dc < reach + 1.4 && dy < 3) { face(C.pos.x, C.pos.z); melee(true); }
-    else {
-      if (!ai.path || ai.pi >= ai.path.length || ai.repathT <= 0) { ai.path = findPath(m.pos, C.pos); ai.pi = 0; ai.repathT = rand(3, 5); }
-      const node = W.nodes[ai.path[ai.pi]];
-      if (node && !m.padFlight) {
-        const dx = node.x - m.pos.x, dz = node.z - m.pos.z, dd = Math.hypot(dx, dz);
-        if (dd < 0.9 && Math.abs(node.y - m.pos.y) < 1.6) ai.pi++;
-        else { wx = dx / dd; wz = dz / dd; face(node.x, node.z); }
-        if (ai.pi >= ai.path.length) { wx = dcx / dc; wz = dcz / dc; face(C.pos.x, C.pos.z); }
-      }
-    }
+    else followPath(C.pos);
   }
   [wx, wz] = safeDir(m, wx, wz);
   const sp = Math.hypot(m.vel.x, m.vel.z);
@@ -3033,6 +3769,13 @@ function mobUpdate(m, dt) {
   if (ai.stuck > 2) { ai.stuck = 0; ai.path = null; }
   stepActor(m, wx, wz, jump, dt);
 }
+function telegraphLine(m) { // a glowing arrow on the ground showing where a brute will charge
+  const len = 17, g = mesh(new THREE.PlaneGeometry(1.6, len), basic(0xff8a2a, { opacity: 0.35, add: true, side: THREE.DoubleSide }));
+  g.rotation.x = -Math.PI / 2;
+  g.rotation.z = Math.atan2(m.rushDir.x, m.rushDir.z) + Math.PI;
+  g.position.set(m.pos.x + m.rushDir.x * len / 2, m.pos.y + 0.08, m.pos.z + m.rushDir.z * len / 2);
+  temp(g, 1.0, (o, f) => { o.material.opacity = 0.4 * (1 - f * f); });
+}
 function updateMobMesh(m, dt) {
   const M = m.mesh;
   if (!m.alive) return;
@@ -3040,15 +3783,30 @@ function updateMobMesh(m, dt) {
   M.group.rotation.y = m.yaw;
   const sp = Math.hypot(m.vel.x, m.vel.z);
   m.animT += dt * (4 + sp * 2);
-  M.body.position.y = m.grounded ? Math.abs(Math.sin(m.animT)) * 0.12 * Math.min(1, sp / 3) : 0.1;
+  if (m.mob.fly) M.body.position.y = Math.sin(G.time * 3 + m.animT * 0.1) * 0.15;
+  else M.body.position.y = m.grounded ? Math.abs(Math.sin(m.animT)) * 0.12 * Math.min(1, sp / 3) : 0.1;
   M.body.position.z *= Math.exp(-dt * 10);
-  M.body.rotation.z = Math.sin(m.animT * 0.5) * 0.08;
+  M.body.rotation.z = m.mob.totem ? 0 : Math.sin(m.animT * 0.5) * 0.08;
+  if (m.rushT > 0) M.body.rotation.x = -0.4; else M.body.rotation.x *= Math.exp(-dt * 8);
   if (M.body.userData.orb) M.body.userData.orb.position.y = 1.2 + Math.sin(G.time * 3) * 0.1;
-  const s = m.mob.scale * (m.spawnT > 0 ? 1 - m.spawnT / 0.5 : 1);
+  if (M.body.userData.spark) { M.body.userData.spark.rotation.z = G.time * 10; M.body.userData.spark.scale.setScalar(0.08 + Math.random() * 0.06 + (m.fuseT > 0 ? 0.1 : 0)); }
+  if (M.body.userData.eye) { // the totem's eye tracks the nearest girl
+    M.body.userData.eye.position.y = 3.7 + Math.sin(G.time * 2) * 0.15;
+    M.body.userData.iris.position.y = M.body.userData.eye.position.y;
+    M.group.rotation.y = G.time * 0.4;
+    M.group.userData.aura.rotation.z = G.time;
+  }
+  if (M.group.userData.halo) M.group.userData.halo.rotation.z = G.time * 2;
+  M.ward.visible = m.st.shield > 0;
+  if (M.ward.visible) M.ward.material.opacity = 0.15 + Math.sin(G.time * 6) * 0.05;
+  const s = m.mob.scale * (m.elite ? 1.25 : 1) * (m.spawnT > 0 ? 1 - m.spawnT / 0.5 : 1);
   M.group.scale.setScalar(Math.max(0.05, s));
   m.flash = Math.max(0, m.flash - dt * 6);
   const fr = Math.min(1, m.flash + (m.st.charm > 0 ? 0.4 : 0));
-  M.flashMats[0].emissive.set(m.mob.color).lerp(m.st.charm > 0 ? MOB_CHARM : MOB_FLASH, fr);
+  const base = m.st.empower > 0 ? 0xff2a6a : m.mob.color;
+  M.flashMats[0].emissive.set(base).lerp(m.st.charm > 0 ? MOB_CHARM : MOB_FLASH, fr);
+  if (M.group.userData.flyMat) M.group.userData.flyMat.emissive.set(base).lerp(MOB_FLASH, fr);
+  if (m.st.soak > 0 && Math.random() < dt * 8) spawnPart(centerOf(m, tC), bv.set(0, -2, 0), 0.4, 0.06, 0x5fc8ff);
 }
 
 /* ---------------- player ---------------- */
@@ -3094,6 +3852,8 @@ function clearActors() {
   for (const a of G.actors) if (a.mesh) scene.remove(a.mesh.group);
   for (const p of G.projectiles) scene.remove(p.m);
   for (const v of G.vortices) scene.remove(v.g);
+  for (const f of G.familiars) scene.remove(f.m.group);
+  for (const T of G.telegraphs) scene.remove(T.m);
   for (const T of FX.temps) scene.remove(T.m);
   FX.temps = [];
   if (G.def) G.def.meshes.forEach((m) => scene.remove(m));
@@ -3102,6 +3862,8 @@ function clearActors() {
   G.projectiles = [];
   G.vortices = [];
   G.meteors = [];
+  G.familiars = [];
+  G.telegraphs = [];
 }
 function startMatch() {
   G.matchId++;
@@ -3238,6 +4000,8 @@ function update(dt) {
   updateMeteors(dt);
   updateProjectiles(dt);
   updateVortices(dt);
+  updateFamiliars(dt);
+  updateTelegraphs(dt);
   updatePickups(dt, t);
   updatePrism(dt, t);
   if (G.def && !G.over) updateDefense(dt);
@@ -3317,7 +4081,12 @@ function updateHUD(dt) {
   $('formGlow').style.opacity = S.form > 0 ? 0.7 + Math.sin(G.time * 5) * 0.3 : 0;
   // status line + tint
   const active = STATUS_LOOK.filter(([k]) => S[k] > 0);
-  $('status').innerHTML = active.map(([k, label, col]) => `<span style="color:${col};margin:0 8px">${label} ${S[k].toFixed(1)}s</span>`).join('');
+  const chips = active.map(([k, label, col]) => `<span style="color:${col};margin:0 8px">${label} ${S[k].toFixed(1)}s</span>`);
+  if (S.shield > 0) chips.push(`<span style="color:${c.id === 'sword' ? '#ff5a6a' : '#ffd76a'};margin:0 8px">${c.id === 'sword' ? 'CRIMSON WARD' : 'WARD'} ${Math.ceil(S.shield)}</span>`);
+  if (S.soak > 0) chips.push(`<span style="color:#5fc8ff;margin:0 8px">SOAKED</span>`);
+  if (c.id === 'summon') chips.push(`<span style="color:#8ff0c0;margin:0 8px">❀ FAMILIARS ${familiarsOf(p).length}</span>`);
+  if (c.id === 'lightning') chips.push(`<span style="color:#ffe14d;margin:0 8px">⚡ ${'●'.repeat(p.staticN % 4)}${'○'.repeat(3 - (p.staticN % 4))}</span>`);
+  $('status').innerHTML = chips.join('');
   if (active.length) { $('fxVignette').style.background = active[0][3]; $('fxVignette').style.opacity = 1; }
   else $('fxVignette').style.opacity = 0;
   $('crystalBar').classList.toggle('hidden', !G.def);
@@ -3332,6 +4101,11 @@ function updateHUD(dt) {
     $('crystalFill').style.width = (C.hp / C.max) * 100 + '%';
     $('crystalText').textContent = `SHRINE CRYSTAL ${Math.ceil(C.hp)} / ${C.max}`;
     $('crystalBar').classList.toggle('hurt', C.hurtT > 0);
+    const up = towersUp(), near = D.towers.find((T) => !T.alive && flatDist(T.pos, p.pos) < 3.2);
+    const pips = D.towers.map((T) => T.alive ? `<span style="color:${T.health > TOWER_HP * 0.5 ? '#ffd76a' : '#ff7a5a'}">✦</span>` : '<span style="opacity:0.35">✧</span>').join('');
+    $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${up * 10}%`
+      + (D.objective ? ` · <b style="color:#ff5a8a">${D.objective}</b>` : '')
+      + (near ? ` · <b style="color:#7fe7ff">Rebuilding ${Math.floor(near.rebuild * 100)}%</b>` : '');
   } else if (G.mode === 'dm') {
     const sorted = [...G.actors].sort((a, b) => b.frags - a.frags);
     $('scoreLine').textContent = `✦ ${p.frags} / ${FRAG_LIMIT}`;
@@ -3427,7 +4201,7 @@ function frame(now) {
 
 /* ---------------- input ---------------- */
 const DEBUG = new URLSearchParams(location.search).has('debug');
-if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform };
+if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update };
 function lockPointer() {
   if (DEBUG) { G.state = 'playing'; $('pause').classList.add('hidden'); return; }
   try {
@@ -3485,7 +4259,8 @@ function syncMenu() {
   $('charInfo').innerHTML = `<b>${c.icon} ${c.name}</b>, ${c.title} · ${c.hp} HP${c.speed > 1 ? ` · ${Math.round((c.speed - 1) * 100)}% faster` : ''}<br>
     <b>Weapon:</b> ${c.main.name}, ${c.main.desc}<br>
     <b>Right click:</b> ${c.off.name}, ${c.off.desc} · <b>E:</b> ${c.def.name}, ${c.def.desc}<br>
-    <b>Q ultimate:</b> ${c.ult.name}, ${c.ult.desc}`;
+    <b>Q ultimate:</b> ${c.ult.name}, ${c.ult.desc}<br>
+    <b>Passive:</b> ${c.passive.name}, ${c.passive.desc}`;
   document.querySelectorAll('#levelChoices button').forEach((b) => b.classList.toggle('on', +b.dataset.level === settings.level));
   document.querySelectorAll('#modeChoices button').forEach((b) => b.classList.toggle('on', b.dataset.mode === settings.mode));
   document.querySelectorAll('#diffSeg button').forEach((b) => b.classList.toggle('on', b.dataset.diff === settings.diff));
