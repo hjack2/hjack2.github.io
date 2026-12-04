@@ -1240,6 +1240,10 @@ function buildHandProp(id) {
   } else if (id === 'wind') {
     g.add(yStick(0.016, 0.3, std(0x60c040), -0.65));
     for (let k = 0; k < 5; k++) { const f = mesh(GEO.heart, std(0xffffff, { e: 0xd8ffb0, ei: 0.4 }), (k - 2) * 0.04, -0.88, 0); f.scale.set(0.035, 0.09, 0.01); f.rotation.z = Math.PI - (k - 2) * 0.35; g.add(f); }
+  } else if (id === 'dawn') { // a golden sun-staff
+    g.add(yStick(0.022, 0.7, std(0xfff4d0, { m: 0.6 }), -0.88));
+    const sun = mesh(GEO.star, glow(0xffe08a, 3), 0, -1.3, 0); sun.scale.setScalar(0.13); sun.rotation.x = Math.PI / 2; g.add(sun);
+    g.add(mesh(new THREE.TorusGeometry(0.13, 0.015, 6, 24), glow(0xffffff, 2.4), 0, -1.3, 0));
   } else {
     g.add(yStick(0.025, 0.22, std(0x7a1020), -0.6));
     g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), std(0xffd76a, { m: 0.8 }), 0, -0.72, 0));
@@ -1732,7 +1736,7 @@ function say(a, kind, delay = 0) {
   const id = G.matchId;
   const go = () => {
     if (id !== G.matchId) return;
-    chatLine(`<b style="color:${hex(a.color)}">${a.char.icon} ${a.name}${a.isPlayer ? ' (you)' : ''}:</b> <i>"${text}"</i>`);
+    chatLine(`<b style="color:${hex(a.rival ? a.char.accent : a.color)}">${a.char.icon} ${a.name}${a.isPlayer ? ' (you)' : ''}:</b> <i>"${text}"</i>`);
   };
   if (delay) setTimeout(go, delay); else go();
 }
@@ -1926,7 +1930,7 @@ function finishTransform(a) {
 
 /* ---------------- combat ---------------- */
 const tA = new THREE.Vector3(), tB = new THREE.Vector3(), tC = new THREE.Vector3(), tD = new THREE.Vector3();
-const nameTag = (a) => `<span style="color:${hex(a.color)}">${a.isPlayer ? 'You' : a.name}</span>`;
+const nameTag = (a) => `<span style="color:${hex(a.rival ? a.char.accent : a.color)}">${a.isPlayer ? 'You' : a.name}</span>`;
 const canAct = (a) => a.alive && a.st.charm <= 0 && a.st.transforming <= 0 && a.st.dash <= 0 && a.st.deadeye <= 0 && a.st.frozen <= 0;
 function reveal(a) { if (a.st.invis > 0) { a.st.invis = 0; burst(centerOf(a, tA), 12, 3, [0x444444, 0xff5f9a], 0.4, 0.1); } a.protect = 0; }
 
@@ -2249,6 +2253,12 @@ function damage(t, amt, attacker, src, push, env) {
   if (!t.alive || G.over || amt <= 0) return 0;
   const S = t.st;
   if (S.transforming > 0) return 0;
+  if (t.cocoon) { // the Queen's Dark Cocoon shrugs everything off
+    if (Math.random() < 0.3) burst(centerOf(t, tC).add(tv.set(rand(-1, 1), rand(0, 2), rand(-1, 1))), 4, 3, [0x9a3aff, 0x111111], 0.3, 0.08);
+    return 0;
+  }
+  if (t.vuln > 0) amt *= 1.5;
+  if (t.ally) amt *= 0.45; // Hikari is a legend: hard to bring down
   if (attacker && attacker !== t) {
     if (t.protect > 0 || S.blinkInv > 0) return 0;
     if (S.parry > 0) {
@@ -2348,7 +2358,7 @@ function killActor(v, killer, verb, env) {
   if (v.mob) { mobDeath(v, killer); return; }
   if (v.rival) { rivalDeath(v, killer, env); return; }
   v.deaths++;
-  v.respawnT = v.isPlayer ? 3 : 2.5;
+  v.respawnT = v.isPlayer ? 3 : v.ally ? 8 : 2.5;
   if ((!killer || killer === v) && env && v.lastAttacker && G.time - v.lastAttackT < 4 && v.lastAttacker !== v) {
     killer = v.lastAttacker;
     verb = env === 'void' ? 'knocked {v} into the void' : 'shoved {v} into the barrier';
@@ -3675,7 +3685,7 @@ const MOBS = {
   colossus: { name: 'Gloom Colossus', hp: 1400, speed: 0.5, dmg: 38, rate: 1.6, reach: 2.0, hr: 1.25, hh: 2.8, scale: 2.3, color: 0x4a1a6a, eye: 0xff5a2a, spikes: true, charge: true, siege: true, mini: 'colossus' },
   matriarch: { name: 'Hex Matriarch', hp: 1000, speed: 0.55, dmg: 18, rate: 1.3, range: 24, hr: 0.8, hh: 2.9, scale: 1.6, color: 0x3a1a7a, eye: 0xff6ad0, ranged: true, robe: true, ward: true, blink: true, mini: 'matriarch' },
   wyrm: { name: 'Shadow Wyrm', hp: 850, speed: 0.95, dmg: 13, rate: 0.5, range: 28, hr: 1.1, hh: 2.2, scale: 2.2, color: 0x1a1a5a, eye: 0xff3a9a, ranged: true, fly: true, mini: 'wyrm' },
-  boss: { name: 'The Nightmare Queen', hp: 5200, speed: 0.5, dmg: 45, rate: 2.0, reach: 3.2, range: 32, hr: 1.5, hh: 3.2, scale: 2.8, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, spikes: true },
+  boss: { name: 'The Nightmare Queen', hp: 7000, speed: 0.5, dmg: 45, rate: 2.0, reach: 3.2, range: 32, hr: 1.5, hh: 3.2, scale: 2.8, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, spikes: true },
 };
 SK.darkOrb = { dmg: 14, speed: 22, size: 0.3, life: 3.5, vis: 'dark', color: 0x9a3aff, verb: 'hexed', fx: 'darkPop' };
 SK.wispBolt = { dmg: 10, speed: 30, size: 0.2, life: 2.5, vis: 'dark', color: 0x9ad8ff, verb: 'haunted', fx: 'darkPop' };
@@ -3824,6 +3834,12 @@ function spawnMob(entry) {
     play('roar');
   }
   if (type === 'boss') {
+    D.allyT = 7; // the shrine calls for help...
+    m.phase = 0; m.cdC = 8; m.cdD = 12;
+    const cocoon = mesh(new THREE.IcosahedronGeometry(1.3, 1), new THREE.MeshStandardMaterial({ color: 0x12001e, emissive: 0x9a3aff, emissiveIntensity: 0.6, transparent: true, opacity: 0.8, flatShading: true }), 0, 0.7, 0);
+    cocoon.visible = false;
+    m.mesh.group.add(cocoon);
+    m.cocoonMesh = cocoon;
     ring(m.pos, 0xff2a6a, 1, 12, 1.2);
     play('bigBoom', m.pos);
     play('roar');
@@ -4125,6 +4141,7 @@ function updateDefense(dt) {
   C.parts.mat.emissive.set(C.hurtT > 0 ? 0xff2a4a : 0xff7ac3);
   for (const m of D.meshes) if (m.userData.ring) m.userData.ring.rotation.z = t * 3;
   updateTowers(dt);
+  if (D.allyT > 0 && (D.allyT -= dt) <= 0) spawnDawn();
   if (D.totem && !D.totem.alive) {
     D.totem = null;
     D.objective = '';
@@ -4226,8 +4243,80 @@ function totemUpdate(m, dt) {
     spawnPart(tC.set(m.pos.x + Math.cos(a) * r, m.pos.y + 0.2, m.pos.z + Math.sin(a) * r), bv.set(0, 1.5, 0), 0.8, 0.07, pick([0xff2a6a, 0x9a3aff]));
   }
 }
-function bossAbilities(m, dt) {
+const QUEEN_PHASES = [ // [hp fraction, rivals she drags back, line]
+  [0.75, 2, 'Rise, my daughters! Defend your Queen!'],
+  [0.4, 3, 'You think you can defeat ME? Come back, ALL of you!'],
+];
+function queenCocoon(m, n, line) {
   const D = G.def;
+  const alive = new Set(G.actors.filter((a) => a.rival && a.alive).map((a) => a.char.id));
+  let ids = D.rivalsUsed.filter((id) => !alive.has(id));
+  const fresh = Object.keys(RIVALS).filter((id) => !alive.has(id) && !ids.includes(id)).sort(() => Math.random() - 0.5);
+  ids = [...ids.sort(() => Math.random() - 0.5), ...fresh].slice(0, n);
+  m.cocoon = true;
+  m.cocoonT = 40;
+  m.cocoonRivals = ids.map((id, k) => {
+    const at = m.pos.clone().add(tv.set(Math.cos(k * 2.1) * 6, 0.3, Math.sin(k * 2.1) * 6));
+    const r = spawnRival({ id, at, hpFrac: 0.6, revived: true });
+    beam(centerOf(m, tC), centerOf(r, tD), 0x9a3aff, 0.15, 0.8);
+    return r;
+  });
+  m.st.shield = 0;
+  centerMsg('DARK COCOON', 3, `The Queen is invulnerable! Defeat the ${ids.length} revived rivals to break it!`);
+  chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"${line}"</i>`);
+  ring(m.pos, 0x9a3aff, 1, 16, 1.2);
+  burst(centerOf(m, tC), 120, 12, [0x9a3aff, 0x12001e, 0xff2a6a], 1.2, 0.2);
+  play('roar'); play('bigBoom', m.pos, 0.6);
+}
+function breakCocoon(m, how) {
+  m.cocoon = false;
+  m.vuln = 5; // staggered: she takes extra damage for a few seconds
+  if (m.cocoonMesh) m.cocoonMesh.visible = false;
+  burst(centerOf(m, tC), 140, 14, [0x9a3aff, 0xffffff, 0xffd76a], 1.2, 0.2, 0.3);
+  boom(centerOf(m, tC), 6, 0xffd76a, 0.5);
+  flashLight(centerOf(m, tC), 0xffd76a, 400, 0.6);
+  play('bigBoom', m.pos);
+  centerMsg('✦ The cocoon shatters! ✦', 2.5, `${how} · The Queen is staggered, hit her NOW!`);
+}
+function bossAbilities(m, dt) { // returns true while she is sealed in her cocoon
+  const D = G.def;
+  m.vuln = Math.max(0, (m.vuln || 0) - dt);
+  if (m.cocoon) {
+    m.cocoonT -= dt;
+    m.cocoonMesh.visible = true;
+    m.cocoonMesh.rotation.y += dt * 1.5;
+    m.cocoonMesh.material.emissiveIntensity = 0.5 + Math.sin(G.time * 4) * 0.3;
+    if (m.cocoonRivals.every((r) => !r.alive)) breakCocoon(m, 'Her daughters have fallen');
+    else if (m.cocoonT <= 0) breakCocoon(m, 'The cocoon could not hold');
+    m.cdB -= dt;
+    if (m.cdB <= 0) { // she still rains meteors from inside
+      m.cdB = 7;
+      for (const o of G.actors) if (!isFoe(o) && o.alive && o.pos.distanceTo(m.pos) < 45) telegraph(o.pos.clone().addScaledVector(o.vel, 0.5), 3.5, 1.4, 40, m, { meteor: true });
+      play('meteor', m.pos, 0.8);
+    }
+    return m.cocoon;
+  }
+  const ph = QUEEN_PHASES[m.phase];
+  if (ph && m.health < m.char.hp * ph[0]) { m.phase++; queenCocoon(m, ph[1], ph[2]); return true; }
+  if (!m.eternal && m.health < m.char.hp * 0.15) {
+    m.eternal = true;
+    centerMsg('ETERNAL NIGHT', 3, 'The Queen is desperate! Novas and meteors come faster!');
+    chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"If I cannot have this world, NO ONE WILL!"</i>`);
+    play('roar');
+  }
+  m.cdC -= dt; m.cdD -= dt;
+  if (m.cdC <= 0) { // Shadow Nova: a huge blast around her, run!
+    m.cdC = m.eternal ? 7 : m.enraged ? 10 : 13;
+    telegraph(m.pos.clone(), 10, 1.8, 55 * m.dmgMul, m, { color: 0x9a3aff, src: SK.meteorDark });
+    ring(m.pos, 0x9a3aff, 0.5, 10, 1.8);
+    play('alarm', m.pos);
+  }
+  if (m.cdD <= 0) { // Nightmare Rain on the crystal
+    m.cdD = m.eternal ? 9 : 14;
+    const C = D.crystal.pos;
+    for (let k = 0; k < 4; k++) telegraph(C.clone().add(tv.set(rand(-5, 5), 0, rand(-5, 5))), 3, 1.6 + k * 0.2, 35 * m.dmgMul, m, { meteor: true });
+    play('meteor', C, 0.8);
+  }
   if (!m.enraged && m.health < m.char.hp * 0.5) {
     m.enraged = true;
     m.char.speed *= 1.35;
@@ -4246,12 +4335,13 @@ function bossAbilities(m, dt) {
     }
   }
   if (m.cdB <= 0) { // nightmare meteors on every girl in sight
-    m.cdB = m.enraged ? 6 : 9;
+    m.cdB = m.eternal ? 4.5 : m.enraged ? 6 : 9;
     for (const o of G.actors) if (!isFoe(o) && o.alive && o.pos.distanceTo(m.pos) < 45) telegraph(o.pos.clone().addScaledVector(o.vel, 0.5), 3.5, 1.4, 40, m, { meteor: true });
     const T = nearestTower(m.pos, 40);
     if (T) telegraph(T.pos, 3, 1.4, 40, m, { meteor: true });
     play('meteor', m.pos, 0.8);
   }
+  return false;
 }
 function miniAbilities(m, dt) {
   const d = m.mob, mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
@@ -4336,17 +4426,17 @@ const RIVALS = {
   wind: { name: 'Arashi Tempest', title: 'Rival of the Black Gale', color: 0x3a6a5a, hair: 0x0a1a14, outfit: 0x0a1410, accent: 0x3affa0,
     quotes: { intro: 'I\'ll scatter your shrine to the four winds.', kill: ['Blown away~', 'Gone with the wind.', 'Light as a feather. Pathetic.'], death: ['The wind... stopped...', 'Calm... at last...'], ult: 'Black Gale! TEMPEST!', transform: 'Howl, storm! DARK FORM: TEMPEST!' } },
 };
-function spawnRival() {
+function spawnRival(opts = {}) {
   const D = G.def;
   const pool = Object.keys(RIVALS).filter((id) => !D.rivalsUsed.includes(id) && CHAR_BY_ID[id]);
-  const id = pick(pool.length ? pool : Object.keys(RIVALS));
-  D.rivalsUsed.push(id);
+  const id = opts.id || pick(pool.length ? pool : Object.keys(RIVALS));
+  if (!D.rivalsUsed.includes(id)) D.rivalsUsed.push(id);
   const base = CHAR_BY_ID[id], R = RIVALS[id];
-  const pair = (RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1; // when two show up together, each is a little frailer
+  const pair = opts.hpFrac || ((RIVAL_WAVES[D.wave] || 1) > 1 ? 0.75 : 1); // when two show up together, each is a little frailer
   const hp = Math.round(base.hp * 4.5 * pair * D.hpMul * (1 + 0.045 * Math.max(0, D.wave - 1)));
   const c = { ...base, ...R, quotes: { ...base.quotes, ...R.quotes }, icon: base.icon, rival: true, hp, speed: base.speed * 1.05 };
   const a = makeActor(c, false);
-  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.45, 1.05 + 0.02 * D.wave), wardT: 8, darkForm: false });
+  Object.assign(a, { team: 'dark', rival: true, isBoss: true, dmgMul: Math.min(1.3, 1.05 + 0.015 * D.wave), wardT: 8, darkForm: false });
   a.ai.diff = DIFFS.hard;
   // a dark aura ring at her feet so she reads as a villain at a glance
   const aura = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(R.accent, { opacity: 0.8, add: true }), 0, 0.06, 0); aura.rotation.x = Math.PI / 2;
@@ -4354,7 +4444,7 @@ function spawnRival() {
   a.aura = aura;
   G.actors.push(a);
   spawnActor(a);
-  a.pos.copy(pick(W.def.portals)).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
+  a.pos.copy(opts.at || pick(W.def.portals)).add(tv.set(rand(-1.5, 1.5), 0.1, rand(-1.5, 1.5)));
   a.yaw = Math.atan2(a.pos.x - D.crystal.pos.x, a.pos.z - D.crystal.pos.z);
   a.protect = 1.5;
   giveWard(a, Math.round(hp * 0.2), 8);
@@ -4363,11 +4453,15 @@ function spawnRival() {
   ring(a.pos, R.accent, 0.5, 8, 0.8);
   const pillar = mesh(new THREE.CylinderGeometry(1.2, 1.2, 40, 20, 1, true), basic(R.accent, { opacity: 0.5, add: true, side: THREE.DoubleSide }), a.pos.x, a.pos.y + 20, a.pos.z);
   temp(pillar, 1.2, (m, f) => { m.material.opacity = 0.5 * (1 - f); m.scale.set(1 - f * 0.7, 1, 1 - f * 0.7); });
-  centerMsg(`⚠ ${a.name} ⚠`, 3, `${R.title} · a rival magical girl has appeared!`);
-  feed(`Rival magical girl ${nameTag(a)} has entered the battlefield!`);
-  say(a, 'intro', 400);
+  if (opts.revived) feed(`The Queen dragged ${nameTag(a)} back from defeat!`);
+  else {
+    centerMsg(`⚠ ${a.name} ⚠`, 3, `${R.title} · a rival magical girl has appeared!`);
+    feed(`Rival magical girl ${nameTag(a)} has entered the battlefield!`);
+  }
+  say(a, opts.revived ? 'transform' : 'intro', 400);
   play('roar');
   play('transform', a.pos, 0.6);
+  return a;
 }
 function rivalTick(a, dt) {
   const D = G.def;
@@ -4417,6 +4511,117 @@ function rivalDeath(v, killer, env) {
   v.mesh.group.visible = false;
   v.remove = true;
 }
+/* --- Hikari Dawnstar: the legendary first magical girl answers the shrine's call on the final wave --- */
+const DAWN = {
+  id: 'dawn', name: 'Hikari Dawnstar', title: 'The First Magical Girl', icon: '☀', style: 'long',
+  color: 0xffd76a, hair: 0xfff2c8, outfit: 0xffffff, accent: 0xffc83a, hp: 1400, speed: 1.2,
+  main: { name: 'Prism Lance', kind: 'proj', rate: 0.32, dmg: 24, speed: 46, size: 0.26, splash: 12, radius: 2, knock: 1.5, homing: 2.2, life: 3, vis: 'star', color: 0xfff4c0, verb: 'purified', fx: 'spark', pref: 14 },
+  quotes: {
+    intro: 'Girls, you held on so bravely. Now, let me shine with you!',
+    kill: ['Be purified!', 'Return to the light.', 'Dawn always comes.'],
+    death: ['I... need a moment... keep fighting!', 'Don\'t give up, I\'ll be right back!'],
+  },
+};
+SK.judgment = { verb: 'judged' };
+SK.dawnBreak = { verb: 'purified' };
+function spawnDawn() {
+  const D = G.def;
+  if (G.actors.some((a) => a.ally)) return;
+  const a = makeActor(DAWN, false);
+  Object.assign(a, { team: 'light', ally: true, sanctT: 4, judgeT: 3, breakT: 12, hover: 0 });
+  G.actors.push(a);
+  spawnActor(a);
+  a.pos.copy(D.crystal.pos).add(tv.set(0, 6, 3));
+  a.protect = 2;
+  const p = a.pos.clone();
+  const pillar = mesh(new THREE.CylinderGeometry(2.2, 2.2, 80, 24, 1, true), basic(0xffe08a, { opacity: 0.7, add: true, side: THREE.DoubleSide }), p.x, p.y + 30, p.z);
+  temp(pillar, 2, (m, f) => { m.material.opacity = 0.7 * (1 - f); m.scale.set(1 + f, 1, 1 + f); });
+  burst(p, 200, 14, [0xffe08a, 0xffffff, 0xfff4c0, 0xff9ad0], 1.6, 0.18);
+  ring(D.crystal.pos, 0xffd76a, 0.5, 20, 1.4);
+  flashLight(p, 0xffe08a, 600, 1);
+  play('transform'); play('heal');
+  $('flash').style.transition = 'none'; $('flash').style.opacity = 0.8;
+  requestAnimationFrame(() => { $('flash').style.transition = 'opacity 1.2s'; $('flash').style.opacity = 0; });
+  centerMsg('☀ HIKARI DAWNSTAR ☀', 4, 'The First Magical Girl has answered the shrine\'s call!');
+  feed(`${nameTag(a)} <b style="color:#ffd76a">has joined the battle!</b>`);
+  say(a, 'intro', 600);
+  for (const o of G.actors) if (!isFoe(o) && o.alive && o !== a) { healActor(o, 100); giveWard(o, 40, 8); }
+  D.crystal.hp = Math.min(D.crystal.max, D.crystal.hp + 500);
+}
+function dawnUpdate(a, dt) {
+  const D = G.def, S = a.st;
+  S.form = Math.max(S.form, 5); // permanently in her radiant form
+  S.charm = 0; S.frozen = 0; S.sticky = 0;
+  a.sanctT -= dt; a.judgeT -= dt; a.breakT -= dt; a.hover += dt;
+  const queen = G.actors.find((o) => o.mob && o.mob.boss && o.alive);
+  const foes = G.actors.filter((o) => isFoe(o) && o.alive && !(o.spawnT > 0));
+  // pick a target: rivals guarding a cocoon, then the Queen, then whatever is nearest the crystal
+  let tgt = null, bd = 1e9;
+  for (const o of foes) {
+    if (o.cocoon) continue;
+    let sc = o.pos.distanceTo(a.pos) + flatDist(o.pos, D.crystal.pos) * 0.5;
+    if (o.rival) sc *= 0.4; else if (o.mob.boss) sc *= 0.5; else if (o.mob.mini) sc *= 0.6;
+    if (sc < bd) { bd = sc; tgt = o; }
+  }
+  // hover above and behind the fight
+  const anchor = tgt ? tgt.pos : D.crystal.pos;
+  const ang = a.hover * 0.4;
+  const gx = anchor.x + Math.cos(ang) * 9, gz = anchor.z + Math.sin(ang) * 9;
+  const gy = Math.max(groundAt(gx, gz, anchor.y + 6) ?? anchor.y, anchor.y) + 4.5 + Math.sin(a.hover * 2) * 0.4;
+  const want = tC.set(gx - a.pos.x, gy - a.pos.y, gz - a.pos.z);
+  if (want.length() > 11) want.setLength(11);
+  a.vel.lerp(want, Math.min(1, dt * 2));
+  a.pos.addScaledVector(a.vel, dt);
+  a.grounded = false;
+  if (tgt) {
+    const aim = centerOf(tgt, new THREE.Vector3());
+    const eye = centerOf(a, new THREE.Vector3()).setY(a.pos.y + 1.5);
+    a.yaw = Math.atan2(-(aim.x - a.pos.x), -(aim.z - a.pos.z));
+    a.pitch = Math.atan2(aim.y - eye.y, flatDist(aim, eye));
+    if (a.cd <= 0) {
+      a.cd = DAWN.main.rate;
+      const dir = aim.sub(eye).normalize();
+      for (const s of [-0.08, 0.08]) spawnProjAt(a, DAWN.main, eye.clone().addScaledVector(dir, 0.6), tB.copy(dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, s).multiplyScalar(DAWN.main.speed));
+      if (Math.random() < 0.3) play('pop', a.pos, 0.4);
+    }
+  }
+  if (a.judgeT <= 0 && foes.length) { // Judgment: pillars of light on the thickest crowds
+    a.judgeT = 6;
+    const picks = [...foes].sort((x, y) => (y.rival || y.mob.boss ? 1 : 0) - (x.rival || x.mob.boss ? 1 : 0) || flatDist(x.pos, D.crystal.pos) - flatDist(y.pos, D.crystal.pos)).slice(0, 3);
+    for (const o of picks) telegraph(o.pos.clone(), 3.5, 0.9, 80, a, { color: 0xffe08a, src: SK.judgment });
+    play('zone', a.pos, 0.6);
+  }
+  if (a.sanctT <= 0) { // Sanctuary: heal and ward every girl nearby and mend the crystal
+    a.sanctT = 10;
+    for (const o of G.actors) {
+      if (isFoe(o) || !o.alive || o === a || o.pos.distanceTo(a.pos) > 26) continue;
+      healActor(o, 45); giveWard(o, 35, 6, 70);
+      beam(centerOf(a, tA), centerOf(o, tD), 0xffe08a, 0.06, 0.5);
+    }
+    D.crystal.hp = Math.min(D.crystal.max, D.crystal.hp + 150);
+    healActor(a, 150);
+    ring(a.pos, 0xffe08a, 0.5, 8, 0.8);
+    play('heal', a.pos, 0.7);
+  }
+  if (queen && queen.cocoon && a.breakT > 12) a.breakT = 12; // she charges Dawn Break to free the girls from a cocoon stalemate
+  if (a.breakT <= 0 && queen) { // Dawn Break: shatter wards, crack the cocoon and scorch the Queen
+    a.breakT = 30;
+    const qc = centerOf(queen, new THREE.Vector3());
+    const pillar = mesh(new THREE.CylinderGeometry(3, 3, 80, 24, 1, true), basic(0xfff4c0, { opacity: 0.85, add: true, side: THREE.DoubleSide }), qc.x, qc.y + 30, qc.z);
+    temp(pillar, 1.4, (m, f) => { m.material.opacity = 0.85 * (1 - f); m.scale.set(1 - f * 0.6, 1, 1 - f * 0.6); });
+    beam(centerOf(a, tA), qc, 0xffffff, 0.3, 0.8);
+    flashLight(qc, 0xffe08a, 600, 0.8);
+    for (const o of foes) if (o.pos.distanceTo(queen.pos) < 25) { o.st.shield = 0; o.st.empower = 0; }
+    if (queen.cocoon) breakCocoon(queen, 'Hikari\'s Dawn Break');
+    damage(queen, queen.char.hp * 0.05, a, SK.dawnBreak);
+    centerMsg('☀ DAWN BREAK ☀', 2, 'Hikari strips away the darkness!');
+    chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar:</b> <i>"Darkness, BE GONE! DAWN BREAK!"</i>`);
+    play('bigBoom', queen.pos, 0.8);
+  }
+  // her presence inspires the girls around her
+  for (const o of G.actors) if (!isFoe(o) && o.alive && o !== a && o.pos.distanceTo(a.pos) < 16 && o.st.valor <= 0.1) { o.st.valor = 0.3; o.st.valorMul = Math.max(o.st.valorMul || 1, 1.2); }
+  if (Math.random() < dt * 15) spawnPart(tC.set(a.pos.x + rand(-0.6, 0.6), a.pos.y + rand(0.3, 2), a.pos.z + rand(-0.6, 0.6)), bv.set(0, -0.6, 0), 0.9, 0.07, pick([0xffe08a, 0xffffff, 0xfff4c0]));
+}
 function flyUpdate(m, tgt, dt, shootAt) {
   const d = m.mob, C = G.def.crystal;
   m.ai.orbit = (m.ai.orbit ?? rand(0, 6)) + dt * 0.6;
@@ -4451,7 +4656,7 @@ function mobUpdate(m, dt) {
     if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
     return;
   }
-  if (d.boss) bossAbilities(m, dt);
+  if (d.boss && bossAbilities(m, dt)) { m.vel.x = 0; m.vel.z = 0; stepActor(m, 0, 0, false, dt); return; }
   if (d.mini) miniAbilities(m, dt);
   const mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
   if (m.fuseT > 0) {
@@ -4830,7 +5035,7 @@ function update(dt) {
   }
   updatePlayer(dt);
   for (const a of G.actors) if (a.rival && a.alive) rivalTick(a, dt);
-  for (const a of G.actors) if (!a.isPlayer && a.alive) (a.mob ? mobUpdate : botUpdate)(a, dt);
+  for (const a of G.actors) if (!a.isPlayer && a.alive) (a.mob ? mobUpdate : a.ally ? dawnUpdate : botUpdate)(a, dt);
   for (const a of G.actors) {
     if (!a.alive) continue;
     checkPads(a);
@@ -4962,13 +5167,15 @@ function updateHUD(dt) {
     $('towerLine').innerHTML = `Towers ${pips} · crystal ward ${up * 10}%`
       + (D.objective ? ` · <b style="color:#ff5a8a">${D.objective}</b>` : '')
       + (near ? ` · <b style="color:#7fe7ff">Rebuilding ${Math.floor(near.rebuild * 100)}%</b>` : '');
+    const hik = G.actors.find((a) => a.ally);
+    if (hik) $('towerLine').innerHTML += ` · <b style="color:#ffd76a">☀ Hikari ${hik.alive ? Math.ceil(hik.health) : `recovering ${Math.ceil(hik.respawnT)}s`}</b>`;
     // big-enemy health bar: the Queen first, then rivals, then minibosses
     const rank = (a) => (a.mob && a.mob.boss ? 0 : a.rival ? 1 : 2);
     const bigs = G.actors.filter((a) => a.alive && a.isBoss).sort((a, b) => rank(a) - rank(b) || a.pos.distanceTo(p.pos) - b.pos.distanceTo(p.pos));
     $('bossBar').classList.toggle('hidden', !bigs.length);
     if (bigs.length) {
       const B = bigs[0], mx = B.rival ? maxHp(B) : B.char.hp;
-      const tag = B.mob && B.mob.boss ? 'FINAL BOSS' : B.rival ? (B.darkForm ? `${B.char.title} · DARK FORM` : B.char.title) : 'MINIBOSS';
+      const tag = B.mob && B.mob.boss ? (B.cocoon ? 'FINAL BOSS · DARK COCOON (immune)' : B.vuln > 0 ? 'FINAL BOSS · STAGGERED' : B.eternal ? 'FINAL BOSS · ETERNAL NIGHT' : 'FINAL BOSS') : B.rival ? (B.darkForm ? `${B.char.title} · DARK FORM` : B.char.title) : 'MINIBOSS';
       $('bossName').innerHTML = `<span style="color:${hex(B.rival ? B.char.accent : 0xff6a9a)}">${B.char.icon && B.rival ? B.char.icon + ' ' : '☠ '}${B.name}</span><small>${tag} · ${Math.ceil(Math.max(0, B.health))}${bigs.length > 1 ? ` · +${bigs.length - 1} more` : ''}</small>`;
       $('bossFill').style.width = clamp(B.health / mx, 0, 1) * 100 + '%';
       $('bossWard').style.width = clamp(B.st.shield / mx, 0, 1) * 100 + '%';
