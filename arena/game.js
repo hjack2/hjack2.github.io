@@ -1605,6 +1605,22 @@ function makeGirl(c) {
     cap.position.set(0, 0.2, 0.03);
     head.add(cap);
     const pillow = mesh(new THREE.BoxGeometry(0.34, 0.22, 0.12), std(0xe8e0ff, { r: 0.95 }), 0, -0.55, 0.3); pillow.rotation.x = 0.2; head.add(pillow); // pillow on her back
+  } else if (c.style === 'dawn') {
+    const back = mesh(new THREE.SphereGeometry(0.22, 14, 10), hair, 0, -0.5, 0.17); back.scale.set(1.35, 3, 0.6); head.add(back);
+    for (const sx of [-1, 1]) { const lock = mesh(new THREE.SphereGeometry(0.09, 10, 8), hair, sx * 0.25, -0.32, -0.02); lock.scale.set(0.5, 2.2, 0.5); head.add(lock); }
+    const tiara = mesh(GEO.star, glow(0xffd76a, 3), 0, 0.22, -0.17); tiara.scale.setScalar(0.07); head.add(tiara);
+    const halo = mesh(new THREE.TorusGeometry(0.24, 0.025, 6, 32), glow(0xfff0b0, 3), 0, 0.42, 0.06); halo.rotation.x = Math.PI / 2; head.add(halo);
+    const disc = mesh(new THREE.RingGeometry(0.55, 0.62, 40), basic(0xffd76a, { opacity: 0.8, add: true, side: THREE.DoubleSide }), 0, 1.5, 0.35); g.add(disc);
+    for (let k = 0; k < 12; k++) { const r = mesh(new THREE.ConeGeometry(0.03, 0.3, 4), basic(0xfff0b0, { opacity: 0.8, add: true }), Math.cos(k * 0.5236) * 0.75, 1.5 + Math.sin(k * 0.5236) * 0.75, 0.36); r.rotation.z = k * 0.5236 - Math.PI / 2; g.add(r); }
+    for (const sx of [-1, 1]) { // great white seraph wings, always unfurled
+      const wing = new THREE.Group();
+      for (let k = 0; k < 7; k++) {
+        const f = mesh(GEO.sphere, std(0xffffff, { r: 0.5, e: 0xffe08a, ei: 0.6 }), sx * (0.25 + k * 0.2), 0.45 - k * 0.1, 0);
+        f.scale.set(0.3, 0.08, 0.03); f.rotation.z = sx * (0.9 - k * 0.22); wing.add(f);
+      }
+      wing.position.set(sx * 0.1, 1.42, 0.26); wing.rotation.y = -sx * 0.45;
+      g.add(wing);
+    }
   } else if (c.style === 'miko') { // long hair tied low with a paper ribbon
     const back = mesh(new THREE.SphereGeometry(0.2, 14, 10), hair, 0, -0.42, 0.16); back.scale.set(1.1, 2.6, 0.55); head.add(back);
     const tie = mesh(GEO.cube, std(0xffffff), 0, -0.22, 0.27); tie.scale.set(0.16, 0.06, 0.04); head.add(tie);
@@ -4307,7 +4323,7 @@ const MOBS = {
   colossus: { name: 'Gloom Colossus', hp: 1400, speed: 0.5, dmg: 38, rate: 1.6, reach: 2.0, hr: 1.25, hh: 2.8, scale: 2.3, color: 0x4a1a6a, eye: 0xff5a2a, spikes: true, charge: true, siege: true, mini: 'colossus' },
   matriarch: { name: 'Hex Matriarch', hp: 1000, speed: 0.55, dmg: 18, rate: 1.3, range: 24, hr: 0.8, hh: 2.9, scale: 1.6, color: 0x3a1a7a, eye: 0xff6ad0, ranged: true, robe: true, ward: true, blink: true, mini: 'matriarch' },
   wyrm: { name: 'Shadow Wyrm', hp: 850, speed: 0.95, dmg: 13, rate: 0.5, range: 28, hr: 1.1, hh: 2.2, scale: 2.2, color: 0x1a1a5a, eye: 0xff3a9a, ranged: true, fly: true, mini: 'wyrm' },
-  boss: { name: 'The Nightmare Queen', hp: 7000, speed: 0.5, dmg: 45, rate: 2.0, reach: 3.2, range: 32, hr: 1.5, hh: 3.2, scale: 2.8, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, spikes: true },
+  boss: { name: 'The Nightmare Queen', hp: 15000, speed: 0.45, dmg: 50, rate: 2.0, reach: 4.5, range: 40, hr: 3.4, hh: 14, scale: 6, color: 0x2a0a3a, eye: 0xff2a6a, boss: true, ranged: true, queen: true },
 };
 SK.darkOrb = { dmg: 14, speed: 22, size: 0.3, life: 3.5, vis: 'dark', color: 0x9a3aff, verb: 'hexed', fx: 'darkPop' };
 SK.wispBolt = { dmg: 10, speed: 30, size: 0.2, life: 2.5, vis: 'dark', color: 0x9ad8ff, verb: 'haunted', fx: 'darkPop' };
@@ -4332,7 +4348,63 @@ const prismPos = () => (G.prismPos || W.def.prism);
 const MOB_FLASH = new THREE.Color(0xffffff), MOB_CHARM = new THREE.Color(0xff5fa8);
 const flatDist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 
+function makeQueenMesh(d) { // a towering sorceress-queen, built ~2.4 units tall and scaled up
+  const g = new THREE.Group(), body = new THREE.Group();
+  const gown = std(0x2a0a3a, { r: 0.5, e: 0x4a1066, ei: 0.7 }), skin = std(0xe0d0f0, { r: 0.6, e: 0x6a4a8a, ei: 0.5 });
+  const dark = std(0x1a0a24, { r: 0.4, m: 0.5, e: 0x2a0a3a, ei: 0.5 }), mag = glow(0xff2a6a, 2.8), vio = glow(0x9a3aff, 2.4);
+  const skirt = mesh(new THREE.ConeGeometry(0.95, 1.35, 24, 1, true), gown, 0, 0.68, 0); skirt.material.side = THREE.DoubleSide; body.add(skirt);
+  for (let k = 0; k < 3; k++) body.add(mesh(new THREE.TorusGeometry(0.92 - k * 0.24, 0.025, 6, 40), k % 2 ? vio : mag, 0, 0.04 + k * 0.42, 0).rotateX(Math.PI / 2));
+  for (let k = 0; k < 10; k++) { const a = k * 0.628, sp = mesh(new THREE.ConeGeometry(0.06, 0.4, 5), dark, Math.cos(a) * 0.9, 0.12, Math.sin(a) * 0.9); sp.rotation.set(Math.sin(a) * 0.5, 0, -Math.cos(a) * 0.5); body.add(sp); }
+  body.add(mesh(new THREE.CylinderGeometry(0.17, 0.24, 0.55, 14), gown, 0, 1.6, 0));
+  const jewel = mesh(GEO.heart, mag, 0, 1.62, -0.21); jewel.scale.setScalar(0.07); jewel.rotation.z = Math.PI; body.add(jewel);
+  for (const sx of [-1, 1]) { // spiked pauldrons and long arms
+    body.add(mesh(new THREE.SphereGeometry(0.12, 12, 10), dark, sx * 0.27, 1.85, 0));
+    for (let k = 0; k < 3; k++) { const sp = mesh(new THREE.ConeGeometry(0.035, 0.22, 5), mag, sx * (0.3 + k * 0.04), 1.95 + k * 0.02, (k - 1) * 0.08); sp.rotation.z = -sx * (0.5 + k * 0.2); body.add(sp); }
+    const arm = mesh(new THREE.CylinderGeometry(0.05, 0.04, 0.7, 8), gown, sx * 0.36, 1.5, -0.05); arm.rotation.z = sx * 0.35; body.add(arm);
+  }
+  const scepter = new THREE.Group();
+  scepter.add(mesh(new THREE.CylinderGeometry(0.025, 0.025, 1.6, 8), dark, 0, 0, 0));
+  scepter.add(mesh(new THREE.SphereGeometry(0.12, 14, 10), vio, 0, 0.85, 0));
+  for (let k = 0; k < 4; k++) scepter.add(mesh(new THREE.ConeGeometry(0.025, 0.2, 4), mag, Math.cos(k * 1.57) * 0.1, 0.95, Math.sin(k * 1.57) * 0.1));
+  scepter.position.set(0.55, 1.35, -0.15); scepter.rotation.z = -0.12;
+  body.add(scepter); body.userData.scepter = scepter;
+  const head = new THREE.Group();
+  head.add(mesh(new THREE.SphereGeometry(0.16, 16, 12), skin));
+  const hair = mesh(new THREE.ConeGeometry(0.2, 1.0, 14), dark, 0, -0.38, 0.12); hair.rotation.x = 0.22; head.add(hair);
+  head.add(mesh(new THREE.SphereGeometry(0.17, 14, 10), dark, 0, 0.05, 0.05));
+  for (const sx of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.03, 8, 6), basic(0xff2a6a), sx * 0.06, 0, -0.145); e.scale.set(1.4, 0.7, 0.6); head.add(e); }
+  const crown = new THREE.Group();
+  for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2, tall = k % 2 ? 0.2 : 0.36; const c = mesh(new THREE.ConeGeometry(0.035, tall, 5), k % 2 ? vio : mag, Math.cos(a) * 0.15, tall / 2, Math.sin(a) * 0.15); crown.add(c); }
+  crown.add(mesh(new THREE.TorusGeometry(0.155, 0.02, 6, 24), dark, 0, 0.02, 0).rotateX(Math.PI / 2));
+  crown.position.y = 0.13; head.add(crown);
+  head.position.set(0, 2.08, 0);
+  body.add(head); body.userData.head = head;
+  const wings = [];
+  for (const sx of [-1, 1]) { // vast tattered bat wings
+    const w = new THREE.Group();
+    for (let k = 0; k < 5; k++) {
+      const bone = mesh(new THREE.CylinderGeometry(0.015, 0.02, 1.3 - k * 0.12, 5), dark, 0, 0, 0);
+      bone.position.set(sx * (0.25 + k * 0.28), 0.35 - k * 0.15, 0); bone.rotation.z = sx * (1.0 + k * 0.32); w.add(bone);
+      const memb = mesh(new THREE.ConeGeometry(0.28, 1.25 - k * 0.12, 3), new THREE.MeshStandardMaterial({ color: 0x2a0a3a, emissive: 0xa01a5a, emissiveIntensity: 0.8, transparent: true, opacity: 0.9, side: THREE.DoubleSide }), sx * (0.3 + k * 0.28), 0.25 - k * 0.15, 0.02);
+      memb.rotation.z = sx * (1.0 + k * 0.32); memb.scale.z = 0.08; w.add(memb);
+    }
+    w.position.set(sx * 0.15, 1.75, 0.22); w.rotation.y = -sx * 0.35;
+    body.add(w); wings.push(w);
+  }
+  body.userData.qwings = wings;
+  const orbs = new THREE.Group(); // a court of shadow orbs circling her
+  for (let k = 0; k < 6; k++) { const o = mesh(new THREE.SphereGeometry(0.09, 12, 10), k % 2 ? vio : mag, 0, 0, 0); orbs.add(o); }
+  g.add(orbs); g.userData.orbs = orbs;
+  const aura = mesh(new THREE.RingGeometry(1.05, 1.45, 48), basic(0xff2a6a, { opacity: 0.35, add: true, side: THREE.DoubleSide }), 0, 0.03, 0); aura.rotation.x = -Math.PI / 2; g.add(aura); g.userData.aura = aura;
+  const ward = mesh(new THREE.SphereGeometry(1.35, 20, 14), basic(0xb070ff, { opacity: 0.2, add: true }), 0, 1.2, 0); ward.visible = false;
+  const ice = mesh(new THREE.IcosahedronGeometry(1.4, 0), new THREE.MeshStandardMaterial({ color: 0xcff4ff, emissive: 0x5ab8ff, emissiveIntensity: 0.3, transparent: true, opacity: 0.4, flatShading: true }), 0, 1.2, 0); ice.visible = false;
+  g.add(body, ward, ice);
+  g.scale.setScalar(d.scale);
+  g.traverse((o) => { if (o.isMesh) { o.material.fog = false; if (o !== ward && o !== ice && o !== aura) o.castShadow = true; } }); // she looms out of the darkness, never hidden by it
+  return { group: g, body, ward, ice, flashMats: [gown, skin] };
+}
 function makeMobMesh(d, elite) {
+  if (d.queen) return makeQueenMesh(d);
   const g = new THREE.Group(), body = new THREE.Group();
   const skin = std(d.color, { r: 0.6, m: 0.1, e: d.color, ei: 0.3 }), eyeM = basic(d.eye), dark = std(0x120818, { r: 0.8 });
   if (d.robe) {
@@ -4457,9 +4529,20 @@ function spawnMob(entry) {
     play('roar');
   }
   if (type === 'boss') {
-    D.allyT = 7; // the shrine calls for help...
-    m.phase = 0; m.cdC = 8; m.cdD = 12;
-    const cocoon = mesh(new THREE.IcosahedronGeometry(1.3, 1), new THREE.MeshStandardMaterial({ color: 0x12001e, emissive: 0x9a3aff, emissiveIntensity: 0.6, transparent: true, opacity: 0.8, flatShading: true }), 0, 0.7, 0);
+    D.allyT = 9; // the shrine calls for help...
+    m.phase = 0; m.cdC = 10; m.cdD = 14; m.cdA = 8; m.cdB = 6;
+    m.spawnT = m.spawnMax = 3.5; // she rises slowly out of the portal
+    m.protect = 3.5;
+    const at = m.pos.clone();
+    const pillar = mesh(new THREE.CylinderGeometry(5, 7, 90, 32, 1, true), basic(0x9a3aff, { opacity: 0.55, add: true, side: THREE.DoubleSide }), at.x, at.y + 40, at.z);
+    temp(pillar, 3.5, (o, f) => { o.material.opacity = 0.55 * (1 - f); o.scale.set(1 + f * 0.5, 1, 1 + f * 0.5); });
+    const pool = mesh(new THREE.CircleGeometry(9, 48), basic(0x12001e, { opacity: 0.85, side: THREE.DoubleSide }), at.x, at.y + 0.06, at.z); pool.rotation.x = -Math.PI / 2;
+    temp(pool, 5, (o, f) => { o.scale.setScalar(Math.min(1, f * 4)); o.material.opacity = 0.85 * (f > 0.7 ? (1 - f) / 0.3 : 1); });
+    for (let k = 0; k < 4; k++) ring(at, k % 2 ? 0xff2a6a : 0x9a3aff, 1, 14 + k * 5, 1.2 + k * 0.5);
+    flashLight(at.clone().setY(at.y + 6), 0x9a3aff, 900, 3);
+    centerMsg('☠ THE NIGHTMARE QUEEN ☠', 4, 'She rises from the abyss! Stand together, girls!');
+    setTimeout(() => chatLine(`<b style="color:#ff2a6a">☠ The Nightmare Queen:</b> <i>"Little lights... I have devoured a thousand worlds. Kneel before your Queen."</i>`), 1500);
+    const cocoon = mesh(new THREE.IcosahedronGeometry(1.5, 1), new THREE.MeshStandardMaterial({ color: 0x12001e, emissive: 0x9a3aff, emissiveIntensity: 0.6, transparent: true, opacity: 0.8, flatShading: true }), 0, 1.2, 0);
     cocoon.visible = false;
     m.mesh.group.add(cocoon);
     m.cocoonMesh = cocoon;
@@ -4806,6 +4889,7 @@ function updateDefense(dt) {
     play('roar', null, 0.6);
   }
   if (D.state === 'fight') { D.fightT += dt; updateEvent(dt); hikariAidCheck(); holyPulse(dt); }
+  updateVisit(dt);
   for (const a of G.actors) { // the shrine's sanctuary: girls who fall back to the crystal recover
     if (!a.alive || isFoe(a) || flatDist(a.pos, C.pos) > 7 || Math.abs(a.pos.y - C.pos.y) > 4) continue;
     if (a.health < maxHp(a)) { a.health = Math.min(maxHp(a), a.health + (D.state === 'fight' ? (a.isPlayer ? 8 : 14) : 25) * modVal('sanct') * dt); if (Math.random() < dt * 4) spawnPart(centerOf(a, tC), bv.set(0, 1.2, 0), 0.8, 0.07, 0xff9ad0); }
@@ -5064,7 +5148,6 @@ function totemUpdate(m, dt) {
 /* --- the encroaching darkness, evil events and Hikari's help from afar --- */
 const LIGHT_R0 = 46, LIGHT_R1 = 13;
 const EVENT_WAVES = [3, 5, 7, 9, 11, 13, 15, 17, 19];
-const AID_WAVES = [4, 8, 12, 16];
 const EVENTS = {
   bloodmoon: { name: 'Blood Moon', desc: 'A red moon rises. Every nightmare is empowered, even inside the light!' },
   eclipse: { name: 'Eclipse', desc: 'The shrine\'s light dims. The circle of light shrinks for this wave!' },
@@ -5272,49 +5355,156 @@ function hikariSpirit() { // an unseen stand-in so Hikari's long-range magic has
   }
   return D.spirit;
 }
-function hikariAidCheck() {
+const VISIT_WAVES = [6, 12, 17];
+function hikariAidCheck() { // Hikari can only break through the darkness a few times before the end
   const D = G.def, C = D.crystal;
-  if (D.aidDone || D.wave >= MAX_WAVE) return;
-  const planned = AID_WAVES.includes(D.wave) && (D.fightT > 30 || (D.fightT > 12 && C.hp < C.max * 0.6));
-  const rescue = C.hp < C.max * 0.25 && D.wave - D.lastAid >= 2;
-  if (planned || rescue) hikariAid(rescue ? 'bless' : null);
-}
-function hikariAid(kind) {
-  const D = G.def, C = D.crystal;
-  D.aidDone = true; D.lastAid = D.wave;
-  const ruined = D.towers.filter((T) => !T.alive);
-  if (!kind) kind = C.hp < C.max * 0.55 ? 'bless' : ruined.length >= 3 ? 'rebuild' : ['starfall', 'radiance'][D.aidN++ % 2];
-  // a golden comet streaks down from beyond the darkness
-  const sky = C.center.clone().add(tv.set(rand(-20, 20), 60, rand(-20, 20)));
-  beam(sky, C.center, 0xffe08a, 0.4, 1);
-  flashLight(C.center, 0xffe08a, 500, 0.8);
-  burst(C.center, 100, 10, [0xffe08a, 0xffffff, 0xfff4c0], 1.2, 0.16);
-  ring(C.pos, 0xffd76a, 0.5, 14, 1);
-  play('heal'); play('transform', null, 0.5);
-  if (kind === 'bless') {
-    C.hp = Math.min(C.max, C.hp + 700);
-    for (const a of G.actors) if (!isFoe(a) && a.alive && !a.benched) { healActor(a, 80); giveWard(a, 40, 8); }
-    centerMsg('☀ Hikari\'s Blessing ☀', 3, 'From afar, Hikari restores the crystal and shields every girl!');
-    hikariSays('The crystal is fading! Here, take my light!');
-  } else if (kind === 'rebuild') {
-    for (const T of ruined) reviveTower(T, 0.7);
-    for (const T of D.towers) if (T.alive) T.health = TOWER_HP;
-    centerMsg('☀ Star Restoration ☀', 3, 'Hikari rebuilds every Star Tower from afar!');
-    hikariSays('Your towers are down? Let me raise them again!');
-  } else if (kind === 'starfall') {
-    const sp = hikariSpirit();
-    const foes = G.actors.filter((a) => isFoe(a) && a.alive && !(a.spawnT > 0)).sort((x, y) => (y.isBoss ? 1 : 0) - (x.isBoss ? 1 : 0) || flatDist(x.pos, C.pos) - flatDist(y.pos, C.pos)).slice(0, 10);
-    foes.forEach((o, k) => telegraph(o.pos.clone(), 3.5, 1 + k * 0.12, 110, sp, { color: 0xffe08a, src: SK.judgment }));
-    centerMsg('☀ Starfall ☀', 3, 'Hikari rains starlight down on the nightmares!');
-    hikariSays('I can\'t reach you yet... but I CAN reach them! STARFALL!');
-  } else {
-    D.dark.boost = 16;
-    const sp = hikariSpirit();
-    for (const a of G.actors) if (isFoe(a) && a.alive && flatDist(a.pos, C.pos) < D.dark.R + 16) { damage(a, 40, sp, SK.dawnBreak); a.st.shield = 0; }
-    centerMsg('☀ Radiance ☀', 3, 'Hikari\'s light pushes the darkness back for a while!');
-    hikariSays('Let there be light! The darkness won\'t have you!');
+  if (D.visit || D.wave >= MAX_WAVE) return;
+  const planned = VISIT_WAVES.includes(D.wave) && !D.aidDone && (D.fightT > 22 || (D.fightT > 8 && C.hp < C.max * 0.6));
+  const rescue = !D.rescueUsed && D.wave >= 3 && C.hp < C.max * 0.22;
+  if (rescue) { D.rescueUsed = true; startVisit(['bless', 'radiance'], true); }
+  else if (planned) {
+    D.aidDone = true;
+    const hurt = C.hp < C.max * 0.55 || D.towers.filter((T) => !T.alive).length >= 3;
+    const pool = ['starfall', 'prism', 'feathers', 'radiance'].sort(() => Math.random() - 0.5);
+    startVisit(hurt ? ['bless', pool[0]] : pool.slice(0, 2), false);
   }
-  feed(`<b style="color:#ffd76a">☀ Hikari sends help from afar!</b>`);
+}
+const VISIT_SPELL = {
+  bless: ['☀ Dawn\'s Blessing ☀', 'Hikari restores the crystal, the towers and every girl!', 'Hang in there! Take my light, all of it!'],
+  starfall: ['☀ Starfall ☀', 'Pillars of starlight crash down on the nightmares!', 'Shooting stars, fall! STARFALL!'],
+  prism: ['☀ Prism Ray ☀', 'A colossal rainbow beam sweeps across the battlefield!', 'Seven colours of light! PRISM RAY!'],
+  feathers: ['☀ Feather Storm ☀', 'A storm of golden feathers hunts down every nightmare!', 'My wings, fly! FEATHER STORM!'],
+  radiance: ['☀ Radiance ☀', 'Hikari\'s light blazes and drives the darkness far back!', 'Let there be light! RADIANCE!'],
+};
+function startVisit(spells, rescue) {
+  const D = G.def, C = D.crystal;
+  const m = makeGirl(DAWN);
+  m.formParts.visible = true;
+  m.group.scale.setScalar(2.2);
+  m.group.traverse((o) => { if (o.isMesh) o.material.fog = false; });
+  scene.add(m.group); D.meshes.push(m.group);
+  const ang = rand(0, Math.PI * 2);
+  const from = C.pos.clone().add(tv.set(Math.cos(ang) * 140, 70, Math.sin(ang) * 140));
+  const hover = C.pos.clone().add(tv.set(Math.cos(ang) * 7, 11, Math.sin(ang) * 7));
+  const away = C.pos.clone().add(tv.set(-Math.cos(ang + 0.6) * 160, 90, -Math.sin(ang + 0.6) * 160));
+  D.visit = { t: 0, m, from, hover, away, pos: from.clone(), spells, cast: 0, rescue };
+  centerMsg('☀ HIKARI DAWNSTAR ☀', 3.5, rescue ? 'The crystal is shattering... and Hikari tears through the darkness to save it!' : 'The First Magical Girl swoops in from the sky!');
+  hikariSays(rescue ? 'NOT ON MY WATCH! Hold on, I\'m coming!' : pick(['I broke through! Just for a moment, let me help!', 'Did you miss me? Make way!', 'I can only stay a moment, so let\'s make it count!']));
+  feed('<b style="color:#ffd76a">☀ Hikari Dawnstar breaks through the darkness!</b>');
+  play('transform'); play('phoenix', null, 0.5);
+}
+function updateVisit(dt) {
+  const D = G.def, V = D.visit;
+  if (!V) return;
+  V.t += dt;
+  const t = V.t, m = V.m;
+  const ease = (f) => 1 - Math.pow(1 - clamp(f, 0, 1), 3);
+  let leaving = false;
+  if (t < 2.4) V.pos.lerpVectors(V.from, V.hover, ease(t / 2.4));
+  else if (t < 9) V.pos.copy(V.hover).add(tv.set(Math.sin(t * 1.3) * 1.2, Math.sin(t * 2.1) * 0.5, Math.cos(t * 1.1) * 1.2));
+  else { leaving = true; const f = (t - 9) / 2.6; V.pos.lerpVectors(V.hover, V.away, f * f); }
+  m.group.position.copy(V.pos);
+  const look = leaving ? V.away : D.crystal.pos;
+  m.group.rotation.y = Math.atan2(-(look.x - V.pos.x), -(look.z - V.pos.z)) + (leaving ? 0 : Math.PI);
+  m.group.rotation.x = t < 2.4 || leaving ? -0.5 : 0;
+  m.wings[0].rotation.y = 0.4 + Math.sin(t * 7) * 0.4;
+  m.wings[1].rotation.y = -0.4 - Math.sin(t * 7) * 0.4;
+  m.formParts.children[2].rotation.y = t * 2;
+  const casting = (t > 3 && t < 4.2) || (t > 6 && t < 7.2);
+  m.arms[0].rotation.set(casting ? Math.PI : 0, 0, casting ? -0.4 : -0.6);
+  m.arms[1].rotation.set(casting ? Math.PI : 0.4, 0, casting ? 0.4 : 0);
+  for (let k = 0; k < 3; k++) spawnPart(tC.copy(V.pos).add(bv.set(rand(-1, 1), rand(0, 3), rand(-1, 1))), bv.set(rand(-1, 1), -1.5, rand(-1, 1)), 1.2, 0.12, pick([0xffe08a, 0xffffff, 0xfff4c0, 0xff9ad0]));
+  if (V.cast === 0 && t > 3.2) { V.cast = 1; visitSpell(V.spells[0], V.pos); }
+  if (V.cast === 1 && t > 6.2) { V.cast = 2; visitSpell(V.spells[1], V.pos); }
+  if (V.cast === 2 && t > 9) {
+    V.cast = 3;
+    hikariSays(pick(['The others need me out there too. You can do this, I believe in you!', 'I have to go hold back the void elsewhere... Stay strong!', 'I\'ll be back for the final battle, I promise!']));
+    feed('<b style="color:#ffd76a">☀ Hikari flies back into the darkness to fight elsewhere...</b>');
+    play('wind', null, 0.6);
+  }
+  if (t > 11.6) { scene.remove(m.group); D.visit = null; }
+}
+function visitSpell(kind, from) {
+  const [title, sub, line] = VISIT_SPELL[kind];
+  centerMsg(title, 2.6, sub);
+  hikariSays(line);
+  const src = hikariSpirit();
+  src.pos.copy(from);
+  flashLight(from, 0xffe08a, 800, 1);
+  burst(from, 80, 12, [0xffe08a, 0xffffff, 0xff9ad0], 1, 0.18);
+  play('ult');
+  if (kind === 'bless') hikariBless(from);
+  else if (kind === 'starfall') hikariStarfall(src, 14, 130);
+  else if (kind === 'prism') hikariPrism(src, from, 140);
+  else if (kind === 'feathers') hikariFeathers(src, from, 36);
+  else hikariRadiance(src);
+}
+function lightPillar(at, r, dur, color = 0xffd76a) {
+  const p = mesh(new THREE.CylinderGeometry(r, r, 60, 20, 1, true), basic(color, { opacity: 0.85, add: true, side: THREE.DoubleSide }), at.x, at.y + 30, at.z);
+  p.material.fog = false;
+  temp(p, dur, (m, f) => { m.material.opacity = 0.85 * (1 - f); m.scale.set(1 + f * 0.6, 1, 1 + f * 0.6); });
+  const core = mesh(new THREE.CylinderGeometry(r * 0.35, r * 0.35, 60, 12, 1, true), basic(0xffffff, { opacity: 1, add: true, side: THREE.DoubleSide }), at.x, at.y + 30, at.z);
+  core.material.fog = false;
+  temp(core, dur * 0.6, (m, f) => { m.material.opacity = 1 - f; m.scale.set(1 - f, 1, 1 - f); });
+}
+function hikariBless(from) {
+  const D = G.def, C = D.crystal;
+  C.hp = Math.min(C.max, C.hp + 900);
+  for (const T of D.towers) { if (!T.alive) reviveTower(T, 0.7); else T.health = TOWER_HP; }
+  for (const a of G.actors) if (!isFoe(a) && a.alive && !a.benched) {
+    healActor(a, 120); giveWard(a, 50, 10, 80);
+    beam(from, centerOf(a, tD), 0xffe08a, 0.08, 0.8);
+  }
+  lightPillar(C.pos, 4, 2.5);
+  const dome = mesh(new THREE.SphereGeometry(1, 32, 16, 0, Math.PI * 2, 0, Math.PI / 2), basic(0xffe08a, { opacity: 0.35, add: true, side: THREE.DoubleSide }), C.pos.x, C.pos.y, C.pos.z);
+  temp(dome, 2.2, (m, f) => { m.scale.setScalar(2 + f * 26); m.material.opacity = 0.35 * (1 - f); });
+  play('heal', null, 1.4);
+}
+function hikariStarfall(src, n, dmg) {
+  const D = G.def, C = D.crystal;
+  const foes = G.actors.filter((a) => isFoe(a) && a.alive && !(a.spawnT > 0) && !a.cocoon).sort((x, y) => (y.isBoss ? 1 : 0) - (x.isBoss ? 1 : 0) || flatDist(x.pos, C.pos) - flatDist(y.pos, C.pos)).slice(0, n);
+  foes.forEach((o, k) => {
+    const at = o.pos.clone();
+    telegraph(at, 3.8, 0.8 + k * 0.1, dmg, src, { color: 0xffe08a, src: SK.judgment });
+    after(0.8 + k * 0.1, () => { lightPillar(at, 2.2, 0.9); play('thunder', at, 0.5); });
+  });
+}
+function hikariPrism(src, from, dmg) { // a huge rainbow beam swept across the thickest crowd
+  const foes = G.actors.filter((a) => isFoe(a) && a.alive && !(a.spawnT > 0) && !a.cocoon);
+  if (!foes.length) return;
+  let best = foes[0], bn = -1;
+  for (const o of foes) { const n = foes.filter((q) => q.pos.distanceTo(o.pos) < 9).length + (o.isBoss ? 3 : 0); if (n > bn) { bn = n; best = o; } }
+  const c = best.pos.clone(), side = tB.copy(c).sub(from).setY(0).normalize().applyAxisAngle(THREE.Object3D.DEFAULT_UP, Math.PI / 2).clone();
+  const a0 = c.clone().addScaledVector(side, -12), a1 = c.clone().addScaledVector(side, 12);
+  const RAINBOW = [0xff5a7a, 0xffa04a, 0xffe04a, 0x7aff7a, 0x5ad0ff, 0x8a7aff, 0xff7ae0];
+  const hit = new Set();
+  for (let k = 0; k <= 10; k++) after(k * 0.07, () => {
+    const p = a0.clone().lerp(a1, k / 10);
+    for (let q = 0; q < 3; q++) beam(from, p.clone().add(tv.set(rand(-0.4, 0.4), 0.3, rand(-0.4, 0.4))), RAINBOW[(k + q * 2) % 7], 0.5 - q * 0.12, 0.45);
+    burst(p.clone().setY(p.y + 0.5), 30, 10, RAINBOW, 0.6, 0.16, 0.3);
+    if (k % 3 === 0) boom(p, 3.5, RAINBOW[k % 7], 0.3);
+    for (const o of G.actors) if (isFoe(o) && o.alive && !hit.has(o) && flatDist(o.pos, p) < 3.5) { hit.add(o); damage(o, dmg, src, SK.dawnBreak); o.st.shield = 0; }
+  });
+  flashLight(c, 0xffffff, 700, 1);
+  play('prism', null, 1.5); play('bigBoom', c, 0.7);
+}
+SK.featherStorm = { dmg: 30, speed: 34, size: 0.4, life: 4, homing: 5, vis: 'feather', color: 0xfff4c0, verb: 'purified', fx: 'spark' };
+function hikariFeathers(src, from, n) {
+  for (let k = 0; k < n; k++) after(k * 0.04, () => {
+    const ang = rand(0, Math.PI * 2);
+    spawnProjAt(src, SK.featherStorm, from.clone().add(tv.set(rand(-2, 2), rand(-1, 1), rand(-2, 2))), new THREE.Vector3(Math.cos(ang) * 0.8, -0.6, Math.sin(ang) * 0.8).normalize().multiplyScalar(SK.featherStorm.speed));
+  });
+  play('flock', null, 1.2);
+}
+function hikariRadiance(src) {
+  const D = G.def, C = D.crystal;
+  D.dark.boost = Math.max(D.dark.boost, 16);
+  for (const a of G.actors) if (isFoe(a) && a.alive && flatDist(a.pos, C.pos) < D.dark.R + 18) { damage(a, 55, src, SK.dawnBreak); a.st.shield = 0; a.st.empower = 0; burst(centerOf(a, tC), 8, 4, [0xffe08a, 0xffffff], 0.4, 0.08); }
+  for (let k = 0; k < 4; k++) ring(C.pos, k % 2 ? 0xffffff : 0xffe08a, 1, 20 + k * 10, 1.4 + k * 0.3, 0.5 + k);
+  lightPillar(C.pos, 6, 2);
+  const flash = $('flash'); flash.style.transition = 'none'; flash.style.background = '#fff4c0'; flash.style.opacity = 0.6;
+  requestAnimationFrame(() => { flash.style.transition = 'opacity 1.4s'; flash.style.opacity = 0; });
+  play('bigBoom', C.pos, 0.6);
 }
 const QUEEN_PHASES = [ // [hp fraction, rivals she drags back, line]
   [0.75, 2, 'Rise, my daughters! Defend your Queen!'],
@@ -5343,7 +5533,7 @@ function queenCocoon(m, n, line) {
 }
 function breakCocoon(m, how) {
   m.cocoon = false;
-  m.vuln = 5; // staggered: she takes extra damage for a few seconds
+  m.vuln = 4; // staggered: she takes extra damage for a few seconds
   if (m.cocoonMesh) m.cocoonMesh.visible = false;
   burst(centerOf(m, tC), 140, 14, [0x9a3aff, 0xffffff, 0xffd76a], 1.2, 0.2, 0.3);
   boom(centerOf(m, tC), 6, 0xffd76a, 0.5);
@@ -5811,9 +6001,9 @@ function rivalDeath(v, killer, env) {
 }
 /* --- Hikari Dawnstar: the legendary first magical girl answers the shrine's call on the final wave --- */
 const DAWN = {
-  id: 'dawn', name: 'Hikari Dawnstar', title: 'The First Magical Girl', icon: '☀', style: 'long',
+  id: 'dawn', name: 'Hikari Dawnstar', title: 'The First Magical Girl', icon: '☀', style: 'dawn',
   color: 0xffd76a, hair: 0xfff2c8, outfit: 0xffffff, accent: 0xffc83a, hp: 1400, speed: 1.2,
-  main: { name: 'Prism Lance', kind: 'proj', rate: 0.32, dmg: 24, speed: 46, size: 0.26, splash: 12, radius: 2, knock: 1.5, homing: 2.2, life: 3, vis: 'star', color: 0xfff4c0, verb: 'purified', fx: 'spark', pref: 14 },
+  main: { name: 'Prism Lance', kind: 'proj', rate: 0.36, dmg: 26, speed: 50, size: 0.5, splash: 14, radius: 2.6, knock: 2, homing: 2.2, life: 3, vis: 'shard', color: 0xfff4c0, verb: 'purified', fx: 'stardust', pref: 14 },
   quotes: {
     intro: 'Girls, you held on so bravely. Now, let me shine with you!',
     kill: ['Be purified!', 'Return to the light.', 'Dawn always comes.'],
@@ -5826,7 +6016,8 @@ function spawnDawn() {
   const D = G.def;
   if (G.actors.some((a) => a.ally) || G.def.dawnFallen) return;
   const a = makeActor(DAWN, false);
-  Object.assign(a, { team: 'light', ally: true, sanctT: 4, judgeT: 3, breakT: 12, hover: 0 });
+  Object.assign(a, { team: 'light', ally: true, sanctT: 4, judgeT: 3, breakT: 12, hover: 0, prismT: 5, featherT: 9 });
+  a.mesh.group.traverse((o) => { if (o.isMesh) o.material.fog = false; });
   G.actors.push(a);
   spawnActor(a);
   a.pos.copy(D.crystal.pos).add(tv.set(0, 6, 3));
@@ -5851,9 +6042,12 @@ function dawnUpdate(a, dt) {
   const D = G.def, S = a.st;
   S.form = Math.max(S.form, 5); // permanently in her radiant form
   S.charm = 0; S.frozen = 0; S.sticky = 0;
-  a.sanctT -= dt; a.judgeT -= dt; a.breakT -= dt; a.hover += dt;
+  a.sanctT -= dt; a.judgeT -= dt; a.breakT -= dt; a.hover += dt; a.prismT -= dt; a.featherT -= dt;
   const queen = G.actors.find((o) => o.mob && o.mob.boss && o.alive);
   const foes = G.actors.filter((o) => isFoe(o) && o.alive && !(o.spawnT > 0));
+  a.mesh.formParts.visible = true;
+  if (a.prismT <= 0 && foes.length) { a.prismT = 8; hikariPrism(a, centerOf(a, new THREE.Vector3()), 70); chatLine(`<b style="color:#ffd76a">☀ Hikari Dawnstar:</b> <i>"PRISM RAY!"</i>`); }
+  if (a.featherT <= 0 && foes.length) { a.featherT = 13; hikariFeathers(a, centerOf(a, new THREE.Vector3()).setY(a.pos.y + 2), 20); }
   // pick a target: rivals guarding a cocoon, then the Queen, then whatever is nearest the crystal
   let tgt = null, bd = 1e9;
   for (const o of foes) {
@@ -5882,12 +6076,13 @@ function dawnUpdate(a, dt) {
       const dir = aim.sub(eye).normalize();
       for (const s of [-0.08, 0.08]) spawnProjAt(a, DAWN.main, eye.clone().addScaledVector(dir, 0.6), tB.copy(dir).applyAxisAngle(THREE.Object3D.DEFAULT_UP, s).multiplyScalar(DAWN.main.speed));
       if (Math.random() < 0.3) play('pop', a.pos, 0.4);
+      beam(eye, eye.clone().addScaledVector(dir, 3), 0xfff4c0, 0.12, 0.08);
     }
   }
   if (a.judgeT <= 0 && foes.length) { // Judgment: pillars of light on the thickest crowds
     a.judgeT = 6;
     const picks = [...foes].sort((x, y) => (y.rival || y.mob.boss ? 1 : 0) - (x.rival || x.mob.boss ? 1 : 0) || flatDist(x.pos, D.crystal.pos) - flatDist(y.pos, D.crystal.pos)).slice(0, 3);
-    for (const o of picks) telegraph(o.pos.clone(), 3.5, 0.9, 80, a, { color: 0xffe08a, src: SK.judgment });
+    for (const o of picks) { const at = o.pos.clone(); telegraph(at, 3.5, 0.9, 80, a, { color: 0xffe08a, src: SK.judgment }); after(0.9, () => lightPillar(at, 2, 0.8)); }
     play('zone', a.pos, 0.6);
   }
   if (a.sanctT <= 0) { // Sanctuary: heal and ward every girl nearby and mend the crystal
@@ -5900,6 +6095,8 @@ function dawnUpdate(a, dt) {
     D.crystal.hp = Math.min(D.crystal.max, D.crystal.hp + 150);
     healActor(a, 150);
     ring(a.pos, 0xffe08a, 0.5, 8, 0.8);
+    const dome = mesh(new THREE.SphereGeometry(1, 28, 14, 0, Math.PI * 2, 0, Math.PI / 2), basic(0xffe08a, { opacity: 0.3, add: true, side: THREE.DoubleSide }), a.pos.x, a.pos.y - 4, a.pos.z);
+    temp(dome, 1.6, (m, f) => { m.scale.setScalar(2 + f * 24); m.material.opacity = 0.3 * (1 - f); });
     play('heal', a.pos, 0.7);
   }
   if (queen && queen.cocoon && a.breakT > 12) a.breakT = 12; // she charges Dawn Break to free the girls from a cocoon stalemate
@@ -5943,7 +6140,7 @@ function flyUpdate(m, tgt, dt, shootAt) {
 }
 function mobUpdate(m, dt) {
   const ai = m.ai, d = m.mob, D = G.def, C = D.crystal;
-  if (m.spawnT > 0) { m.spawnT -= dt; if (!d.fly) stepActor(m, 0, 0, false, dt); return; }
+  if (m.spawnT > 0) { m.spawnT -= dt; if (d.queen) queenGlide(m, 0, 0, dt); else if (!d.fly) stepActor(m, 0, 0, false, dt); return; }
   ai.thinkT -= dt; ai.repathT -= dt; ai.shotT -= dt; m.cdA -= dt; m.cdB -= dt; m.cdC -= dt;
   if (m.elite && (m.eliteT -= dt) <= 0) { // elites periodically re-ward themselves
     m.eliteT = 10;
@@ -5955,7 +6152,7 @@ function mobUpdate(m, dt) {
     if (d.fly) { m.vel.multiplyScalar(0.9); m.pos.addScaledVector(m.vel, dt); } else stepActor(m, 0, 0, false, dt);
     return;
   }
-  if (d.boss && bossAbilities(m, dt)) { m.vel.x = 0; m.vel.z = 0; stepActor(m, 0, 0, false, dt); return; }
+  if (d.boss && bossAbilities(m, dt)) { m.vel.x = 0; m.vel.z = 0; if (d.queen) queenGlide(m, 0, 0, dt); else stepActor(m, 0, 0, false, dt); return; }
   if (d.mini) miniAbilities(m, dt);
   const mul = m.dmgMul * (m.st.empower > 0 ? 1.35 : 1);
   if (m.fuseT > 0) {
@@ -5996,7 +6193,7 @@ function mobUpdate(m, dt) {
   eye.y = m.pos.y + m.hh * 0.8;
   if (ai.thinkT <= 0) {
     ai.thinkT = rand(0.25, 0.4);
-    let best = null, bd = d.boss ? 9 : d.fly ? 16 : d.ranged ? 16 : 10;
+    let best = null, bd = d.queen ? 18 : d.boss ? 9 : d.fly ? 16 : d.ranged ? 16 : 10;
     for (const o of G.actors) {
       if (isFoe(o) || !o.alive || o.st.invis > 0) continue;
       const dd = o.pos.distanceTo(m.pos);
@@ -6027,7 +6224,7 @@ function mobUpdate(m, dt) {
     }
     if (d.boss) for (let k = 0, n = m.enraged ? 16 : 10; k < n; k++) { // radial burst
       const a = (k / n) * Math.PI * 2;
-      spawnProjAt(m, cfg, from.clone(), tC.set(Math.cos(a), -0.05, Math.sin(a)).multiplyScalar(cfg.speed * 0.8));
+      spawnProjAt(m, cfg, d.queen ? m.pos.clone().add(tv.set(Math.cos(a) * 3.5, 1.4, Math.sin(a) * 3.5)) : from.clone(), tC.set(Math.cos(a), d.queen ? 0 : -0.05, Math.sin(a)).multiplyScalar(cfg.speed * 0.8));
     }
     play('pop', m.pos, 0.6);
   };
@@ -6036,16 +6233,17 @@ function mobUpdate(m, dt) {
     if (m.cd > 0) return;
     m.cd = d.rate * (m.enraged ? 0.75 : 1);
     if (d.bomb) { m.fuseT = 0.55; play('alarm', m.pos, 0.7); return; }
-    if (d.boss) { // ground slam
-      ring(m.pos, 0xff2a6a, 0.5, 6, 0.5);
-      burst(m.pos.clone().setY(m.pos.y + 0.3), 30, 7, [0x2a0a3a, 0xff2a6a], 0.6, 0.15, 0.4);
+    if (d.boss) { // the scepter comes down: a ground-shaking slam
+      ring(m.pos, 0xff2a6a, 0.5, 9, 0.6); ring(m.pos, 0x9a3aff, 0.5, 6, 0.5, 0.4);
+      burst(m.pos.clone().setY(m.pos.y + 0.3), 60, 10, [0x2a0a3a, 0xff2a6a, 0x9a3aff], 0.8, 0.2, 0.4);
+      boom(m.pos.clone().setY(m.pos.y + 0.5), 5, 0x9a3aff, 0.4);
       play('boom', m.pos, 0.8);
       for (const o of G.actors) {
-        if (isFoe(o) || !o.alive || o.pos.distanceTo(m.pos) > 6) continue;
+        if (isFoe(o) || !o.alive || flatDist(o.pos, m.pos) > 9 || Math.abs(o.pos.y - m.pos.y) > 5) continue;
         damage(o, d.dmg * mul, m, SK.slam, tB.copy(o.pos).sub(m.pos).setY(0).normalize().multiplyScalar(10).setY(6));
         o.grounded = false;
       }
-      for (const T of D.towers) if (T.alive && flatDist(T.pos, m.pos) < 6.5) damage(T, d.dmg * mul * 2, m, SK.slam);
+      for (const T of D.towers) if (T.alive && flatDist(T.pos, m.pos) < 9.5) damage(T, d.dmg * mul * 2, m, SK.slam);
       if (hitCrystal) damageCrystal(d.dmg * mul);
       return;
     }
@@ -6098,12 +6296,32 @@ function mobUpdate(m, dt) {
     else if (dc < reach + 1.4 && dy < 3) { face(C.pos.x, C.pos.z); melee(true); }
     else followPath(C.pos);
   }
+  if (d.queen) { // too big for corridors: she simply drifts straight at her prey
+    const goal = tgt ? tgt.pos : C.pos, gx = goal.x - m.pos.x, gz = goal.z - m.pos.z, gl = Math.hypot(gx, gz) || 1;
+    const stop = tgt ? reach * 0.8 : reach + 1;
+    if (gl > stop) { wx = gx / gl; wz = gz / gl; } else { wx = 0; wz = 0; }
+    queenGlide(m, wx, wz, dt);
+    return;
+  }
   [wx, wz] = safeDir(m, wx, wz);
   const sp = Math.hypot(m.vel.x, m.vel.z);
   if ((wx || wz) && m.grounded && sp < 0.8) ai.stuck += dt; else ai.stuck = Math.max(0, ai.stuck - dt * 2);
   if (ai.stuck > 0.6) jump = true;
   if (ai.stuck > 2) { ai.stuck = 0; ai.path = null; }
   stepActor(m, wx, wz, jump, dt);
+}
+function queenGlide(m, wx, wz, dt) {
+  const sp = RUN_SPEED * m.char.speed * (m.st.charm > 0 ? 0.3 : 1) * (m.st.sticky > 0 ? 0.5 : 1);
+  m.vel.x += (wx * sp - m.vel.x) * Math.min(1, dt * 2);
+  m.vel.z += (wz * sp - m.vel.z) * Math.min(1, dt * 2);
+  const nx = m.pos.x + m.vel.x * dt, nz = m.pos.z + m.vel.z * dt;
+  const C = G.def.crystal.pos;
+  if (Math.hypot(nx - C.x, nz - C.z) < 70) { m.pos.x = nx; m.pos.z = nz; }
+  const g = groundAt(m.pos.x, m.pos.z, m.pos.y + 4);
+  const gy = g === null ? C.y : g;
+  m.pos.y += (gy - m.pos.y) * Math.min(1, dt * 3);
+  m.vel.y = 0;
+  m.grounded = true;
 }
 function telegraphLine(m) { // a glowing arrow on the ground showing where a brute will charge
   const len = 17, g = mesh(new THREE.PlaneGeometry(1.6, len), basic(0xff8a2a, { opacity: 0.35, add: true, side: THREE.DoubleSide }));
@@ -6122,7 +6340,16 @@ function updateMobMesh(m, dt) {
   if (m.mob.fly) M.body.position.y = Math.sin(G.time * 3 + m.animT * 0.1) * 0.15;
   else M.body.position.y = m.grounded ? Math.abs(Math.sin(m.animT)) * 0.12 * Math.min(1, sp / 3) : 0.1;
   M.body.position.z *= Math.exp(-dt * 10);
-  M.body.rotation.z = m.mob.totem ? 0 : Math.sin(m.animT * 0.5) * 0.08;
+  M.body.rotation.z = m.mob.totem ? 0 : Math.sin(m.animT * 0.5) * (m.mob.queen ? 0.015 : 0.08);
+  if (m.mob.queen) {
+    M.body.position.y = 0.06 + Math.sin(G.time * 1.3) * 0.04; // she floats just above the ground
+    M.body.userData.qwings.forEach((w, k) => { w.rotation.y = (k ? -1 : 1) * (0.35 + Math.sin(G.time * 1.8) * 0.25); w.rotation.x = Math.sin(G.time * 1.8) * 0.1; });
+    M.group.userData.orbs.children.forEach((o, k) => { const a = G.time * 0.8 + (k / 6) * Math.PI * 2; o.position.set(Math.cos(a) * 1.25, 1.1 + Math.sin(G.time * 2 + k) * 0.25, Math.sin(a) * 1.25); });
+    M.group.userData.aura.rotation.z = G.time * 0.5;
+    M.group.userData.aura.material.opacity = 0.25 + Math.sin(G.time * 3) * 0.1;
+    M.body.userData.scepter.rotation.x = m.cd > m.mob.rate * 0.7 ? -0.9 : Math.sin(G.time) * 0.05;
+    if (Math.random() < dt * 25) spawnPart(tC.set(m.pos.x + rand(-4, 4), m.pos.y + rand(0, 3), m.pos.z + rand(-4, 4)), bv.set(0, rand(0.5, 2), 0), 1.4, 0.2, pick([0x2a0a3a, 0x9a3aff, 0xff2a6a]));
+  }
   if (m.rushT > 0) M.body.rotation.x = -0.4; else M.body.rotation.x *= Math.exp(-dt * 8);
   if (M.body.userData.orb) M.body.userData.orb.position.y = 1.2 + Math.sin(G.time * 3) * 0.1;
   if (M.body.userData.spark) { M.body.userData.spark.rotation.z = G.time * 10; M.body.userData.spark.scale.setScalar(0.08 + Math.random() * 0.06 + (m.fuseT > 0 ? 0.1 : 0)); }
@@ -6138,12 +6365,13 @@ function updateMobMesh(m, dt) {
   M.ice.visible = m.st.frozen > 0;
   M.ward.visible = m.st.shield > 0;
   if (M.ward.visible) M.ward.material.opacity = 0.15 + Math.sin(G.time * 6) * 0.05;
-  const s = m.mob.scale * (m.elite ? 1.25 : 1) * (m.spawnT > 0 ? 1 - m.spawnT / 0.5 : 1);
+  const s = m.mob.scale * (m.elite ? 1.25 : 1) * (m.spawnT > 0 ? 1 - m.spawnT / (m.spawnMax || 0.5) : 1);
   M.group.scale.setScalar(Math.max(0.05, s));
   m.flash = Math.max(0, m.flash - dt * 6);
   const fr = Math.min(1, m.flash + (m.st.charm > 0 ? 0.4 : 0));
   const base = m.st.burn > 0 ? 0xff5a1a : m.st.empower > 0 ? 0xff2a6a : m.mob.color;
-  M.flashMats[0].emissive.set(base).lerp(m.st.charm > 0 ? MOB_CHARM : MOB_FLASH, fr);
+  if (m.mob.queen) M.flashMats[0].emissive.set(m.cocoon ? 0x9a3aff : m.enraged ? 0x8a1040 : 0x4a1066).lerp(MOB_FLASH, fr * 0.4);
+  else M.flashMats[0].emissive.set(base).lerp(m.st.charm > 0 ? MOB_CHARM : MOB_FLASH, fr);
   if (M.group.userData.flyMat) M.group.userData.flyMat.emissive.set(base).lerp(MOB_FLASH, fr);
   if (m.st.soak > 0 && Math.random() < dt * 8) spawnPart(centerOf(m, tC), bv.set(0, -2, 0), 0.4, 0.06, 0x5fc8ff);
 }
@@ -6561,6 +6789,7 @@ function frame(now) {
     }
     if (G.state === 'playing' || G.state === 'paused') updateHUD(dt);
     updateVM(dt, p);
+    if (G.camOverride) { camera.position.copy(G.camOverride.pos); camera.lookAt(G.camOverride.look); } // debug screenshots only
   }
   if (G.state !== 'paused' && G.state !== 'ended') updateFX(dt);
   updateAmbient(dt, t);
@@ -6581,7 +6810,7 @@ function frame(now) {
   renderer.clear();
   renderer.render(scene, camera);
   const p = G.player;
-  if (G.state !== 'menu' && p && p.alive && p.st.transforming <= 0) {
+  if (G.state !== 'menu' && p && p.alive && p.st.transforming <= 0 && !G.camOverride) {
     renderer.clearDepth();
     renderer.render(vmScene, vmCamera);
   }
@@ -6595,7 +6824,7 @@ function autopilot() { // debug: let the bot brain drive the player so whole run
     strafe: 1, strafeT: 0, path: null, pi: 0, repathT: 0, stuck: 0, lastSeen: new THREE.Vector3(), lastSeenT: -99, huntLast: false, forceRandom: false };
   G.autopilot = true;
 }
-if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot };
+if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene };
 function lockPointer() {
   if (DEBUG) { G.state = 'playing'; $('pause').classList.add('hidden'); return; }
   try {
