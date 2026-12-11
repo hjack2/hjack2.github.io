@@ -2,6 +2,29 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## The great cull: 16 girls, a fourth ability each, and far flashier magic
+
+- **Roster cut from 40 to 16**, keeping the most distinct girls: Aiko (love), Marina (water), Raiko (lightning), Noir (guns), Akane (sword), Stella (cosmos), Momo (familiars), Homura (fire), Yuki (ice), Kanon (song), Sora (wind), Rin (strength), Ageha (twilight butterflies), MIRAI-07 (android), Shion (sniper) and Iyashi (medicine).
+  - The other 24 are benched, not deleted. Their best tricks live on as the survivors' new abilities. The rival coven and Hikari are unchanged.
+- **New R (or C, or middle-click) Special for every girl.** Each one is inherited from a benched sister with a matching theme:
+  - Aiko: **Love Wink** (charm). Marina: **After the Rain** (team heal and cleanse). Raiko: **Focus Lance** (piercing beam). Noir: **Draw Fate** (random tarot card).
+  - Akane: **Crimson Volley** (portal swords, now in crimson). Stella: **Shooting Star** (ricochets through 5 enemies). Momo: **Fairy Ring** (launches enemies). Homura: **Wing Rush** (flaming dash).
+  - Yuki: **Crystal Prison** (freezes one target solid). Kanon: **Spotlight** (burning, slowing zone). Sora: **Crane Flock** (homing cranes). Rin: **Meteor Pound** (leap and slam).
+  - Ageha: **Shadow Step** (teleport behind and strike). MIRAI-07: **Quantum Leap** (teleport). Shion: **Javelin** (piercing spear). Iyashi: **Blooming Garden** (healing zone).
+  - Bots use their Specials too.
+- **New third passive for every girl:**
+  - Heartquake (Aiko), Healing Rain (Marina), Overcharge (Raiko), Ricochet (Noir), Crimson Arc (Akane), Orbiting Stars (Stella), Spring Breeze (Momo), Combustion (Homura).
+  - Frost Armor (Yuki), Fever Pitch (Kanon), Updraft (Sora), Haymaker (Rin), Reaper's Toll (Ageha), Target Lock (MIRAI-07), Marked for Death (Shion), Overheal (Iyashi).
+  - Full details are on the character select screen.
+- **Much flashier effects:**
+  - Bloom glow: bright magic, beams and explosions now glow.
+  - Every skill draws a spinning magic circle under the caster.
+  - Ultimates add a giant double circle, a pillar of light, shockwaves, a screen flash and shake. Yours also get an anime-style cut-in banner.
+  - 1.5× more particles, and glowing halos on projectiles.
+  - Big explosions throw out a shockwave ring and rumble the screen.
+  - Your hits show star-shaped hit sparks and floating damage numbers. Big hits are gold.
+- **New Effects setting:** *Flashy (glow)* or *Classic (faster)*, for slower computers.
+
 ## Gloria becomes the Holy Paladin
 
 - **Dame Gloria Ironvow is now a holy knight:** the coven's zealous leader on wave 14. She's convinced the shrine is heresy.

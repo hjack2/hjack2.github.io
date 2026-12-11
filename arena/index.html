@@ -218,6 +218,25 @@
     #bossWard { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(190, 140, 255, 0.55); transition: width 0.15s; }
     #crystalText { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.15em; color: #fff; }
     #flash { position: fixed; inset: 0; background: #fff; opacity: 0; pointer-events: none; z-index: 15; transition: opacity 0.6s; }
+    #dmgLayer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    .dmgn { position: absolute; left: 0; top: 0; display: none; font-weight: 900; font-size: 1.15rem; color: #fff; white-space: nowrap;
+      text-shadow: 0 0 6px var(--c), 0 0 2px var(--c), 2px 2px 0 rgba(40, 10, 40, 0.85), -1px -1px 0 rgba(40, 10, 40, 0.85); will-change: transform, opacity; }
+    .dmgn.big { font-size: 1.9rem; color: #fff6c8; text-shadow: 0 0 10px #ffd76a, 0 0 22px #ff7ac3, 3px 3px 0 rgba(40, 10, 40, 0.9); }
+    #cutin { position: fixed; left: 0; right: 0; top: 24%; height: 150px; pointer-events: none; z-index: 16; opacity: 0; }
+    #cutin .band { position: absolute; inset: 0; transform: skewY(-6deg);
+      background: repeating-linear-gradient(115deg, var(--c) 0 26px, var(--c2) 26px 34px, var(--c) 34px 60px);
+      box-shadow: 0 0 40px var(--c), 0 0 0 4px #fff, 0 0 0 7px var(--c2); opacity: 0.92; }
+    #cutin .band::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.65) 50%, rgba(255,255,255,0) 100%); background-size: 40% 100%; background-repeat: no-repeat; animation: cutShine 0.9s linear infinite; }
+    #cutin .txt { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 22px; transform: skewY(-6deg); }
+    #cutin .ic { font-size: 5rem; filter: drop-shadow(0 0 14px #fff); }
+    #cutin .nm { font-size: 3rem; font-weight: 900; font-style: italic; letter-spacing: 0.06em; color: #fff; text-transform: uppercase;
+      text-shadow: 0 0 16px var(--c2), 4px 4px 0 rgba(30, 0, 30, 0.8); }
+    #cutin .who { position: absolute; bottom: 10px; right: 16%; font-size: 1rem; letter-spacing: 0.3em; color: #fff; opacity: 0.9; text-transform: uppercase; }
+    #cutin.go { animation: cutIn 1.25s cubic-bezier(.2,.9,.2,1) forwards; }
+    #cutin.go .txt { animation: cutTxt 1.25s cubic-bezier(.2,.9,.2,1) forwards; }
+    @keyframes cutIn { 0% { opacity: 0; transform: translateX(-110%); } 14% { opacity: 1; transform: translateX(0); } 78% { opacity: 1; transform: translateX(0); } 100% { opacity: 0; transform: translateX(110%); } }
+    @keyframes cutTxt { 0% { transform: skewY(-6deg) translateX(-30%); } 14% { transform: skewY(-6deg) translateX(0); } 78% { transform: skewY(-6deg) translateX(4%); } 100% { transform: skewY(-6deg) translateX(30%); } }
+    @keyframes cutShine { from { background-position: -40% 0; } to { background-position: 140% 0; } }
 
     /* ---------- intermission: blessings + shop ---------- */
     #shop .panel { width: min(980px, 100%); padding: 22px 26px; }
@@ -255,6 +274,8 @@
 <body>
   <div id="game"></div>
   <div id="flash"></div>
+  <div id="dmgLayer"></div>
+  <div id="cutin"><div class="band"></div><div class="txt"><span class="ic"></span><span class="nm"></span></div><span class="who"></span></div>
 
   <div id="hud" class="hidden">
     <div id="vignette"></div>
@@ -287,6 +308,7 @@
       <div id="skills">
         <div class="skill" id="skOff"><div class="key">RIGHT CLICK</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
         <div class="skill" id="skDef"><div class="key">E</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
+        <div class="skill" id="skSp"><div class="key">R · SPECIAL</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
         <div class="skill ult" id="skUlt"><div class="key">Q · ULTIMATE</div><div class="big"></div><div class="nm"></div><div class="cover"></div></div>
       </div>
     </div>
@@ -327,12 +349,13 @@
         <div><label>Difficulty</label><div class="seg" id="diffSeg"><button data-diff="easy">Easy</button><button data-diff="normal">Normal</button><button data-diff="hard">Hard</button><button data-diff="nightmare">Nightmare</button></div></div>
         <div><label>Mouse sensitivity <span class="val-inline" id="sensVal">1.0</span></label><input type="range" id="sens" min="0.2" max="3" step="0.1" /></div>
         <div><label>Volume <span class="val-inline" id="volVal">60</span></label><input type="range" id="vol" min="0" max="1" step="0.05" /></div>
+        <div><label>Effects</label><div class="seg" id="fxSeg"><button data-fx="flashy">✨ Flashy (glow)</button><button data-fx="classic">Classic (faster)</button></div></div>
       </div>
       <button id="startBtn" class="primary">✦ TRANSFORM! ✦</button>
       <div class="controls">
         <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> move · <kbd>Mouse</kbd> aim · <kbd>Space</kbd> jump ·
         <kbd>Left click</kbd> attack<br />
-        <kbd>Right click</kbd> offensive skill · <kbd>E</kbd> defensive skill · <kbd>Q</kbd> ultimate ·
+        <kbd>Right click</kbd> offensive skill · <kbd>E</kbd> defensive skill · <kbd>R</kbd> / middle click special · <kbd>Q</kbd> ultimate ·
         <kbd>Tab</kbd> scores · <kbd>Esc</kbd> pause<br />
         Grab the <b style="color:#ffd76a">Prism Heart</b> in the centre of the stage to transform into your Ultimate Form!
       </div>
