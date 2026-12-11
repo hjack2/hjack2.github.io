@@ -723,14 +723,16 @@ const DD = () => DEF_DIFF[settings.diff] || DEF_DIFF.normal;
 const maxMobs = () => MAX_MOBS + DD().cap;
 
 /* ---------------- settings ---------------- */
+const IS_TOUCH = matchMedia('(pointer: coarse)').matches || (navigator.maxTouchPoints > 0 && !matchMedia('(pointer: fine)').matches);
 const SETTINGS_KEY = 'gabboArena.settings';
 const settings = { char: 'love', level: 0, mode: 'dm', bots: 4, diff: 'normal', sens: 1, vol: 0.6, fx: 'flashy' };
 try { Object.assign(settings, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}')); } catch { /* ignore */ }
+if (IS_TOUCH && !('fxPicked' in settings)) { settings.fx = 'classic'; settings.fxPicked = true; } // phones start on the lighter effects (Flashy is one tap away)
 function saveSettings() { try { localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings)); } catch { /* ignore */ } }
 
 /* ---------------- renderer ---------------- */
 const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+renderer.setPixelRatio(Math.min(devicePixelRatio, IS_TOUCH ? 1.3 : 1.75)); // phones have tiny, very dense screens: save the battery
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -10589,13 +10591,15 @@ function updatePlayer(dt) {
   let wx = 0, wz = 0;
   if (p.st.charm > 0) [wx, wz] = charmWish(p);
   else {
-    const f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), s = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
+    let f = (k.KeyW ? 1 : 0) - (k.KeyS ? 1 : 0), s = (k.KeyD ? 1 : 0) - (k.KeyA ? 1 : 0);
+    if (input.move) { f -= input.move.y; s += input.move.x; } // the touch joystick is analog
     wx = -Math.sin(p.yaw) * f + Math.cos(p.yaw) * s;
     wz = -Math.cos(p.yaw) * f - Math.sin(p.yaw) * s;
     const l = Math.hypot(wx, wz);
-    if (l > 0) { wx /= l; wz /= l; }
+    if (l > 1) { wx /= l; wz /= l; }
   }
   stepActor(p, wx, wz, !!k.Space, dt);
+  touchAimAssist(p, dt);
   if (input.fire && p.cd <= 0 && canAct(p)) attack(p);
 }
 function playerSkill(slot) {
@@ -11287,6 +11291,81 @@ function setupPost() {
 setupPost();
 addEventListener('resize', () => { if (POST.composer) { POST.composer.setSize(innerWidth, innerHeight); POST.bloom.resolution.set(innerWidth / 2, innerHeight / 2); } });
 
+/* ---------------- touch controls (phones & tablets) ---------------- */
+const TOUCH_UI = { stick: null, look: new Map(), fireId: null, jumpId: null };
+function setupTouch() {
+  document.body.classList.add('touch');
+  const L = $('touch');
+  L.appendChild($('skills')); // the skill boxes double as the touch buttons, cooldowns and all
+  const labels = { skOff: '✦ SKILL', skDef: '🛡 GUARD', skSp: '✧ SPECIAL', skUlt: '★ ULT' };
+  for (const [id, t] of Object.entries(labels)) { $(id).querySelector('.key').textContent = t; $(id).dataset.act = { skOff: 'off', skDef: 'def', skSp: 'sp', skUlt: 'ult' }[id]; }
+  const knob = $('stickKnob'), base = $('stickBase');
+  const look = (dx, dy) => {
+    const p = G.player;
+    if (G.state !== 'playing' || !p || !p.alive || p.st.transforming > 0) return;
+    const s = 0.0055 * settings.sens * (camera.fov / 90);
+    p.yaw -= dx * s;
+    p.pitch = clamp(p.pitch - dy * s, -1.55, 1.55);
+  };
+  L.addEventListener('touchstart', (e) => {
+    e.preventDefault();
+    initAudio();
+    for (const t of e.changedTouches) {
+      const el = document.elementFromPoint(t.clientX, t.clientY), btn = el && el.closest('[data-act]'), act = btn && btn.dataset.act;
+      if (act === 'fire') { input.fire = true; TOUCH_UI.fireId = t.identifier; TOUCH_UI.look.set(t.identifier, { x: t.clientX, y: t.clientY }); btn.classList.add('down'); }
+      else if (act === 'jump') { input.keys.Space = true; TOUCH_UI.jumpId = t.identifier; btn.classList.add('down'); }
+      else if (act === 'pause') { if (G.state === 'playing') showPause('Tap resume to jump back in.'); }
+      else if (act === 'board') input.keys.Tab = !input.keys.Tab;
+      else if (act) { playerSkill(act); btn.classList.add('down'); setTimeout(() => btn.classList.remove('down'), 120); }
+      else if (!TOUCH_UI.stick && t.clientX < innerWidth * 0.42) {
+        TOUCH_UI.stick = { id: t.identifier, x: t.clientX, y: t.clientY };
+        base.style.display = 'block'; base.style.left = t.clientX + 'px'; base.style.top = t.clientY + 'px';
+        knob.style.transform = 'translate(-50%, -50%)';
+      } else TOUCH_UI.look.set(t.identifier, { x: t.clientX, y: t.clientY });
+    }
+  }, { passive: false });
+  L.addEventListener('touchmove', (e) => {
+    e.preventDefault();
+    for (const t of e.changedTouches) {
+      const S = TOUCH_UI.stick;
+      if (S && S.id === t.identifier) {
+        let dx = t.clientX - S.x, dy = t.clientY - S.y;
+        const R = 55, l = Math.hypot(dx, dy);
+        if (l > R) { // drag the stick along when the thumb wanders past its edge
+          S.x += dx * (1 - R / l); S.y += dy * (1 - R / l); dx = t.clientX - S.x; dy = t.clientY - S.y;
+          base.style.left = S.x + 'px'; base.style.top = S.y + 'px';
+        }
+        input.move = { x: dx / R, y: dy / R };
+        knob.style.transform = `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+        continue;
+      }
+      const lk = TOUCH_UI.look.get(t.identifier);
+      if (lk) { look(t.clientX - lk.x, t.clientY - lk.y); lk.x = t.clientX; lk.y = t.clientY; }
+    }
+  }, { passive: false });
+  const end = (e) => {
+    e.preventDefault();
+    for (const t of e.changedTouches) {
+      if (TOUCH_UI.stick && TOUCH_UI.stick.id === t.identifier) { TOUCH_UI.stick = null; input.move = null; base.style.display = 'none'; }
+      if (TOUCH_UI.fireId === t.identifier) { input.fire = false; TOUCH_UI.fireId = null; $('tFire').classList.remove('down'); }
+      if (TOUCH_UI.jumpId === t.identifier) { input.keys.Space = false; TOUCH_UI.jumpId = null; $('tJump').classList.remove('down'); }
+      TOUCH_UI.look.delete(t.identifier);
+    }
+  };
+  L.addEventListener('touchend', end, { passive: false });
+  L.addEventListener('touchcancel', end, { passive: false });
+}
+function touchAimAssist(p, dt) { // thumbs aren't mice: while firing, gently pull the crosshair onto whoever is near it
+  if (!IS_TOUCH || !input.fire || !p.alive || !canAct(p)) return;
+  const o = aimedFoe(p, 45, 0.96);
+  if (!o) return;
+  const e = eyeOf(p, tA), c = centerOf(o, tB).sub(e);
+  const yaw = Math.atan2(-c.x, -c.z), pitch = Math.atan2(c.y, Math.hypot(c.x, c.z)), k = Math.min(1, dt * 3.5);
+  p.yaw += angDiff(yaw, p.yaw) * k;
+  p.pitch += (pitch - p.pitch) * k;
+}
+if (IS_TOUCH) setupTouch();
+
 /* ---------------- main loop ---------------- */
 let last = performance.now();
 function frame(now) {
@@ -11365,7 +11444,12 @@ function autopilot() { // debug: let the bot brain drive the player so whole run
 }
 if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy };
 function lockPointer() {
-  if (DEBUG) { G.state = 'playing'; $('pause').classList.add('hidden'); return; }
+  if (DEBUG || IS_TOUCH) {
+    G.state = 'playing'; $('pause').classList.add('hidden');
+    const de = document.documentElement; // real fullscreen where the browser allows it (not iPhone Safari: use Add to Home Screen there)
+    if (IS_TOUCH && !document.fullscreenElement && de.requestFullscreen) de.requestFullscreen({ navigationUI: 'hide' }).catch(() => {});
+    return;
+  }
   try {
     const r = canvas.requestPointerLock();
     if (r && r.catch) r.catch(() => showPause('Click resume to start.'));
@@ -11377,7 +11461,7 @@ function showPause(tip) {
   $('pauseTip').textContent = tip || 'Click resume to jump back in.';
   $('pause').classList.remove('hidden');
   input.fire = false;
-  input.keys = {};
+  input.keys = {}; input.move = null;
 }
 document.addEventListener('pointerlockchange', () => {
   if (document.pointerLockElement === canvas) {
@@ -11413,7 +11497,7 @@ document.addEventListener('keydown', (e) => {
   input.keys[e.code] = true;
 });
 document.addEventListener('keyup', (e) => { input.keys[e.code] = false; });
-addEventListener('blur', () => { input.keys = {}; input.fire = false; });
+addEventListener('blur', () => { input.keys = {}; input.fire = false; input.move = null; });
 
 /* ---------------- menu wiring ---------------- */
 const PASSIVE2 = { // everyone's second passive
@@ -11490,7 +11574,7 @@ document.querySelectorAll('#levelChoices button').forEach((b) => b.addEventListe
 }));
 document.querySelectorAll('#modeChoices button').forEach((b) => b.addEventListener('click', () => { settings.mode = b.dataset.mode; saveSettings(); syncMenu(); }));
 document.querySelectorAll('#diffSeg button').forEach((b) => b.addEventListener('click', () => { settings.diff = b.dataset.diff; saveSettings(); syncMenu(); }));
-document.querySelectorAll('#fxSeg button').forEach((b) => b.addEventListener('click', () => { settings.fx = b.dataset.fx; saveSettings(); syncMenu(); HALO_MATS.clear(); }));
+document.querySelectorAll('#fxSeg button').forEach((b) => b.addEventListener('click', () => { settings.fx = b.dataset.fx; settings.fxPicked = true; saveSettings(); syncMenu(); HALO_MATS.clear(); }));
 $('bots').addEventListener('input', (e) => { settings.bots = +e.target.value; saveSettings(); syncMenu(); });
 $('sens').addEventListener('input', (e) => { settings.sens = +e.target.value; saveSettings(); syncMenu(); });
 $('vol').addEventListener('input', (e) => { settings.vol = +e.target.value; saveSettings(); syncMenu(); if (master) master.gain.value = settings.vol; });
@@ -11500,7 +11584,7 @@ $('restartBtn').addEventListener('click', () => { $('pause').classList.add('hidd
 $('quitBtn').addEventListener('click', toMenu);
 $('againBtn').addEventListener('click', () => { initAudio(); startMatch(); });
 $('menuBtn').addEventListener('click', toMenu);
-if (matchMedia('(pointer: coarse)').matches) $('mobileNote').style.display = 'block';
+if (IS_TOUCH) $('mobileNote').style.display = 'block';
 
 settings.level = clamp(settings.level | 0, 0, LEVELS.length - 1);
 if (!DIFFS[settings.diff]) settings.diff = 'normal';

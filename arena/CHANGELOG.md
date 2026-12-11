@@ -2,6 +2,18 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Phone support
+
+- **Touch controls**, turned on automatically on phones and tablets:
+  - **Left thumb:** a floating joystick appears wherever you touch. It's analog, so a light push walks.
+  - **Right thumb:** swipe anywhere to aim.
+  - **✦ Fire button:** hold to attack, and drag it to aim while you fire.
+  - **Buttons:** jump, plus round Skill / Guard / Special / Ult buttons that show their cooldowns. ❚❚ pauses and ☰ opens the scoreboard.
+  - **Gentle aim assist** while firing, because thumbs aren't mice.
+- **Phone-sized layout:** a compact HUD that respects notches and rounded corners, a smaller cut-in banner and damage numbers, and a tighter character select. A "turn your phone sideways" screen appears in portrait.
+- **Fullscreen** opens automatically where the browser allows it. On iPhone, use Share → **Add to Home Screen** for fullscreen.
+- **Lighter by default on phones:** a lower render resolution, and Classic effects to start with. Flashy is one tap away in the menu.
+
 ## The great cull: 16 girls, a fourth ability each, and far flashier magic
 
 - **Roster cut from 40 to 16**, keeping the most distinct girls: Aiko (love), Marina (water), Raiko (lightning), Noir (guns), Akane (sword), Stella (cosmos), Momo (familiars), Homura (fire), Yuki (ice), Kanon (song), Sora (wind), Rin (strength), Ageha (twilight butterflies), MIRAI-07 (android), Shion (sniper) and Iyashi (medicine).
