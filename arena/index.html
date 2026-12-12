@@ -311,7 +311,9 @@
     body.touch #cutin .nm { font-size: 1.7rem; }
     body.touch .dmgn { font-size: 0.85rem; }
     body.touch .dmgn.big { font-size: 1.3rem; }
-    @media (orientation: portrait) { body.touch #hud:not(.hidden) ~ #rotate { display: flex; position: fixed; inset: 0; z-index: 30; flex-direction: column; gap: 12px;
+    @media (min-width: 700px) and (min-height: 700px) { body.touch .tbtn, body.touch .skill, body.touch #stickBase { zoom: 1.3; }
+      body.touch #bottomLeft { left: calc(140px + env(safe-area-inset-left)); } } /* unfolded foldables & tablets: bigger thumb targets */
+    @media (max-aspect-ratio: 4/5) { body.touch #hud:not(.hidden) ~ #rotate { display: flex; position: fixed; inset: 0; z-index: 30; flex-direction: column; gap: 12px;
       align-items: center; justify-content: center; text-align: center; padding: 30px; font-size: 1.3rem; font-weight: 800; color: #fff; background: rgba(26, 11, 38, 0.94); }
       #rotate div { font-size: 3.5rem; } }
     @media (max-width: 760px), (max-height: 500px) {

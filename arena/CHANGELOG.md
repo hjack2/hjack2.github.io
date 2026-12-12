@@ -12,6 +12,10 @@ Newest updates first. Each heading lists the commit(s) it covers.
   - **Gentle aim assist** while firing, because thumbs aren't mice.
 - **Phone-sized layout:** a compact HUD that respects notches and rounded corners, a smaller cut-in banner and damage numbers, and a tighter character select. A "turn your phone sideways" screen appears in portrait.
 - **Fullscreen** opens automatically where the browser allows it. On iPhone, use Share → **Add to Home Screen** for fullscreen.
+- **Foldables (like the iPhone Duo):**
+  - The game plays on the near-square inner screen. The "turn sideways" prompt only appears on clearly tall screens.
+  - Folding or unfolding mid-match resizes the game on the fly.
+  - On big touch screens, the buttons and joystick are larger.
 - **Lighter by default on phones:** a lower render resolution, and Classic effects to start with. Flashy is one tap away in the menu.
 
 ## The great cull: 16 girls, a fourth ability each, and far flashier magic
