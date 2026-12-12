@@ -2,6 +2,15 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Akane α: Plate Storm
+
+- **New E ability for Akane Blade α, Plate Storm (11s cooldown):** her sword's plates break loose and fly out to whirl around her for 4 seconds.
+  - Half the plates fly an outer ring about 6.5m out and half an inner ring about 4m out. The rings rock between flat and a steep diagonal, so they sweep high and low.
+  - Every plate that passes through an enemy cuts for 10, at most about three times a second per enemy.
+  - When time's up, the plates fly home and lock back into the blade.
+  - While the plates are out, her sword is just the hilt and glowing wire, but she can still slash.
+- It replaces Parry Stance, which was a straight copy of the original Akane's. The original Akane still has Parry.
+
 ## The shrine gets its great bell, and the waterfall moves beside it
 
 - **The centre stage is now the main shrine:** four lacquered posts hold up a gabled tiled roof with crossed rafters and logs on the ridge. A sacred straw rope (shimenawa) with zigzag paper streamers hangs across the front, under a name plaque.
@@ -26,7 +35,7 @@ Newest updates first. Each heading lists the commit(s) it covers.
 - **Akane Blade α (alpha test):** a second version of Akane whose katana is a string of blade plates on a glowing wire. The original Akane is untouched.
   - **Left click:** the plates lock together into a normal katana.
   - **Right click, Whip Lash (2.8s):** the blade unlocks into a chain whip and sweeps a wide horizontal arc, 11m out, hitting everyone it passes for 32. Swings alternate left-to-right and right-to-left.
-  - **E, Parry Stance:** the same as Akane's.
+  - **E, Parry Stance:** the same as Akane's (since replaced by Plate Storm; see above).
   - **R, Chain Snare (7s):** flings the chain straight ahead up to 20m. The first enemy it bites takes 28 and is yanked to your feet.
   - **Q, Serpent Storm (ult):** whirls the fully extended chain around you for about three laps, 13m out, 34 per hit.
   - **Passives:** Bloodthirst and Unshakeable, like Akane, plus Sweet Spot: whip hits with the outer third of the chain deal 40% more.

@@ -111,7 +111,7 @@ const ALL_CHARS = [
     color: 0xff2a4a, hair: 0xd8202f, outfit: 0x2a1a22, accent: 0xff2a3a, hp: 120, speed: 1.12,
     main: { name: 'Serpent Katana', desc: 'a segmented katana, held locked as one heavy blade', kind: 'melee', rate: 0.45, dmg: 40, range: 3.3, arc: 0.45, knock: 5, color: 0xff2a4a, sfx: 'slash', pref: 1.6, verb: 'sliced' },
     off: { name: 'Whip Lash', cd: 2.8, desc: 'the blade unlocks into a chain whip and lashes in a wide horizontal arc, 11m out, hitting everyone it sweeps through for 32' },
-    def: { name: 'Parry Stance', cd: 10, desc: 'block everything for 1.4s and reflect 60% back, then hold a 40-point Crimson Ward' },
+    def: { name: 'Plate Storm', cd: 11, desc: 'her blade plates break loose and whirl around her in a wide, tilting ring for 4s, slicing anyone within 7m for 10 a pass, then snap back into the sword' },
     sp: { name: 'Chain Snare', cd: 7, desc: 'fling the chain straight ahead up to 20m: the first enemy it bites takes 28 and is yanked to your feet' },
     ult: { name: 'Serpent Storm', desc: 'spin the fully extended chain around you three times: 13m of whirling blades, 34 per lap' },
     passive: { name: 'Bloodthirst', desc: 'heal 20% of all damage you deal; katana hits build a Crimson Ward shield (+10 per hit, up to 70)' },
@@ -11941,6 +11941,7 @@ function updateWhips(dt) {
 function clearWhips() { for (const W of WHIPS) scene.remove(W.g); WHIPS.length = 0; }
 function setChainOut(a, on) { // hide the locked blade (viewmodel and the 3D model's hand) while the chain is out
   if (!a.mesh) return;
+  if (!on && (a.whipT > G.time + 0.03)) return; // something else (another lash, or the Plate Storm) still has the plates out
   const prop = a.mesh.arms && a.mesh.arms[1].children.find((c) => c.userData.chainSegs);
   if (prop) prop.userData.chainSegs.visible = !on;
 }
@@ -11971,7 +11972,7 @@ function chainWhip(a, o) {
   const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
   let prev = o.start, done = false;
   const lastHit = new Map(), P = new THREE.Vector3(), Q = new THREE.Vector3(), eye = new THREE.Vector3();
-  a.whipT = G.time + o.dur; setChainOut(a, true);
+  a.whipT = Math.max(a.whipT || 0, G.time + o.dur); setChainOut(a, true);
   if (a.isPlayer) VM.kick = Math.max(VM.kick || 0, 0.4);
   const y0 = a.isPlayer ? 1.05 : 1.15;
   scene.add(g);
@@ -12041,7 +12042,89 @@ function chainWhip(a, o) {
     }
     prev = phi;
   } });
-  after(o.dur + 0.02, () => { if (a.whipT <= G.time + 0.01) setChainOut(a, false); });
+  after(o.dur + 0.02, () => setChainOut(a, false));
+}
+SK.plateStorm = { dmg: 10, knock: 3, color: 0xff2a4a, verb: 'shredded' };
+// Plate Storm: the sword comes apart. Its plates fly out and whirl round her in a ring that tilts from flat to diagonal and back,
+// cutting anyone they pass through, then fly home and lock back into the blade.
+function plateStorm(a) {
+  const N = 8, dur = 4, R = 6.5, id = G.matchId;
+  const g = new THREE.Group(), plates = [];
+  const plateGeo = new THREE.BoxGeometry(0.1, 0.42, 1.1), edgeGeo = new THREE.BoxGeometry(0.12, 0.08, 1.14);
+  for (let i = 0; i < N; i++) {
+    const p = new THREE.Group();
+    p.add(new THREE.Mesh(plateGeo, CHAIN.steel));
+    const edge = new THREE.Mesh(edgeGeo, CHAIN.glow); edge.position.y = -0.22; p.add(edge);
+    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff3a5a, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0.8 }));
+    halo.scale.setScalar(1.6); p.add(halo);
+    g.add(p); plates.push(p);
+  }
+  const ringMat = basic(0xff2a4a, { opacity: 0.3, add: true }); ringMat.color.multiplyScalar(fxOn() ? 1.8 : 1.1);
+  const ringMat2 = basic(0xff2a4a, { opacity: 0.2, add: true });
+  const ringM = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 64), ringMat), ringM2 = new THREE.Mesh(new THREE.TorusGeometry(1, 0.05, 6, 64), ringMat2);
+  ringM.rotation.x = ringM2.rotation.x = Math.PI / 2;
+  g.add(ringM, ringM2);
+  scene.add(g);
+  const myEnd = G.time + dur;
+  a.whipT = Math.max(a.whipT || 0, myEnd); a.plateStormT = myEnd; setChainOut(a, true);
+  ring(a.pos, 0xff2a4a, 0.5, R, 0.5); ring(a.pos, 0xffffff, 0.3, R * 0.7, 0.35);
+  burst(centerOf(a, tC), 30, 8, [0xff2a4a, 0xffffff, 0xff8a9a], 0.5, 0.1);
+  playAt('clink', a, 1); playAt('whoosh', a, 1.4); playAt('slash', a, 0.8);
+  if (a.isPlayer) { addShake(0.2); VM.kick = Math.max(VM.kick || 0, 0.5); }
+  const hitT = new Map(), C = new THREE.Vector3(), P = new THREE.Vector3(), E = new THREE.Euler(0, 0, 0, 'YXZ');
+  const spin = a.isPlayer ? 5.2 : 4.6;
+  let whooshT = 0, done = false;
+  const finish = () => { if (done) return; done = true; if (a.whipT === myEnd) a.whipT = G.time; setChainOut(a, false); a.plateStormT = 0; };
+  WHIPS.push({ g, life: dur, max: dur, update: (gg, f, dt) => {
+    if (done) return;
+    if (G.matchId !== id || !a.alive) { g.visible = false; finish(); return; }
+    const t = f * dur;
+    // fly out, whirl, then fly home
+    const out = t < 0.35 ? 1 - Math.pow(1 - t / 0.35, 3) : t > dur - 0.4 ? Math.pow(Math.max(0, (dur - t) / 0.4), 1.5) : 1;
+    const r = Math.max(0.05, R * out * (1 + 0.12 * Math.sin(t * 3.1)));
+    centerOf(a, C); C.y += 0.1;
+    g.position.copy(C);
+    // the ring follows where she's facing and rocks between flat and a steep diagonal
+    E.set(0, a.yaw, 0.62 * Math.sin(t * 1.4)); g.quaternion.setFromEuler(E);
+    const rot = t * spin;
+    for (let i = 0; i < N; i++) {
+      const ang = rot + (i / N) * Math.PI * 2, p = plates[i];
+      const ri = r * (i % 2 ? 1 : 0.58); // alternate plates fly an inner and an outer ring
+      p.position.set(Math.cos(ang) * ri, Math.sin(t * 4 + i) * 0.25, Math.sin(ang) * ri);
+      p.rotation.set(Math.sin(t * 9 + i) * 0.3, -ang, 0); // edge leading round the circle
+    }
+    ringM.scale.setScalar(r); ringM2.scale.setScalar(r * 0.58);
+    ringMat.opacity = 0.3 * out; ringMat2.opacity = 0.2 * out;
+    g.updateMatrixWorld();
+    // sparks streaming off the plates
+    if (nearCam(C, 60)) for (let i = 0; i < N; i += 2) { plates[i].getWorldPosition(P); spawnPart(P, bv.set(rand(-1.5, 1.5), rand(-0.5, 1.5), rand(-1.5, 1.5)), 0.3, 0.08, pick([0xff2a4a, 0xffffff, 0xff8a9a])); }
+    whooshT -= dt;
+    if (whooshT <= 0 && out > 0.5) { whooshT = 0.32; playAt('whoosh', a, 0.6); }
+    // cuts: any plate passing through a body
+    if (out > 0.3) for (const o of G.actors) {
+      if (!isEnemy(a, o) || !o.alive || (hitT.get(o) || 0) > G.time) continue;
+      for (let i = 0; i < N; i++) {
+        plates[i].getWorldPosition(P);
+        const dx = P.x - o.pos.x, dz = P.z - o.pos.z;
+        if (dx * dx + dz * dz > (o.hr + 0.75) ** 2 || P.y < o.pos.y - 0.6 || P.y > o.pos.y + o.hh + 0.6) continue;
+        hitT.set(o, G.time + 0.35);
+        const kx = o.pos.x - C.x, kz = o.pos.z - C.z, kl = Math.hypot(kx, kz) || 1;
+        damage(o, SK.plateStorm.dmg, a, SK.plateStorm, tB.set(kx / kl, 0.3, kz / kl).multiplyScalar(SK.plateStorm.knock));
+        const c = centerOf(o, new THREE.Vector3());
+        hitSpark(c, 0xff2a4a, 0.9, true);
+        burst(c, 8, 5, [0xff2a4a, 0xffffff], 0.3, 0.08);
+        play('meleeHit', a.isPlayer ? null : c, 0.5);
+        if (a.isPlayer) hitStop(0.015);
+        break;
+      }
+    }
+    if (f > 0.985) { // the plates lock home
+      finish();
+      burst(centerOf(a, tC), 16, 4, [0xff2a4a, 0xffffff], 0.3, 0.08);
+      playAt('clink', a, 1);
+    }
+  } });
+  after(dur + 0.05, finish);
 }
 SKILL_FN.chainblade = {
   off(a) {
@@ -12050,7 +12133,7 @@ SKILL_FN.chainblade = {
     playAt('whoosh', a, 1.3); playAt('slash', a, 0.8);
     after(0.05, () => playAt('clink', a, 0.7));
   },
-  def(a) { SKILL_FN.sword.def(a); },
+  def(a) { plateStorm(a); },
   ult(a) {
     chainWhip(a, { mirror: 1, start: 0, span: Math.PI * 7, dur: 1.75, R: 13, src: SK.serpentStorm });
     ring(a.pos, 0xff2a4a, 1, 13, 0.6); ring(a.pos, 0xffffff, 0.5, 9, 0.4);
@@ -12070,7 +12153,7 @@ CHAR_BY_ID.chainblade.sp.fn = (a) => { // Chain Snare: fling the chain straight 
   }
   beam(hand, end, 0xff2a4a, 0.05, 0.3); beam(hand, end, 0xffffff, 0.02, 0.2);
   playAt('whoosh', a, 1.2); playAt('clink', a, 0.8);
-  a.whipT = G.time + 0.3; setChainOut(a, true); after(0.3, () => setChainOut(a, false));
+  a.whipT = Math.max(a.whipT || 0, G.time + 0.3); setChainOut(a, true); after(0.3, () => setChainOut(a, false));
   const t = tr.hits.length && tr.hits[0].a;
   if (!t) { burst(end, 8, 4, [0xff2a4a, 0xffffff], 0.3, 0.07); hitSpark(end, 0xff2a4a, 0.6); return; }
   const c = centerOf(t, new THREE.Vector3());
@@ -12085,7 +12168,7 @@ CHAR_BY_ID.chainblade.sp.fn = (a) => { // Chain Snare: fling the chain straight 
   }
   if (a.isPlayer) { hitStop(0.05); addShake(0.2); }
 };
-BOT_SKILL.chainblade = { off: (b, d) => d > 2 && d < 11, def: (b, d, hurt) => hurt && d < 9, ult: (b, d) => d < 12 };
+BOT_SKILL.chainblade = { off: (b, d) => d > 2 && d < 11, def: (b, d) => d < 7, ult: (b, d) => d < 12 };
 
 /* ---------------- main loop ---------------- */
 let last = performance.now();
