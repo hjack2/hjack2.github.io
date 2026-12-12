@@ -873,6 +873,7 @@ const SFX = {
   flame: (o) => noise(o, { dur: 0.1, vol: 0.12, f0: 900, f1: 400, type: 'bandpass', q: 0.8 }),
   ice: (o) => { chime(o, 2637, 0, 0.07, 0.15); tone(o, { type: 'triangle', f0: 3200, f1: 2400, dur: 0.06, vol: 0.05 }); },
   freeze: (o) => { [3136, 2637, 2093, 3520].forEach((f, i) => chime(o, f, i * 0.04, 0.08, 0.4)); noise(o, { dur: 0.4, vol: 0.2, f0: 6000, f1: 3000, type: 'highpass' }); },
+  suzu: (o) => { for (let k = 0; k < 9; k++) { const f = pick([1568, 1760, 2093, 2349, 2637]); chime(o, f, k * 0.045 + rand(0, 0.02), 0.07, 0.5); chime(o, f * 2.01, k * 0.045 + 0.01, 0.025, 0.35); } tone(o, { type: 'sine', f0: 523, f1: 520, dur: 1.2, vol: 0.05 }); },
   note: (o) => { const f = pick([784, 880, 988, 1046, 1175, 1318]); chime(o, f, 0, 0.09, 0.2); chime(o, f * 1.5, 0.05, 0.05, 0.2); },
   bass: (o) => { tone(o, { f0: 120, f1: 35, dur: 0.6, vol: 0.6 }); noise(o, { dur: 0.3, vol: 0.3, f0: 300, f1: 80 }); },
   concert: (o) => { arp(o, [523, 659, 784, 1046, 784, 1046, 1318, 1568], 0.1, 0.12, 0.4); tone(o, { f0: 65, f1: 65, dur: 1.2, vol: 0.3 }); },
@@ -1083,6 +1084,11 @@ function newLevel() {
   return L;
 }
 
+function addFallCliff(L, F) { // the solid rock behind a waterFeature (flow along an axis)
+  const hw = F.w / 2 + 2.2, d0 = 0, d1 = 1.4;
+  if (F.dir[0]) { const xa = F.x - F.dir[0] * d0, xb = F.x - F.dir[0] * d1; L.add(Math.min(xa, xb), F.y, F.z - hw, Math.max(xa, xb), F.y + F.h + 0.4, F.z + hw, 'rockC', { noNav: true }); }
+  else { const za = F.z - F.dir[1] * d0, zb = F.z - F.dir[1] * d1; L.add(F.x - hw, F.y, Math.min(za, zb), F.x + hw, F.y + F.h + 0.4, Math.max(za, zb), 'rockC', { noNav: true }); }
+}
 function defShrine() {
   const L = newLevel();
   L.name = 'Sakura Shrine';
@@ -1147,7 +1153,12 @@ function defShrine() {
   // stone lanterns by the torii, and a waterfall pouring into a koi pond on the north wall
   L.toro = [[-5.4, -12.6], [5.4, -12.6], [-5.4, 12.6], [5.4, 12.6]];
   for (const [x, z] of L.toro) L.add(x - 0.4, 0, z - 0.4, x + 0.4, 2.4, z + 0.4, 'rockC', { noNav: true });
-  L.fall = { x: 0 };
+  // the stage is the main shrine: four posts hold up its roof (drawn in dressShrine), and its offering box is solid
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) L.add(sx * 5.4 - 0.22, 3, sz * 5.4 - 0.22, sx * 5.4 + 0.22, 9.4, sz * 5.4 + 0.22, 'pillar', { noNav: true });
+  L.add(-1.35, 3, 3.9, 1.35, 3.95, 4.9, 'rockC', { noNav: true });
+  // a little waterfall tumbles off a rocky spring beside the shrine into a koi pond
+  L.falls = [{ x: -7.4, y: 0, z: 0, dir: [-1, 0], w: 2.6, h: 5.2, pl: 4.2, pw: 6.4 }];
+  for (const F of L.falls) addFallCliff(L, F);
   // hedges
   L.add(-10, 0, -22, 10, 1.3, -21, 'hedge'); L.add(-10, 0, 21, 10, 1.3, 22, 'hedge');
   L.add(-20, 0, 8, -19, 2.6, 16, 'hedge'); L.add(19, 0, -16, 20, 2.6, -8, 'hedge');
@@ -1326,7 +1337,7 @@ function defStarHall() {
   crate(40, -6, 2, 2, 1.4); crate(41, 6, 2, 2, 1.4); crate(46, 0, 1.6, 3, 1.4);
   for (const [x, z] of [[-4, 0], [4, -3]]) L.deco(x - 0.5, 0, z - 0.5, x + 0.5, 0.05, z + 0.5, 'glowCyan');
 
-  L.spawn(-66, 8, -6); L.spawn(-66, 8, 6); L.spawn(-80, 8, -18); L.spawn(-80, 8, 18); L.spawn(-50, 4, -9); L.spawn(-50, 4, 9);
+  L.spawn(-66, 8, -6); L.spawn(-66, 8, 6); L.spawn(-75, 8, -15); L.spawn(-75, 8, 15); L.spawn(-50, 4, -9); L.spawn(-50, 4, 9);
   L.spawn(-30, 0, 0); L.spawn(-20, 0, 6); L.spawn(-9, 3, 8.6); L.spawn(9, 3, -8.6); L.spawn(0, 0, -6); L.spawn(0, 0, 7);
   L.spawn(14, 0, 0); L.spawn(25, 0, 0); L.spawn(28, 3, 8.6); L.spawn(32, 0, -8); L.spawn(45, 0, -6); L.spawn(50, 0, 5);
 
@@ -1340,6 +1351,10 @@ function defStarHall() {
     [-50, 4, -11.5], [-50, 4, 11.5],                                                                 // the landing
     [-34, 0, -8], [-34, 0, 8], [-16, 0, -8], [-9, 3, 9.6]].map((p) => new THREE.Vector3(...p));      // the corridor
   L.bells = [[-61, 8, -4], [-61, 8, 4], [-47, 4, 0]].map((p) => new THREE.Vector3(...p));
+  // the pavilion's offering box, and two little waterfalls flanking the shrine
+  L.add(-75.7, 9, -1.3, -74.7, 9.95, 1.3, 'rockC', { noNav: true });
+  L.falls = [{ x: -84, y: 8, z: -18.4, dir: [0, 1], w: 3, h: 6.5, pl: 4.4, pw: 7 }, { x: -84, y: 8, z: 18.4, dir: [0, -1], w: 3, h: 6.5, pl: 4.4, pw: 7 }];
+  for (const F of L.falls) addFallCliff(L, F);
   L.item('mega', 46, 0, 4);
   L.item('charge', -9, 3, 7.5); L.item('charge', 28, 3, 9);
   L.item('armor', 9, 3, -7.5); L.item('armor', 30, 0, -9);
@@ -1444,6 +1459,12 @@ function envStarHall(L, group) {
     }
   };
   group.add(fx);
+  // the pavilion becomes a proper shrine: sacred rope, the great bell over the offering box, and springs either side
+  const gold = new THREE.MeshStandardMaterial({ color: 0xffd27a, roughness: 0.25, metalness: 0.9, emissive: 0x6a4a10, emissiveIntensity: 0.5 });
+  shimenawa(group, [-74.1, 16.4, -7.1], [-74.1, 16.4, 7.1]);
+  shrineBell(group, -72.2, 17.3, 0, 9.9, 1.3, gold);
+  offeringBox(group, -75.2, 9, 0, Math.PI / 2, 2.6, gold);
+  for (const F of L.falls) waterFeature(group, F);
 }
 function galaxyTex() {
   return canvasTex((g, s) => {
@@ -1588,6 +1609,177 @@ function shrineRoof(group, x0, x1, z0, z1, yEave, yRidge, mat) { // a lean-to ro
   m.castShadow = m.receiveShadow = true;
   group.add(m);
 }
+function braidedRope(len, r, cols) { // three twisted strands, hanging straight down from y=0 to y=-len
+  const g = new THREE.Group();
+  cols.forEach((c, k) => {
+    const pts = [];
+    for (let i = 0; i <= 40; i++) { const t = i / 40, a = t * len * 5 + (k / cols.length) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * r * 0.55, -t * len, Math.sin(a) * r * 0.55)); }
+    const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, r * 0.55, 6), new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 }));
+    m.castShadow = true; g.add(m);
+  });
+  return g;
+}
+// the great shrine bell (suzu): a huge golden bell on a thick braided rope that you shake after making an offering
+function shrineBell(group, x, yTop, z, yRope, size, gold) {
+  const piv = new THREE.Group(); piv.position.set(x, yTop, z);
+  const hang = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.5, 6), gold); hang.position.y = -0.25; piv.add(hang);
+  const ringT = new THREE.Mesh(new THREE.TorusGeometry(0.22 * size, 0.06 * size, 8, 18), gold); ringT.position.y = -0.5; piv.add(ringT);
+  const bell = new THREE.Group(); bell.position.y = -0.55 - 0.95 * size; piv.add(bell);
+  const shell = new THREE.Mesh(new THREE.SphereGeometry(size, 28, 20), gold); shell.scale.y = 0.92; shell.castShadow = true; bell.add(shell);
+  const band = new THREE.Mesh(new THREE.TorusGeometry(size * 1.0, 0.05 * size, 8, 40), gold); band.rotation.x = Math.PI / 2; bell.add(band);
+  const slit = new THREE.Mesh(new THREE.BoxGeometry(size * 1.3, 0.07 * size, size * 1.5), new THREE.MeshBasicMaterial({ color: 0x1a0e04 })); slit.position.y = -size * 0.55; bell.add(slit);
+  for (const sx of [-1, 1]) { const hole = new THREE.Mesh(new THREE.CircleGeometry(0.14 * size, 12), new THREE.MeshBasicMaterial({ color: 0x1a0e04 })); hole.position.set(sx * size * 0.65, -size * 0.55, 0); hole.rotation.y = sx * Math.PI / 2; hole.scale.y = 0.35; bell.add(hole); }
+  const glint = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xffe9a0, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending }));
+  glint.scale.setScalar(size * 3.2); bell.add(glint);
+  // the rope: red, white and purple, braided, with a tassel at the bottom
+  const ropeTop = bell.position.y - size * 0.9, len = Math.max(1, yTop + ropeTop - yRope);
+  const rope = new THREE.Group(); rope.position.y = ropeTop; piv.add(rope);
+  rope.add(braidedRope(len, 0.2 * size, [0xd8202a, 0xffffff, 0x7a3ab8]));
+  for (let k = 0; k < 3; k++) { // cloth streamers twisting down alongside it
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(0.16 * size, len * 0.92), new THREE.MeshStandardMaterial({ color: [0xd8202a, 0xffffff, 0x7a3ab8][k], roughness: 0.9, side: THREE.DoubleSide }));
+    const a = (k / 3) * Math.PI * 2; st.position.set(Math.cos(a) * 0.2 * size, -len * 0.46, Math.sin(a) * 0.2 * size); st.rotation.y = a; rope.add(st);
+  }
+  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.26 * size, 12, 10), new THREE.MeshStandardMaterial({ color: 0xd8202a, roughness: 0.8 })); knot.position.y = -len; rope.add(knot);
+  const tassel = new THREE.Mesh(new THREE.ConeGeometry(0.24 * size, 0.7 * size, 12, 1, true), new THREE.MeshStandardMaterial({ color: 0xffd76a, roughness: 0.7, side: THREE.DoubleSide })); tassel.position.y = -len - 0.38 * size; rope.add(tassel);
+  group.add(piv);
+  const B = { piv, rope, x, z, yRope, yTop, sw: 0, vel: 0, cd: 0, size };
+  piv.userData.tick = (o, dt, t) => {
+    B.cd -= dt;
+    if (B.cd <= 0 && G.actors) for (const a of G.actors) { // tug the rope as you pass through it
+      if (!a.alive || Math.abs(a.pos.x - x) > 0.9 || Math.abs(a.pos.z - z) > 0.9 || a.pos.y > yRope + 2 || a.pos.y + 2 < yRope) continue;
+      const sp = Math.hypot(a.vel.x, a.vel.z);
+      if (sp < 1) continue;
+      ringShrineBell(B, a.vel.x / sp, a.vel.z / sp);
+      break;
+    }
+    B.vel += (-B.sw * 14 - B.vel * 1.6) * dt; B.sw += B.vel * dt; // a damped swing
+    piv.rotation.x = B.sw * B.dz + Math.sin(t * 0.9) * 0.008; piv.rotation.z = -B.sw * B.dx;
+    rope.rotation.x = B.sw * B.dz * 1.6; rope.rotation.z = -B.sw * B.dx * 1.6;
+  };
+  B.dx = 0; B.dz = 1;
+  return B;
+}
+function ringShrineBell(B, dx, dz) {
+  G.bellRings = (G.bellRings || 0) + 1;
+  B.cd = 1.1; B.vel += 1.1; B.dx = dx; B.dz = dz;
+  const at = tv.set(B.x, B.yTop - 0.6 - B.size, B.z);
+  play('suzu', nearCam(at, 50) ? at : null, 1);
+  for (let k = 0; k < 18; k++) spawnPart(at, bv.set(rand(-3, 3), rand(-1, 3), rand(-3, 3)), rand(0.4, 0.8), rand(0.06, 0.12), pick([0xffe27a, 0xffffff, 0xffb0d8]));
+  ring(tv.set(B.x, B.yTop - 0.6 - B.size * 1.8, B.z), 0xffe27a, 0.4, 3.2, 0.6, 0);
+}
+function offeringBox(group, x, y, z, rotY, w, gold) { // saisen-bako: a wooden box with a slatted lid that takes the coins
+  const g = new THREE.Group(), wood = new THREE.MeshStandardMaterial({ color: 0x6a3a1e, roughness: 0.7 }), dark = new THREE.MeshStandardMaterial({ color: 0x2a160a, roughness: 0.8 });
+  const body = new THREE.Mesh(new THREE.BoxGeometry(w, 0.9, 1.0), wood); body.position.y = 0.45; body.castShadow = true; g.add(body);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(w + 0.12, 0.08, 1.12), dark); lid.position.y = 0.92; g.add(lid);
+  for (let k = 0; k < 7; k++) { const sl = new THREE.Mesh(new THREE.BoxGeometry(w * 0.92, 0.07, 0.07), gold); sl.position.set(0, 0.99, -0.42 + k * 0.14); sl.rotation.x = 0.5; g.add(sl); }
+  for (const sx of [-1, 1]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.92, 1.04), gold); c.position.set(sx * w / 2, 0.46, 0); g.add(c); }
+  const crest = new THREE.Mesh(new THREE.CircleGeometry(0.22, 24), gold); crest.position.set(0, 0.5, 0.51); g.add(crest);
+  g.position.set(x, y, z); g.rotation.y = rotY; group.add(g);
+}
+function shimenawa(group, A, B) { // the sacred straw rope, sagging between two posts, with zigzag paper streamers
+  const pts = [], rotY = Math.atan2(B[0] - A[0], B[2] - A[2]) - Math.PI / 2;
+  for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new THREE.Vector3(A[0] + (B[0] - A[0]) * t, A[1] - Math.sin(t * Math.PI) * 0.55, A[2] + (B[2] - A[2]) * t)); }
+  const straw = new THREE.MeshStandardMaterial({ color: 0xe8d29a, roughness: 0.9 });
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 60, 0.22, 10), straw); tube.castShadow = true; group.add(tube);
+  for (let i = 0; i < 3; i++) { // twisted straw tufts hanging off it
+    const t = (i + 1) / 4, p = pts[Math.round(t * 20)];
+    const tuft = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.6, 6), straw); tuft.position.set(p.x, p.y - 0.45, p.z); tuft.rotation.x = Math.PI; group.add(tuft);
+  }
+  const paper = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, side: THREE.DoubleSide, emissive: 0xffffff, emissiveIntensity: 0.15 });
+  for (let i = 0; i < 4; i++) { // shide: folded paper lightning
+    const t = (i + 0.5) / 4, p = pts[Math.round(t * 20)], sd = new THREE.Group();
+    for (let k = 0; k < 4; k++) { const pc = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.24), paper); pc.position.set((k % 2 ? 0.08 : -0.08), -0.12 - k * 0.2, 0); sd.add(pc); }
+    sd.position.set(p.x, p.y - 0.15, p.z); sd.rotation.y = rotY; group.add(sd);
+  }
+}
+function shrineHonden(group, x, y, z, post, eave, gold, lacquer, roofM) { // the stage becomes the main shrine: posts, a gabled roof and its front dressing
+  const roof = new THREE.Group(); roof.position.set(x, 0, z); roof.rotation.y = -Math.PI / 2; group.add(roof); // local x -> world z
+  shrineRoof(roof, eave, 0, -eave - 0.4, eave + 0.4, y + 6.6, y + 9.6, roofM);
+  shrineRoof(roof, -eave, 0, -eave - 0.4, eave + 0.4, y + 6.6, y + 9.6, roofM);
+  const ridge = new THREE.Mesh(new THREE.BoxGeometry((eave + 0.6) * 2, 0.5, 0.7), roofM); ridge.position.set(x, y + 10.05, z); group.add(ridge);
+  for (let k = -2; k <= 2; k++) { const kg = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 1.6, 10), new THREE.MeshStandardMaterial({ color: 0xc89a5a, roughness: 0.6 })); kg.rotation.x = Math.PI / 2; kg.position.set(x + k * 2.2, y + 10.45, z); group.add(kg); const cap = new THREE.Mesh(new THREE.CylinderGeometry(0.23, 0.23, 0.12, 10), gold); cap.rotation.x = Math.PI / 2; cap.position.set(x + k * 2.2, y + 10.45, z + 0.8); group.add(cap); } // katsuogi logs on the ridge
+  for (const sx of [-1, 1]) { const chigi = new THREE.Mesh(new THREE.BoxGeometry(0.2, 2.2, 0.3), new THREE.MeshStandardMaterial({ color: 0xc89a5a, roughness: 0.6 })); chigi.position.set(x + sx * (eave + 0.4), y + 10.6, z); chigi.rotation.z = sx * 0.5; group.add(chigi); } // crossed chigi at the gable ends
+  for (const sz of [-1, 1]) { const beam = new THREE.Mesh(new THREE.BoxGeometry(post * 2 + 1, 0.5, 0.45), lacquer); beam.position.set(x, y + 6.55, z + sz * post); beam.castShadow = true; group.add(beam); }
+  for (const sx of [-1, 1]) { const beam = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.5, post * 2 + 1), lacquer); beam.position.set(x + sx * post, y + 6.55, z); group.add(beam); }
+  shimenawa(group, [x - post + 0.3, y + 6.1, z + post - 0.1], [x + post - 0.3, y + 6.1, z + post - 0.1]);
+  shrineBell(group, x, y + 6.9, z + post + 1.2, y + 0.9, 1.1, gold);
+  offeringBox(group, x, y, z + post - 1.0, 0, 2.6, gold);
+  const sign = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.4, 0.1), new THREE.MeshStandardMaterial({ color: 0x2a160a, roughness: 0.6 })); sign.position.set(x, y + 7.55, z + post + 0.3); group.add(sign); // the shrine's name plaque
+  const signF = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 1.1), gold); signF.position.set(x, y + 7.55, z + post + 0.36); group.add(signF);
+}
+// A rocky spring: water spills over a little cliff into a koi pond. F = { x, y, z, dir: [dx, dz] the way the water flows, w, h, pl, pw }
+function waterFeature(group, F) {
+  const T = shrineTex(), stone = shrineStd(T.stone, { r: 0.95, flat: true });
+  const g = new THREE.Group(); g.position.set(F.x, F.y, F.z); g.rotation.y = Math.atan2(F.dir[0], F.dir[1]); group.add(g); // local +z = downstream
+  const add = (m, x, y, z) => { m.position.set(x, y, z); g.add(m); return m; };
+  const hw = F.w / 2;
+  for (const sx of [-1, 1]) for (let y = 0.5; y < F.h; y += rand(1.0, 1.4)) { // craggy rocks either side of the fall, wider at the base
+    const spread = 0.8 + (1 - y / F.h) * 1.6;
+    for (let x = hw + 0.4; x < hw + 0.4 + spread; x += rand(0.9, 1.3)) {
+      const r = rockMesh(rand(1.2, 1.8), rand(1.1, 1.6), rand(1.0, 1.5), stone); r.rotation.set(rand(-0.3, 0.3), rand(0, 3), rand(-0.3, 0.3));
+      add(r, sx * x, y, rand(-1.0, -0.6));
+    }
+  }
+  for (let z = -1.5; z <= -0.3; z += 0.6) for (let x = -hw - 0.4; x <= hw + 0.4; x += 1.0) add(rockMesh(rand(1.2, 1.7), rand(1.0, 1.4), 1.2, stone), x, rand(0.4, F.h - 0.6), z - 0.2); // the rock face behind the water
+  for (let x = -hw - 0.2; x <= hw + 0.2; x += 0.9) add(rockMesh(rand(1.1, 1.5), rand(0.7, 1.0), 1.4, stone), x, F.h + 0.1, -0.7); // the lip it pours over
+  const moss = new THREE.MeshStandardMaterial({ color: 0x6aa04a, roughness: 1, flatShading: true });
+  for (let k = 0; k < 10; k++) add(new THREE.Mesh(new THREE.IcosahedronGeometry(rand(0.25, 0.5), 0), moss), rand(-hw - 1.6, hw + 1.6), rand(0.3, F.h + 0.4), rand(-0.5, 0)).scale.y = 0.5;
+  const fallMat = new THREE.MeshBasicMaterial({ map: T.fall.clone(), color: 0xe8fbff, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
+  fallMat.map.needsUpdate = true;
+  const fallMat2 = fallMat.clone(); fallMat2.map = T.fall.clone(); fallMat2.map.needsUpdate = true; fallMat2.blending = THREE.AdditiveBlending; fallMat2.opacity = 0.5;
+  for (const [mat, dz, sp] of [[fallMat, 0.0, 1.3], [fallMat2, 0.1, 2.1]]) {
+    mat.map.wrapS = mat.map.wrapT = THREE.RepeatWrapping;
+    mat.map.repeat.set(F.w / 4, F.h / 8);
+    const sheet = add(new THREE.Mesh(new THREE.PlaneGeometry(F.w, F.h + 0.3), mat), 0, F.h / 2, dz - 0.05);
+    sheet.userData.tick = (o, dt) => { mat.map.offset.y += dt * sp; };
+  }
+  add(new THREE.Mesh(new THREE.PlaneGeometry(F.w + 0.2, F.h + 0.3), new THREE.MeshStandardMaterial({ color: 0x5ab8d8, roughness: 0.15, metalness: 0.2, emissive: 0x1a5a78, emissiveIntensity: 0.5 })), 0, F.h / 2, -0.2);
+  // the pond
+  const pondTex = T.pond.clone(); pondTex.needsUpdate = true; pondTex.wrapS = pondTex.wrapT = THREE.RepeatWrapping; pondTex.repeat.set(F.pw / 6, F.pl / 4);
+  const pond = add(new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshStandardMaterial({ map: pondTex, color: 0xb8f0ff, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.92, emissive: 0x0a3a50, emissiveIntensity: 0.4 })), 0, 0.06, F.pl / 2 - 0.3);
+  pond.rotation.x = -Math.PI / 2; pond.scale.set(F.pw / 2, F.pl / 2 + 0.3, 1);
+  pond.userData.tick = (o, dt, t) => { pondTex.offset.x = Math.sin(t * 0.3) * 0.05; pondTex.offset.y += dt * 0.03; };
+  const rim = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.3, 0), stone, 48), M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3(), e = new THREE.Euler();
+  let rn = 0;
+  for (let k = 0; k < 48; k++) {
+    const a = (k / 48) * Math.PI * 2;
+    if (Math.sin(a) < -0.6) continue; // open at the back, where the fall pours in
+    sc.set(rand(1, 1.5), rand(0.6, 0.9), rand(1, 1.4)); q.setFromEuler(e.set(rand(0, 3), rand(0, 3), 0));
+    rim.setMatrixAt(rn++, M.compose(tv.set(Math.cos(a) * (F.pw / 2 + 0.15), 0.12, F.pl / 2 - 0.3 + Math.sin(a) * (F.pl / 2 + 0.45)), q, sc));
+  }
+  rim.count = rn; rim.castShadow = true; g.add(rim);
+  // irises and reeds round the edge
+  const iris = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.09, 0), new THREE.MeshStandardMaterial({ roughness: 0.7, flatShading: true, emissive: 0x201040, emissiveIntensity: 0.4 }), 60), C = new THREE.Color();
+  for (let k = 0; k < 60; k++) {
+    const a = rand(-0.3, Math.PI + 0.3), r = 1.12;
+    iris.setMatrixAt(k, M.makeScale(1, 1.6, 1).setPosition(Math.cos(a) * (F.pw / 2) * r, rand(0.25, 0.75), F.pl / 2 - 0.3 + Math.sin(a) * (F.pl / 2 + 0.3) * r));
+    iris.setColorAt(k, C.set(pick([0x7a5aff, 0xb08aff, 0xffffff, 0xff8fc8])));
+  }
+  g.add(iris);
+  const koi = [];
+  for (let k = 0; k < 4; k++) {
+    const f = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xff7a2a : 0xffffff, roughness: 0.4 })); body.scale.set(0.6, 0.45, 1.6); f.add(body);
+    const spot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xffffff : 0xff4a1a })); spot.position.set(0, 0.05, 0.08); spot.scale.set(0.9, 0.6, 1.2); f.add(spot);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 4), body.material); tail.rotation.x = -Math.PI / 2; tail.position.z = 0.38; f.add(tail);
+    koi.push({ f, ph: rand(0, 6), sp: rand(0.35, 0.6), r: rand(0.35, 0.75) }); g.add(f);
+  }
+  const host = add(new THREE.Object3D(), 0, 0, 0), P = new THREE.Vector3();
+  host.userData.tick = (o, dt, t) => {
+    for (const K of koi) {
+      const a = t * K.sp + K.ph;
+      K.f.position.set(Math.cos(a) * K.r * F.pw / 2, 0.0, F.pl / 2 - 0.3 + Math.sin(a) * K.r * F.pl / 2);
+      K.f.rotation.y = -a; K.f.children[2].rotation.y = Math.sin(t * 8 + K.ph) * 0.5;
+    }
+    if (G.state !== 'paused' && Math.random() < 0.7 && nearCam(g.position, 50)) { // spray where the fall meets the pond
+      P.set(rand(-hw, hw), 0.2, 0.3); g.localToWorld(P);
+      const d = F.dir;
+      spawnPart(P, bv.set(d[0] * rand(0.5, 2.2) + rand(-1, 1), rand(1.5, 3.5), d[1] * rand(0.5, 2.2) + rand(-1, 1)), rand(0.4, 0.8), rand(0.06, 0.13), Math.random() < 0.7 ? 0xffffff : 0xbff4ff, 0.6);
+    }
+  };
+  const mist = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xe8fbff, transparent: true, opacity: 0.3, depthWrite: false }));
+  mist.scale.set(F.w * 2.2, 2.4, 1); add(mist, 0, 0.9, 0.8);
+}
 function dressShrine(L, group) {
   const T = shrineTex();
   const stone = shrineStd(T.stone, { r: 0.95, flat: true }), lacquer = new THREE.MeshStandardMaterial({ color: 0xc4303c, roughness: 0.35 });
@@ -1607,16 +1799,6 @@ function dressShrine(L, group) {
     lan.scale.y = 1.35;
     add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 4), lacquer), sx * 25.7, 11.9, z);
   }
-  // east hall: a rope of shrine bells (suzu) and an offering box
-  const rope = new THREE.Group();
-  for (let k = 0; k < 2; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 5.2, 6), new THREE.MeshStandardMaterial({ color: k ? 0xffffff : 0xd8202a, roughness: 0.8 })); r.position.set(k ? 0.06 : -0.06, 2.6, 0); r.rotation.z = k ? 0.02 : -0.02; rope.add(r); }
-  for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), gold); b.position.set((k - 1) * 0.34, 5.2, 0); rope.add(b); }
-  rope.position.set(26.3, 6.6, 0);
-  rope.userData.tick = (o, dt, t) => { o.rotation.x = Math.sin(t * 1.3) * 0.03; };
-  group.add(rope);
-  const box = add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 2.4), new THREE.MeshStandardMaterial({ color: 0x6a3a1e, roughness: 0.7 })), 31.2, 5.45, 0);
-  for (let k = 0; k < 6; k++) add(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 2.3), gold), 30.7 + k * 0.17, 5.92, 0);
-  box.castShadow = true;
   // west hall: a great bronze temple bell with its striking log
   const bellM = new THREE.MeshStandardMaterial({ color: 0x5a7a62, roughness: 0.45, metalness: 0.75, emissive: 0x1a2a20, emissiveIntensity: 0.3 });
   const prof = [[0, 3.3], [0.55, 3.3], [0.8, 3.1], [0.95, 2.4], [1.0, 1.2], [1.12, 0.3], [1.22, 0], [1.1, 0]].map(([r, y]) => new THREE.Vector2(r, y));
@@ -1666,7 +1848,7 @@ function dressShrine(L, group) {
     tg.traverse((o) => { o.castShadow = true; });
     tg.position.set(x, 0, z); group.add(tg);
   }
-  // gardens: blossoms tumbling over the hedges, and irises by the water
+  // gardens: blossoms tumbling over the hedges
   const flowerGeo = new THREE.IcosahedronGeometry(0.085, 0), cols = [0xff8fc8, 0xffffff, 0xd8a0ff, 0xffd76a, 0xff5a8a];
   const fl = new THREE.InstancedMesh(flowerGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, emissive: 0x401020, emissiveIntensity: 0.4, flatShading: true }), 1700);
   let fn = 0; const FM = new THREE.Matrix4(), FC = new THREE.Color();
@@ -1680,59 +1862,10 @@ function dressShrine(L, group) {
       FM.makeScale(1, 1, 1).setPosition(x, y, z); fl.setMatrixAt(fn, FM); fl.setColorAt(fn++, FC.set(pick(cols)));
     }
   }
-  for (let k = 0; k < 90 && fn < 1700; k++) { // irises around the pond
-    const side = Math.random() < 0.5 ? -1 : 1;
-    FM.makeScale(1, 1.5, 1).setPosition(side * rand(5.8, 7.6), rand(0.25, 0.8), rand(-31.6, -28)); fl.setMatrixAt(fn, FM); fl.setColorAt(fn++, FC.set(pick([0x7a5aff, 0xb08aff, 0xffffff])));
-  }
   fl.count = fn; group.add(fl);
-  // the waterfall: tumbling out of a rocky cleft in the north wall into a koi pond
-  const W0 = L.fall;
-  for (const sx of [-1, 1]) for (let y = 0.6; y < 17; y += rand(1.6, 2.2)) { // a craggy cliff either side of the fall, widest at the base
-    const spread = 3 + (1 - y / 17) * 4.5;
-    for (let x = 3.1; x < 3.1 + spread; x += rand(1.6, 2.4)) {
-      const r = rockMesh(rand(2, 3), rand(1.8, 2.6), rand(1.0, 1.6), stone); r.rotation.set(rand(-0.3, 0.3), rand(0, 3), rand(-0.3, 0.3));
-      add(r, W0.x + sx * x, y, -31.7 + rand(0, 0.35));
-    }
-  }
-  for (let x = -3.5; x <= 3.5; x += 1.4) { const r = rockMesh(rand(1.8, 2.6), rand(1.4, 2), 1.8, stone); add(r, W0.x + x, 16.6 + rand(0, 0.5), -32); } // the lip it pours over
-  const fallMat = new THREE.MeshBasicMaterial({ map: T.fall, color: 0xe8fbff, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
-  const fallMat2 = fallMat.clone(); fallMat2.map = T.fall.clone(); fallMat2.map.needsUpdate = true; fallMat2.blending = THREE.AdditiveBlending; fallMat2.opacity = 0.5;
-  for (const [mat, dz, sp] of [[fallMat, 0, 1.4], [fallMat2, 0.12, 2.3]]) {
-    mat.map.repeat.set(1.5, 2);
-    const sheet = add(new THREE.Mesh(new THREE.PlaneGeometry(5.6, 16.6), mat), W0.x, 8.2, -31.6 + dz);
-    sheet.userData.tick = (o, dt) => { mat.map.offset.y += dt * sp; };
-  }
-  const back = add(new THREE.Mesh(new THREE.PlaneGeometry(5.8, 16.6), new THREE.MeshStandardMaterial({ color: 0x5ab8d8, roughness: 0.15, metalness: 0.2, emissive: 0x1a5a78, emissiveIntensity: 0.5 })), W0.x, 8.2, -31.85);
-  back.receiveShadow = true;
-  const pondTex = T.pond; pondTex.repeat.set(2, 1);
-  const pond = add(new THREE.Mesh(new THREE.PlaneGeometry(12, 3.6), new THREE.MeshStandardMaterial({ map: pondTex, color: 0xb8f0ff, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.92, emissive: 0x0a3a50, emissiveIntensity: 0.4 })), W0.x, 0.05, -30.2);
-  pond.rotation.x = -Math.PI / 2;
-  pond.userData.tick = (o, dt, t) => { pondTex.offset.x = Math.sin(t * 0.3) * 0.05; pondTex.offset.y += dt * 0.03; };
-  const rim = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.35, 0), stone, 40); let rn = 0;
-  for (let k = 0; k <= 16; k++) { const x = -6.2 + k * 0.775; rim.setMatrixAt(rn++, FM.compose(new THREE.Vector3(W0.x + x, 0.15, -28.25 + rand(-0.1, 0.1)), new THREE.Quaternion().setFromEuler(new THREE.Euler(rand(0, 3), rand(0, 3), 0)), new THREE.Vector3(1.2, 0.7, 1))); }
-  for (const sx of [-1, 1]) for (let k = 0; k < 5; k++) rim.setMatrixAt(rn++, FM.compose(new THREE.Vector3(W0.x + sx * 6.2, 0.15, -28.6 - k * 0.75), new THREE.Quaternion(), new THREE.Vector3(1, 0.7, 1.2)));
-  rim.count = rn; rim.castShadow = true; group.add(rim);
-  const koi = [];
-  for (let k = 0; k < 4; k++) {
-    const f = new THREE.Group();
-    const body = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xff7a2a : 0xffffff, roughness: 0.4 })); body.scale.set(0.6, 0.45, 1.6); f.add(body);
-    const spot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xffffff : 0xff4a1a })); spot.position.set(0, 0.05, 0.08); spot.scale.set(0.9, 0.6, 1.2); f.add(spot);
-    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 4), body.material); tail.rotation.x = -Math.PI / 2; tail.position.z = 0.38; f.add(tail);
-    koi.push({ f, ph: rand(0, 6), sp: rand(0.35, 0.6), r: rand(1.2, 3.8) }); group.add(f);
-  }
-  const koiHost = add(new THREE.Object3D(), 0, 0, 0);
-  koiHost.userData.tick = (o, dt, t) => {
-    for (const K of koi) {
-      const a = t * K.sp + K.ph;
-      K.f.position.set(W0.x + Math.cos(a) * K.r, 0.0, -30.2 + Math.sin(a) * 1.1);
-      K.f.rotation.y = -a; K.f.children[2].rotation.y = Math.sin(t * 8 + K.ph) * 0.5;
-    }
-    if (G.state !== 'paused' && Math.random() < 0.8) { // spray and mist where the fall meets the pond
-      spawnPart(tv.set(W0.x + rand(-2.7, 2.7), 0.2, -31.2), bv.set(rand(-1.5, 1.5), rand(1.5, 4), rand(0.5, 2.5)), rand(0.4, 0.8), rand(0.06, 0.14), Math.random() < 0.7 ? 0xffffff : 0xbff4ff, 0.6);
-    }
-  };
-  const mist = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xe8fbff, transparent: true, opacity: 0.35, depthWrite: false }));
-  mist.scale.set(9, 3.5, 1); add(mist, W0.x, 1.2, -30.4);
+  // the main shrine on the stage: a tiled roof, a sacred rope, the great bell and the offering box
+  shrineHonden(group, 0, 3, 0, 5.4, 7.6, gold, lacquer, roofM);
+  for (const F of L.falls) waterFeature(group, F);
 }
 
 function envShrine(L, group) {

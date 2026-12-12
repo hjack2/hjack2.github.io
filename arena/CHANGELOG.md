@@ -2,15 +2,26 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## The shrine gets its great bell, and the waterfall moves beside it
+
+- **The centre stage is now the main shrine:** four lacquered posts hold up a gabled tiled roof with crossed rafters and logs on the ridge. A sacred straw rope (shimenawa) with zigzag paper streamers hangs across the front, under a name plaque.
+- **The great shrine bell:** a huge golden suzu hangs over the stairs on a thick red, white and purple braided rope with a tassel. An offering box sits on the stage behind it.
+  - **Ring it:** run through the rope and the bell swings and jingles, with a burst of golden sparkles.
+  - The little rope bell and box in the east hall are gone; the west hall keeps its bronze temple bell.
+- **The waterfall is now a water feature beside the shrine:** a rocky spring tumbles off the stage's west side into a koi pond ringed with stones and irises. The big north-wall waterfall is gone.
+- **Starlight Corridor gets them too:** the hilltop pavilion now has its own great bell, rope and offering box, plus a waterfall and koi pond on each side of the shrine.
+  - Two spawn points beside the pavilion moved a few metres to make room.
+- **Solid:** the shrine posts, offering boxes and spring rocks can all be used as cover.
+
 ## Sakura Shrine makeover, and chain-sword Akane (alpha test)
 
 - **Sakura Shrine** has been redressed as a proper Japanese shrine garden:
   - Real cherry trees with branching trunks and clouds of blossom, plus a ring of big ones around the outside of the arena.
   - Two raked-sand zen gardens with mossy rocks, raked rings around each rock, and pebble borders.
   - Tiled roofs over both halls, red paper lanterns, shoji screens and timber posts along the walls.
-  - A rope bell and offering box at the east hall, and a big bronze temple bell with its striker log at the west hall.
+  - A big bronze temple bell with its striker log at the west hall.
   - Stone lanterns, flower hedges and irises.
-  - A waterfall pouring down a rocky cliff into a koi pond, with spray and mist.
+  - A waterfall pouring into a koi pond, with spray and mist (since moved beside the shrine; see above).
   - Gameplay is unchanged: the old pillars are now invisible tree-trunk colliders in the same spots. The new rocks and lanterns are solid cover.
 - **Akane Blade α (alpha test):** a second version of Akane whose katana is a string of blade plates on a glowing wire. The original Akane is untouched.
   - **Left click:** the plates lock together into a normal katana.
