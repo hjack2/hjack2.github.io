@@ -2,6 +2,24 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Melee overhaul
+
+- **Fair reach:** melee range is now measured to the enemy's body, not its centre, with a little extra reach.
+  - The swing is judged on the flat, so looking slightly up or down no longer makes you whiff.
+  - The arc is wider, and anything right in front of you at point-blank range gets hit.
+- **Lunge:** swing at someone just out of reach and you dash in and connect.
+- **You can see every swing:**
+  - A bright crescent of light sweeps across your view in your weapon's colour, on a diagonal that alternates left and right each swing.
+  - Swords and scythes wind up, whip across and follow through, and your arm leans into the cut.
+  - Enemy swings show the same crescent, so you can see them coming.
+- **Clear hit or miss:**
+  - **Hit:** a brief hit-stop freeze, a meaty thud, a glowing cut across the target, a spray of sparks along the swing, a hit-star, a camera jolt and the weapon recoiling. Kills freeze a little longer.
+  - **Miss into a wall:** sparks and a clink.
+  - **Miss into air:** a whoosh.
+- **Reach indicator:** the crosshair turns into ⟨ ✦ ⟩ when an enemy is close enough to hit.
+- The hit now lands at the peak of the swing instead of the instant you click.
+- **Fix:** old damage numbers no longer get stuck on screen when a new match starts.
+
 ## Phone support
 
 - **Touch controls**, turned on automatically on phones and tablets:

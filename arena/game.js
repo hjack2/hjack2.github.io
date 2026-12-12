@@ -803,6 +803,9 @@ function noise(out, { dur = 0.2, vol = 0.3, f0 = 2000, f1 = f0, type = 'lowpass'
 const chime = (o, f, at = 0, vol = 0.1, dur = 0.25) => tone(o, { type: 'triangle', f0: f, f1: f * 0.99, dur, vol, at });
 const arp = (o, notes, step, vol = 0.1, dur = 0.3, at = 0) => notes.forEach((f, i) => chime(o, f, at + i * step, vol, dur));
 const SFX = {
+  meleeHit: (o) => { tone(o, { type: 'sine', f0: 180, f1: 55, dur: 0.16, vol: 0.32 }); noise(o, { dur: 0.09, vol: 0.28, f0: 2600, f1: 500, type: 'lowpass' }); },
+  whoosh: (o) => noise(o, { dur: 0.16, vol: 0.13, f0: 700, f1: 2400, type: 'bandpass', q: 2.5 }),
+  clink: (o) => { tone(o, { type: 'square', f0: 2600, f1: 2300, dur: 0.07, vol: 0.05 }); noise(o, { dur: 0.06, vol: 0.12, f0: 5000, type: 'highpass' }); },
   heartShot: (o) => { tone(o, { type: 'triangle', f0: 700, f1: 1400, dur: 0.12, vol: 0.1 }); chime(o, 1760, 0.03, 0.05, 0.12); },
   water: (o) => { tone(o, { f0: 900, f1: 300, dur: 0.07, vol: 0.09 }); noise(o, { dur: 0.06, vol: 0.06, f0: 2500, type: 'bandpass', q: 3 }); },
   zap: (o) => { noise(o, { dur: 0.09, vol: 0.14, f0: 5000, f1: 2000, type: 'highpass' }); tone(o, { type: 'square', f0: 1800, f1: 600, dur: 0.07, vol: 0.05 }); },
@@ -3003,11 +3006,18 @@ function updateVM(dt, p) {
     });
   }
   if (w.group.userData.blade) {
-    VM.swing = Math.max(0, VM.swing - dt * 4.5);
-    const s = Math.sin((1 - VM.swing) * Math.PI) * (VM.swing > 0 ? 1 : 0);
+    VM.swing = Math.max(0, VM.swing - dt * 4.2);
+    const u = VM.swing > 0 ? 1 - VM.swing : 1, d = VM.swingDir || 1;
+    // wind up (0-12%), whip across (12-40%), then ease back to guard
+    const sw = u < 0.12 ? -0.35 * (u / 0.12) : u < 0.4 ? -0.35 + 1.75 * (1 - Math.pow(1 - (u - 0.12) / 0.28, 3)) : 1.4 * (1 - (u - 0.4) / 0.6) * (1 - (u - 0.4) / 0.6);
+    const lift = u < 0.4 ? Math.sin(Math.min(1, u / 0.4) * Math.PI) : 0;
     const parry = p.st.parry > 0 ? 1 : 0;
-    w.group.userData.blade.rotation.set(0.9 - s * 1.7 + parry * 0.6, s * 0.8 + parry * -0.6, -0.3 - s * 1.3 + parry * 1.6);
-    w.group.position.x = -s * 0.25 - parry * 0.2;
+    VM.impact = Math.max(0, (VM.impact || 0) - dt * 6);
+    const bl = w.group.userData.blade;
+    bl.rotation.set(0.9 - lift * 1.3 + parry * 0.6 - VM.impact * 0.25, d * sw * 0.9 + parry * -0.6, -0.3 - d * sw * 1.2 + parry * 1.6);
+    w.group.position.x = -d * sw * 0.28 - parry * 0.2;
+    w.group.position.y = lift * 0.06;
+    VM.root.rotation.z = -d * sw * 0.08; // the whole arm leans into the cut
   }
   VM.form.visible = p.st.form > 0;
   if (VM.form.visible) VM.form.children.forEach((s, k) => {
@@ -3358,31 +3368,129 @@ function attack(a) {
   } else shoot(a, m);
   a.lastShotT = G.time;
 }
-function melee(a, m, eye, fwd) {
-  // a visible arc of slash particles
-  const rx = Math.cos(a.yaw), rz = -Math.sin(a.yaw);
-  for (let k = 0; k < 16; k++) {
-    const t = k / 15 - 0.5;
-    tC.copy(eye).addScaledVector(fwd, 1.8 + Math.cos(t * 2) * 0.4);
-    tC.x += rx * t * 2.6; tC.z += rz * t * 2.6; tC.y += -t * 0.8 - 0.2;
-    spawnPart(tC, tD.set(rx * 2, 0, rz * 2), 0.18, 0.08, k % 3 ? m.color : 0xffffff);
-  }
-  const c = new THREE.Vector3(), d = new THREE.Vector3();
-  let hit = false;
+// Melee: generous reach measured to the target's body (not its centre), judged on the flat so looking up or down
+// doesn't make you whiff, with a short lunge onto anyone just out of reach. The hit lands at the peak of the
+// visible swing, and every swing ends in clear feedback: a hit, a clink off a wall, or a whoosh through air.
+function meleeTargets(a, m, eye, yaw, pitch, extra = 0) {
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw), out = [];
+  const reach = m.range + (a.isPlayer ? 0.7 : 0.4) + extra, arc = Math.min(m.arc, 0.3);
+  const aimDrop = Math.tan(clamp(pitch, -1.2, 1.2));
   for (const t of G.actors) {
-    if (!isEnemy(a, t)) continue;
-    centerOf(t, c);
-    d.copy(c).sub(eye);
-    const dist = d.length();
-    if (dist > m.range + 0.5) continue;
-    d.divideScalar(dist);
-    if (d.dot(fwd) < m.arc && dist > 1.0) continue;
-    if (rayWorld(eye, d, dist) < dist - 0.3) continue;
-    damage(t, m.dmg, a, m, tB.copy(fwd).setY(0.25).multiplyScalar(m.knock));
-    burst(c, 10, 4, [m.color, 0xffffff], 0.35, 0.08);
-    hit = true;
+    if (!isEnemy(a, t) || !t.alive) continue;
+    const dx = t.pos.x - a.pos.x, dz = t.pos.z - a.pos.z, fd = Math.hypot(dx, dz) || 0.001;
+    const dist = fd - t.hr;
+    if (dist > reach) continue;
+    const dot = (dx * fx + dz * fz) / fd;
+    if (dot < (dist < 1.2 ? -0.15 : arc)) continue; // point-blank: anything roughly in front
+    const aimY = eye.y + aimDrop * fd; // the height you're swinging at, out at their distance
+    if (aimY < t.pos.y - 1.8 || aimY > t.pos.y + t.hh + 1.8) continue;
+    const c = centerOf(t, new THREE.Vector3()), d = c.clone().sub(eye), dl = d.length();
+    if (rayWorld(eye, d.divideScalar(dl), dl) < dl - 0.6) continue;
+    out.push({ t, dist, dot, c });
   }
-  if (hit) playAt('clang', a, 0.4);
+  return out;
+}
+const SLASH_GEO = (() => {
+  const g = new THREE.BufferGeometry(), pos = [], uv = [], idx = [], N = 32, span = Math.PI * 0.95;
+  for (let i = 0; i <= N; i++) {
+    const th = -span / 2 + (i / N) * span;
+    const w = Math.pow(Math.sin((i / N) * Math.PI), 0.8); // a crescent: fat in the middle, sharp at the tips
+    for (const [r, v] of [[1 - 0.42 * w, 0], [1, 1]]) { pos.push(Math.sin(th) * r, Math.cos(th) * r, 0); uv.push(i / N, v); }
+    if (i < N) { const k = i * 2; idx.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+  }
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+  g.setIndex(idx);
+  return g;
+})();
+const SLASH_TEX = canvasTex((g, s) => { // bright leading edge, fading tail
+  const img = g.createImageData(s, s);
+  for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) {
+    const u = x / (s - 1), v = 1 - y / (s - 1);
+    const edge = Math.exp(-Math.pow((v - 0.82) / 0.22, 2)), a = Math.pow(u, 1.8) * edge, core = Math.pow(u, 6) * Math.exp(-Math.pow((v - 0.85) / 0.08, 2));
+    const k = (y * s + x) * 4, w = Math.min(1, a + core);
+    img.data[k] = img.data[k + 1] = img.data[k + 2] = 255; img.data[k + 3] = Math.round(w * 255);
+  }
+  g.putImageData(img, 0, 0);
+}, 128);
+SLASH_TEX.wrapS = SLASH_TEX.wrapT = THREE.ClampToEdgeWrapping;
+function slashArc(a, m, dir, reach) { // a sweeping crescent of light where the blade passes, facing whoever it's swung at
+  if (!nearCam(a.pos, 60)) return;
+  const fist = a.char.id === 'brawler';
+  const g = new THREE.Group();
+  g.position.copy(eyeOf(a, new THREE.Vector3()));
+  g.rotation.set(a.pitch, a.yaw, 0, 'YXZ');
+  const mat = new THREE.MeshBasicMaterial({ map: SLASH_TEX, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  mat.color.set(m.color).multiplyScalar(fxOn() ? 2.4 : 1.4);
+  const arc = new THREE.Mesh(SLASH_GEO, mat), core = new THREE.Mesh(SLASH_GEO, mat.clone());
+  core.material.color.set(0xffffff).multiplyScalar(fxOn() ? 1.5 : 1); core.scale.setScalar(0.96);
+  const piv = new THREE.Group(); piv.add(arc, core);
+  const R = fist ? 0.7 : a.isPlayer ? 1.45 : Math.max(1.2, reach * 0.45);
+  piv.scale.set(R * dir, R, R);
+  piv.position.set(0, fist ? -0.35 : -1.05, a.isPlayer ? (fist ? -1.1 : -1.5) : -1.3);
+  g.add(piv);
+  const life = fist ? 0.12 : 0.22, roll = fist ? 0.2 : 0.55;
+  temp(g, life, (o, f) => {
+    const e = 1 - Math.pow(1 - f, 3);
+    piv.rotation.z = dir * (roll + 0.9 - e * 1.6); // sweep across, on a diagonal that alternates each swing
+    const fade = f < 0.15 ? f / 0.15 : 1 - (f - 0.15) / 0.85;
+    mat.opacity = fade; core.material.opacity = fade * 0.9;
+  });
+}
+function hitStop(n) { G.hitstop = Math.max(G.hitstop || 0, n); }
+function melee(a, m, eye, fwd) {
+  const dir = m.twin ? -a.side : (a.swingDir = -(a.swingDir || 1));
+  if (a.isPlayer) VM.swingDir = dir;
+  const reach = m.range + (a.isPlayer ? 0.7 : 0.4);
+  slashArc(a, m, dir, reach);
+  const yaw = a.yaw, pitch = a.pitch, id = G.matchId;
+  after(a.isPlayer ? 0.06 : 0.08, () => { // land the hit at the peak of the swing
+    if (G.matchId !== id || !a.alive || a.st.charm > 0 || a.st.frozen > 0 || a.st.sleep > 0) return;
+    const e = eyeOf(a, new THREE.Vector3());
+    let hits = meleeTargets(a, m, e, yaw, pitch);
+    if (!hits.length) { // just out of reach: lunge in and connect
+      const far = meleeTargets(a, m, e, yaw, pitch, a.isPlayer ? 2.6 : 1.4).filter((h) => h.dot > 0.75).sort((x, y) => x.dist - y.dist)[0];
+      if (far && knockMul(a) > 0 && !(a.st.sticky > 0)) {
+        const dx = far.t.pos.x - a.pos.x, dz = far.t.pos.z - a.pos.z, l = Math.hypot(dx, dz) || 1;
+        const need = Math.max(0, far.dist - m.range * 0.6);
+        a.vel.x = dx / l * need * 9; a.vel.z = dz / l * need * 9;
+        for (let k = 0; k < 8; k++) spawnPart(tC.set(a.pos.x, a.pos.y + rand(0.2, 1.4), a.pos.z), bv.set(-dx / l * 4, rand(0, 1), -dz / l * 4), 0.3, 0.07, m.color);
+        hits = [far];
+      }
+    }
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    let kill = false, heavy = m.dmg >= 30;
+    for (const h of hits) {
+      const t = h.t, c = h.c.copy(centerOf(t, h.c));
+      const wasAlive = t.alive;
+      damage(t, m.dmg, a, m, tB.set(fx, 0.25, fz).multiplyScalar(m.knock));
+      if (wasAlive && !t.alive) kill = true;
+      // a bright cut across their body, a spray along the swing, and a burst of light
+      const p0 = tA.set(c.x + rx * 0.7 * dir, c.y + 0.45, c.z + rz * 0.7 * dir), p1 = tD.set(c.x - rx * 0.7 * dir, c.y - 0.45, c.z - rz * 0.7 * dir);
+      beam(p0, p1, m.color, 0.16, 0.22); beam(p0, p1, 0xffffff, 0.05, 0.18);
+      for (let k = 0; k < 18; k++) spawnPart(c, bv.set(-rx * dir * rand(3, 8) + fx * rand(1, 3), rand(0, 4), -rz * dir * rand(3, 8) + fz * rand(1, 3)), rand(0.2, 0.45), rand(0.05, 0.11), k % 3 ? m.color : 0xffffff, 0.6);
+      hitSpark(c, m.color, heavy ? 2 : 1.4, true);
+      t.flash = 1;
+    }
+    if (hits.length) {
+      playAt('meleeHit', a, a.isPlayer ? 0.9 : 0.6);
+      if (a.isPlayer) {
+        hitStop(kill ? 0.11 : heavy ? 0.07 : 0.045);
+        HUD.shake = Math.min(1, HUD.shake + (heavy ? 0.32 : 0.2));
+        VM.kick = Math.max(VM.kick, 0.55); VM.impact = 1;
+      }
+      return;
+    }
+    // a miss: did the blade bounce off a wall, or just cut air?
+    const f3 = dirFrom(yaw, pitch, new THREE.Vector3()), wt = rayWorld(e, f3, reach);
+    if (wt < reach) {
+      const at = e.clone().addScaledVector(f3, wt - 0.05);
+      for (let k = 0; k < 12; k++) spawnPart(at, bv.set(rand(-1, 1), rand(0, 1.5), rand(-1, 1)).multiplyScalar(5).addScaledVector(f3, -3), 0.3, 0.05, k % 2 ? 0xffe08a : 0xffffff, 1, true);
+      hitSpark(at, 0xffe08a, 0.8, true);
+      playAt('clink', a, 0.7);
+      if (a.isPlayer) { VM.kick = Math.max(VM.kick, 0.4); HUD.shake = Math.min(1, HUD.shake + 0.1); }
+    } else if (a.isPlayer) play('whoosh', null, 0.8);
+  });
 }
 
 // generic projectile
@@ -10852,6 +10960,7 @@ const STATUS_LOOK = [
 ];
 function updateHUD(dt) {
   const p = G.player, c = p.char, S = p.st;
+  $('crosshair').classList.toggle('reach', c.main.kind === 'melee' && p.alive && meleeTargets(p, c.main, eyeOf(p, tA), p.yaw, p.pitch).length > 0);
   const hp = Math.max(0, Math.ceil(p.health));
   $('hp').textContent = hp;
   $('hp').classList.toggle('low', hp <= c.hp * 0.3);
@@ -11194,8 +11303,8 @@ function ultPillar(pos, col, r, h, life) {
     outer.material.opacity = 0.5 * w; inner.material.opacity = 0.7 * w; outer.rotation.y += 0.05;
   });
 }
-function hitSpark(pos, col, s = 1) {
-  if (!fxOn() || !nearCam(pos, 45)) return;
+function hitSpark(pos, col, s = 1, force = false) {
+  if ((!fxOn() && !force) || !nearCam(pos, 45)) return;
   const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: SPARK_TEX, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
   sp.material.color.set(col).multiplyScalar(fxGain());
   sp.material.rotation = rand(0, Math.PI);
@@ -11263,7 +11372,7 @@ function updateDmgNumbers() {
   for (const n of DMGN.pool) {
     if (!n.on) continue;
     const f = (G.time - n.born) / 0.9;
-    if (f >= 1 || G.state === 'menu') { n.on = false; n.el.style.display = 'none'; continue; }
+    if (f >= 1 || f < 0 || G.state === 'menu' || !n.t.alive && f > 0.6) { n.on = false; n.el.style.display = 'none'; if (n.t._dn === n) n.t._dn = null; continue; } // (a new match restarts the clock)
     DMGN.v.copy(n.p); DMGN.v.y += f * 1.2;
     DMGN.v.project(camera);
     if (DMGN.v.z > 1) { n.el.style.display = 'none'; continue; }
@@ -11373,7 +11482,9 @@ function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000);
   last = now;
   const t = now / 1000;
-  if (G.state === 'playing') update(dt);
+  let gdt = dt;
+  if (G.hitstop > 0) { G.hitstop -= dt; gdt = dt * 0.06; } // hit-stop: the world freezes for a beat when your blade connects
+  if (G.state === 'playing') update(gdt);
   if (G.state === 'menu' || !G.player) {
     G.menuT += dt;
     const a = G.menuT * 0.07;
@@ -11404,7 +11515,7 @@ function frame(now) {
       camera.rotation.z = Math.min(camera.rotation.z + dt, 0.5);
     }
     if (G.state === 'playing' || G.state === 'paused') updateHUD(dt);
-    updateVM(dt, p);
+    updateVM(gdt, p);
     if (G.camOverride) { camera.position.copy(G.camOverride.pos); camera.lookAt(G.camOverride.look); } // debug screenshots only
   }
   if (G.state !== 'paused' && G.state !== 'ended') updateFX(dt);
@@ -11442,7 +11553,7 @@ function autopilot() { // debug: let the bot brain drive the player so whole run
     strafe: 1, strafeT: 0, path: null, pi: 0, repathT: 0, stuck: 0, lastSeen: new THREE.Vector3(), lastSeenT: -99, huntLast: false, forceRandom: false };
   G.autopilot = true;
 }
-if (DEBUG) window.arena = { G, W, settings, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy };
+if (DEBUG) window.arena = { G, W, settings, input, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy };
 function lockPointer() {
   if (DEBUG || IS_TOUCH) {
     G.state = 'playing'; $('pause').classList.add('hidden');
