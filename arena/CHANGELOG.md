@@ -2,6 +2,25 @@
 
 Newest updates first. Each heading lists the commit(s) it covers.
 
+## Sakura Shrine makeover, and chain-sword Akane (alpha test)
+
+- **Sakura Shrine** has been redressed as a proper Japanese shrine garden:
+  - Real cherry trees with branching trunks and clouds of blossom, plus a ring of big ones around the outside of the arena.
+  - Two raked-sand zen gardens with mossy rocks, raked rings around each rock, and pebble borders.
+  - Tiled roofs over both halls, red paper lanterns, shoji screens and timber posts along the walls.
+  - A rope bell and offering box at the east hall, and a big bronze temple bell with its striker log at the west hall.
+  - Stone lanterns, flower hedges and irises.
+  - A waterfall pouring down a rocky cliff into a koi pond, with spray and mist.
+  - Gameplay is unchanged: the old pillars are now invisible tree-trunk colliders in the same spots. The new rocks and lanterns are solid cover.
+- **Akane Blade α (alpha test):** a second version of Akane whose katana is a string of blade plates on a glowing wire. The original Akane is untouched.
+  - **Left click:** the plates lock together into a normal katana.
+  - **Right click, Whip Lash (2.8s):** the blade unlocks into a chain whip and sweeps a wide horizontal arc, 11m out, hitting everyone it passes for 32. Swings alternate left-to-right and right-to-left.
+  - **E, Parry Stance:** the same as Akane's.
+  - **R, Chain Snare (7s):** flings the chain straight ahead up to 20m. The first enemy it bites takes 28 and is yanked to your feet.
+  - **Q, Serpent Storm (ult):** whirls the fully extended chain around you for about three laps, 13m out, 34 per hit.
+  - **Passives:** Bloodthirst and Unshakeable, like Akane, plus Sweet Spot: whip hits with the outer third of the chain deal 40% more.
+  - She has an ALPHA TEST badge on the character select. Bots don't pick her.
+
 ## Melee overhaul
 
 - **Fair reach:** melee range is now measured to the enemy's body, not its centre, with a little extra reach.

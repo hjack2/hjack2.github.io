@@ -106,6 +106,24 @@ const ALL_CHARS = [
       transform: 'Blade and soul become one! SCARLET SHOGUN FORM!',
     },
   },
+  { // ALPHA TEST: a second take on Akane whose katana unhooks into a whip of linked blades. The original Akane is untouched.
+    id: 'chainblade', alpha: true, name: 'Akane Blade α', title: 'Magical Girl of the Chain Sword', icon: '⛓', style: 'ponytail',
+    color: 0xff2a4a, hair: 0xd8202f, outfit: 0x2a1a22, accent: 0xff2a3a, hp: 120, speed: 1.12,
+    main: { name: 'Serpent Katana', desc: 'a segmented katana, held locked as one heavy blade', kind: 'melee', rate: 0.45, dmg: 40, range: 3.3, arc: 0.45, knock: 5, color: 0xff2a4a, sfx: 'slash', pref: 1.6, verb: 'sliced' },
+    off: { name: 'Whip Lash', cd: 2.8, desc: 'the blade unlocks into a chain whip and lashes in a wide horizontal arc, 11m out, hitting everyone it sweeps through for 32' },
+    def: { name: 'Parry Stance', cd: 10, desc: 'block everything for 1.4s and reflect 60% back, then hold a 40-point Crimson Ward' },
+    sp: { name: 'Chain Snare', cd: 7, desc: 'fling the chain straight ahead up to 20m: the first enemy it bites takes 28 and is yanked to your feet' },
+    ult: { name: 'Serpent Storm', desc: 'spin the fully extended chain around you three times: 13m of whirling blades, 34 per lap' },
+    passive: { name: 'Bloodthirst', desc: 'heal 20% of all damage you deal; katana hits build a Crimson Ward shield (+10 per hit, up to 70)' },
+    passive2: { name: 'Unshakeable', desc: 'charm and sleep last half as long on you' },
+    passive3: { name: 'Sweet Spot', desc: 'whip hits with the outer third of the chain deal 40% more damage and crit-spark' },
+    quotes: {
+      kill: ['Too far away? Not from me.', 'The chain bites deep.', 'Hmph. You thought you were out of reach.', 'Every link is a blade.', 'Reeled in.'],
+      death: ['The chain... snapped...?', 'Tangled... in my own...', 'Not... the alpha build...', 'This is but a scratch!'],
+      ult: 'Unbind, crimson serpent! SERPENT STORM!',
+      transform: 'Blade and soul become one! SCARLET SHOGUN FORM!',
+    },
+  },
   {
     id: 'cosmic', name: 'Stella Nova', title: 'Magical Girl of the Cosmos', icon: '✧', style: 'cosmic',
     color: 0xb59bff, hair: 0x2a2a7a, outfit: 0x1c1c5a, accent: 0xe8dcff, hp: 100, speed: 1.0,
@@ -1080,6 +1098,9 @@ function defShrine() {
     glowLav: glowMat(0xb99bff, 2.4),
     glowGold: glowMat(0xffc060, 2.6),
     beam: plainMat(0xc4303c, 0.4, 0.1),
+    sand: surf(shrineTex().sand, { tile: 3, rough: 1 }),
+    shoji: { ...surf(shrineTex().shoji, { tile: 2.4, rough: 0.9, emissive: 0xffc890, ei: 0.25 }), cast: false },
+    roofcap: surf(shrineTex().roof, { tile: 2, rough: 0.55, metal: 0.25 }),
   };
   L.add(-32, -1, -32, 32, 0, 32, 'floor');
   L.add(-33, 0, -33, 33, 16, -32, 'wall', { noNav: true });
@@ -1100,11 +1121,33 @@ function defShrine() {
     L.deco(-4.2, 5.2, sz * 10.6 - 0.35, 4.2, 5.6, sz * 10.6 + 0.35, 'beam');
     L.deco(-4.8, 6.0, sz * 10.6 - 0.45, 4.8, 6.4, sz * 10.6 + 0.45, 'beam');
   }
-  for (const sx of [-1, 1]) for (const sz of [-1, 1]) L.add(sx * 14 - 1.25, 0, sz * 14 - 1.25, sx * 14 + 1.25, 13, sz * 14 + 1.25, 'pillar', { noNav: true });
+  // four great sakura trees (their trunks are solid; you can still perch up in the blossom)
+  L.trees = [];
+  for (const sx of [-1, 1]) for (const sz of [-1, 1]) { L.add(sx * 14 - 1.0, 0, sz * 14 - 1.0, sx * 14 + 1.0, 13, sz * 14 + 1.0, 'trunkC', { noNav: true }); L.trees.push([sx * 14, sz * 14]); }
   // verandas
   L.add(25, 0, -18, 32, 5, 18, 'wood'); L.stairs('z', 26, 31, 18, 1, 0, 5, 0.7);
   L.add(-32, 0, -18, -25, 5, 18, 'wood'); L.stairs('z', -31, -26, -18, -1, 0, 5, 0.7);
   L.pad(19, 0, 0, 28.5, 5, 0); L.pad(-19, 0, 0, -28.5, 5, 0);
+  // the verandas become shrine halls: lacquered posts holding up a tiled roof, shoji screens along the back
+  for (const sx of [-1, 1]) for (const z of [-17.6, -9, 9, 17.6]) L.add(sx * 25.22 - 0.22, 5, z - 0.22, sx * 25.22 + 0.22, 12.4, z + 0.22, 'pillar', { noNav: true });
+  for (const sx of [-1, 1]) L.deco(Math.min(sx * 25.6, sx * 24.85), 11.95, -19.4, Math.max(sx * 25.6, sx * 24.85), 12.45, 19.4, 'beam');
+  L.deco(31.8, 5, -18, 31.97, 12.2, 18, 'shoji'); L.deco(-31.97, 5, -18, -31.8, 12.2, 18, 'shoji');
+  // the compound walls get a tiled roof cap and timber posts
+  L.deco(-33.6, 16, -33.6, 33.6, 16.7, -31.3, 'roofcap'); L.deco(-33.6, 16, 31.3, 33.6, 16.7, 33.6, 'roofcap');
+  L.deco(-33.6, 16, -31.3, -31.3, 16.7, 31.3, 'roofcap'); L.deco(31.3, 16, -31.3, 33.6, 16.7, 31.3, 'roofcap');
+  for (let k = -28; k <= 28; k += 8) {
+    if (Math.abs(k) > 6) { L.deco(k - 0.25, 0, -31.98, k + 0.25, 16, -31.78, 'wood'); L.deco(k - 0.25, 0, 31.78, k + 0.25, 16, 31.98, 'wood'); }
+    if (Math.abs(k) > 18) { L.deco(-31.98, 0, k - 0.25, -31.78, 16, k + 0.25, 'wood'); L.deco(31.78, 0, k - 0.25, 31.98, 16, k + 0.25, 'wood'); }
+  }
+  // zen gardens of raked sand and boulders (x, z, _, width, height, depth)
+  L.sand = [[-19.5, -31.5, -11, -23.8], [11, 23.8, 19.5, 31.5]];
+  for (const [x0, z0, x1, z1] of L.sand) L.deco(x0, 0, z0, x1, 0.06, z1, 'sand');
+  L.rocks = [[-16.5, -28.5, 0, 2.6, 1.9, 2.0], [-13, -26, 0, 1.3, 0.9, 1.1], [-17.8, -25.6, 0, 1.0, 0.7, 0.9], [15.5, 28, 0, 2.4, 2.1, 2.2], [12.8, 26, 0, 1.2, 0.8, 1.2], [17.6, 25.4, 0, 1.1, 1.0, 0.9]];
+  for (const [x, z, , w, h, d] of L.rocks) L.add(x - w * 0.42, 0, z - d * 0.42, x + w * 0.42, h * 0.92, z + d * 0.42, 'rockC', { noNav: true });
+  // stone lanterns by the torii, and a waterfall pouring into a koi pond on the north wall
+  L.toro = [[-5.4, -12.6], [5.4, -12.6], [-5.4, 12.6], [5.4, 12.6]];
+  for (const [x, z] of L.toro) L.add(x - 0.4, 0, z - 0.4, x + 0.4, 2.4, z + 0.4, 'rockC', { noNav: true });
+  L.fall = { x: 0 };
   // hedges
   L.add(-10, 0, -22, 10, 1.3, -21, 'hedge'); L.add(-10, 0, 21, 10, 1.3, 22, 'hedge');
   L.add(-20, 0, 8, -19, 2.6, 16, 'hedge'); L.add(19, 0, -16, 20, 2.6, -8, 'hedge');
@@ -1442,21 +1485,256 @@ function skyDome(top, mid, bot, sunDir, sunColor, sunSize) {
   m.userData.isSky = true;
   return m;
 }
-function sakuraTree(x, z, s = 1) {
-  const g = new THREE.Group();
-  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.5 * s, 0.9 * s, 12 * s, 8), new THREE.MeshStandardMaterial({ color: 0x5a3a33, roughness: 0.9 }));
-  trunk.position.y = 6 * s;
-  g.add(trunk);
-  const blossom = new THREE.MeshStandardMaterial({ color: 0xffb3d6, roughness: 0.8, emissive: 0xff70b0, emissiveIntensity: 0.12, flatShading: true });
-  for (let i = 0; i < 9; i++) {
-    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(2.6, 4.2) * s, 1), blossom);
-    b.position.set(rand(-4, 4) * s, rand(12, 17) * s, rand(-4, 4) * s);
-    b.castShadow = true;
-    g.add(b);
+/* ---------------- Sakura Shrine dressing: trees, halls, bells, gardens, a waterfall ---------------- */
+let SHRINE_TEX = null;
+function shrineTex() {
+  if (SHRINE_TEX) return SHRINE_TEX;
+  SHRINE_TEX = {
+    sand: canvasTex((g, s) => { // raked gravel: soft parallel furrows
+      speckle(g, s, '#ece2cf', 16);
+      for (let y = 0; y < s; y += 8) {
+        g.fillStyle = 'rgba(150,125,95,0.22)'; g.fillRect(0, y, s, 2);
+        g.fillStyle = 'rgba(255,255,245,0.35)'; g.fillRect(0, y + 3, s, 2);
+      }
+    }),
+    roof: canvasTex((g, s) => { // rows of dark kawara tiles
+      g.fillStyle = '#3d4152'; g.fillRect(0, 0, s, s);
+      for (let x = 0; x < s; x += 16) {
+        const gr = g.createLinearGradient(x, 0, x + 16, 0);
+        gr.addColorStop(0, '#2a2d3a'); gr.addColorStop(0.5, '#5d6278'); gr.addColorStop(1, '#2a2d3a');
+        g.fillStyle = gr; g.fillRect(x, 0, 16, s);
+      }
+      for (let y = 0; y < s; y += 32) { g.fillStyle = 'rgba(0,0,0,0.35)'; g.fillRect(0, y, s, 3); }
+    }),
+    shoji: canvasTex((g, s) => { // glowing paper screens in a wooden lattice
+      g.fillStyle = '#fff3dc'; g.fillRect(0, 0, s, s);
+      g.fillStyle = '#5a3a26';
+      for (let x = 0; x <= s; x += s / 4) g.fillRect(x - 3, 0, 6, s);
+      for (let y = 0; y <= s; y += s / 6) g.fillRect(0, y - 2, s, 4);
+      g.fillRect(0, s * 0.83, s, s * 0.17);
+      g.fillStyle = '#7a5236'; g.fillRect(0, 0, 8, s); g.fillRect(s - 8, 0, 8, s);
+    }),
+    bark: canvasTex((g, s) => {
+      speckle(g, s, '#5a3d36', 22);
+      for (let i = 0; i < 60; i++) { g.fillStyle = `rgba(${rand(20, 60)},${rand(10, 30)},${rand(10, 30)},0.5)`; g.fillRect(rand(0, s), 0, rand(1, 4), s); }
+      for (let i = 0; i < 18; i++) { g.fillStyle = 'rgba(150,120,110,0.35)'; g.fillRect(0, rand(0, s), s, rand(1, 3)); }
+    }),
+    stone: canvasTex((g, s) => {
+      speckle(g, s, '#8e8a8c', 40);
+      for (let i = 0; i < 40; i++) { g.fillStyle = `rgba(90,130,70,${rand(0.1, 0.35)})`; g.beginPath(); g.arc(rand(0, s), rand(0, s), rand(4, 18), 0, Math.PI * 2); g.fill(); }
+    }),
+    fall: canvasTex((g, s) => { // streaks of falling water
+      g.clearRect(0, 0, s, s);
+      for (let i = 0; i < 140; i++) {
+        const x = rand(0, s), w = rand(1, 5), l = rand(20, 120), y = rand(-l, s);
+        const gr = g.createLinearGradient(0, y, 0, y + l);
+        gr.addColorStop(0, 'rgba(255,255,255,0)'); gr.addColorStop(0.5, `rgba(${rand(200, 255)},${rand(235, 255)},255,${rand(0.4, 0.9)})`); gr.addColorStop(1, 'rgba(255,255,255,0)');
+        g.fillStyle = gr; g.fillRect(x, y, w, l); g.fillRect(x, y + s, w, l); g.fillRect(x, y - s, w, l);
+      }
+    }),
+    pond: canvasTex((g, s) => { // shimmering caustics
+      g.fillStyle = '#3aa6c8'; g.fillRect(0, 0, s, s);
+      g.strokeStyle = 'rgba(200,250,255,0.35)'; g.lineWidth = 2;
+      for (let i = 0; i < 40; i++) { g.beginPath(); g.ellipse(rand(0, s), rand(0, s), rand(8, 30), rand(4, 14), rand(0, 3), 0, Math.PI * 2); g.stroke(); }
+    }),
+  };
+  return SHRINE_TEX;
+}
+const shrineStd = (map, o = {}) => new THREE.MeshStandardMaterial({ map, color: o.color ?? 0xffffff, roughness: o.r ?? 0.8, metalness: o.m ?? 0.05, emissive: o.e ?? 0x000000, emissiveIntensity: o.ei ?? 1, side: o.side ?? THREE.FrontSide, flatShading: !!o.flat, transparent: !!o.opacity, opacity: o.opacity ?? 1 });
+function rockMesh(w, h, d, mat) { // a lumpy boulder that fills a w×h×d box
+  const geo = new THREE.IcosahedronGeometry(1, 1), p = geo.attributes.position;
+  for (let i = 0; i < p.count; i++) { const k = rand(0.82, 1.12); p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); }
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, mat);
+  m.scale.set(w / 2, h / 2, d / 2);
+  m.castShadow = m.receiveShadow = true;
+  return m;
+}
+const BLOSSOM_MATS = [];
+function sakuraTree(x, z, s = 1, y0 = 0) { // a gnarled trunk, spreading branches and a cloud of blossom
+  const T = shrineTex();
+  if (!BLOSSOM_MATS.length) for (const [c, e] of [[0xffb3d6, 0xff70b0], [0xffd0e4, 0xff8fc0], [0xfff0f6, 0xffb0d0]]) BLOSSOM_MATS.push(new THREE.MeshStandardMaterial({ color: c, roughness: 0.8, emissive: e, emissiveIntensity: 0.14, flatShading: true }));
+  const g = new THREE.Group(), barkM = shrineStd(T.bark, { r: 0.95 });
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.55 * s, 1.0 * s, 10 * s, 9), barkM);
+  trunk.position.y = 5 * s; trunk.rotation.z = rand(-0.08, 0.08); trunk.castShadow = true; g.add(trunk);
+  for (let i = 0; i < 4; i++) { // branches fanning out of the crown
+    const a = (i / 4) * Math.PI * 2 + rand(-0.4, 0.4), len = rand(4, 6) * s;
+    const br = new THREE.Mesh(new THREE.CylinderGeometry(0.2 * s, 0.45 * s, len, 7), barkM);
+    br.position.set(Math.cos(a) * len * 0.35, 9.5 * s + len * 0.3, Math.sin(a) * len * 0.35);
+    br.rotation.set(Math.sin(a) * 0.9, 0, -Math.cos(a) * 0.9); br.castShadow = true; g.add(br);
   }
-  g.position.set(x, 0, z);
+  for (let i = 0; i < 14; i++) {
+    const a = rand(0, Math.PI * 2), r = rand(0, 5) * s;
+    const b = new THREE.Mesh(new THREE.IcosahedronGeometry(rand(2.2, 3.6) * s, 1), pick(BLOSSOM_MATS));
+    b.position.set(Math.cos(a) * r, rand(11, 15.5) * s - r * 0.25, Math.sin(a) * r);
+    b.scale.y = 0.75; b.castShadow = true; g.add(b);
+  }
+  g.position.set(x, y0, z);
+  g.rotation.y = rand(0, Math.PI * 2);
   return g;
 }
+function shrineRoof(group, x0, x1, z0, z1, yEave, yRidge, mat) { // a lean-to roof with upturned eaves, sloping up to the wall
+  const dir = Math.sign(x1 - x0), w = Math.abs(x1 - x0);
+  const sh = new THREE.Shape();
+  sh.moveTo(0, 0.25); sh.quadraticCurveTo(w * 0.15, -0.15, w * 0.45, (yRidge - yEave) * 0.42);
+  sh.quadraticCurveTo(w * 0.8, (yRidge - yEave) * 0.85, w, yRidge - yEave);
+  sh.lineTo(w, yRidge - yEave + 0.45); sh.quadraticCurveTo(w * 0.8, (yRidge - yEave) * 0.85 + 0.45, w * 0.45, (yRidge - yEave) * 0.42 + 0.42);
+  sh.quadraticCurveTo(w * 0.15, 0.3, 0, 0.6); sh.lineTo(0, 0.25);
+  const geo = new THREE.ExtrudeGeometry(sh, { depth: z1 - z0, bevelEnabled: false, curveSegments: 10 });
+  const uv = geo.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 0.25, uv.getY(i) * 0.25);
+  const m = new THREE.Mesh(geo, mat);
+  m.position.set(x0, yEave, z0);
+  if (dir < 0) { m.scale.x = -1; m.material = mat.clone(); m.material.side = THREE.DoubleSide; }
+  m.castShadow = m.receiveShadow = true;
+  group.add(m);
+}
+function dressShrine(L, group) {
+  const T = shrineTex();
+  const stone = shrineStd(T.stone, { r: 0.95, flat: true }), lacquer = new THREE.MeshStandardMaterial({ color: 0xc4303c, roughness: 0.35 });
+  const roofM = shrineStd(T.roof, { r: 0.55, m: 0.25 }), gold = new THREE.MeshStandardMaterial({ color: 0xffd27a, roughness: 0.25, metalness: 0.9, emissive: 0x6a4a10, emissiveIntensity: 0.3 });
+  const add = (m, x, y, z) => { m.position.set(x, y, z); group.add(m); return m; };
+  // sakura trees: the four great trunks inside, and a grove beyond the walls whose crowns spill over them
+  for (const [x, z] of L.trees) group.add(sakuraTree(x, z, 1.15));
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2 + rand(-0.08, 0.08), r = rand(36, 44);
+    group.add(sakuraTree(Math.cos(a) * r, Math.sin(a) * r, rand(1.25, 1.7)));
+  }
+  // the two halls: roofs over the verandas, red lacquer beams, and hanging paper lanterns
+  shrineRoof(group, 23.8, 33, -19.6, 19.6, 12.2, 15.6, roofM);
+  shrineRoof(group, -23.8, -33, -19.6, 19.6, 12.2, 15.6, roofM);
+  for (const sx of [-1, 1]) for (const z of [-13, -4.5, 4.5, 13]) {
+    const lan = add(new THREE.Mesh(new THREE.SphereGeometry(0.45, 14, 10), new THREE.MeshStandardMaterial({ color: 0x3a0000, emissive: 0xff4a3a, emissiveIntensity: 2 })), sx * 25.7, 11.1, z);
+    lan.scale.y = 1.35;
+    add(new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.9, 4), lacquer), sx * 25.7, 11.9, z);
+  }
+  // east hall: a rope of shrine bells (suzu) and an offering box
+  const rope = new THREE.Group();
+  for (let k = 0; k < 2; k++) { const r = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 5.2, 6), new THREE.MeshStandardMaterial({ color: k ? 0xffffff : 0xd8202a, roughness: 0.8 })); r.position.set(k ? 0.06 : -0.06, 2.6, 0); r.rotation.z = k ? 0.02 : -0.02; rope.add(r); }
+  for (let k = 0; k < 3; k++) { const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 14, 10), gold); b.position.set((k - 1) * 0.34, 5.2, 0); rope.add(b); }
+  rope.position.set(26.3, 6.6, 0);
+  rope.userData.tick = (o, dt, t) => { o.rotation.x = Math.sin(t * 1.3) * 0.03; };
+  group.add(rope);
+  const box = add(new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 2.4), new THREE.MeshStandardMaterial({ color: 0x6a3a1e, roughness: 0.7 })), 31.2, 5.45, 0);
+  for (let k = 0; k < 6; k++) add(new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.04, 2.3), gold), 30.7 + k * 0.17, 5.92, 0);
+  box.castShadow = true;
+  // west hall: a great bronze temple bell with its striking log
+  const bellM = new THREE.MeshStandardMaterial({ color: 0x5a7a62, roughness: 0.45, metalness: 0.75, emissive: 0x1a2a20, emissiveIntensity: 0.3 });
+  const prof = [[0, 3.3], [0.55, 3.3], [0.8, 3.1], [0.95, 2.4], [1.0, 1.2], [1.12, 0.3], [1.22, 0], [1.1, 0]].map(([r, y]) => new THREE.Vector2(r, y));
+  const bell = new THREE.Group();
+  const shell = new THREE.Mesh(new THREE.LatheGeometry(prof, 28), bellM); shell.castShadow = true; bell.add(shell);
+  for (let row = 0; row < 3; row++) for (let k = 0; k < 16; k++) { const a = (k / 16) * Math.PI * 2, y = 2.75 - row * 0.28; const n = new THREE.Mesh(new THREE.SphereGeometry(0.07, 6, 4), bellM); n.position.set(Math.cos(a) * 0.86, y, Math.sin(a) * 0.86); bell.add(n); }
+  for (const y of [0.7, 1.9]) { const band = new THREE.Mesh(new THREE.TorusGeometry(1.03 + (y < 1 ? 0.05 : 0), 0.05, 6, 32), bellM); band.rotation.x = Math.PI / 2; band.position.y = y; bell.add(band); }
+  const hook = new THREE.Mesh(new THREE.TorusGeometry(0.25, 0.07, 6, 14), bellM); hook.position.y = 3.5; bell.add(hook);
+  bell.position.set(-28.6, 8.9, 0); group.add(bell);
+  add(new THREE.Mesh(new THREE.BoxGeometry(5.6, 0.45, 0.45), lacquer), -28.6, 12.6, 0); // the beam it hangs from
+  const log = add(new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 3, 10), new THREE.MeshStandardMaterial({ color: 0xb08a5a, roughness: 0.8 })), -25.9, 10.3, 0);
+  log.rotation.z = Math.PI / 2;
+  for (const dx of [-0.9, 0.9]) add(new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 2.2, 4), new THREE.MeshStandardMaterial({ color: 0xd8202a })), -25.9 + dx, 11.4, 0);
+  bell.userData.tick = (o, dt, t) => { o.rotation.z = Math.sin(t * 0.7) * 0.015; };
+  // zen gardens: raked furrows ringing each rock
+  for (const R of L.rocks) {
+    const rm = rockMesh(R[3], R[4], R[5], stone);
+    add(rm, R[0], R[4] / 2 - 0.1, R[1]);
+    rm.rotation.y = rand(0, 3);
+    for (let k = 1; k <= 4; k++) {
+      const rr = Math.max(R[3], R[5]) / 2 + k * 0.32;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(rr, 0.045, 4, 40), new THREE.MeshStandardMaterial({ color: 0xd8ccb4, roughness: 1 }));
+      ring.rotation.x = Math.PI / 2; ring.scale.z = 0.4;
+      add(ring, R[0], 0.075, R[1]);
+    }
+  }
+  for (const [x0, z0, x1, z1] of L.sand) { // a border of pebbles
+    const peb = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.16, 0), stone, 120);
+    const M = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = new THREE.Vector3();
+    let n = 0;
+    for (let t = 0; t < 1; t += 1 / 30) for (const [px, pz] of [[x0 + (x1 - x0) * t, z0], [x0 + (x1 - x0) * t, z1], [x0, z0 + (z1 - z0) * t], [x1, z0 + (z1 - z0) * t]]) {
+      if (n >= 120) break;
+      sc.setScalar(rand(0.8, 1.4)); q.setFromEuler(new THREE.Euler(rand(0, 3), rand(0, 3), 0));
+      peb.setMatrixAt(n++, M.compose(new THREE.Vector3(px, 0.1, pz), q, sc));
+    }
+    peb.count = n; peb.castShadow = true; group.add(peb);
+  }
+  // stone lanterns (tōrō) by the torii
+  for (const [x, z] of L.toro) {
+    const tg = new THREE.Group(), at = (m, y) => { m.position.y = y; return m; };
+    tg.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.55, 0.35, 6), stone), 0.17))
+    tg.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.2, 1.0, 8), stone), 0.85))
+    tg.add(at(new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.35, 0.2, 6), stone), 1.45))
+    tg.add(at(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 0.5), new THREE.MeshStandardMaterial({ color: 0x332211, emissive: 0xffa040, emissiveIntensity: 1.6 })), 1.78))
+    tg.add(at(new THREE.Mesh(new THREE.ConeGeometry(0.7, 0.55, 6), stone), 2.28))
+    tg.add(at(new THREE.Mesh(new THREE.SphereGeometry(0.13, 8, 6), stone), 2.62))
+    tg.traverse((o) => { o.castShadow = true; });
+    tg.position.set(x, 0, z); group.add(tg);
+  }
+  // gardens: blossoms tumbling over the hedges, and irises by the water
+  const flowerGeo = new THREE.IcosahedronGeometry(0.085, 0), cols = [0xff8fc8, 0xffffff, 0xd8a0ff, 0xffd76a, 0xff5a8a];
+  const fl = new THREE.InstancedMesh(flowerGeo, new THREE.MeshStandardMaterial({ roughness: 0.7, emissive: 0x401020, emissiveIntensity: 0.4, flatShading: true }), 1700);
+  let fn = 0; const FM = new THREE.Matrix4(), FC = new THREE.Color();
+  for (const b of L.boxes) {
+    if (b.mat !== 'hedge') continue;
+    const area = (b.maxX - b.minX) * (b.maxZ - b.minZ) + ((b.maxX - b.minX) + (b.maxZ - b.minZ)) * 2 * b.maxY;
+    for (let k = 0; k < area * 4 && fn < 1600; k++) {
+      const top = Math.random() < 0.55;
+      let x = rand(b.minX, b.maxX), y = b.maxY + 0.05, z = rand(b.minZ, b.maxZ);
+      if (!top) { y = rand(0.3, b.maxY); if (b.maxX - b.minX > b.maxZ - b.minZ) z = Math.random() < 0.5 ? b.minZ - 0.05 : b.maxZ + 0.05; else x = Math.random() < 0.5 ? b.minX - 0.05 : b.maxX + 0.05; }
+      FM.makeScale(1, 1, 1).setPosition(x, y, z); fl.setMatrixAt(fn, FM); fl.setColorAt(fn++, FC.set(pick(cols)));
+    }
+  }
+  for (let k = 0; k < 90 && fn < 1700; k++) { // irises around the pond
+    const side = Math.random() < 0.5 ? -1 : 1;
+    FM.makeScale(1, 1.5, 1).setPosition(side * rand(5.8, 7.6), rand(0.25, 0.8), rand(-31.6, -28)); fl.setMatrixAt(fn, FM); fl.setColorAt(fn++, FC.set(pick([0x7a5aff, 0xb08aff, 0xffffff])));
+  }
+  fl.count = fn; group.add(fl);
+  // the waterfall: tumbling out of a rocky cleft in the north wall into a koi pond
+  const W0 = L.fall;
+  for (const sx of [-1, 1]) for (let y = 0.6; y < 17; y += rand(1.6, 2.2)) { // a craggy cliff either side of the fall, widest at the base
+    const spread = 3 + (1 - y / 17) * 4.5;
+    for (let x = 3.1; x < 3.1 + spread; x += rand(1.6, 2.4)) {
+      const r = rockMesh(rand(2, 3), rand(1.8, 2.6), rand(1.0, 1.6), stone); r.rotation.set(rand(-0.3, 0.3), rand(0, 3), rand(-0.3, 0.3));
+      add(r, W0.x + sx * x, y, -31.7 + rand(0, 0.35));
+    }
+  }
+  for (let x = -3.5; x <= 3.5; x += 1.4) { const r = rockMesh(rand(1.8, 2.6), rand(1.4, 2), 1.8, stone); add(r, W0.x + x, 16.6 + rand(0, 0.5), -32); } // the lip it pours over
+  const fallMat = new THREE.MeshBasicMaterial({ map: T.fall, color: 0xe8fbff, transparent: true, opacity: 0.95, depthWrite: false, side: THREE.DoubleSide });
+  const fallMat2 = fallMat.clone(); fallMat2.map = T.fall.clone(); fallMat2.map.needsUpdate = true; fallMat2.blending = THREE.AdditiveBlending; fallMat2.opacity = 0.5;
+  for (const [mat, dz, sp] of [[fallMat, 0, 1.4], [fallMat2, 0.12, 2.3]]) {
+    mat.map.repeat.set(1.5, 2);
+    const sheet = add(new THREE.Mesh(new THREE.PlaneGeometry(5.6, 16.6), mat), W0.x, 8.2, -31.6 + dz);
+    sheet.userData.tick = (o, dt) => { mat.map.offset.y += dt * sp; };
+  }
+  const back = add(new THREE.Mesh(new THREE.PlaneGeometry(5.8, 16.6), new THREE.MeshStandardMaterial({ color: 0x5ab8d8, roughness: 0.15, metalness: 0.2, emissive: 0x1a5a78, emissiveIntensity: 0.5 })), W0.x, 8.2, -31.85);
+  back.receiveShadow = true;
+  const pondTex = T.pond; pondTex.repeat.set(2, 1);
+  const pond = add(new THREE.Mesh(new THREE.PlaneGeometry(12, 3.6), new THREE.MeshStandardMaterial({ map: pondTex, color: 0xb8f0ff, roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.92, emissive: 0x0a3a50, emissiveIntensity: 0.4 })), W0.x, 0.05, -30.2);
+  pond.rotation.x = -Math.PI / 2;
+  pond.userData.tick = (o, dt, t) => { pondTex.offset.x = Math.sin(t * 0.3) * 0.05; pondTex.offset.y += dt * 0.03; };
+  const rim = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.35, 0), stone, 40); let rn = 0;
+  for (let k = 0; k <= 16; k++) { const x = -6.2 + k * 0.775; rim.setMatrixAt(rn++, FM.compose(new THREE.Vector3(W0.x + x, 0.15, -28.25 + rand(-0.1, 0.1)), new THREE.Quaternion().setFromEuler(new THREE.Euler(rand(0, 3), rand(0, 3), 0)), new THREE.Vector3(1.2, 0.7, 1))); }
+  for (const sx of [-1, 1]) for (let k = 0; k < 5; k++) rim.setMatrixAt(rn++, FM.compose(new THREE.Vector3(W0.x + sx * 6.2, 0.15, -28.6 - k * 0.75), new THREE.Quaternion(), new THREE.Vector3(1, 0.7, 1.2)));
+  rim.count = rn; rim.castShadow = true; group.add(rim);
+  const koi = [];
+  for (let k = 0; k < 4; k++) {
+    const f = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 8), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xff7a2a : 0xffffff, roughness: 0.4 })); body.scale.set(0.6, 0.45, 1.6); f.add(body);
+    const spot = new THREE.Mesh(new THREE.SphereGeometry(0.1, 8, 6), new THREE.MeshStandardMaterial({ color: k % 2 ? 0xffffff : 0xff4a1a })); spot.position.set(0, 0.05, 0.08); spot.scale.set(0.9, 0.6, 1.2); f.add(spot);
+    const tail = new THREE.Mesh(new THREE.ConeGeometry(0.12, 0.3, 4), body.material); tail.rotation.x = -Math.PI / 2; tail.position.z = 0.38; f.add(tail);
+    koi.push({ f, ph: rand(0, 6), sp: rand(0.35, 0.6), r: rand(1.2, 3.8) }); group.add(f);
+  }
+  const koiHost = add(new THREE.Object3D(), 0, 0, 0);
+  koiHost.userData.tick = (o, dt, t) => {
+    for (const K of koi) {
+      const a = t * K.sp + K.ph;
+      K.f.position.set(W0.x + Math.cos(a) * K.r, 0.0, -30.2 + Math.sin(a) * 1.1);
+      K.f.rotation.y = -a; K.f.children[2].rotation.y = Math.sin(t * 8 + K.ph) * 0.5;
+    }
+    if (G.state !== 'paused' && Math.random() < 0.8) { // spray and mist where the fall meets the pond
+      spawnPart(tv.set(W0.x + rand(-2.7, 2.7), 0.2, -31.2), bv.set(rand(-1.5, 1.5), rand(1.5, 4), rand(0.5, 2.5)), rand(0.4, 0.8), rand(0.06, 0.14), Math.random() < 0.7 ? 0xffffff : 0xbff4ff, 0.6);
+    }
+  };
+  const mist = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xe8fbff, transparent: true, opacity: 0.35, depthWrite: false }));
+  mist.scale.set(9, 3.5, 1); add(mist, W0.x, 1.2, -30.4);
+}
+
 function envShrine(L, group) {
   scene.fog = new THREE.Fog(0xffc2d8, 70, 220);
   const sunDir = new THREE.Vector3(-0.6, 0.35, -0.5);
@@ -1475,10 +1753,7 @@ function envShrine(L, group) {
     lan.position.set(x, y, z);
     group.add(lan);
   }
-  for (let i = 0; i < 14; i++) {
-    const a = (i / 14) * Math.PI * 2 + rand(-0.1, 0.1), r = rand(38, 46);
-    group.add(sakuraTree(Math.cos(a) * r, Math.sin(a) * r, rand(1, 1.35)));
-  }
+  dressShrine(L, group);
 }
 function envSkyPalace(L, group) {
   scene.fog = new THREE.Fog(0x2a2050, 80, 320);
@@ -2009,6 +2284,24 @@ function buildViewWeapon(id) {
     cloud.position.z = -0.32; g.add(cloud);
     g.userData.spin = [mn];
     muzzles.push(new THREE.Vector3(0, 0, -0.38));
+  } else if (id === 'chainblade') { // a katana of linked plates; the links unlock when she whips it
+    const k = new THREE.Group(), segs = new THREE.Group(), steel = std(0xdcdce6, { r: 0.18, m: 0.95 }), seam = glow(c.main.color, 2.6);
+    for (let q = 0; q < 8; q++) {
+      const z = -0.15 - q * 0.11, w = 1 - q * 0.04;
+      segs.add(mesh(new THREE.BoxGeometry(0.016, 0.058 * w, 0.096), steel, 0, 0, z));
+      segs.add(mesh(new THREE.BoxGeometry(0.02, 0.07 * w, 0.012), seam, 0, 0, z - 0.054)); // glowing joints between the plates
+      const tooth = mesh(new THREE.ConeGeometry(0.012, 0.04, 4), steel, 0, -0.034 * w, z + 0.02); tooth.rotation.x = Math.PI; segs.add(tooth);
+    }
+    const tip = mesh(new THREE.ConeGeometry(0.03, 0.16, 4), steel, 0, 0, -1.07); tip.rotation.x = -Math.PI / 2; tip.scale.x = 0.5; segs.add(tip);
+    segs.add(mesh(new THREE.BoxGeometry(0.006, 0.006, 0.9), seam, 0, 0.03, -0.58)); // the chain's core wire, glowing along the spine
+    k.add(segs);
+    k.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 6), std(0x3a3a44, { m: 0.9, r: 0.3 }), 0, 0, -0.07).rotateX(Math.PI / 2)); // the reel guard
+    k.add(mesh(new THREE.TorusGeometry(0.05, 0.01, 6, 16), glow(c.main.color, 2), 0, 0, -0.07));
+    k.add(zStick(0.022, 0.22, std(0x2a1018, { r: 0.7 }), 0.06));
+    k.rotation.set(0.9, 0, -0.3);
+    g.add(k);
+    g.userData.blade = k; g.userData.chainSegs = segs;
+    muzzles.push(new THREE.Vector3(0, 0.3, -0.6));
   } else {
     const k = new THREE.Group();
     k.add(mesh(new THREE.BoxGeometry(0.014, 0.055, 0.95), std(0xeeeef4, { r: 0.15, m: 0.95 }), 0, 0, -0.55));
@@ -2232,6 +2525,15 @@ function buildHandProp(id) {
     g.add(yStick(0.022, 0.7, std(0xfff4d0, { m: 0.6 }), -0.88));
     const sun = mesh(GEO.star, glow(0xffe08a, 3), 0, -1.3, 0); sun.scale.setScalar(0.13); sun.rotation.x = Math.PI / 2; g.add(sun);
     g.add(mesh(new THREE.TorusGeometry(0.13, 0.015, 6, 24), glow(0xffffff, 2.4), 0, -1.3, 0));
+  } else if (id === 'chainblade') {
+    g.add(yStick(0.025, 0.22, std(0x2a1018), -0.6));
+    g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.03, 6), std(0x3a3a44, { m: 0.9 }), 0, -0.72, 0));
+    const segs = new THREE.Group();
+    for (let q = 0; q < 8; q++) {
+      segs.add(mesh(new THREE.BoxGeometry(0.018, 0.11, 0.06), std(0xdcdce6, { r: 0.18, m: 0.95 }), 0, -0.8 - q * 0.122, 0));
+      segs.add(mesh(new THREE.BoxGeometry(0.022, 0.012, 0.07), glow(c.main.color, 2.2), 0, -0.862 - q * 0.122, 0));
+    }
+    g.add(segs); g.userData.chainSegs = segs;
   } else {
     g.add(yStick(0.025, 0.22, std(0x7a1020), -0.6));
     g.add(mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.02, 12), std(0xffd76a, { m: 0.8 }), 0, -0.72, 0));
@@ -2261,8 +2563,8 @@ function makeGirl(c) {
     legs.push(leg);
   }
   const skirtMat = outfit.clone(); skirtMat.side = THREE.DoubleSide; flashMats.push(skirtMat);
-  g.add(mesh(new THREE.CylinderGeometry(0.17, c.id === 'sword' ? 0.38 : 0.48, 0.46, 18, 1, true), skirtMat, 0, 0.86, 0));
-  const frill = mesh(new THREE.TorusGeometry(c.id === 'sword' ? 0.37 : 0.47, 0.04, 6, 24), c.id === 'guns' ? accent : white, 0, 0.64, 0); frill.rotation.x = Math.PI / 2;
+  g.add(mesh(new THREE.CylinderGeometry(0.17, isAkane(c) ? 0.38 : 0.48, 0.46, 18, 1, true), skirtMat, 0, 0.86, 0));
+  const frill = mesh(new THREE.TorusGeometry(isAkane(c) ? 0.37 : 0.47, 0.04, 6, 24), c.id === 'guns' ? accent : white, 0, 0.64, 0); frill.rotation.x = Math.PI / 2;
   g.add(frill, mesh(new THREE.CylinderGeometry(0.16, 0.19, 0.42, 12), outfit, 0, 1.28, 0));
   for (const sx of [-1, 1]) { const b = mesh(GEO.cube, accent, sx * 0.07, 1.38, -0.17); b.scale.set(0.12, 0.08, 0.04); b.rotation.z = sx * 0.4; g.add(b); }
   const emblem = c.id === 'love' ? GEO.heart : c.id === 'lightning' ? GEO.bolt : GEO.star;
@@ -2779,7 +3081,7 @@ function makeGirl(c) {
   bubble.scale.y = 1.05; bubble.visible = false;
   const parry = mesh(new THREE.TorusGeometry(0.75, 0.05, 6, 32), basic(0xff3a3a, { opacity: 0.8, add: true }), 0, 1.0, 0);
   parry.rotation.x = Math.PI / 2; parry.visible = false;
-  const ward = mesh(new THREE.SphereGeometry(1.05, 18, 12), basic(c.id === 'sword' ? 0xff3a4a : 0xffd76a, { opacity: 0.18, add: true }), 0, 0.95, 0);
+  const ward = mesh(new THREE.SphereGeometry(1.05, 18, 12), basic(isAkane(c) ? 0xff3a4a : 0xffd76a, { opacity: 0.18, add: true }), 0, 0.95, 0);
   ward.scale.y = 1.1; ward.visible = false;
   const ice = mesh(new THREE.BoxGeometry(1.1, 2.1, 1.1), new THREE.MeshStandardMaterial({ color: 0xcff4ff, emissive: 0x5ab8ff, emissiveIntensity: 0.3, roughness: 0.05, transparent: true, opacity: 0.55 }), 0, 1.0, 0);
   ice.visible = false;
@@ -3014,6 +3316,7 @@ function updateVM(dt, p) {
     const parry = p.st.parry > 0 ? 1 : 0;
     VM.impact = Math.max(0, (VM.impact || 0) - dt * 6);
     const bl = w.group.userData.blade;
+    if (w.group.userData.chainSegs) w.group.userData.chainSegs.visible = !(p.whipT > G.time);
     bl.rotation.set(0.9 - lift * 1.3 + parry * 0.6 - VM.impact * 0.25, d * sw * 0.9 + parry * -0.6, -0.3 - d * sw * 1.2 + parry * 1.6);
     w.group.position.x = -d * sw * 0.28 - parry * 0.2;
     w.group.position.y = lift * 0.06;
@@ -3108,6 +3411,7 @@ function spawnActor(a) {
   burst(new THREE.Vector3(a.pos.x, a.pos.y + 1, a.pos.z), 30, 5, 'rainbow', 0.8, 0.1);
   playAt('pickup', a, 0.6);
 }
+function isAkane(c) { return !!c && (c.id === 'sword' || c.id === 'chainblade'); }
 const isEnemy = (a, b) => b.alive && a.team !== b.team;
 const isFoe = (a) => !!(a.mob || a.rival); // nightmares and rival girls in Shrine Defense
 
@@ -3932,7 +4236,7 @@ function explode(at, owner, dmg, radius, knock, exclude, cfg) {
 }
 function charm(t, dur, by) {
   if (!t.alive || t === by || t.st.parry > 0 || t.st.blinkInv > 0 || t.st.transforming > 0 || t.st.form > 0) return;
-  if (t.char.id === 'sword') dur *= 0.5; // Unshakeable
+  if (isAkane(t.char)) dur *= 0.5; // Unshakeable
   if (t.st.charm <= 0) playAt('charm', t, 0.7);
   t.st.charm = Math.max(t.st.charm, dur);
   t.st.charmBy = by;
@@ -4073,7 +4377,7 @@ function passiveAfter(A, t, dealt, src) {
   const id = A.char.id, main = src === A.char.main;
   passiveAfter2(A, t, dealt, src);
   p3After(A, t, dealt, src);
-  if (id === 'sword') {
+  if (id === 'sword' || id === 'chainblade') {
     healActor(A, dealt * 0.2);
     if (main) giveWard(A, 10, 4, 70);
   } else if (id === 'water' && main) t.st.soak = 1.5;
@@ -4589,7 +4893,7 @@ function root(o, dur) {
 }
 function sleep(o, dur) {
   if (!o.alive || o.tower || (o.mob && (o.mob.boss || o.mob.totem || o.mob.construct)) || o.st.transforming > 0) return;
-  if (o.rival || (o.mob && o.mob.mini) || (o.char && o.char.id === 'sword')) dur *= 0.5;
+  if (o.rival || (o.mob && o.mob.mini) || isAkane(o.char)) dur *= 0.5;
   if (o.st.sleep <= 0) { burst(centerOf(o, tC), 14, 3, [0xe8e0ff, 0x8a9aff], 0.6, 0.1); playAt('bubble', o, 0.5); }
   o.st.sleep = Math.max(o.st.sleep, dur);
   o.st.sleepGrace = 0.4;
@@ -6212,7 +6516,7 @@ function updateGirlMesh(b, dt) {
   m.legs[1].rotation.x = b.grounded ? -swing : -0.2;
   if (b.char.id === 'guns') { m.arms[0].rotation.x = Math.PI / 2 + b.pitch; m.arms[0].rotation.z = 0.1; }
   else { m.arms[0].rotation.x = -swing * 0.6; m.arms[0].rotation.z = b.grounded ? -0.1 : -0.8; }
-  m.arms[1].rotation.x = Math.PI / 2 + b.pitch - (b.char.id === 'sword' && b.cd > b.char.main.rate * 0.6 ? 1.2 : 0);
+  m.arms[1].rotation.x = Math.PI / 2 + b.pitch - (isAkane(b.char) && b.cd > b.char.main.rate * 0.6 ? 1.2 : 0);
   m.arms[1].rotation.z = S.parry > 0 ? 0.9 : 0;
   m.head.rotation.x = -b.pitch * 0.4;
   if (S.transforming > 0) { m.arms[0].rotation.z = -2.6; m.arms[1].rotation.x = Math.PI; }
@@ -10730,6 +11034,7 @@ function clearActors() {
   for (const w of G.walls) scene.remove(w.m);
   for (const c of G.candies) scene.remove(c.g);
   W.boxes = W.boxes.filter((b) => !b.temp);
+  if (typeof clearWhips === 'function') clearWhips();
   for (const T of FX.temps) scene.remove(T.m);
   FX.temps = [];
   if (G.def) G.def.meshes.forEach((m) => scene.remove(m));
@@ -10769,7 +11074,7 @@ function startMatch() {
   G.player = makeActor(mine, true);
   G.actors.push(G.player);
   setViewWeapon(mine.id);
-  const pool = G.mode === 'defense' ? CHARS : [...CHARS, ...RIVAL_DEFS, ...(settings.cheatDawn ? [DAWN_PC] : [])];
+  const pool = G.mode === 'defense' ? CHARS.filter((c) => !c.alpha) : [...CHARS.filter((c) => !c.alpha), ...RIVAL_DEFS, ...(settings.cheatDawn ? [DAWN_PC] : [])];
   const others = pool.filter((c) => c !== mine).sort(() => Math.random() - 0.5);
   const roster = [...others, mine, ...others];
   const used = {};
@@ -10854,6 +11159,7 @@ function update(dt) {
   G.time += dt;
   G.matchTime += dt;
   const t = G.time;
+  updateWhips(dt);
   for (const a of G.actors) {
     a.cd -= dt;
     a.padCd -= dt;
@@ -10985,7 +11291,7 @@ function updateHUD(dt) {
   // status line + tint
   const active = STATUS_LOOK.filter(([k]) => S[k] > 0);
   const chips = active.map(([k, label, col]) => `<span style="color:${col};margin:0 8px">${label} ${S[k].toFixed(1)}s</span>`);
-  if (S.shield > 0) chips.push(`<span style="color:${c.id === 'sword' ? '#ff5a6a' : '#ffd76a'};margin:0 8px">${c.id === 'sword' ? 'CRIMSON WARD' : 'WARD'} ${Math.ceil(S.shield)}</span>`);
+  if (S.shield > 0) chips.push(`<span style="color:${isAkane(c) ? '#ff5a6a' : '#ffd76a'};margin:0 8px">${isAkane(c) ? 'CRIMSON WARD' : 'WARD'} ${Math.ceil(S.shield)}</span>`);
   if (S.soak > 0) chips.push(`<span style="color:#5fc8ff;margin:0 8px">SOAKED</span>`);
   if (c.id === 'summon') chips.push(`<span style="color:#8ff0c0;margin:0 8px">❀ FAMILIARS ${familiarsOf(p).length}</span>`);
   if (S.chill > 0 && S.frozen <= 0) chips.push(`<span style="color:#bff4ff;margin:0 8px">CHILL ${'❄'.repeat(S.chill)}</span>`);
@@ -11475,6 +11781,179 @@ function touchAimAssist(p, dt) { // thumbs aren't mice: while firing, gently pul
 }
 if (IS_TOUCH) setupTouch();
 
+/* ---------------- ALPHA: Akane's chain sword ---------------- */
+// Her katana is a string of blade plates on a glowing wire. Locked, it's a normal sword (her left click).
+// Unlocked, it becomes a whip that sweeps a wide horizontal arc, or whirls all the way around her for the ult.
+SK.whipLash = { dmg: 32, knock: 7, color: 0xff2a4a, verb: 'lashed' };
+SK.chainSnare = { dmg: 28, color: 0xff2a4a, verb: 'reeled in' };
+SK.serpentStorm = { dmg: 34, knock: 9, color: 0xff2a4a, verb: 'shredded' };
+const CHAIN = {
+  link: new THREE.OctahedronGeometry(0.15, 0),
+  tip: new THREE.ConeGeometry(0.16, 0.7, 4),
+  steel: new THREE.MeshStandardMaterial({ color: 0xf0f0f8, metalness: 0.85, roughness: 0.15, emissive: 0xff2a4a, emissiveIntensity: 0.35 }),
+  glow: new THREE.MeshBasicMaterial({ color: 0xff2a4a, toneMapped: false }),
+  wire: new THREE.MeshBasicMaterial({ color: 0xff6a7a, toneMapped: false }),
+  wireGeo: new THREE.CylinderGeometry(0.04, 0.04, 1, 5, 1, true).rotateX(Math.PI / 2),
+};
+CHAIN.glow.color.multiplyScalar(2.2);
+const WHIPS = []; // live chain whips: they deal damage, so they run on the game clock (pauses, hit-stop), not the effects clock
+function updateWhips(dt) {
+  for (let i = WHIPS.length - 1; i >= 0; i--) {
+    const W = WHIPS[i];
+    W.life -= dt;
+    if (W.life <= 0) { scene.remove(W.g); WHIPS.splice(i, 1); continue; }
+    W.update(W.g, 1 - W.life / W.max, dt);
+  }
+}
+function clearWhips() { for (const W of WHIPS) scene.remove(W.g); WHIPS.length = 0; }
+function setChainOut(a, on) { // hide the locked blade (viewmodel and the 3D model's hand) while the chain is out
+  if (!a.mesh) return;
+  const prop = a.mesh.arms && a.mesh.arms[1].children.find((c) => c.userData.chainSegs);
+  if (prop) prop.userData.chainSegs.visible = !on;
+}
+// opts: span (radians swept), dur, R (reach), dmg src, start angle; the sweep is in the caster's horizontal plane
+function chainWhip(a, o) {
+  const N = 26, mirror = o.mirror, yaw = a.yaw, id = G.matchId;
+  const g = new THREE.Group();
+  const links = [];
+  for (let i = 0; i < N; i++) {
+    const m = new THREE.Mesh(CHAIN.link, i % 3 === 2 ? CHAIN.glow : CHAIN.steel);
+    const sz = 0.55 + 0.6 * (i / N); // thin at the hilt, heavy blade plates out at the tip
+    m.scale.set(sz, sz * 0.6, sz * 1.6);
+    g.add(m); links.push(m);
+  }
+  const wires = [];
+  for (let i = 0; i < N; i++) { const w = new THREE.Mesh(CHAIN.wireGeo, CHAIN.wire); g.add(w); wires.push(w); }
+  const tip = new THREE.Mesh(CHAIN.tip, CHAIN.steel); tip.scale.set(1, 1, 0.35); g.add(tip);
+  const tipGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map: GLOW_TEX, color: 0xff3a5a, blending: THREE.AdditiveBlending, transparent: true, depthWrite: false }));
+  tipGlow.scale.setScalar(1.6); g.add(tipGlow);
+  // a fading sector of red light trailing behind the tip, and a hot white edge right behind it
+  const trailPiv = new THREE.Group(); trailPiv.rotation.x = -Math.PI / 2; g.add(trailPiv);
+  const tmat = basic(0xff2a4a, { opacity: 0.5, add: true }), emat = basic(0xffffff, { opacity: 0.6, add: true });
+  tmat.color.multiplyScalar(fxOn() ? 1.8 : 1.1);
+  const trail = new THREE.Mesh(new THREE.RingGeometry(0.3, 1, 20, 1, -0.9, 0.9), tmat), edge = new THREE.Mesh(new THREE.RingGeometry(0.75, 1, 8, 1, -0.16, 0.16), emat);
+  for (const m of [trail, edge]) { m.material.side = THREE.DoubleSide; trailPiv.add(m); }
+  g.scale.x = mirror;
+  g.position.copy(a.pos); g.rotation.y = yaw;
+  const cosY = Math.cos(yaw), sinY = Math.sin(yaw);
+  let prev = o.start, done = false;
+  const lastHit = new Map(), P = new THREE.Vector3(), Q = new THREE.Vector3(), eye = new THREE.Vector3();
+  a.whipT = G.time + o.dur; setChainOut(a, true);
+  if (a.isPlayer) VM.kick = Math.max(VM.kick || 0, 0.4);
+  const y0 = a.isPlayer ? 1.05 : 1.15;
+  scene.add(g);
+  WHIPS.push({ g, life: o.dur, max: o.dur, update: (gg, f, dt) => {
+    if (done) return;
+    if (G.matchId !== id || !a.alive || a.st.charm > 0 || a.st.frozen > 0 || a.st.sleep > 0) { done = true; g.visible = false; setChainOut(a, false); a.whipT = 0; return; }
+    g.position.copy(a.pos);
+    // extend fast, sweep, then snap back in
+    const out = f < 0.14 ? 1 - Math.pow(1 - f / 0.14, 2) : f > 0.86 ? Math.max(0.05, 1 - (f - 0.86) / 0.14) : 1;
+    const e = o.span > 4 ? f : f < 0.08 ? 0 : 1 - Math.pow(1 - Math.min(1, (f - 0.08) / 0.8), 2.2);
+    const phi = o.start + o.span * e, R = o.R * out;
+    const lag = Math.min(0.9, (phi - prev) / Math.max(dt, 1e-3) * 0.045); // the chain bends behind a fast sweep
+    for (let i = 0; i < N; i++) {
+      const r0 = a.isPlayer ? 1.1 : 0.55, sN = (i + 1) / N, r = r0 + sN * (R - r0), th = phi - lag * Math.pow(sN, 1.6) * 1.3;
+      links[i].position.set(Math.cos(th) * r, y0 - Math.sin(sN * Math.PI) * 0.22 * out, -Math.sin(th) * r);
+      links[i].rotation.set(0, th, 0);
+    }
+    for (let i = 0; i < N; i++) { // stretch the wire between neighbouring links
+      const A = i ? links[i - 1].position : P.set(a.isPlayer ? 0.9 : 0.35, y0, a.isPlayer ? -0.6 : -0.2), B = links[i].position;
+      wires[i].position.copy(A).add(B).multiplyScalar(0.5);
+      wires[i].scale.set(1, 1, A.distanceTo(B) + 0.01);
+      wires[i].lookAt(Q.copy(B).applyMatrix4(g.matrixWorld));
+    }
+    const tp = links[N - 1].position;
+    tip.position.copy(tp); tipGlow.position.copy(tp);
+    tip.quaternion.setFromUnitVectors(P.set(0, 1, 0), Q.set(tp.x, 0, tp.z).normalize());
+    trail.scale.setScalar(R); edge.scale.setScalar(R);
+    trail.rotation.z = phi - lag * 0.6; edge.rotation.z = phi - lag * 0.3;
+    trailPiv.position.y = y0 - 0.1;
+    const fade = f < 0.1 ? f / 0.1 : f > 0.85 ? (1 - f) / 0.15 : 1;
+    tmat.opacity = 0.55 * fade; emat.opacity = 0.8 * fade;
+    // sparks thrown off the tip
+    if (nearCam(a.pos, 60)) {
+      g.updateMatrixWorld();
+      Q.copy(tp).applyMatrix4(g.matrixWorld);
+      for (let k = 0; k < 2; k++) spawnPart(Q, bv.set(rand(-3, 3), rand(0, 3), rand(-3, 3)), 0.25, 0.08, pick([0xff2a4a, 0xffffff, 0xff8a9a]));
+    }
+    // hits: anyone whose bearing the sweep just passed, inside the chain's current reach
+    if (out > 0.5) {
+      eyeOf(a, eye); eye.y -= 0.35;
+      for (const t of G.actors) {
+        if (!isEnemy(a, t) || !t.alive) continue;
+        const dx = t.pos.x - a.pos.x, dz = t.pos.z - a.pos.z, fd = Math.hypot(dx, dz);
+        if (fd - t.hr > R + 0.6 || t.pos.y + t.hh < a.pos.y - 2.2 || t.pos.y > a.pos.y + y0 + 2.4) continue;
+        const lx = (dx * cosY - dz * sinY) * mirror, lz = dx * sinY + dz * cosY;
+        const th = ((Math.atan2(-lz, lx) % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+        const pad = Math.atan2(t.hr + 0.4, Math.max(fd, 0.5)); // their body width, as an angle
+        const k = Math.ceil((prev - pad - th) / (2 * Math.PI)), crossT = th + 2 * Math.PI * k;
+        if (crossT > phi + pad || (lastHit.has(t) && crossT - lastHit.get(t) < Math.PI)) continue;
+        if (fd > 1.2 && crossT < o.start - pad) continue;
+        const c = centerOf(t, new THREE.Vector3()), d = c.clone().sub(eye), dl = d.length();
+        if (rayWorld(eye, d.divideScalar(dl), dl) < dl - 0.6) continue;
+        lastHit.set(t, crossT);
+        const sweet = fd > R * 0.66, src = o.src;
+        const swing = new THREE.Vector3(-Math.sin(crossT), 0, -Math.cos(crossT)); // tangent of the sweep, in local space
+        swing.x *= mirror; swing.applyAxisAngle(P.set(0, 1, 0), yaw);
+        const kb = new THREE.Vector3(dx / (fd || 1), 0, dz / (fd || 1)).multiplyScalar(0.5).add(swing).normalize().multiplyScalar(src.knock);
+        kb.y = 2.5;
+        damage(t, src.dmg * (sweet ? 1.4 : 1), a, src, kb);
+        hitSpark(c, sweet ? 0xffffff : 0xff2a4a, sweet ? 1.5 : 1, true);
+        burst(c, sweet ? 22 : 12, 6, [0xff2a4a, 0xffffff, 0xff8a9a], 0.35, 0.09);
+        beam(c.clone().addScaledVector(swing, 0.9).setY(c.y + 0.4), c.clone().addScaledVector(swing, -0.9).setY(c.y - 0.4), 0xff3a5a, 0.07, 0.22);
+        if (sweet) { ring(t.pos, 0xffffff, 0.3, 1.8, 0.25, t.hh * 0.6); }
+        play('meleeHit', a.isPlayer ? null : c, 0.8);
+        if (a.isPlayer) { hitStop(sweet ? 0.05 : 0.03); addShake(sweet ? 0.25 : 0.15); }
+      }
+    }
+    prev = phi;
+  } });
+  after(o.dur + 0.02, () => { if (a.whipT <= G.time + 0.01) setChainOut(a, false); });
+}
+SKILL_FN.chainblade = {
+  off(a) {
+    const mirror = (a.whipSide = -(a.whipSide || 1));
+    chainWhip(a, { mirror, start: Math.PI * 0.08, span: Math.PI * 0.84, dur: 0.42, R: 11, src: SK.whipLash });
+    playAt('whoosh', a, 1.3); playAt('slash', a, 0.8);
+    after(0.05, () => playAt('clink', a, 0.7));
+  },
+  def(a) { SKILL_FN.sword.def(a); },
+  ult(a) {
+    chainWhip(a, { mirror: 1, start: 0, span: Math.PI * 7, dur: 1.75, R: 13, src: SK.serpentStorm });
+    ring(a.pos, 0xff2a4a, 1, 13, 0.6); ring(a.pos, 0xffffff, 0.5, 9, 0.4);
+    a.st.guard = Math.max(a.st.guard || 0, 1.5);
+    playAt('moon', a); playAt('whoosh', a, 1.5);
+    for (let k = 1; k < 7; k++) after(k * 0.25, () => a.alive && playAt('whoosh', a, 1.1));
+  },
+};
+CHAR_BY_ID.chainblade.sp.fn = (a) => { // Chain Snare: fling the chain straight out; reel in whoever it bites
+  const eye = eyeOf(a, new THREE.Vector3()), fwd = dirFrom(a.yaw, a.pitch, new THREE.Vector3());
+  const tr = trace(eye, fwd, 20, a, false), end = eye.clone().addScaledVector(fwd, tr.t);
+  const hand = muzzleOf(a, fwd, new THREE.Vector3());
+  // the chain shoots out link by link
+  for (let k = 0; k < 14; k++) {
+    const p = hand.clone().lerp(end, (k + 1) / 14);
+    after(k * 0.008, () => { const m = new THREE.Mesh(CHAIN.link, k % 3 === 2 ? CHAIN.glow : CHAIN.steel); m.position.copy(p); m.lookAt(end); m.scale.set(1, 0.6, 1.6); temp(m, 0.32, (mm, f) => mm.scale.setScalar(1 - f * 0.7)); });
+  }
+  beam(hand, end, 0xff2a4a, 0.05, 0.3); beam(hand, end, 0xffffff, 0.02, 0.2);
+  playAt('whoosh', a, 1.2); playAt('clink', a, 0.8);
+  a.whipT = G.time + 0.3; setChainOut(a, true); after(0.3, () => setChainOut(a, false));
+  const t = tr.hits.length && tr.hits[0].a;
+  if (!t) { burst(end, 8, 4, [0xff2a4a, 0xffffff], 0.3, 0.07); hitSpark(end, 0xff2a4a, 0.6); return; }
+  const c = centerOf(t, new THREE.Vector3());
+  damage(t, SK.chainSnare.dmg, a, SK.chainSnare);
+  hitSpark(c, 0xffffff, 1.4, true); burst(c, 20, 6, [0xff2a4a, 0xffffff], 0.4, 0.09);
+  play('meleeHit', a.isPlayer ? null : c, 1);
+  if (t.alive && knockMul(t) > 0) {
+    const dx = a.pos.x - t.pos.x, dz = a.pos.z - t.pos.z, l = Math.hypot(dx, dz) || 1, need = Math.max(0, l - 2.2);
+    const k = Math.min(1, knockMul(t) + 0.3), vy = 6, hs = need / (2 * vy / GRAVITY) * k; // a hop that lands them at her feet
+    t.vel.set(dx / l * hs, vy, dz / l * hs);
+    t.grounded = false; t.padFlight = false;
+  }
+  if (a.isPlayer) { hitStop(0.05); addShake(0.2); }
+};
+BOT_SKILL.chainblade = { off: (b, d) => d > 2 && d < 11, def: (b, d, hurt) => hurt && d < 9, ult: (b, d) => d < 12 };
+
 /* ---------------- main loop ---------------- */
 let last = performance.now();
 function frame(now) {
@@ -11553,7 +12032,7 @@ function autopilot() { // debug: let the bot brain drive the player so whole run
     strafe: 1, strafeT: 0, path: null, pi: 0, repathT: 0, stuck: 0, lastSeen: new THREE.Vector3(), lastSeenT: -99, huntLast: false, forceRandom: false };
   G.autopilot = true;
 }
-if (DEBUG) window.arena = { G, W, settings, input, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy };
+if (DEBUG) window.arena = { G, W, settings, input, useSkill, startTransform, update, autopilot, makeGirl, CHAR_BY_ID, scene, BOONS, SHOP, buy, rayWorld };
 function lockPointer() {
   if (DEBUG || IS_TOUCH) {
     G.state = 'playing'; $('pause').classList.add('hidden');
@@ -11639,7 +12118,7 @@ const PASSIVE2 = { // everyone's second passive
   eclipse: ['Umbral Crown', 'takes 15% less damage'],
 };
 for (const [id, [name, desc]] of Object.entries(PASSIVE2)) if (CHAR_BY_ID[id] && !CHAR_BY_ID[id].passive2) CHAR_BY_ID[id].passive2 = { name, desc };
-const charBtn = (c) => `<button data-char="${c.id}" style="--c:${hex(c.color)}"><div class="sw" style="background:${hex(c.color)}">${c.icon}</div><b>${c.name}</b><small>${c.title.replace('Magical Girl of ', '')}</small></button>`;
+const charBtn = (c) => `<button data-char="${c.id}" style="--c:${hex(c.color)}"><div class="sw" style="background:${hex(c.color)}">${c.icon}</div><b>${c.name}</b>${c.alpha ? '<i class="alpha">ALPHA TEST</i>' : ''}<small>${c.title.replace('Magical Girl of ', '')}</small></button>`;
 function renderChars() {
   $('charChoices').innerHTML = [...CHARS, ...(settings.cheatDawn ? [DAWN_PC] : [])].map(charBtn).join('');
   $('rivalChoices').innerHTML = RIVAL_DEFS.map(charBtn).join('');
